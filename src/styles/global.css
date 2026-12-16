@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --color-ink-950: #050814;
+  --color-ink-900: #0a1020;
+  --color-ink-800: #111a30;
+  --color-ink-700: #1b2744;
+  --color-mist-100: #e8f0ff;
+  --color-mist-300: #aebbd6;
+  --color-mist-500: #6f7d9c;
+  --color-beam-cyan: #67e8f9;
+  --color-beam-violet: #a78bfa;
+  --color-beam-pink: #f0abfc;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-ink-950);
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1100px 520px at 80% -10%, rgba(167, 139, 250, 0.16), transparent 60%),
+    radial-gradient(900px 480px at 10% 0%, rgba(103, 232, 249, 0.12), transparent 55%),
+    var(--color-ink-950);
+  color: var(--color-mist-100);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(167, 139, 250, 0.35);
+}
+
+.tok-keyword { color: #f0abfc; }
+.tok-string { color: #86efac; }
+.tok-function { color: #67e8f9; }
+.tok-class { color: #fde68a; }
+.tok-comment { color: #718096; font-style: italic; }
+.tok-operator { color: #c4b5fd; }
+.tok-number { color: #fdba74; }

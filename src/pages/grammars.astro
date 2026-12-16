@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro'
+
+const sources = [
+  { name: 'ANTLR grammars-v4', detail: 'Ported with action/predicate stripping, PEG conflict fixes, lint, and provenance pins.' },
+  { name: 'tree-sitter', detail: 'Grammar structures and highlight queries harvested for semantic-role bindings; external scanners reviewed case by case.' },
+  { name: 'TextMate / Prism / Pygments / Rouge', detail: 'Used as compatibility oracles and golden token corpora, not as the semantic parser.' },
+]
+
+const batches = [
+  { title: 'Data and markup', items: ['JSON', 'YAML', 'TOML', 'XML', 'HTML', 'CSS', 'Markdown'] },
+  { title: 'Programming languages', items: ['Ruby', 'Python', 'Rust', 'JavaScript', 'TypeScript', 'C', 'C++', 'Java', 'Go', 'Bash', 'SQL'] },
+  { title: 'Composition', items: ['HTML + CSS + JavaScript', 'Markdown fences', 'Template languages', 'Embedded SQL and shell'] },
+]
+---
+<Base title="Grammars" description="The Semalume code-language grammar registry: PARG grammars, Sema classification bindings, sealed artifacts, and corpora.">
+  <section class="py-16">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">GRAMMAR REGISTRY</p>
+    <h1 class="mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-white sm:text-5xl">Grammars with provenance.</h1>
+    <p class="mt-5 max-w-3xl text-lg leading-8 text-mist-300">
+      Every language is a paired PARG grammar artifact and Sema classification artifact, sealed
+      together with a conformance corpus. Porting is a first-class workflow: existing grammars are
+      imported, fixed, linted, and pinned rather than invented from scratch.
+    </p>
+
+    <div class="mt-12 grid gap-5 lg:grid-cols-3">
+      {batches.map((batch) => (
+        <article class="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+          <h2 class="text-lg font-semibold text-white">{batch.title}</h2>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            {batch.items.map((item) => (
+              <li class="rounded-full border border-white/10 bg-ink-900/60 px-3 py-1 font-mono text-xs text-mist-300">{item}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-12 grid gap-4">
+      {sources.map((source) => (
+        <div class="flex flex-col gap-2 rounded-2xl border border-white/10 bg-ink-900/50 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <span class="font-mono text-sm text-beam-cyan">{source.name}</span>
+          <span class="max-w-2xl text-sm leading-6 text-mist-300">{source.detail}</span>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-12">
+      <a class="rounded-lg bg-white px-5 py-3 text-sm font-semibold text-ink-950 transition hover:bg-beam-cyan" href="https://github.com/semalume/grammars">
+        Open semalume/grammars
+      </a>
+    </div>
+  </section>
+</Base>

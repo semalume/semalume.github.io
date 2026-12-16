@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro'
+
+const roles = [
+  { name: 'keyword.control', style: 'text-beam-pink', desc: 'if, return, class, def' },
+  { name: 'entity.name.function', style: 'text-beam-cyan', desc: 'function and method names' },
+  { name: 'string.quoted', style: 'text-emerald-300', desc: 'quoted literals' },
+  { name: 'comment', style: 'text-mist-500 italic', desc: 'line and block comments' },
+  { name: 'constant.numeric', style: 'text-orange-300', desc: 'numbers and literals' },
+  { name: 'operator', style: 'text-beam-violet', desc: 'operators and punctuation' },
+]
+---
+<Base title="Themes" description="Semalume themes map semantic roles to styling for HTML, PDF, terminals, and editors.">
+  <section class="py-16">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">THEMES &amp; STYLING</p>
+    <h1 class="mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-white sm:text-5xl">Style follows meaning.</h1>
+    <p class="mt-5 max-w-3xl text-lg leading-8 text-mist-300">
+      Themes are portable data artifacts keyed by semantic roles and modifiers. The same token
+      stream can become HTML with CSS custom properties, a PDF palette, an ANSI terminal theme, or
+      an editor color scheme — with accessibility and print rules checked per theme.
+    </p>
+
+    <div class="mt-12 grid gap-5 lg:grid-cols-[1fr_1fr]">
+      <div class="rounded-2xl border border-white/10 bg-ink-900/70 p-6">
+        <p class="font-mono text-xs tracking-widest text-beam-violet">PREVIEW · SEMALUME DARK</p>
+        <pre class="mt-4 overflow-x-auto font-mono text-sm leading-7"><span class="text-beam-pink">def</span> <span class="text-beam-cyan">highlight</span>(source, grammar)
+  <span class="tok-comment"># tokens carry roles, themes carry color</span>
+  tokens = <span class="text-beam-cyan">Semalume</span>.<span class="text-beam-cyan">tokenize</span>(source, grammar)
+  tokens.<span class="text-beam-cyan">map</span>(&amp;:role)
+<span class="text-beam-pink">end</span></pre>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+        <p class="font-mono text-xs tracking-widest text-beam-violet">ROLE → STYLE</p>
+        <ul class="mt-4 divide-y divide-white/10">
+          {roles.map((role) => (
+            <li class="flex items-center justify-between gap-4 py-3">
+              <span class:list={['font-mono text-sm', role.style]}>{role.name}</span>
+              <span class="text-right text-xs text-mist-500">{role.desc}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <h2 class="font-semibold text-white">Light &amp; dark</h2>
+        <p class="mt-2 text-sm leading-6 text-mist-300">Paired palettes with consistent role coverage.</p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <h2 class="font-semibold text-white">Print / PDF</h2>
+        <p class="mt-2 text-sm leading-6 text-mist-300">High-contrast, measured color for scientific publishing.</p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <h2 class="font-semibold text-white">ANSI</h2>
+        <p class="mt-2 text-sm leading-6 text-mist-300">Deterministic terminal palettes for CLIs and logs.</p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <h2 class="font-semibold text-white">Accessible</h2>
+        <p class="mt-2 text-sm leading-6 text-mist-300">Contrast and distinguishability checks in CI.</p>
+      </div>
+    </div>
+
+    <div class="mt-12">
+      <a class="rounded-lg bg-white px-5 py-3 text-sm font-semibold text-ink-950 transition hover:bg-beam-cyan" href="https://github.com/semalume/themes">
+        Open semalume/themes
+      </a>
+    </div>
+  </section>
+</Base>

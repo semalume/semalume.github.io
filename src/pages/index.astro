@@ -1,0 +1,191 @@
+---
+import Base from '../layouts/Base.astro'
+
+const rubyTokens = `<span class="tok-comment"># semantic tokens, not regex paint</span>
+<span class="tok-keyword">class</span> <span class="tok-class">Greeting</span>
+  <span class="tok-keyword">def</span> <span class="tok-function">hello</span>(name)
+    puts <span class="tok-string">"Hello, world"</span>
+  <span class="tok-keyword">end</span>
+<span class="tok-keyword">end</span>`
+
+const semaSample = `sema "1.0" language ruby {
+  grammar "ruby.parg" entry "program"
+
+  rule keyword                         -> scope keyword.control
+  path class_definition.name            -> scope entity.name.class modifier declaration
+  path method_definition.name           -> scope entity.name.function modifier declaration
+  rule string                           -> scope string.quoted
+
+  embed string.quoted.interpolated with grammar "ruby-expr.parg" entry expression
+}`
+
+const layers = [
+  {
+    tag: 'Syntax',
+    title: 'PARG grammars, ported not rewritten',
+    body: 'Code-language grammars use Parsanol PARG artifacts. Existing ANTLR, tree-sitter, and lexer definitions are ported with provenance, linting, and conformance corpora.',
+  },
+  {
+    tag: 'Semantics',
+    title: 'Sema binds structure to meaning',
+    body: 'A Sema classification file binds named rules and capture paths to a portable vocabulary of semantic roles and modifiers. The output is an ordered token stream with exact spans.',
+  },
+  {
+    tag: 'Style',
+    title: 'Themes stay separate',
+    body: 'Themes map semantic roles to styling for HTML, PDF, terminals and editors. Change the palette without touching a grammar or a classification binding.',
+  },
+]
+
+const runtimes = [
+  { name: 'semalume-rs', role: 'Rust core', detail: 'Artifact engine, token stream, FFI and wasm target.' },
+  { name: 'semalume-ruby', role: 'Magnus', detail: 'Ruby gem with native extension and Sema tooling.' },
+  { name: 'semalume-python', role: 'PyO3', detail: 'Python extension and package publishing.' },
+  { name: 'semalume-ts', role: 'wasm', detail: 'TypeScript runtime and browser wasm bundle.' },
+  { name: 'grammars', role: 'Registry', detail: 'PARG grammars, Sema bindings, artifacts and corpora.' },
+  { name: 'themes', role: 'Styling', detail: 'Theme artifacts, CSS/PDF/ANSI presets and previews.' },
+]
+
+const principles = [
+  'Every source byte belongs to a token, trivia, or an explicit unparsed span.',
+  'The native token stream is identical across Rust, Ruby, Python, and wasm.',
+  'Recovery keeps malformed code highlighted instead of failing the block.',
+  'Embedded languages compose through grammar delegation, not regex hacks.',
+  'Colors, fonts, and media live in themes; grammars remain semantic.',
+  'Sealed artifacts carry checksums, embedded source, and pairing proofs.',
+]
+---
+<Base title="Semalume" description="Semalume turns source code into semantic token streams: PARG grammars, Sema classification, portable artifacts, and themes for every runtime.">
+  <section class="grid items-center gap-12 py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-28">
+    <div>
+      <p class="mb-4 inline-flex rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium tracking-wide text-beam-cyan">
+        Semantic syntax highlighting, open and portable
+      </p>
+      <h1 class="max-w-3xl text-5xl font-semibold tracking-tight text-white sm:text-6xl">
+        Meaning,<br />
+        <span class="bg-gradient-to-r from-beam-cyan via-beam-violet to-beam-pink bg-clip-text text-transparent">in full color.</span>
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg leading-8 text-mist-300">
+        Semalume turns source code into semantic token streams using PARG grammars and the Sema
+        classification language, then renders them through themes for HTML, PDF, terminals, and
+        editors — with one artifact and one engine behind every runtime.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a class="rounded-lg bg-white px-5 py-3 text-sm font-semibold text-ink-950 transition hover:bg-beam-cyan" href="/docs">
+          Read the specifications
+        </a>
+        <a class="rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-mist-100 transition hover:border-white/30" href="/grammars">
+          Browse grammars
+        </a>
+        <a class="rounded-lg px-5 py-3 text-sm font-semibold text-mist-300 transition hover:text-white" href="https://github.com/semalume">
+          GitHub →
+        </a>
+      </div>
+      <p class="mt-6 font-mono text-xs text-mist-500">Rust · Magnus · PyO3 · wasm · PARG · Sema · Themes</p>
+    </div>
+
+    <div class="relative">
+      <div class="absolute -inset-8 rounded-[2rem] bg-gradient-to-br from-beam-cyan/20 via-beam-violet/10 to-beam-pink/20 blur-3xl" aria-hidden="true"></div>
+      <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-ink-900/90 shadow-2xl shadow-black/40">
+        <div class="flex items-center gap-2 border-b border-white/10 px-4 py-3">
+          <span class="h-2.5 w-2.5 rounded-full bg-beam-pink/70"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-beam-violet/70"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-beam-cyan/70"></span>
+          <span class="ml-2 font-mono text-xs text-mist-500">greeting.rb — semantic tokens</span>
+        </div>
+        <pre class="overflow-x-auto p-5 font-mono text-sm leading-7 text-mist-100"><code set:html={rubyTokens} /></pre>
+        <div class="border-t border-white/10 px-4 py-3 font-mono text-[11px] text-mist-500">
+          span coverage 100% · 1 grammar · 1 Sema classification · zero regex shortcuts
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid gap-4 border-y border-white/10 py-8 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <p class="text-2xl font-semibold text-white">PARG</p>
+      <p class="mt-1 text-sm text-mist-500">Compiled, checksummed grammars</p>
+    </div>
+    <div>
+      <p class="text-2xl font-semibold text-white">100%</p>
+      <p class="mt-1 text-sm text-mist-500">span coverage by contract</p>
+    </div>
+    <div>
+      <p class="text-2xl font-semibold text-white">4 runtimes</p>
+      <p class="mt-1 text-sm text-mist-500">Rust core · Ruby · Python · wasm</p>
+    </div>
+    <div>
+      <p class="text-2xl font-semibold text-white">0 drift</p>
+      <p class="mt-1 text-sm text-mist-500">differential token streams</p>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">THREE CLEAN LAYERS</p>
+    <h2 class="mt-3 max-w-2xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+      Syntax, semantics, and style each have one home.
+    </h2>
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      {layers.map((layer) => (
+        <article class="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+          <p class="font-mono text-xs uppercase tracking-widest text-beam-violet">{layer.tag}</p>
+          <h3 class="mt-3 text-xl font-semibold text-white">{layer.title}</h3>
+          <p class="mt-3 text-sm leading-6 text-mist-300">{layer.body}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="grid gap-10 rounded-3xl border border-white/10 bg-ink-900/60 p-7 lg:grid-cols-[0.9fr_1.1fr] lg:p-10">
+    <div>
+      <p class="text-sm font-semibold tracking-widest text-beam-pink">THE SEMA LANGUAGE</p>
+      <h2 class="mt-3 text-3xl font-semibold tracking-tight text-white">Bind structure to meaning.</h2>
+      <p class="mt-4 leading-7 text-mist-300">
+        Sema imports a paired PARG grammar artifact by checksum and entry, then binds rule names and
+        capture paths to semantic roles and modifiers. The compiler validates every path, derives a
+        schema, and seals a checksummed classification artifact.
+      </p>
+      <p class="mt-4 leading-7 text-mist-300">
+        No colors in grammars. No regex state machines. No hand-rolled serialization. One contract
+        shared by every runtime.
+      </p>
+      <a class="mt-6 inline-flex font-semibold text-beam-cyan hover:text-white" href="/docs">Explore Sema →</a>
+    </div>
+    <pre class="overflow-x-auto rounded-2xl border border-white/10 bg-ink-950/80 p-5 font-mono text-sm leading-6 text-mist-100"><code>{semaSample}</code></pre>
+  </section>
+
+  <section class="py-20">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">ONE ENGINE, EVERY RUNTIME</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">Same artifacts. Same tokens. Any stack.</h2>
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {runtimes.map((runtime) => (
+        <a class="group rounded-2xl border border-white/10 bg-white/[0.03] p-5 no-underline transition hover:border-beam-cyan/50 hover:bg-white/[0.05]" href={`https://github.com/semalume/${runtime.name}`}>
+          <div class="flex items-center justify-between gap-3">
+            <span class="font-mono text-sm text-beam-cyan">{runtime.name}</span>
+            <span class="rounded-full border border-white/10 px-2 py-0.5 text-xs text-mist-500">{runtime.role}</span>
+          </div>
+          <p class="mt-3 text-sm leading-6 text-mist-300">{runtime.detail}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="grid gap-10 border-t border-white/10 py-20 lg:grid-cols-[0.8fr_1.2fr]">
+    <div>
+      <p class="text-sm font-semibold tracking-widest text-beam-violet">BY CONTRACT</p>
+      <h2 class="mt-3 text-3xl font-semibold tracking-tight text-white">Built for SOTA 2027.</h2>
+      <p class="mt-4 leading-7 text-mist-300">
+        Highlighting is a semantic token stream over compiled grammars — total, tolerant,
+        composable, and reproducible across implementations.
+      </p>
+    </div>
+    <ul class="grid gap-3 sm:grid-cols-2">
+      {principles.map((principle) => (
+        <li class="flex gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm leading-6 text-mist-300">
+          <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-beam-cyan"></span>
+          {principle}
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
