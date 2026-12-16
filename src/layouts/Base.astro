@@ -1,0 +1,73 @@
+---
+import '../styles/global.css'
+import PrismMark from '../components/PrismMark.astro'
+
+interface Props {
+  title?: string
+  description?: string
+}
+const {
+  title = 'Semalume',
+  description = 'Semalume is a semantic syntax-highlighting stack: PARG code grammars, Sema classification, portable artifacts, and themes for every runtime.',
+} = Astro.props
+const path = Astro.url.pathname
+const canonical = new URL(Astro.url.pathname, Astro.site).href
+const nav = [
+  { href: '/docs', label: 'Docs' },
+  { href: '/grammars', label: 'Grammars' },
+  { href: '/themes', label: 'Themes' },
+  { href: 'https://github.com/semalume', label: 'GitHub' },
+]
+---
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <title>{title === 'Semalume' ? title : `${title} — Semalume`}</title>
+  </head>
+  <body class="min-h-screen antialiased">
+    <div class="mx-auto flex min-h-screen max-w-7xl flex-col px-5 sm:px-8">
+      <header class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 py-5">
+        <a href="/" class="flex items-center gap-3 text-mist-100 no-underline">
+          <PrismMark class="h-8 w-8 text-beam-violet" />
+          <span class="text-lg font-semibold tracking-tight">Semalume</span>
+        </a>
+        <nav aria-label="Primary" class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-mist-300">
+          {nav.map((item) => (
+            <a
+              href={item.href}
+              class:list={[
+                'transition-colors hover:text-white',
+                path === item.href ? 'text-white' : 'text-mist-300',
+              ]}
+              aria-current={path === item.href ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </header>
+
+      <main class="flex-1">
+        <slot />
+      </main>
+
+      <footer class="mt-20 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 py-8 text-sm text-mist-500">
+        <p>Semalume by Ribose — semantic syntax highlighting for every runtime.</p>
+        <div class="flex flex-wrap gap-5">
+          <a class="hover:text-mist-100" href="https://github.com/semalume">GitHub</a>
+          <a class="hover:text-mist-100" href="https://github.com/semalume/docs">Specifications</a>
+          <a class="hover:text-mist-100" href="https://github.com/semalume/grammars">Grammars</a>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

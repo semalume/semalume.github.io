@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro'
+
+const specs = [
+  { code: 'SL 1', title: 'Sema — the semantic highlighting language', body: 'Source syntax, imports of PARG artifacts and entries, classification bindings, embedded-language rules, and in-file tests.' },
+  { code: 'SL 2', title: 'Token stream and classification artifact format', body: 'The parsanol-tree/v2 span contract, sealed classification artifacts, checksum pairing, canonical JSON, and total-coverage rules.' },
+  { code: 'SL 3', title: 'Theme and styling model', body: 'Semantic roles, modifiers, style properties, output-media mappings, theme artifacts, and accessible defaults.' },
+  { code: 'SL 4', title: 'Grammar porting and import protocol', body: 'Provenance and licensing metadata, conversion rules from ANTLR, tree-sitter, and lexer definitions, and lint requirements.' },
+  { code: 'SL 5', title: 'Conformance protocol', body: 'Corpora, golden token streams, cross-runtime replay, checksum freezing, and promotion gates.' },
+]
+---
+<Base title="Documentation" description="Semalume specifications for Sema, artifacts, themes, grammar porting, and conformance.">
+  <section class="py-16">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">SPECIFICATIONS</p>
+    <h1 class="mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-white sm:text-5xl">Documentation</h1>
+    <p class="mt-5 max-w-3xl text-lg leading-8 text-mist-300">
+      Semalume is specified as a small set of contracts: one classification language, one artifact
+      format, one theme model, one porting protocol, and one conformance gate. The source
+      specifications live in <a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/docs">semalume/docs</a>.
+    </p>
+    <div class="mt-10 grid gap-4 md:grid-cols-2">
+      {specs.map((spec) => (
+        <article class="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+          <p class="font-mono text-xs tracking-widest text-beam-violet">{spec.code}</p>
+          <h2 class="mt-2 text-xl font-semibold text-white">{spec.title}</h2>
+          <p class="mt-3 text-sm leading-6 text-mist-300">{spec.body}</p>
+        </article>
+      ))}
+    </div>
+    <div class="mt-10 rounded-2xl border border-white/10 bg-ink-900/60 p-6">
+      <h2 class="text-lg font-semibold text-white">Quick start</h2>
+      <pre class="mt-4 overflow-x-auto font-mono text-sm text-mist-300"># Ruby runtime
+gem install semalume
+
+# TypeScript
+npm install semalume
+
+# Python
+pip install semalume</pre>
+      <p class="mt-4 text-sm text-mist-500">Runtimes are being built across the fleet; follow the repositories for progress.</p>
+    </div>
+  </section>
+</Base>
