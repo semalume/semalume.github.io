@@ -5,10 +5,12 @@ import PrismMark from '../components/PrismMark.astro'
 interface Props {
   title?: string
   description?: string
+  noindex?: boolean
 }
 const {
   title = 'Semalume',
   description = 'Semalume is a semantic syntax-highlighting stack: PARG code grammars, Sema classification, portable artifacts, and themes for every runtime.',
+  noindex = false,
 } = Astro.props
 const path = Astro.url.pathname
 const canonical = new URL(Astro.url.pathname, Astro.site).href
@@ -16,8 +18,11 @@ const nav = [
   { href: '/docs', label: 'Docs' },
   { href: '/grammars', label: 'Grammars' },
   { href: '/themes', label: 'Themes' },
-  { href: 'https://github.com/semalume', label: 'GitHub' },
+  { href: '/blog/', label: 'News' },
 ]
+const norm = (p: string) => (p.endsWith('/') ? p : `${p}/`)
+const isActive = (href: string) => norm(path) === norm(href)
+const year = new Date().getFullYear()
 ---
 <!doctype html>
 <html lang="en" class="scroll-smooth">
@@ -25,49 +30,147 @@ const nav = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:type" content="website" />
     <title>{title === 'Semalume' ? title : `${title} — Semalume`}</title>
+    <script is:inline>
+      (() => {
+        try {
+          const stored = localStorage.getItem('semalume-theme')
+          const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches
+          const light = stored ? stored === 'light' : prefersLight
+          document.documentElement.classList.toggle('light', light)
+        } catch {}
+      })()
+    </script>
   </head>
   <body class="min-h-screen antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:text-ink-950"
+    >
+      Skip to content
+    </a>
     <div class="mx-auto flex min-h-screen max-w-7xl flex-col px-5 sm:px-8">
       <header class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 py-5">
         <a href="/" class="flex items-center gap-3 text-mist-100 no-underline">
           <PrismMark class="h-8 w-8 text-beam-violet" />
           <span class="text-lg font-semibold tracking-tight">Semalume</span>
         </a>
-        <nav aria-label="Primary" class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-mist-300">
+
+        <nav aria-label="Primary" class="hidden flex-wrap items-center gap-x-6 gap-y-2 text-sm md:flex">
           {nav.map((item) => (
             <a
               href={item.href}
               class:list={[
                 'transition-colors hover:text-white',
-                path === item.href ? 'text-white' : 'text-mist-300',
+                isActive(item.href) ? 'text-white' : 'text-mist-300',
               ]}
-              aria-current={path === item.href ? 'page' : undefined}
+              aria-current={isActive(item.href) ? 'page' : undefined}
             >
               {item.label}
             </a>
           ))}
         </nav>
+
+        <div class="flex items-center gap-3">
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle color theme"
+            title="Toggle color theme"
+            aria-pressed="false"
+            class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/10 text-mist-300 transition-colors hover:border-white/30 hover:text-white"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <details class="relative md:hidden">
+            <summary
+              class="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-lg border border-white/10 text-mist-300"
+              aria-label="Menu"
+            >
+              <svg width="16" height="10" viewBox="0 0 16 10" aria-hidden="true">
+                <path d="M0 1h16M0 5h16M0 9h16" stroke="currentColor" stroke-width="1.5"></path>
+              </svg>
+            </summary>
+            <nav
+              class="absolute right-0 top-11 z-50 flex w-64 flex-col rounded-xl border border-white/10 bg-ink-900 p-4 shadow-xl"
+              aria-label="Site menu"
+            >
+              {nav.map((item) => (
+                <a
+                  href={item.href}
+                  class:list={[
+                    'border-b border-white/10 px-2 py-2.5 text-sm last:border-b-0',
+                    isActive(item.href) ? 'text-white' : 'text-mist-300',
+                  ]}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              ))}
+              <a href="https://github.com/semalume" class="mt-2 px-2 py-2.5 text-sm text-mist-300">GitHub</a>
+            </nav>
+          </details>
+        </div>
       </header>
 
-      <main class="flex-1">
+      <main id="main" class="flex-1">
         <slot />
       </main>
 
-      <footer class="mt-20 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 py-8 text-sm text-mist-500">
-        <p>Semalume by Ribose — semantic syntax highlighting for every runtime.</p>
-        <div class="flex flex-wrap gap-5">
-          <a class="hover:text-mist-100" href="https://github.com/semalume">GitHub</a>
-          <a class="hover:text-mist-100" href="https://github.com/semalume/docs">Specifications</a>
-          <a class="hover:text-mist-100" href="https://github.com/semalume/grammars">Grammars</a>
+      <footer class="mt-20 border-t border-white/10 py-8 text-sm text-mist-500">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <p>
+            © {year}
+            <a class="hover:text-mist-100" href="https://www.ribose.com" rel="noopener">Ribose</a>
+            · semalume.org · An open source project of <a class="hover:text-mist-100" href="https://www.ribose.com" rel="noopener">Ribose</a>
+          </p>
+          <div class="flex flex-wrap gap-5">
+            <a class="hover:text-mist-100" href="/privacy/">Privacy</a>
+            <a class="hover:text-mist-100" href="/terms/">Terms</a>
+            <a class="hover:text-mist-100" href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>
+            <a class="hover:text-mist-100" href="https://github.com/semalume">GitHub</a>
+          </div>
         </div>
       </footer>
     </div>
+
+    <script is:inline>
+      (() => {
+        const btn = document.getElementById('theme-toggle')
+        if (!btn) return
+        const syncAria = () => {
+          const light = document.documentElement.classList.contains('light')
+          btn.setAttribute('aria-pressed', String(light))
+        }
+        syncAria()
+        btn.addEventListener('click', () => {
+          const nextLight = !document.documentElement.classList.contains('light')
+          document.documentElement.classList.toggle('light', nextLight)
+          try {
+            localStorage.setItem('semalume-theme', nextLight ? 'light' : 'dark')
+          } catch {}
+          syncAria()
+        })
+        const mq = window.matchMedia('(prefers-color-scheme: light)')
+        mq.addEventListener('change', (e) => {
+          try {
+            if (!localStorage.getItem('semalume-theme')) {
+              document.documentElement.classList.toggle('light', e.matches)
+              syncAria()
+            }
+          } catch {}
+        })
+      })()
+    </script>
   </body>
 </html>

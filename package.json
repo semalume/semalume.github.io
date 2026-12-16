@@ -5,14 +5,16 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && newsmlg2 emit --config spoke.yaml",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "check:conformance": "node scripts/site-conformance-check.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.4.14",
+    "newsmlg2-ts": "github:lutaml/newsmlg2-ts#v0.1.2",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {

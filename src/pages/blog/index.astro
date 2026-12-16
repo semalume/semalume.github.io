@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+
+const posts = (await getCollection('news', ({ data }) => !data.draft))
+  .map((post) => {
+    const isoDate = post.data.date ? post.data.date.toISOString().slice(0, 10) : post.id.slice(0, 10)
+    return { post, isoDate }
+  })
+  .sort((a, b) => b.isoDate.localeCompare(a.isoDate))
+---
+
+<Base title="News" description="Product updates, release notes, and technical notes from Semalume.">
+  <section class="py-16">
+    <p class="font-mono text-xs uppercase tracking-[0.25em] text-beam-cyan">News</p>
+    <h1 class="mt-3 text-4xl font-semibold text-white">Semalume news</h1>
+    <p class="mt-4 max-w-2xl text-mist-300">
+      Product updates, release notes, and technical notes from Semalume.
+    </p>
+  </section>
+
+  <section class="grid gap-4 pb-16">
+    {
+      posts.map(({ post, isoDate }) => (
+        <article class="rounded-xl border border-white/10 bg-white/5 p-6">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-mist-500">
+            <time datetime={isoDate} class="text-beam-cyan">
+              {isoDate}
+            </time>
+            <span>{post.data.author}</span>
+          </div>
+          <h2 class="mt-2 text-xl font-semibold text-white">
+            <a href={`/blog/${post.id}/`} class="transition-colors hover:text-beam-cyan">
+              {post.data.title}
+            </a>
+          </h2>
+          {post.data.description && (
+            <p class="mt-2 max-w-3xl text-sm leading-relaxed text-mist-300">{post.data.description}</p>
+          )}
+          <p class="mt-4 font-mono text-xs">
+            <a href={`/blog/${post.id}/`} class="text-beam-cyan hover:text-white">
+              Read post →
+            </a>
+          </p>
+        </article>
+      ))
+    }
+  </section>
+</Base>
