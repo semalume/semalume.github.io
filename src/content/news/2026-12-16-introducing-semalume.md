@@ -88,10 +88,10 @@ new grammar behaves the same.
 
 ## Semantics: the Sema classification
 
-The semantic layer is written in Sema, the classification language for
-Semalume grammars. A classification source — the `.semalume` file — is
-declared with the language it classifies and the grammar artifact it
-binds, naming the grammar and its entry rule. Its rules map capture
+The semantic layer is written in the Semalume semantics DSL. A
+semantics source — the `.smls` file — is declared with the language it
+classifies and the grammar source it binds (`grammar "ruby.parg"`),
+naming the grammar and its entry rule. Its rules map capture
 paths — a position in a grammar's parse tree, such as a class
 definition's name or a method definition's identifier — to semantic
 scope roles from a shared vocabulary: `keyword.control`,
@@ -103,11 +103,12 @@ embedded languages are parsed structurally rather than matched with
 regular expressions. A classification may carry its own tests, stating
 inputs and the token roles they must produce.
 
-The classification source is compiled and sealed into
-`.semalume.json`, an artifact that carries the language, the vocabulary
-version, the compiler identity, the grammar pairing (file, entry,
-checksum, and source hash), the defaults, the bindings, the embedded
-delegations, diagnostics, and a checksum over the whole. The grammar
+The semantics source is compiled into `.smls.json`, a package that
+carries the language, the vocabulary version, the compiler identity,
+the grammar pairing (file, entry, checksum, and source hash), the
+defaults, the bindings, the embedded delegations, diagnostics, and a
+checksum over the whole. Compiled JSON packages are build outputs;
+sources are authored in DSLs. The grammar
 and classification are paired by checksums and source hashes, so a
 classification cannot silently bind a grammar it was not compiled
 against — the artifact states the pairing and the runtime verifies it.
@@ -121,7 +122,7 @@ joins the roster by binding its grammar's captures to the same roles.
 
 ## Style: sealed theme artifacts
 
-The style layer is theme data, compiled to `.theme.json` artifacts. A
+The style layer is theme data, compiled to `.smlt` artifacts. A
 theme carries a palette, base foreground and background, and selectors
 that match semantic roles and modifiers to styles. It declares a
 fallback chain and media outputs — HTML, print, and ANSI terminal, the
