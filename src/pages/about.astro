@@ -1,0 +1,428 @@
+---
+import Base from '../layouts/Base.astro'
+import PrismMark from '../components/PrismMark.astro'
+
+const layers = [
+  {
+    tag: 'Syntax',
+    title: 'PARG grammars',
+    body: 'A language grammar is declared in PARG rules with named captures and entry points, then compiled to a sealed .parg.json artifact. Grammar and semantics sources are ported with provenance from Rouge 5.1.0 (MIT) and Pygments 2.20.0 (BSD-2-Clause) and checked against golden corpora — not invented from scratch.',
+  },
+  {
+    tag: 'Semantics',
+    title: 'Sema classification',
+    body: 'A .smls source binds the grammar’s capture paths to semantic roles from a shared vocabulary — 90 roles and 11 modifiers in vocabulary 1.0.0. The compiler validates every path and pairs the classification to its grammar by checksum and source hash.',
+  },
+  {
+    tag: 'Style',
+    title: 'Themes and presentation',
+    body: 'Theme sources (.slt) compile to sealed .smlt.json artifacts; formatting and presentation layers project the same stream to HTML/CSS, ANSI, LaTeX, PDF, DOCX, and editor tokens. Change a palette without touching a grammar.',
+  },
+]
+
+const principles = [
+  'Every source byte belongs to a token, trivia, or an explicit unparsed span.',
+  'The native token stream is identical across Rust, Ruby, Python, and wasm.',
+  'Recovery keeps malformed code highlighted instead of failing the block.',
+  'Embedded languages compose through grammar delegation, not regex hacks.',
+  'Colors, fonts, and media live in themes; grammars remain semantic.',
+  'Sealed artifacts carry checksums, embedded source, and pairing proofs.',
+]
+
+const projects = [
+  {
+    name: 'semalume-rs',
+    href: 'https://github.com/semalume/semalume-rs',
+    category: 'Core',
+    body: 'The Rust engine: artifact loading and verification, tokenization, classification, theme resolution, formatting, presentation, and LSP/SMP adapters.',
+  },
+  {
+    name: 'semalume-ruby',
+    href: 'https://github.com/semalume/semalume-ruby',
+    category: 'Runtime',
+    body: 'Ruby runtime and model DSL compilers — the semalume build CLI — with a Magnus native extension over the shared engine.',
+  },
+  {
+    name: 'semalume-python',
+    href: 'https://github.com/semalume/semalume-python',
+    category: 'Runtime',
+    body: 'Python runtime through PyO3 (abi3): compiled-package loading, semantic tokenization, themes, presentation, and formatting.',
+  },
+  {
+    name: 'semalume-ts',
+    href: 'https://github.com/semalume/semalume-ts',
+    category: 'Runtime',
+    body: 'TypeScript and JavaScript runtime through WebAssembly, including the browser bundle that powers the playground.',
+  },
+  {
+    name: 'grammars',
+    href: 'https://github.com/semalume/grammars',
+    category: 'Registry',
+    body: 'PARG grammars, Sema sources, golden corpora, formatting sources, and the port and conformance tooling.',
+  },
+  {
+    name: 'themes',
+    href: 'https://github.com/semalume/themes',
+    category: 'Registry',
+    body: 'Theme DSL sources, derived flavor themes, the Rouge token-role mapping, and CSS, ANSI, print, and preview projections.',
+  },
+  {
+    name: 'docs',
+    href: 'https://github.com/semalume/docs',
+    category: 'Specifications',
+    body: 'The SML 1–14 specification series: Metanorma sources, model definitions, and rendered documents.',
+  },
+]
+
+const specs = [
+  { code: 'SML 1', title: 'Semalume architecture, terminology, and model layers' },
+  { code: 'SML 2', title: 'The Semalume semantics language (.smls) and semalume.semantics package' },
+  { code: 'SML 3', title: 'The Semalume theme language (.slt) and semalume.theme package' },
+  { code: 'SML 4', title: 'The Semalume formatting language (.smlf) and semalume.formatting package' },
+  { code: 'SML 5', title: 'Semalume vocabulary, roles, and modifiers' },
+  { code: 'SML 6', title: 'The Semalume semantic stream model and serialization' },
+  { code: 'SML 7', title: 'The Semalume syntax stream, lossless CST, incremental model, and diagnostics' },
+  { code: 'SML 8', title: 'The Semalume presentation model and media projections' },
+  { code: 'SML 9', title: 'Semalume packages, manifests, build layout, and data distribution' },
+  { code: 'SML 10', title: 'Semalume protocols: LSP 3.18/3.19 and the Semalume Model Protocol (SMP)' },
+  { code: 'SML 11', title: 'Semalume embedded languages and multilingual streams' },
+  { code: 'SML 12', title: 'Semalume Metanorma integration profile' },
+  { code: 'SML 13', title: 'Semalume conformance, corpora, runtime parity, and benchmarking' },
+  { code: 'SML 14', title: 'Semalume provenance, licensing, and release policy' },
+]
+---
+
+<Base
+  title="About"
+  description="About Semalume: its name and PrismMark, the mission to make semantic syntax highlighting open and portable, the runtimes and SML specifications it ships, and the Ribose open source project behind it."
+>
+  <section class="py-16">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">ABOUT SEMALUME</p>
+    <h1 class="mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-white sm:text-5xl">Highlighting as a seam of light.</h1>
+    <p class="mt-5 max-w-3xl text-lg leading-8 text-mist-300">
+      Semalume is an open source stack for semantic syntax highlighting: PARG code grammars, the
+      Sema classification language, sealed portable artifacts, and themes for every runtime. It
+      separates what most highlighters tangle together — syntax, semantics, and style — so each
+      concern has one home and any layer can change without touching the rest.
+    </p>
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a class="rounded-lg bg-white px-5 py-3 text-sm font-semibold text-ink-950 transition hover:bg-beam-cyan" href="/docs">
+        Read the specifications
+      </a>
+      <a class="rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-mist-100 transition hover:border-white/30" href="/playground">
+        Try the playground
+      </a>
+      <a class="rounded-lg px-5 py-3 text-sm font-semibold text-mist-300 transition hover:text-white" href="https://github.com/semalume">
+        GitHub →
+      </a>
+    </div>
+  </section>
+
+  <section class="grid gap-10 border-y border-white/10 py-16 lg:grid-cols-[0.85fr_1.15fr]">
+    <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-ink-900/60 p-8">
+      <div class="absolute -inset-10 bg-gradient-to-br from-beam-cyan/15 via-beam-violet/10 to-beam-pink/15 blur-3xl" aria-hidden="true"></div>
+      <div class="relative flex flex-col items-center gap-6 text-center">
+        <PrismMark class="h-28 w-28 text-beam-violet" />
+        <div class="flex flex-wrap justify-center gap-2 font-mono text-[11px] uppercase tracking-widest">
+          <span class="rounded-full border border-beam-cyan/40 px-2.5 py-1 text-beam-cyan">Cyan</span>
+          <span class="rounded-full border border-beam-violet/40 px-2.5 py-1 text-beam-violet">Violet</span>
+          <span class="rounded-full border border-beam-pink/40 px-2.5 py-1 text-beam-pink">Pink</span>
+        </div>
+        <p class="max-w-xs text-xs leading-5 text-mist-500">
+          The PrismMark: an outlined prism crossed by three narrowing beams, drawn from the same
+          beam tokens as the rest of the site.
+        </p>
+      </div>
+    </div>
+
+    <div>
+      <p class="text-sm font-semibold tracking-widest text-beam-cyan">THE NAME &amp; THE MARK</p>
+      <h2 class="mt-3 text-3xl font-semibold tracking-tight text-white">A seam of light over meaning.</h2>
+      <p class="mt-4 leading-7 text-mist-300">
+        Semalume is formed from the seam of light that sits over text — highlighting as an
+        illuminated layer over writing whose meaning comes from structure. The project’s tagline
+        states the goal directly: semantic syntax highlighting, open and portable.
+      </p>
+      <p class="mt-4 leading-7 text-mist-300">
+        The PrismMark carries the same idea. A prism takes one beam and separates it into its
+        parts; Semalume takes one highlighted span and separates it into syntax, semantics, and
+        style. Three beams — cyan, violet, and pink — narrow upward through the prism and thread
+        through the site’s type and highlights; the same prism appears in the favicon.
+      </p>
+      <p class="mt-4 leading-7 text-mist-300">
+        The project’s semantic layer is named Sema — the classification language that binds
+        grammar captures to meaning. Its compilers seal the results into checksummed artifacts
+        that any runtime can verify and replay.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">THE MISSION</p>
+    <h2 class="mt-3 max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+      Semantic syntax highlighting, open and portable.
+    </h2>
+    <p class="mt-5 max-w-3xl leading-7 text-mist-300">
+      In most editors and documentation systems, syntax, semantics, and style are tangled in one
+      regex state machine: rules mix matching with decoration, colors live inside the grammar, and
+      a grammar written for one highlighter rarely works in another. A semantic distinction — say,
+      separating a declared name from a called one — means editing every grammar that uses it.
+    </p>
+    <p class="mt-4 max-w-3xl leading-7 text-mist-300">
+      Semalume separates the concerns so each has one home: grammar recognition, semantic
+      classification, theme and appearance resolution, formatting, and medium-specific
+      presentation. Grammars answer only where spans begin and end. Classifications bind spans to
+      named semantic roles from a shared vocabulary. Themes map roles to styles for a medium.
+      Formatting and presentation project the same lossless, presentation-neutral stream to
+      HTML/CSS, ANSI, LaTeX, PDF, DOCX, and editor tokens.
+    </p>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      {layers.map((layer) => (
+        <article class="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+          <p class="font-mono text-xs uppercase tracking-widest text-beam-violet">{layer.tag}</p>
+          <h3 class="mt-3 text-xl font-semibold text-white">{layer.title}</h3>
+          <p class="mt-3 text-sm leading-6 text-mist-300">{layer.body}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-10 rounded-2xl border border-white/10 bg-ink-900/60 p-6 lg:p-8">
+      <p class="font-mono text-xs tracking-widest text-beam-violet">BY CONTRACT</p>
+      <h3 class="mt-2 text-xl font-semibold text-white">What every runtime must hold true.</h3>
+      <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+        {principles.map((principle) => (
+          <li class="flex gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm leading-6 text-mist-300">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-beam-cyan"></span>
+            {principle}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="border-t border-white/10 py-20">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">WHAT THE PROJECT SHIPS</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">One engine, every runtime.</h2>
+    <p class="mt-5 max-w-3xl leading-7 text-mist-300">
+      The implementation is organized around one Rust engine that owns artifact loading and
+      verification, parsing orchestration, tokenization, classification, theme resolution, and
+      serialization. The language runtimes are thin bindings over that core, so the same artifacts
+      produce the same token stream in Rust, Ruby, Python, and WebAssembly. The registries and
+      specifications around them live in the same organization.
+    </p>
+
+    <div class="mt-10 overflow-x-auto rounded-2xl border border-white/10">
+      <table class="w-full min-w-[36rem] border-collapse text-left text-sm">
+        <thead>
+          <tr class="border-b border-white/10 bg-ink-900/60 font-mono text-[11px] uppercase tracking-widest text-mist-500">
+            <th class="px-5 py-3 font-medium">Project</th>
+            <th class="px-5 py-3 font-medium">What it is</th>
+            <th class="px-5 py-3 font-medium">Category</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/10">
+          {projects.map((project) => (
+            <tr class="align-top">
+              <td class="whitespace-nowrap px-5 py-4">
+                <a class="font-mono text-beam-cyan hover:text-white" href={project.href}>{project.name}</a>
+              </td>
+              <td class="px-5 py-4 leading-6 text-mist-300">{project.body}</td>
+              <td class="whitespace-nowrap px-5 py-4 text-xs text-mist-500">{project.category}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="border-t border-white/10 py-20">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">THE SML SERIES</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">Specified as contracts.</h2>
+    <p class="mt-5 max-w-3xl leading-7 text-mist-300">
+      The official specifications are published as a numbered series, SML 1–14, maintained in
+      <a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/docs">semalume/docs</a>
+      as Metanorma sources and rendered documents. They cover the authoring DSLs, vocabulary,
+      streams, presentation model, packages, protocols, conformance, and release policy.
+    </p>
+
+    <ol class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {specs.map((spec) => (
+        <li class="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+          <p class="font-mono text-[11px] tracking-widest text-beam-violet">{spec.code}</p>
+          <p class="mt-1.5 text-sm leading-6 text-mist-300">{spec.title}</p>
+        </li>
+      ))}
+    </ol>
+
+    <p class="mt-8 max-w-3xl text-sm leading-6 text-mist-500">
+      PARG grammar languages and compiled artifacts are specified by the Parsanol specifications
+      (PN 1, PN 2, PN 5, PN 6, PN 7); model declarations and serializations by the LutaML
+      specifications (RS 3001, RS 3005, RS 3006, RS 3010). Semalume references those series instead
+      of duplicating them.
+    </p>
+  </section>
+
+  <section class="border-t border-white/10 py-20">
+    <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+      <div>
+        <p class="text-sm font-semibold tracking-widest text-beam-cyan">THE ORGANIZATION</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight text-white">An open source project of Ribose.</h2>
+        <p class="mt-4 leading-7 text-mist-300">
+          Semalume is an open source project of
+          <a class="text-beam-cyan underline underline-offset-4 hover:text-white" href="https://www.ribose.com" rel="noopener">Ribose Inc.</a>,
+          developed in the open on GitHub. The engine, runtimes, grammars, themes, and
+          specifications all live in the
+          <a class="text-beam-cyan underline underline-offset-4 hover:text-white" href="https://github.com/semalume" rel="noopener">semalume organization</a>,
+          and progress is tracked in public ledgers — each grammar row moves from pending to
+          verified only when its port matches the golden corpus.
+        </p>
+        <p class="mt-4 leading-7 text-mist-300">
+          Issues, proposals, and pull requests are welcome on the repositories. For questions
+          about the project, contact Ribose through
+          <a class="text-beam-cyan underline underline-offset-4 hover:text-white" href="https://www.ribose.com" rel="noopener">www.ribose.com</a>.
+          The Semalume name, logo, and Ribose name remain the property of Ribose Inc.
+        </p>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <a
+          class="group rounded-2xl border border-white/10 bg-white/[0.03] p-6 no-underline transition hover:border-beam-cyan/50"
+          href="https://www.ribose.com"
+          rel="noopener"
+        >
+          <p class="font-mono text-xs uppercase tracking-widest text-beam-violet">Organization</p>
+          <h3 class="mt-2 text-lg font-semibold text-white">Ribose</h3>
+          <p class="mt-2 text-sm leading-6 text-mist-300">
+            The organization Semalume is an open source project of.
+          </p>
+          <p class="mt-4 text-sm font-semibold text-beam-cyan group-hover:text-white">www.ribose.com →</p>
+        </a>
+        <a
+          class="group rounded-2xl border border-white/10 bg-white/[0.03] p-6 no-underline transition hover:border-beam-cyan/50"
+          href="https://github.com/semalume"
+        >
+          <p class="font-mono text-xs uppercase tracking-widest text-beam-violet">Source</p>
+          <h3 class="mt-2 text-lg font-semibold text-white">GitHub</h3>
+          <p class="mt-2 text-sm leading-6 text-mist-300">
+            Every repository — engine, bindings, grammars, themes, and specifications — in one organization.
+          </p>
+          <p class="mt-4 text-sm font-semibold text-beam-cyan group-hover:text-white">github.com/semalume →</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-white/10 py-20">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">OPEN LICENSING &amp; PROVENANCE</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">Open licenses, recorded sources.</h2>
+    <p class="mt-5 max-w-3xl leading-7 text-mist-300">
+      Semalume is built on other people’s grammars and themes, and says so: ported definitions
+      carry provenance and licensing metadata, and compiled artifacts keep the hashes they were
+      built from.
+    </p>
+
+    <div class="mt-10 grid gap-4 sm:grid-cols-2">
+      <article class="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+        <h3 class="text-lg font-semibold text-white">Site and documentation</h3>
+        <p class="mt-2 text-sm leading-6 text-mist-300">
+          Unless otherwise noted, the documentation and prose on this site are licensed under
+          <a class="text-beam-cyan hover:text-white" href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>.
+          Share and adapt with credit to Ribose and a link to the license.
+        </p>
+      </article>
+      <article class="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+        <h3 class="text-lg font-semibold text-white">Software</h3>
+        <p class="mt-2 text-sm leading-6 text-mist-300">
+          The Semalume repositories are open source under their respective repository licenses; the
+          project’s announcement names the BSD 2-Clause license for the engine, runtimes, grammars,
+          and themes.
+        </p>
+      </article>
+      <article class="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+        <h3 class="text-lg font-semibold text-white">Grammars</h3>
+        <p class="mt-2 text-sm leading-6 text-mist-300">
+          Languages are ported with provenance: manifests record the upstream class, version,
+          checksum, file, licenses, and any documented deviations. Rouge-derived ports carry Rouge
+          5.1.0’s MIT license and the adapted Pygments BSD-2-Clause notice; ASN.1 is ported from
+          Pygments 2.20.0. Golden corpora pin the token stream.
+        </p>
+      </article>
+      <article class="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+        <h3 class="text-lg font-semibold text-white">Themes and artifacts</h3>
+        <p class="mt-2 text-sm leading-6 text-mist-300">
+          Theme extraction records its source theme family, version, and license — Rouge-derived
+          themes carry Rouge’s MIT license and the Pygments notice. Sealed artifacts carry
+          checksums, embedded source, and pairing proofs.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="border-t border-white/10 py-20">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">GET INVOLVED</p>
+    <h2 class="mt-3 max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+      Bring a language. Propose a theme. Check a contract.
+    </h2>
+    <p class="mt-5 max-w-3xl leading-7 text-mist-300">
+      The registry grows by request, and every port is tracked in the open. Start with the
+      specifications, explore the playground, or open an issue on the registry that owns the gap —
+      with a snippet or a palette we can act on.
+    </p>
+
+    <div class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <a
+        class="group flex flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-5 no-underline transition hover:border-beam-cyan/50"
+        href="/docs"
+      >
+        <p class="font-mono text-xs uppercase tracking-widest text-beam-violet">Docs</p>
+        <h3 class="mt-2 text-lg font-semibold text-white">Read the contracts</h3>
+        <p class="mt-2 flex-1 text-sm leading-6 text-mist-300">
+          The SML 1–14 series specifies the DSLs, streams, packages, protocols, and conformance gates.
+        </p>
+        <p class="mt-4 text-sm font-semibold text-beam-cyan group-hover:text-white">/docs →</p>
+      </a>
+      <a
+        class="group flex flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-5 no-underline transition hover:border-beam-cyan/50"
+        href="https://github.com/semalume/grammars/issues"
+      >
+        <p class="font-mono text-xs uppercase tracking-widest text-beam-violet">Grammars</p>
+        <h3 class="mt-2 text-lg font-semibold text-white">Request a syntax</h3>
+        <p class="mt-2 flex-1 text-sm leading-6 text-mist-300">
+          Tell us which language or construct is missing and paste a snippet. Ports follow the
+          reference lexer with provenance and conformance gates.
+        </p>
+        <p class="mt-4 text-sm font-semibold text-beam-cyan group-hover:text-white">Open an issue →</p>
+      </a>
+      <a
+        class="group flex flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-5 no-underline transition hover:border-beam-cyan/50"
+        href="https://github.com/semalume/themes/issues"
+      >
+        <p class="font-mono text-xs uppercase tracking-widest text-beam-violet">Themes</p>
+        <h3 class="mt-2 text-lg font-semibold text-white">Propose a theme</h3>
+        <p class="mt-2 flex-1 text-sm leading-6 text-mist-300">
+          Point us at an upstream palette or share your own. Themes map semantic roles to
+          appearance for web, print, PDF, ANSI, and editor tokens.
+        </p>
+        <p class="mt-4 text-sm font-semibold text-beam-cyan group-hover:text-white">Open an issue →</p>
+      </a>
+      <a
+        class="group flex flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-5 no-underline transition hover:border-beam-cyan/50"
+        href="https://github.com/semalume"
+      >
+        <p class="font-mono text-xs uppercase tracking-widest text-beam-violet">GitHub</p>
+        <h3 class="mt-2 text-lg font-semibold text-white">Join in the open</h3>
+        <p class="mt-2 flex-1 text-sm leading-6 text-mist-300">
+          Issues, proposals, and pull requests are welcome across the semalume organization.
+        </p>
+        <p class="mt-4 text-sm font-semibold text-beam-cyan group-hover:text-white">github.com/semalume →</p>
+      </a>
+    </div>
+
+    <p class="mt-8 text-sm text-mist-500">
+      New here? Read the
+      <a class="text-beam-cyan hover:text-white" href="/blog/2026-12-16-introducing-semalume/">launch announcement</a>
+      for the full story of the model.
+    </p>
+  </section>
+</Base>

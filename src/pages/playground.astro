@@ -93,7 +93,7 @@ const themeIssue = issueUrl(
         <span class="pg-eyebrow">Theme</span>
         <span class="rail-count" id="pg-theme-count">{themes.length} themes from the registry · click to re-project</span>
       </div>
-      <div class="rail-scroll" id="pg-themes" role="group" aria-label="Choose a theme">
+      <div class="rail-grid" id="pg-themes" role="group" aria-label="Choose a theme">
         {themes.map((theme) => (
           <button
             type="button"
@@ -487,14 +487,11 @@ const themeIssue = issueUrl(
       text-align: right;
     }
 
-    .rail-scroll {
+    .rail-grid {
       display: flex;
+      flex-wrap: wrap;
       gap: 0.5rem;
-      overflow-x: auto;
-      padding: 0.15rem 0.15rem 0.7rem;
-      scroll-snap-type: x proximity;
-      scrollbar-width: thin;
-      scrollbar-color: color-mix(in srgb, var(--color-beam-violet) 45%, transparent) transparent;
+      padding: 0.15rem 0.15rem 0.2rem;
     }
 
     .theme-chip {
@@ -506,7 +503,6 @@ const themeIssue = issueUrl(
       padding: 0.4rem 0.7rem 0.4rem 0.5rem;
       font: inherit;
       cursor: pointer;
-      scroll-snap-align: start;
       transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
     }
 

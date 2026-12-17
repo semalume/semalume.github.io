@@ -20,6 +20,7 @@ const nav = [
   { href: '/grammars', label: 'Grammars' },
   { href: '/themes', label: 'Themes' },
   { href: '/blog/', label: 'News' },
+  { href: '/about', label: 'About' },
 ]
 const norm = (p: string) => (p.endsWith('/') ? p : `${p}/`)
 const isActive = (href: string) => norm(path) === norm(href)
@@ -136,6 +137,7 @@ const year = new Date().getFullYear()
             · semalume.org · An open source project of <a class="hover:text-mist-100" href="https://www.ribose.com" rel="noopener">Ribose</a>
           </p>
           <div class="flex flex-wrap gap-5">
+            <a class="hover:text-mist-100" href="/about/">About</a>
             <a class="hover:text-mist-100" href="/privacy/">Privacy</a>
             <a class="hover:text-mist-100" href="/terms/">Terms</a>
             <a class="hover:text-mist-100" href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>
