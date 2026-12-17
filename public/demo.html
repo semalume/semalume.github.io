@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semalume — HTML semantic token inspector</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #0b1020;
+      color: #dde5ff;
+    }
+    header { padding: 28px 32px 8px; }
+    h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.02em; }
+    p.lede { margin: 0; color: #9fb0d8; max-width: 900px; }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.75fr);
+      gap: 18px;
+      padding: 22px 32px 36px;
+    }
+    @media (max-width: 850px) { main { grid-template-columns: 1fr; } }
+    .panel {
+      border: 1px solid #263052;
+      border-radius: 14px;
+      background: #101731;
+      overflow: hidden;
+    }
+    .panel-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid #263052;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8ea2d1;
+    }
+    #code {
+      margin: 0;
+      padding: 18px;
+      min-height: 320px;
+      font: 13.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      white-space: pre-wrap;
+      tab-size: 2;
+      overflow: auto;
+      background: #0d142a;
+      color: #444444;
+    }
+    #code .tok { border-radius: 3px; cursor: default; }
+    #code .tok:hover, #code .tok.selected { outline: 1px solid #5b8cff; outline-offset: 0px; }
+    #details { padding: 14px 16px; }
+    #details .empty { color: #8ea2d1; }
+    .kv { display: grid; grid-template-columns: 104px 1fr; gap: 7px 12px; font-size: 13px; }
+    .kv .k { color: #8ea2d1; }
+    .kv .v { color: #eef2ff; word-break: break-word; }
+    .chip {
+      display: inline-block;
+      margin: 0 5px 4px 0;
+      padding: 1px 8px;
+      border: 1px solid #3a4a7a;
+      border-radius: 999px;
+      font-size: 12px;
+      color: #cfe0ff;
+      background: #18224a;
+    }
+    .swatch {
+      display: inline-block;
+      width: 10px; height: 10px;
+      border-radius: 2px;
+      vertical-align: middle;
+      margin-right: 8px;
+      border: 1px solid #4b5a88;
+    }
+    #sample-role {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #18224a;
+      color: #fff;
+      font: 13px/1.4 ui-monospace, monospace;
+    }
+    #tooltip {
+      position: fixed;
+      z-index: 20;
+      display: none;
+      pointer-events: none;
+      max-width: 360px;
+      padding: 8px 10px;
+      border: 1px solid #4e66b3;
+      border-radius: 8px;
+      background: #111a3a;
+      color: #eef2ff;
+      font: 12px/1.45 ui-sans-serif, system-ui, sans-serif;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+    }
+    #tooltip strong { color: #fff; }
+    #status { font-size: 12px; color: #8ea2d1; padding: 0 32px 12px; }
+    code { color: #a7c0ff; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Semalume — HTML semantic token inspector</h1>
+    <p class="lede">
+      The HTML sample is tokenized by the Semalume wasm runtime and the <code>metanorma</code> theme is applied with CSS.
+      Hover any token to inspect its semantic role, modifiers, position, and resolved appearance.
+    </p>
+  </header>
+  <div id="status">Loading wasm runtime and compiled HTML packages…</div>
+  <main>
+    <section class="panel">
+      <div class="panel-head"><span>Sample: HTML with embedded CSS and JavaScript</span><span id="token-count"></span></div>
+      <pre id="code"></pre>
+    </section>
+    <aside class="panel">
+      <div class="panel-head"><span>Token details</span><span id="diag-count"></span></div>
+      <div id="details"><div class="empty">Hover a token to see its details.</div></div>
+    </aside>
+  </main>
+  <div id="tooltip"></div>
+  <script type="module">
+    const SAMPLE = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Semalume</title>
+  <style>
+    .card { color: #0a3069; padding: 12px; }
+  </style>
+</head>
+<body>
+  <!-- semantic tokens, not regex classes -->
+  <main class="card">
+    <h1 id="title">Hello, <em>semantic</em> web</h1>
+    <script>
+      const ready = true;
+      console.log("ready", ready);
+    <\/script>
+  </main>
+</body>
+</html>
+`;
+
+    const codeEl = document.getElementById('code');
+    const detailsEl = document.getElementById('details');
+    const tooltipEl = document.getElementById('tooltip');
+    const statusEl = document.getElementById('status');
+    const countEl = document.getElementById('token-count');
+    const diagEl = document.getElementById('diag-count');
+    const encoder = new TextEncoder();
+    const decoder = new TextDecoder();
+    const escapeHtml = (s) => s.replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    function scopeCss(css, scope) {
+      return css.split('\n').map((line) => {
+        const brace = line.indexOf('{');
+        if (brace <= 0 || !line.startsWith('.')) return line;
+        const selector = line.slice(0, brace).split(',').map((s) => {
+          const item = s.trim();
+          if (/^\.[A-Za-z0-9_-]*root$/.test(item)) return scope;
+          return `${scope} ${item}`;
+        }).join(', ');
+        return selector + line.slice(brace);
+      }).join('\n');
+    }
+
+    async function fetchText(url) {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+      return res.text();
+    }
+
+    async function boot() {
+      try {
+        const wasm = await import('/playground/wasm/semalume_ts.js');
+        await wasm.default('/playground/wasm/semalume_ts_bg.wasm');
+        const [grammar, semantics, theme, vocabulary, indexText, themePkg] = await Promise.all([
+          fetchText('/playground/languages/html/grammar.json'),
+          fetchText('/playground/languages/html/semantics.json'),
+          fetchText('/playground/themes/metanorma.smlt.json'),
+          fetchText('/playground/vocabulary.json'),
+          fetchText('/playground/languages/index.json'),
+          fetchText('/playground/themes/index.json'),
+        ]);
+        const langIndex = JSON.parse(indexText);
+        const meta = langIndex.languages.find((l) => l.id === 'html');
+        const embedded = [];
+        for (const nested of meta?.embedded || []) {
+          embedded.push({
+            language: nested,
+            grammar_json: await fetchText(`/playground/languages/${nested}/grammar.json`),
+            classification_json: await fetchText(`/playground/languages/${nested}/semantics.json`),
+          });
+        }
+        const runtime = new wasm.Runtime(grammar, semantics, undefined, embedded.length ? JSON.stringify(embedded) : undefined);
+        const stream = JSON.parse(runtime.tokenizeJson(SAMPLE));
+        const themeData = JSON.parse(theme);
+        const prefix = themeData?.media?.html?.class_prefix || 'sl-';
+        const style = document.createElement('style');
+        style.textContent = scopeCss(wasm.renderCss(theme, vocabulary, undefined), '#code');
+        document.head.appendChild(style);
+
+        const bytes = encoder.encode(SAMPLE);
+        codeEl.innerHTML = stream.tokens.map((token) => {
+          const text = decoder.decode(bytes.slice(token.offset, token.offset + token.length));
+          const classes = [`${prefix}${token.role.replace(/\./g, '-')}`, ...(token.modifiers || []).map((m) => `${prefix}mod-${m}`)];
+          return `<span class="tok ${classes.join(' ')}" data-role="${escapeHtml(token.role)}" data-modifiers="${escapeHtml((token.modifiers || []).join(' '))}" data-offset="${token.offset}" data-length="${token.length}" data-line="${token.line}" data-column="${token.column}"${token.language ? ` data-language="${escapeHtml(token.language)}"` : ''}>${escapeHtml(text)}</span>`;
+        }).join('');
+        countEl.textContent = `${stream.tokens.length} tokens`;
+        diagEl.textContent = `${(stream.diagnostics || []).length} diagnostics`;
+        statusEl.textContent = `HTML semantic stream ready · theme metanorma · ${stream.tokens.length} tokens · ${(stream.diagnostics || []).length} diagnostics`;
+
+        let selected = null;
+        function showToken(el, event) {
+          if (selected) selected.classList.remove('selected');
+          selected = el;
+          el.classList.add('selected');
+          const cs = getComputedStyle(el);
+          const mods = (el.dataset.modifiers || '').split(' ').filter(Boolean);
+          const detailRows = [
+            ['Role', `<span id="sample-role">${escapeHtml(el.dataset.role)}</span>`],
+            ['Modifiers', mods.length ? mods.map((m) => `<span class="chip">${escapeHtml(m)}</span>`).join('') : '<span class="v">none</span>'],
+            ['Language', el.dataset.language ? `<span class="v">${escapeHtml(el.dataset.language)}</span>` : '<span class="v">html</span>'],
+            ['Position', `<span class="v">line ${el.dataset.line}, column ${el.dataset.column}</span>`],
+            ['Bytes', `<span class="v">offset ${el.dataset.offset}, length ${el.dataset.length}</span>`],
+            ['Text', `<span class="v">${escapeHtml(el.textContent.length > 60 ? el.textContent.slice(0, 60) + '…' : el.textContent)}</span>`],
+            ['Color', `<span class="v"><span class="swatch" style="background:${cs.color}"></span>${cs.color}</span>`],
+            ['Weight / Style', `<span class="v">${cs.fontWeight} · ${cs.fontStyle}</span>`],
+            ['Decoration', `<span class="v">${cs.textDecorationLine === 'none' ? 'none' : cs.textDecorationLine}</span>`],
+            ['Font', `<span class="v">${escapeHtml(cs.fontFamily)}</span>`],
+          ];
+          detailsEl.innerHTML = `<div class="kv">${detailRows.map(([k, v]) => `<div class="k">${k}</div><div class="v">${v}</div>`).join('')}</div>`;
+          tooltipEl.innerHTML = `<strong>${escapeHtml(el.dataset.role)}</strong>${mods.length ? ' · ' + mods.map(escapeHtml).join(', ') : ''}<br>line ${el.dataset.line}, col ${el.dataset.column} · offset ${el.dataset.offset}, len ${el.dataset.length}`;
+          tooltipEl.style.display = 'block';
+          if (event) {
+            tooltipEl.style.left = `${Math.min(window.innerWidth - 380, event.clientX + 16)}px`;
+            tooltipEl.style.top = `${Math.min(window.innerHeight - 80, event.clientY + 16)}px`;
+          }
+        }
+        codeEl.addEventListener('mouseover', (event) => {
+          const el = event.target.closest('.tok');
+          if (el) showToken(el, event);
+        });
+        codeEl.addEventListener('mousemove', (event) => {
+          if (tooltipEl.style.display === 'block') {
+            tooltipEl.style.left = `${Math.min(window.innerWidth - 380, event.clientX + 16)}px`;
+            tooltipEl.style.top = `${Math.min(window.innerHeight - 80, event.clientY + 16)}px`;
+          }
+        });
+        codeEl.addEventListener('mouseleave', () => { tooltipEl.style.display = 'none'; });
+      } catch (error) {
+        console.error(error);
+        statusEl.textContent = `Demo failed to load: ${error.message}`;
+        codeEl.textContent = SAMPLE;
+      }
+    }
+    boot();
+  </script>
+</body>
+</html>
