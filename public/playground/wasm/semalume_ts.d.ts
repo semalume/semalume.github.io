@@ -14,6 +14,7 @@ export class Runtime {
     renderHtml(input: string, theme_json: string, entry?: string | null): string;
     renderLatex(input: string, theme_json: string, vocabulary_json: string, profile_json?: string | null, entry?: string | null): string;
     renderPdf(input: string, theme_json: string, vocabulary_json: string, profile_json?: string | null, entry?: string | null): Uint8Array;
+    semanticStreamJson(input: string, entry?: string | null): string;
     semanticTokensJson(input: string, encoding: string, entry?: string | null): string;
     tokenizeJson(input: string, entry?: string | null): string;
 }
@@ -36,6 +37,7 @@ export interface InitOutput {
     readonly runtime_renderHtml: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => [number, number, number, number];
     readonly runtime_renderLatex: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number) => [number, number, number, number];
     readonly runtime_renderPdf: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number) => [number, number, number, number];
+    readonly runtime_semanticStreamJson: (a: number, b: number, c: number, d: number, e: number) => [number, number, number, number];
     readonly runtime_semanticTokensJson: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => [number, number, number, number];
     readonly runtime_tokenizeJson: (a: number, b: number, c: number, d: number, e: number) => [number, number, number, number];
     readonly parsanol_c_last_error: () => number;
