@@ -1,0 +1,95 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.line",
+      "selector": "comment_line"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "eq"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.property",
+      "selector": "key"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.namespace",
+      "selector": "section_header"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.attribute",
+      "selector": "standalone_word"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "selector": "value_content"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.escape",
+      "selector": "value_escape"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "selector": "value_quote"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "value_raw"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.single",
+      "selector": "value_single"
+    }
+  ],
+  "checksum": "sha256:491dd441d327a67ec8d85df0b2d52131090a8a244e8b60f3cdeaf9e90ff54725",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.0"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:bcb59b3d88caf1494a66ca9453fd9be7dfcc9dd08adfa2c86f0914f82ab38acb",
+    "entry": "main",
+    "file": "ini.parg",
+    "source_hash": "sha256:8acb2abdcae7d619b55083c1de03b5e77fc0a9a244d3f3327549cb393f54e567"
+  },
+  "kind": "semalume.semantics",
+  "language": "ini",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "ini.smls",
+    "hash": "sha256:e5777c3b26b0c5af616b422f3d9d8289ea857363d2cc9d4aca9dd14cdd46198f"
+  },
+  "vocabulary_version": "1.0.0"
+}

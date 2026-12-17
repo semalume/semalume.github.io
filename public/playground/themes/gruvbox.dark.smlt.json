@@ -1,0 +1,472 @@
+{
+  "base": {
+    "background": "#282828",
+    "foreground": "#fbf1c7"
+  },
+  "checksum": "sha256:4536eaee05a57bde4fd31f6ab554746c320bf00bf33085f2adf3e2d3fb135619",
+  "fallback": {
+    "role": "text",
+    "style": {
+      "background": "#282828",
+      "bold": false,
+      "foreground": "#fbf1c7",
+      "italic": false,
+      "underline": false
+    }
+  },
+  "id": "gruvbox.dark",
+  "kind": "semalume.theme",
+  "media": {
+    "ansi": {
+      "default_mode": "truecolor",
+      "modes": [
+        "16",
+        "256",
+        "truecolor"
+      ]
+    },
+    "html": {
+      "class_prefix": "sl-"
+    },
+    "print": {
+      "inherit": "html"
+    }
+  },
+  "name": "gruvbox.dark",
+  "palette": [
+    {
+      "name": "aqua",
+      "value": "#8ec07c"
+    },
+    {
+      "name": "bg0",
+      "value": "#282828"
+    },
+    {
+      "name": "bg1",
+      "value": "#3c3836"
+    },
+    {
+      "name": "bg2",
+      "value": "#504945"
+    },
+    {
+      "name": "bg3",
+      "value": "#665c54"
+    },
+    {
+      "name": "bg4",
+      "value": "#7c6f64"
+    },
+    {
+      "name": "blue",
+      "value": "#83a598"
+    },
+    {
+      "name": "fg0",
+      "value": "#fbf1c7"
+    },
+    {
+      "name": "fg1",
+      "value": "#ebdbb2"
+    },
+    {
+      "name": "fg2",
+      "value": "#d5c4a1"
+    },
+    {
+      "name": "fg3",
+      "value": "#bdae93"
+    },
+    {
+      "name": "fg4",
+      "value": "#a89984"
+    },
+    {
+      "name": "fg4_256",
+      "value": "#a89984"
+    },
+    {
+      "name": "gray",
+      "value": "#928374"
+    },
+    {
+      "name": "green",
+      "value": "#b8bb26"
+    },
+    {
+      "name": "orange",
+      "value": "#fe8019"
+    },
+    {
+      "name": "purple",
+      "value": "#d3869b"
+    },
+    {
+      "name": "red",
+      "value": "#fb4934"
+    },
+    {
+      "name": "yellow",
+      "value": "#fabd2f"
+    }
+  ],
+  "provenance": {
+    "attribution": "Rouge theme by its upstream authors; adapted Pygments material under BSD-2-Clause",
+    "extracted_at": "2026-12-16",
+    "extraction": "themes/tools/extract_rouge_themes.rb",
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "pygments_notice": true,
+    "rouge_class": "Rouge::Themes::Gruvbox",
+    "rouge_name": "gruvbox.dark",
+    "source_file": "lib/rouge/themes/gruvbox.rb",
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "selectors": [
+    {
+      "modifiers": [],
+      "role": "comment",
+      "source_token": "Comment",
+      "style": {
+        "background": "#282828",
+        "bold": false,
+        "foreground": "#928374",
+        "italic": true,
+        "underline": false
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "source_token": "Comment.Preproc",
+      "style": {
+        "background": "#282828",
+        "bold": false,
+        "foreground": "#8ec07c",
+        "italic": false,
+        "underline": false
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.attribute",
+      "source_token": "Name.Attribute",
+      "style": {
+        "background": "#282828",
+        "bold": false,
+        "foreground": "#b8bb26",
+        "italic": false,
+        "underline": false
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.class",
+      "source_token": "Name.Class",
+      "style": {
+        "background": "#282828",
+        "bold": false,
+        "foreground": "#8ec07c",
+        "italic": false,
+        "underline": false
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.constant",
+      "source_token": "Name.Constant",
+      "style": {
+        "background": "#282828",
+        "bold": false,
+        "foreground": "#d3869b",
+        "italic": false,
+        "underline": false
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.namespace",
+      "source_token": "Name.Namespace",
+      "style": {
+        "background": "#282828",
+        "bold": false,
+        "foreground": "#8ec07c",
+        "italic": false,
+        "underline": false
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "source_token": "Name.Tag",
+      "style": {
+        "background": "#282828",
+        "bold": false,
+        "foreground": "#fb4934",
+        "italic": false,
+        "underline": false
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "invalid",
+      "source_token": "Error",
+      "style": {
+        "background": "#282828",
+        "bold": true,
+        "foreground": "#fb4934",
+        "italic": false,
+        "underline": false
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "keyword",
+      "source_token": "Keyword",
+      "style": {
+        "background": "#282828",
+        "bold": false,
+        "foreground": "#fb4934",
+        "italic": false,
+        "underline": false
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "keyword.constant",
+      "source_token": "Keyword.Constant",
+      "style": {
+        "background": "#282828",
+        "bold": false,
+        "foreground": "#d3869b",
+        "italic": false,
+        "underline": false
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "keyword.declaration",
+      "source_token": "Keyword.Declaration",
+      "style": {
+        "background": "#282828",
+        "bold": false,
+        "foreground": "#fe8019",
+        "italic": false,
+        "underline": false
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "keyword.type",
+      "source_token": "Keyword.Type",
+      "style": {
+        "background": "#282828",
+        "bold": false,
+        "foreground": "#fabd2f",
+        "italic": false,
+        "underline": false
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.deleted",
+      "source_token": "Generic.Deleted",
+      "style": {
+        "background": "#282828",
+        "bold": false,
+        "foreground": "#fb4934",
+        "italic": false,
+        "underline": false
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.emphasis",
+      "source_token": "Generic.Emph",
+      "style": {
+        "background": "#282828",
+        "bold": false,
+        "foreground": "#fbf1c7",
+        "italic": true,
+        "underline": false
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.emphasis.strong",
+      "source_token": "Generic.EmphStrong",
+      "style": {
+        "background": "#282828",
+        "bold": true,
+        "foreground": "#fbf1c7",
+        "italic": true,
+        "underline": false
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.heading",
+      "source_token": "Generic.Heading",
+      "style": {
+        "background": "#282828",
+        "bold": true,
+        "foreground": "#b8bb26",
+        "italic": false,
+        "underline": false
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.inserted",
+      "source_token": "Generic.Inserted",
+      "style": {
+        "background": "#282828",
+        "bold": false,
+        "foreground": "#b8bb26",
+        "italic": false,
+        "underline": false
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.strong",
+      "source_token": "Generic.Strong",
+      "style": {
+        "background": "#282828",
+        "bold": true,
+        "foreground": "#fbf1c7",
+        "italic": false,
+        "underline": false
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "number",
+      "source_token": "Literal.Number",
+      "style": {
+        "background": "#282828",
+        "bold": false,
+        "foreground": "#d3869b",
+        "italic": false,
+        "underline": false
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "operator",
+      "source_token": "Operator",
+      "style": {
+        "background": "#282828",
+        "bold": false,
+        "foreground": "#fbf1c7",
+        "italic": false,
+        "underline": false
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "punctuation",
+      "source_token": "Punctuation",
+      "style": {
+        "background": "#282828",
+        "bold": false,
+        "foreground": "#fbf1c7",
+        "italic": false,
+        "underline": false
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "string",
+      "source_token": "Literal.String",
+      "style": {
+        "background": "#282828",
+        "bold": false,
+        "foreground": "#b8bb26",
+        "italic": true,
+        "underline": false
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "string.affix",
+      "source_token": "Literal.String.Affix",
+      "style": {
+        "background": "#282828",
+        "bold": false,
+        "foreground": "#fb4934",
+        "italic": false,
+        "underline": false
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "string.escape",
+      "source_token": "Literal.String.Escape",
+      "style": {
+        "background": "#282828",
+        "bold": false,
+        "foreground": "#fe8019",
+        "italic": false,
+        "underline": false
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "string.interpolation",
+      "source_token": "Literal.String.Interpol",
+      "style": {
+        "background": "#282828",
+        "bold": false,
+        "foreground": "#b8bb26",
+        "italic": true,
+        "underline": false
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "string.regexp",
+      "source_token": "Literal.String.Regex",
+      "style": {
+        "background": "#282828",
+        "bold": false,
+        "foreground": "#b8bb26",
+        "italic": true,
+        "underline": false
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "string.symbol",
+      "source_token": "Literal.String.Symbol",
+      "style": {
+        "background": "#282828",
+        "bold": false,
+        "foreground": "#83a598",
+        "italic": false,
+        "underline": false
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "text",
+      "source_token": "Text",
+      "style": {
+        "background": "#282828",
+        "bold": false,
+        "foreground": "#fbf1c7",
+        "italic": false,
+        "underline": false
+      }
+    }
+  ],
+  "variant_of": "gruvbox.dark",
+  "version": "1.0.0",
+  "vocabulary_version": "1.0.0"
+}

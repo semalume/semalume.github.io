@@ -1,0 +1,275 @@
+{
+  "kind": "semalume.playground-languages",
+  "schema_version": "1.0.0",
+  "languages": [
+    {
+      "id": "json",
+      "title": "JSON",
+      "description": "JSON (RFC 8259): the data-interchange grammar for Semalume.",
+      "aliases": [],
+      "embedded": [],
+      "sample": "{\n  \"name\": \"semalume\",\n  \"version\": \"1.0.0\",\n  \"keywords\": [\"semantic\", \"tokens\", \"themes\"],\n  \"engine\": { \"runtime\": \"wasm\", \"incremental\": true, \"latency_ms\": 4.2 },\n  \"notes\": \"Every byte belongs to a token.\"\n}"
+    },
+    {
+      "id": "yaml",
+      "title": "YAML",
+      "description": "YAML data-serialization grammar for Semalume.",
+      "aliases": [
+        "yml"
+      ],
+      "embedded": [],
+      "sample": "# Semalume theme sample\nname: github\nvariant: light\nselectors:\n  keyword: \"#0550ae\"\n  string: \"#0a3069\"\n  comment: \"#6e7781\"\nenabled: true\ncount: 25\n"
+    },
+    {
+      "id": "toml",
+      "title": "TOML",
+      "description": "TOML configuration format grammar for Semalume.",
+      "aliases": [],
+      "embedded": [],
+      "sample": "# Configuration for a Semalume language\ntitle = \"Semalume\"\nversion = \"1.0.0\"\n\n[engine]\nruntime = \"wasm\"\nincremental = true\nworkers = 4\n\n[paths]\ngrammars = \"../grammars/languages\"\nthemes = \"../themes\"\n"
+    },
+    {
+      "id": "xml",
+      "title": "XML",
+      "description": "XML grammar for Semalume.",
+      "aliases": [],
+      "embedded": [],
+      "sample": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<catalog xmlns=\"https://semalume.org/ns/catalog\">\n  <language id=\"json\" status=\"ported\">\n    <title>JSON</title>\n    <aliases><alias>json</alias></aliases>\n  </language>\n  <language id=\"rust\" status=\"ported\">\n    <title>Rust</title>\n  </language>\n</catalog>\n"
+    },
+    {
+      "id": "html",
+      "title": "HTML",
+      "description": "HTML, the markup language of the web",
+      "aliases": [],
+      "embedded": [
+        "javascript",
+        "css"
+      ],
+      "sample": "<div class=\"card\" data-theme=\"github\">\n  <h1>Semalume</h1>\n  <p>Semantic tokens, rendered through a theme.</p>\n  <style>\n    .card { color: #24292f; background: #f6f8fa; }\n  </style>\n  <script>\n    const tokens = runtime.tokenize(document.body.innerText);\n    console.info(tokens.length, \"tokens\");\n  </script>\n</div>\n"
+    },
+    {
+      "id": "css",
+      "title": "CSS",
+      "description": "Cascading Style Sheets, used to style web pages",
+      "aliases": [],
+      "embedded": [],
+      "sample": ":root {\n  --bg: #f6f8fa;\n  --fg: #24292f;\n}\n\n.card {\n  color: var(--fg);\n  background: var(--bg);\n  padding: 1.25rem 1.5rem;\n  border-radius: 0.75rem;\n}\n\n.card > h1:hover {\n  color: #0550ae;\n  text-decoration: underline;\n}\n"
+    },
+    {
+      "id": "pdf",
+      "title": "PDF",
+      "description": "PDF - Portable Document Format (ISO 32000)",
+      "aliases": [
+        "fdf",
+        "cos"
+      ],
+      "embedded": [],
+      "sample": "%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n\n2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792]\n   /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>\nendobj\n\n4 0 obj\n<< /Length 44 >>\nstream\nBT /F1 24 Tf 72 720 Td (Hello, Semalume!) Tj ET\nendstream\nendobj\n\nxref\n0 6\n0000000000 65535 f\ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n0\n%%EOF\n"
+    },
+    {
+      "id": "asn1",
+      "title": "ASN.1",
+      "description": "ASN.1 (ITU-T X.680) abstract syntax notation: module definitions, types, values, constraints.",
+      "aliases": [
+        "asn1"
+      ],
+      "embedded": [],
+      "sample": "-- ASN.1 module sample\nSemalumeModule DEFINITIONS AUTOMATIC TAGS ::=\n\nBEGIN\n\nEXPORTS ALL;\n\nPerson ::= SEQUENCE {\n  name     IA5String (SIZE (1..64)),\n  age      INTEGER (0..150) OPTIONAL,\n  active   BOOLEAN DEFAULT TRUE,\n  role     ENUMERATED { guest, member, admin },\n  tags     SEQUENCE OF UTF8String,\n  id       OBJECT IDENTIFIER\n}\n\nmaxValue INTEGER ::= 512\nbits BIT STRING ::= '0101 1111'B\nhex OCTET STRING ::= '0A 1F C3'H\ngreeting UTF8String ::= \"Hello, ASN.1\"\nEND\n"
+    },
+    {
+      "id": "javascript",
+      "title": "JavaScript",
+      "description": "JavaScript programming language grammar for Semalume.",
+      "aliases": [
+        "js"
+      ],
+      "embedded": [],
+      "sample": "// Project the same token stream through any theme\nimport { Runtime } from \"semalume-ts\";\n\nconst runtime = new Runtime(grammarJson, classificationJson);\n\nexport function highlight(source, { theme, vocabulary }) {\n  const stream = runtime.tokenize(source);\n  const css = Runtime.renderCss(theme, vocabulary);\n  return { html: runtime.renderHtml(source, theme), css, tokens: stream.tokens.length };\n}\n\nconst result = highlight(\"const ready = true;\", { theme, vocabulary });\nconsole.log(`${result.tokens} tokens highlighted`);\n"
+    },
+    {
+      "id": "typescript",
+      "title": "TypeScript",
+      "description": "TypeScript, a superset of JavaScript (https://www.typescriptlang.org/)",
+      "aliases": [
+        "ts"
+      ],
+      "embedded": [],
+      "sample": "interface Token {\n  offset: number;\n  length: number;\n  role: string;\n  modifiers: string[];\n}\n\ntype Theme = { id: string; name: string };\n\nexport function summarize(tokens: Token[], theme: Theme): Record<string, number> {\n  const counts: Record<string, number> = {};\n  for (const token of tokens) {\n    counts[token.role] = (counts[token.role] ?? 0) + 1;\n  }\n  console.info(\"theme\", theme.name);\n  return counts;\n}\n"
+    },
+    {
+      "id": "jsx",
+      "title": "JSX",
+      "description": "An XML-like syntax extension to JavaScript (facebook.github.io/jsx/)",
+      "aliases": [
+        "react"
+      ],
+      "embedded": [],
+      "sample": "async await break case catch continue debugger default delete do else export finally from for if import in instanceof new of return super switch this throw try typeof void while yield\nvar let const with function class extends constructor get set static\nenum implements interface package private protected public\ntrue false null NaN Infinity undefined\nArray Boolean Date Error Function Math netscape Number Object Packages RegExp String sun decodeURI decodeURIComponent encodeURI encodeURIComponent eval isFinite isNaN parseFloat parseInt document window navigator self global Promise Set Map WeakSet WeakMap Symbol Proxy Reflect Int8Array Uint8Array Uint8ClampedArray Int16Array Uint16Array Uint16ClampedArray Int32Array Uint32Array Uint32ClampedArray Float32Array Float64Array DataView ArrayBuffer\nifx instanceofX varX $var #foo #if(#x) $ _foo Foo\n"
+    },
+    {
+      "id": "python",
+      "title": "Python",
+      "description": "Python programming language grammar for Semalume.",
+      "aliases": [
+        "py"
+      ],
+      "embedded": [],
+      "sample": "#!/usr/bin/env python3\n\"\"\"Summarize a Semalume token stream by semantic role.\"\"\"\n\nfrom collections import Counter\nfrom dataclasses import dataclass\n\n@dataclass\nclass Token:\n    offset: int\n    length: int\n    role: str\n    modifiers: list[str]\n\ndef summarize(tokens: list[Token]) -> Counter:\n    \"\"\"Count tokens per role.\"\"\"\n    counts = Counter(token.role for token in tokens)\n    for role, total in counts.most_common(3):\n        print(f\"{role}: {total}\")\n    return counts\n\nif __name__ == \"__main__\":\n    tokens = [Token(0, 5, \"keyword\", [])]\n    summarize(tokens)\n"
+    },
+    {
+      "id": "rust",
+      "title": "Rust",
+      "description": "The Rust programming language (rust-lang.org)",
+      "aliases": [
+        "rs",
+        "rust,no_run",
+        "rs,no_run",
+        "rust,ignore",
+        "rs,ignore",
+        "rust,should_panic",
+        "rs,should_panic"
+      ],
+      "embedded": [],
+      "sample": "use std::collections::HashMap;\n\n/// Count tokens by semantic role.\n#[derive(Debug, Clone)]\npub struct Token {\n    pub offset: usize,\n    pub length: usize,\n    pub role: String,\n}\n\npub fn summarize(tokens: &[Token]) -> HashMap<&str, usize> {\n    let mut counts: HashMap<&str, usize> = HashMap::new();\n    for token in tokens {\n        *counts.entry(token.role.as_str()).or_insert(0) += 1;\n    }\n    counts\n}\n\nfn main() {\n    let example = Token { offset: 0, length: 5, role: \"keyword\".to_string() };\n    println!(\"{example:?}\");\n}\n"
+    },
+    {
+      "id": "go",
+      "title": "Go",
+      "description": "The Go programming language (http://golang.org)",
+      "aliases": [
+        "golang"
+      ],
+      "embedded": [],
+      "sample": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\ntype Token struct {\n\tOffset int\n\tLength int\n\tRole   string\n}\n\nfunc summarize(tokens []Token) map[string]int {\n\tcounts := make(map[string]int)\n\tfor _, token := range tokens {\n\t\tcounts[token.Role]++\n\t}\n\treturn counts\n}\n\nfunc main() {\n\ttokens := []Token{{0, 5, \"keyword\"}, {6, 4, \"string\"}}\n\tfmt.Println(strings.Join([]string{\"roles\", fmt.Sprint(len(summarize(tokens)))}, \": \"))\n}\n"
+    },
+    {
+      "id": "c",
+      "title": "C",
+      "description": "The C programming language",
+      "aliases": [],
+      "embedded": [],
+      "sample": "#include <stdio.h>\n#define MAX(a, b) ((a) > (b) ? (a) : (b))\n\nstatic int counter = 0;\n\n/* Main entry point.\n   Prints a message. */\nint main(int argc, char **argv) {\n  // local variables\n  const char *msg = \"Hello, world!\\n\";\n  unsigned long flags = 0xFFUL;\n  double ratio = 1.5e-3;\n  int oct = 0755;\n\n  for (int i = 0; i < argc; i++) {\n    if (argv[i] != NULL) {\n      printf(\"%s: %s\\n\", argv[i], i == 0 ? \"first\" : msg);\n      counter += i;\n    }\n  }\n\n  switch (counter) {\n    case 0:\n      return 1;\n    case 1: {\n      break;\n    }\n    default:\n      return 0;\n  }\n}\n"
+    },
+    {
+      "id": "cpp",
+      "title": "C++",
+      "description": "The C++ programming language",
+      "aliases": [
+        "c++"
+      ],
+      "embedded": [],
+      "sample": "#include <iostream>\n#define MAX(a, b) ((a) > (b) ? (a) : (b))\n\nnamespace demo {\n  template <typename T>\n  class Box : public Base {\n  public:\n    explicit Box(T value) : value_(value) {}\n    T get() const { return value_; }\n  private:\n    T value_;\n  };\n\n  int main(int argc, char **argv) {\n    // compute total\n    auto count = MAX(argc, 1) + 0x1fUL;\n    for (int i = 0; i < argc; i++) {\n      std::cout << argv[i] << \"\\n\";\n    }\n    switch (count) {\n      case 1:\n        return 1;\n      case 2: {\n        count += 2;\n        break;\n      }\n      default:\n        return 0;\n    }\n  }\n}\n"
+    },
+    {
+      "id": "java",
+      "title": "Java",
+      "description": "The Java programming language (java.com)",
+      "aliases": [],
+      "embedded": [],
+      "sample": "package org.semalume.example;\n\nimport java.util.HashMap;\nimport java.util.List;\nimport java.util.Map;\n\n/** Count tokens by semantic role. */\npublic final class TokenSummary {\n    public record Token(int offset, int length, String role) {}\n\n    public static Map<String, Integer> summarize(List<Token> tokens) {\n        Map<String, Integer> counts = new HashMap<>();\n        for (Token token : tokens) {\n            counts.merge(token.role(), 1, Integer::sum);\n        }\n        return counts;\n    }\n\n    public static void main(String[] args) {\n        var tokens = List.of(new Token(0, 5, \"keyword\"));\n        System.out.println(summarize(tokens));\n    }\n}\n"
+    },
+    {
+      "id": "kotlin",
+      "title": "Kotlin",
+      "description": "Kotlin Programming Language (http://kotlinlang.org)",
+      "aliases": [],
+      "embedded": [],
+      "sample": "data class Token(val offset: Int, val length: Int, val role: String)\n\nfun summarize(tokens: List<Token>): Map<String, Int> {\n    val counts = mutableMapOf<String, Int>()\n    for (token in tokens) {\n        counts[token.role] = (counts[token.role] ?: 0) + 1\n    }\n    return counts\n}\n\nfun main() {\n    val tokens = listOf(Token(0, 5, \"keyword\"))\n    println(summarize(tokens))\n}\n"
+    },
+    {
+      "id": "swift",
+      "title": "Swift",
+      "description": "Multi paradigm, compiled programming language developed by Apple for iOS and OS X development. (developer.apple.com/swift)",
+      "aliases": [],
+      "embedded": [],
+      "sample": "import Foundation\n\nstruct Token {\n    let offset: Int\n    let length: Int\n    let role: String\n}\n\nfunc summarize(_ tokens: [Token]) -> [String: Int] {\n    var counts: [String: Int] = [:]\n    for token in tokens {\n        counts[token.role, default: 0] += 1\n    }\n    return counts\n}\n\nlet example = Token(offset: 0, length: 5, role: \"keyword\")\nprint(\"Total roles: \\(summarize([example]).count)\")\n"
+    },
+    {
+      "id": "csharp",
+      "title": "C#",
+      "description": "a multi-paradigm language targeting .NET",
+      "aliases": [
+        "c#",
+        "cs"
+      ],
+      "embedded": [],
+      "sample": "using System;\nusing System.Collections.Generic;\n\nnamespace Demo.App {\n  public class Hello : Base {\n    private static readonly int Count = 42;\n    public string Name { get; set; }\n    static int Main(string[] args) {\n      var list = new List<int>();\n      return 0;\n    }\n  }\n}\n"
+    },
+    {
+      "id": "shell",
+      "title": "Shell",
+      "description": "Shell programming language grammar for Semalume.",
+      "aliases": [
+        "bash",
+        "zsh",
+        "ksh",
+        "sh"
+      ],
+      "embedded": [],
+      "sample": "#!/usr/bin/env bash\n# Re-render the registry with a different theme\nset -euo pipefail\n\nTHEME=\"${1:-github}\"\nOUT=\"dist/themes/${THEME}.css\"\n\nmkdir -p \"$(dirname \"$OUT\")\"\nfor lang in json yaml rust; do\n  echo \"validating ${lang} with ${THEME}\"\n  semalume-rs css --theme \"build/artifacts/themes/${THEME}.smlt.json\" --vocabulary vocabulary.json > \"$OUT\"\ndone\n"
+    },
+    {
+      "id": "sql",
+      "title": "SQL",
+      "description": "Structured Query Language, for relational databases",
+      "aliases": [],
+      "embedded": [],
+      "sample": "-- Roles in a query\nSELECT u.id,\n       u.name,\n       COUNT(o.id) AS orders\nFROM users AS u\nLEFT JOIN orders AS o ON o.user_id = u.id\nWHERE u.created_at >= '2026-01-01'\n  AND u.active = TRUE\nGROUP BY u.id, u.name\nORDER BY orders DESC\nLIMIT 10;\n"
+    },
+    {
+      "id": "markdown",
+      "title": "Markdown",
+      "description": "Markdown, a light-weight markup language for authors, grammar for Semalume.",
+      "aliases": [
+        "md",
+        "mkd"
+      ],
+      "embedded": [
+        "c",
+        "cpp",
+        "css",
+        "go",
+        "html",
+        "javascript",
+        "java",
+        "json",
+        "python",
+        "ruby",
+        "rust",
+        "shell",
+        "sql",
+        "typescript",
+        "xml",
+        "yaml"
+      ],
+      "sample": "# Semalume Playground\n\nSource code becomes a **semantic token stream**, then a theme turns it into color.\n\n- Pick a syntax\n- Change the theme\n- Watch the same tokens get re-projected\n\n> Every byte belongs to a token, trivia, or an explicit unparsed span.\n\n```json\n{ \"theme\": \"github\", \"tokens\": 42 }\n```\n\nSee [the themes registry](https://www.semalume.org/themes/).\n"
+    },
+    {
+      "id": "diff",
+      "title": "Diff",
+      "description": "Unified diff grammar for Semalume.",
+      "aliases": [
+        "patch",
+        "udiff"
+      ],
+      "embedded": [],
+      "sample": "--- a.txt\n+++ b.txt\n@@ -1 +1 @@\n-old\n+new\n context\n"
+    },
+    {
+      "id": "ini",
+      "title": "INI",
+      "description": "Common INI configuration grammar for Semalume.",
+      "aliases": [],
+      "embedded": [],
+      "sample": "# header comment\n; another\n[ui]\ntheme=dark\n"
+    },
+    {
+      "id": "hcl",
+      "title": "Hashicorp Configuration Language",
+      "description": "Hashicorp Configuration Language, used by Terraform and other Hashicorp tools",
+      "aliases": [],
+      "embedded": [],
+      "sample": "resource \"aws_instance\" \"web\" {\n  ami           = \"ami-123456\"\n  instance_type = \"t2.micro\"\n  count         = 2\n  tags = {\n    Name = \"web\"\n  }\n}\n"
+    }
+  ]
+}

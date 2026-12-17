@@ -15,6 +15,7 @@ const {
 const path = Astro.url.pathname
 const canonical = new URL(Astro.url.pathname, Astro.site).href
 const nav = [
+  { href: '/playground', label: 'Playground' },
   { href: '/docs', label: 'Docs' },
   { href: '/grammars', label: 'Grammars' },
   { href: '/themes', label: 'Themes' },
