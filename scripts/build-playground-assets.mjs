@@ -23,6 +23,7 @@ const LANGUAGE_IDS = [
   'javascript', 'typescript', 'jsx', 'python', 'rust', 'go',
   'c', 'cpp', 'java', 'kotlin', 'swift', 'csharp',
   'shell', 'sql', 'markdown', 'diff', 'ini', 'hcl',
+  'lua', 'crystal', 'janet', 'sed', 'tcl',
 ]
 
 const SAMPLE_OVERRIDES = {
