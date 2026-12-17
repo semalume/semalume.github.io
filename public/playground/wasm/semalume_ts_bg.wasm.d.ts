@@ -13,6 +13,7 @@ export const runtime_renderDocxXml: (a: number, b: number, c: number, d: number,
 export const runtime_renderHtml: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => [number, number, number, number];
 export const runtime_renderLatex: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number) => [number, number, number, number];
 export const runtime_renderPdf: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number) => [number, number, number, number];
+export const runtime_semanticStreamJson: (a: number, b: number, c: number, d: number, e: number) => [number, number, number, number];
 export const runtime_semanticTokensJson: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => [number, number, number, number];
 export const runtime_tokenizeJson: (a: number, b: number, c: number, d: number, e: number) => [number, number, number, number];
 export const parsanol_c_last_error: () => number;
