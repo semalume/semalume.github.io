@@ -1,0 +1,185 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.char",
+      "selector": "char_lit"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "comment_block_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "comment_block_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "comment_block_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.line",
+      "selector": "comment_line"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.float",
+      "selector": "float_exp"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.float",
+      "selector": "float_num"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.hex",
+      "selector": "hex_num"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.integer",
+      "selector": "integer_num"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "keyword_word"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "lower_ident"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "operator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "punctuation"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "selector": "quote_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.escape",
+      "selector": "quote_escape"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "selector": "quote_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "selector": "quote_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "spacing"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "triple_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.escape",
+      "selector": "triple_escape"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "triple_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "triple_quote"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "triple_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "underscore"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.type",
+      "selector": "upper_type"
+    }
+  ],
+  "checksum": "sha256:658d455acffd26ceab2bf8c312bf700dfd7934ad37558c95f02dd64bf64a1300",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:0ce466256de37461c27e94ac02c010e35dd700489b0c9294f7a64245a8c04459",
+    "entry": "main",
+    "file": "elm.parg",
+    "source_hash": "sha256:43ba9afd6a663aae2fe26d9512828b3a5b1b96af3e342d090217b70c5bfa394c"
+  },
+  "kind": "semalume.semantics",
+  "language": "elm",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "elm.smls",
+    "hash": "sha256:7b1b6dcb17b4b9fb7aebf02e9a28a1a253be19c8b2c7cfc1df876a9f5af40038"
+  },
+  "vocabulary_version": "1.0.0"
+}

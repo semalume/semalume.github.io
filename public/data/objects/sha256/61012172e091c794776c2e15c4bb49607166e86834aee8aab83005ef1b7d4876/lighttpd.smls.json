@@ -1,0 +1,101 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.line",
+      "selector": "lt_comment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "lt_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "lt_keyword"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "lt_name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number",
+      "selector": "lt_number_ip"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number",
+      "selector": "lt_number_plain"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "lt_operator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "lt_punct"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "selector": "lt_string"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.builtin",
+      "selector": "lt_var"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "lt_ws"
+    }
+  ],
+  "checksum": "sha256:44702caa9ac65b3ba8c1e7afb0277d32db9decc00553b34856e80dfe2ca4142d",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:7656e0e47775b9ce0f9a494dafb7e4e0de05efe6d1d7373e336d04c6de66c8f5",
+    "entry": "main",
+    "file": "lighttpd.parg",
+    "source_hash": "sha256:2b4ab2a4244cb994f44ac460e976f65f7224fc9ab9269b9f51f2459e5f1ca732"
+  },
+  "kind": "semalume.semantics",
+  "language": "lighttpd",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "lighttpd.smls",
+    "hash": "sha256:cd6bb78552147d57de37bf25121838a13ca78884362e0974b6cdc33cdae8098b"
+  },
+  "vocabulary_version": "1.0.0"
+}

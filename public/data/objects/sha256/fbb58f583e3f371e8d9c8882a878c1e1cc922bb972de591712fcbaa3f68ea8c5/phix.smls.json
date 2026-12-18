@@ -1,0 +1,143 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "phix_comment_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "phix_comment_loose"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "phix_comment_nested_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "phix_comment_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.line",
+      "selector": "phix_comment_single"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "phix_comment_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.constant",
+      "selector": "phix_constant_name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "phix_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.declaration",
+      "selector": "phix_keyword_decl"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "phix_operator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.declaration",
+      "selector": "phix_preproc_kw"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.function",
+      "selector": "phix_routine_name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.other",
+      "selector": "phix_string_bq"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.other",
+      "selector": "phix_string_dq"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.other",
+      "selector": "phix_string_sq"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "phix_text_word"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.function",
+      "selector": "phix_type_name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "phix_ws"
+    }
+  ],
+  "checksum": "sha256:bea198953a091fcd3e708d213fb825c11a7b3978c005800a1f770d7aa7dc4da5",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:dc3c1c48604d502510d29a253a3b59ea96a6798c0cd4a8fcd0a131eb157f481f",
+    "entry": "main",
+    "file": "phix.parg",
+    "source_hash": "sha256:128f952369f156006a703cb7f650ec3a53d879fb9cc6d1990d8fe00d8902818d"
+  },
+  "kind": "semalume.semantics",
+  "language": "phix",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "phix.smls",
+    "hash": "sha256:e08e8dd81f0cb1ba0a33a54faab2b8ffee689f094b2ac3c00dda0dad631b9986"
+  },
+  "vocabulary_version": "1.0.0"
+}

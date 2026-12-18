@@ -1,0 +1,191 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "m2_comment_block"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.line",
+      "selector": "m2_comment_line"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "m2_comment_slash"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.special",
+      "selector": "m2_dialect_tag"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "m2_dop"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "m2_dpunct"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "m2_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "m2_ident"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.builtin",
+      "selector": "m2_kw_builtin"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.builtin",
+      "selector": "m2_kw_pseudo"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.reserved",
+      "selector": "m2_kw_reserved"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.binary",
+      "selector": "m2_num_bin"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.float",
+      "selector": "m2_num_float"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.float",
+      "selector": "m2_num_float_exp"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.hex",
+      "selector": "m2_num_hex_prefixed"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.hex",
+      "selector": "m2_num_hex_suffix"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.integer",
+      "selector": "m2_num_int"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.octal",
+      "selector": "m2_num_oct_b"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.octal",
+      "selector": "m2_num_oct_c"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "m2_pragma_iso"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "m2_pragma_pim"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "selector": "m2_str_dq"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.single",
+      "selector": "m2_str_sq"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "m2_uop"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "m2_upunct"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "m2_ws"
+    }
+  ],
+  "checksum": "sha256:0cf79ec65ab9e45378ba3f597d4c211020b6501492467240c9e795ec495900b1",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:282a7923ed81b515154248057fd5afa1453b2255f8a921e768400f13a5b66ab1",
+    "entry": "main",
+    "file": "modula2.parg",
+    "source_hash": "sha256:300b56d8c6cbf02181255725fdab2b0e794362c47480f60469abfd858cc486da"
+  },
+  "kind": "semalume.semantics",
+  "language": "modula2",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "modula2.smls",
+    "hash": "sha256:d928be04ceb1b7f1f17cf2ac6ec5a4eb92926ff4a8294528bb2946c57f614f68"
+  },
+  "vocabulary_version": "1.0.0"
+}

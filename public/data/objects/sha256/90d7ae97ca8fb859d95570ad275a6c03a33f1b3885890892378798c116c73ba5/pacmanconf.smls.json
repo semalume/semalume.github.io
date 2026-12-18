@@ -1,0 +1,113 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.attribute",
+      "selector": "pac_attr"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.line",
+      "selector": "pac_comment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "pac_eq"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.attribute",
+      "selector": "pac_flag_attr"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "pac_flag_ws1"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "pac_flag_ws2"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "pac_keyword"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "pac_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.variable",
+      "selector": "pac_var"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "pac_ws"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "pac_ws1"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "pac_ws2"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "pac_ws_assign"
+    }
+  ],
+  "checksum": "sha256:dbce1e2f52ecd459c58dacade6fc430fbfeaeba45c52d1a405a3120b74671300",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:cbd420dab9f61a9aba3c2cfa9fb05f8151878b28427741ba82b7958286803be1",
+    "entry": "main",
+    "file": "pacmanconf.parg",
+    "source_hash": "sha256:374e85c274c92bf545863f7d87f7beaf1ebd30673dae6614de1efedf2dcbaa87"
+  },
+  "kind": "semalume.semantics",
+  "language": "pacmanconf",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "pacmanconf.smls",
+    "hash": "sha256:5fa549f376846eb2758fdfa839fdd23883375f045af5e769ae3434bfab281403"
+  },
+  "vocabulary_version": "1.0.0"
+}

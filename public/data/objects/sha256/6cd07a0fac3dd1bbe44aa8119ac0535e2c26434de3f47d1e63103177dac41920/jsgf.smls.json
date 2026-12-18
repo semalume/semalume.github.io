@@ -1,0 +1,551 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "jsgf_block_comment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "jsgf_d2_star"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "jsgf_d2_ws1"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "jsgf_d2_ws3"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "jsgf_d3_star"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.special",
+      "selector": "jsgf_d3_tag"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "jsgf_d3_ws1"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "jsgf_d3_ws3"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "jsgf_doc_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "jsgf_doc_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "jsgf_doc_other"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.special",
+      "selector": "jsgf_doc_special"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "jsgf_doc_ws5"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "jsgf_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "jsgf_fallback_nl"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.float",
+      "selector": "jsgf_float"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "jsgf_gname_dot"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "jsgf_gname_semi"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.namespace",
+      "selector": "jsgf_gname_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "jsgf_gname_ws"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.reserved",
+      "selector": "jsgf_grammar_kw"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.reserved",
+      "selector": "jsgf_keyword"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.line",
+      "selector": "jsgf_line_comment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "jsgf_null_gt"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.builtin",
+      "selector": "jsgf_null_kw"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "jsgf_null_lt"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "jsgf_operator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "jsgf_preproc"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.constant",
+      "selector": "jsgf_rn_const"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "jsgf_rn_dot"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "jsgf_rn_err"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "jsgf_rn_gt"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.namespace",
+      "selector": "jsgf_rn_ns"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "jsgf_rn_star"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "jsgf_rn_ws"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "jsgf_rulename_lt"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "jsgf_semicolon"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "selector": "jsgf_str_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "jsgf_str_err"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.escape",
+      "selector": "jsgf_str_escape"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "selector": "jsgf_str_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "selector": "jsgf_str_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.other",
+      "selector": "jsgf_tag_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "jsgf_tag_err"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.escape",
+      "selector": "jsgf_tag_escape"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.other",
+      "selector": "jsgf_tag_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.other",
+      "selector": "jsgf_tag_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "jsgf_text_other"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "jsgf_text_word"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "jsgf_ws"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "jsgf_x_e1_star"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "jsgf_x_e1_ws"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "jsgf_x_e3"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.float",
+      "selector": "jsgf_x_float"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "jsgf_x_gname_dot"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "jsgf_x_gname_semi"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.namespace",
+      "selector": "jsgf_x_gname_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "jsgf_x_gname_ws"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.reserved",
+      "selector": "jsgf_x_grammar_kw"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.reserved",
+      "selector": "jsgf_x_keyword"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "jsgf_x_null_gt"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.builtin",
+      "selector": "jsgf_x_null_kw"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "jsgf_x_null_lt"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "jsgf_x_operator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.constant",
+      "selector": "jsgf_x_rn_const"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "jsgf_x_rn_dot"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "jsgf_x_rn_err"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "jsgf_x_rn_gt"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.namespace",
+      "selector": "jsgf_x_rn_ns"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "jsgf_x_rn_star"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "jsgf_x_rn_ws"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "jsgf_x_rulename_lt"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "jsgf_x_semicolon"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "selector": "jsgf_x_str_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "jsgf_x_str_err"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.escape",
+      "selector": "jsgf_x_str_escape"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "selector": "jsgf_x_str_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "selector": "jsgf_x_str_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.other",
+      "selector": "jsgf_x_tag_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "jsgf_x_tag_err"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.escape",
+      "selector": "jsgf_x_tag_escape"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.other",
+      "selector": "jsgf_x_tag_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.other",
+      "selector": "jsgf_x_tag_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "jsgf_x_text_other"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "jsgf_x_text_word"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "jsgf_x_ws"
+    }
+  ],
+  "checksum": "sha256:7e4947299cdee0e7640a29e0ea0e5d24433dfc9ce8206585102efd14c5bb8145",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:8e8d27ac93768ef715cdb1e7976fe22945d10542ceb40af4b00ed6fadec53cc9",
+    "entry": "main",
+    "file": "jsgf.parg",
+    "source_hash": "sha256:2464359a12c2712fde143caa0f5fdfe2470871ba18e42ae2dc6faba07043c519"
+  },
+  "kind": "semalume.semantics",
+  "language": "jsgf",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "jsgf.smls",
+    "hash": "sha256:14a9195f30621dd5bf8e49891b65f11bb89febc8e1cafe41fb9284dc4806a9cd"
+  },
+  "vocabulary_version": "1.0.0"
+}

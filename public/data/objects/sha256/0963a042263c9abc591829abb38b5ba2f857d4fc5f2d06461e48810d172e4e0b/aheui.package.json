@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "aheui"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:c724e09e005a9e67fe79213ddfcfad21e35419aeb4153f644a1d2ba192bd9dba",
+      "path": "aheui.parg.json",
+      "source_file_hash": "sha256:00fe1583ad77944ce8c456c2ed988b24d66d76bfb1d62dcc74bb3ab3ab8e759b",
+      "source_hash": "sha256:00fe1583ad77944ce8c456c2ed988b24d66d76bfb1d62dcc74bb3ab3ab8e759b"
+    },
+    "semantics": {
+      "checksum": "sha256:46af568c0893ec468ac19300280a9826768bdce8b8486316cdaf8f8bcc995e74",
+      "path": "aheui.smls.json",
+      "source_file_hash": "sha256:4e0b3da164ee0a43756a431bbe5a44fab1fadbb3ad61a840a6dec502cefbb12d"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.aheui"
+  ],
+  "id": "aheui",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.esoteric.AheuiLexer",
+    "upstream_file": "pygments/lexers/esoteric.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "aheui.parg",
+    "semantics": "aheui.smls"
+  },
+  "title": "Aheui",
+  "version": "1.0.0"
+}

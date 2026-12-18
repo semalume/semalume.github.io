@@ -1,0 +1,62 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:ba792a693677d3e9746c606beabcbf8e1f965f13bc6dfed5651f9c9b5b82318d",
+      "path": "sql.parg.json",
+      "source_file_hash": "sha256:1fa2d0ccb69814645fccb6334052ef81def605731a47dcc3a30316b8b59d2870",
+      "source_hash": "sha256:1fa2d0ccb69814645fccb6334052ef81def605731a47dcc3a30316b8b59d2870"
+    },
+    "semantics": {
+      "checksum": "sha256:63d88a395f49ed2c656c21e27436c2a86227726b780d699adc67503781518447",
+      "path": "sql.smls.json",
+      "source_file_hash": "sha256:692175444f0836abd4f6dfa27ecbee290716c2e384858c673d30f62db461af3c"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.sql"
+  ],
+  "id": "sql",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-sql"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [
+      "Rouge's keyword list contains END-EXEC, which its \\w+ rule can never match (hyphen is not a word character); it is omitted from the generated keyword table and the input lexes as END, -, EXEC exactly as in Rouge."
+    ],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::SQL",
+    "upstream_file": "lib/rouge/lexers/sql.rb",
+    "upstream_tag": "sql",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "sql.parg",
+    "semantics": "sql.smls"
+  },
+  "title": "SQL",
+  "version": "1.0.0"
+}

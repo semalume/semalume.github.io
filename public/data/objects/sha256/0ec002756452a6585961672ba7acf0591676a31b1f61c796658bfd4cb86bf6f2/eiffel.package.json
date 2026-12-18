@@ -1,0 +1,60 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:68e68277fb99ba55ea952245a6d7897edef86edbf79f27d27452b41d37cda5d9",
+      "path": "eiffel.parg.json",
+      "source_file_hash": "sha256:30db58ab3dde4caa96ef0089b429afee015a24f86ddbbef5cc154aea494e96fe",
+      "source_hash": "sha256:30db58ab3dde4caa96ef0089b429afee015a24f86ddbbef5cc154aea494e96fe"
+    },
+    "semantics": {
+      "checksum": "sha256:b6ca2b5dc4d7d6610cd23f96de6eb29c1e33ec329f88fa6ba2069a78ce921354",
+      "path": "eiffel.smls.json",
+      "source_file_hash": "sha256:60dbea581b90f70d9e254c37eb65489869d29ba76248239aec8a8608f6879fd2"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.e"
+  ],
+  "id": "eiffel",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-eiffel"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Eiffel",
+    "upstream_file": "lib/rouge/lexers/eiffel.rb",
+    "upstream_tag": "eiffel",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "eiffel.parg",
+    "semantics": "eiffel.smls"
+  },
+  "title": "Eiffel",
+  "version": "1.0.0"
+}

@@ -1,0 +1,113 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.builtin",
+      "selector": "maql_builtin"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.variable.class",
+      "selector": "maql_classvar"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.line",
+      "selector": "maql_comment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "maql_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.escape",
+      "selector": "maql_escape"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.function",
+      "selector": "maql_function"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "maql_keyword"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number",
+      "selector": "maql_number"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "maql_operator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "maql_punct"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "maql_string"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.variable",
+      "selector": "maql_var"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "maql_ws"
+    }
+  ],
+  "checksum": "sha256:d8aed849ae48cabac3bdcbbba1d46c697a11d08699695ce1c645114f21bc15e7",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:86b11ba392a090aec706bfe8d95b7bcf522cf2ace31f7dab31c67805b0979ad2",
+    "entry": "main",
+    "file": "maql.parg",
+    "source_hash": "sha256:7391b82dba62af3e66e858fe1c32e4c16b7ad2d5e65c64fc42661cea468db5c0"
+  },
+  "kind": "semalume.semantics",
+  "language": "maql",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "maql.smls",
+    "hash": "sha256:97985b5f9f3cd3aff35a4046c3e2fefb3dae4e5d2bb11ea381d4509663ffe682"
+  },
+  "vocabulary_version": "1.0.0"
+}

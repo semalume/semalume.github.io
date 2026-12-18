@@ -1,0 +1,113 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.builtin",
+      "selector": "ez_builtin"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.line",
+      "selector": "ez_comment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.constant",
+      "selector": "ez_constant"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "ez_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.float",
+      "selector": "ez_float"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "ez_identifier"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.integer",
+      "selector": "ez_integer"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "ez_keyword"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "ez_newline"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "ez_operator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "ez_punctuation"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "ez_string"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "ez_whitespace"
+    }
+  ],
+  "checksum": "sha256:89e3dbab0a5cb635f16eb79be967392ec3633dbed2bb1f1683bc5b971a8349eb",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:6232c342af5e4f60caeb25d12acf244ff6027d7fae1f63b8956db6bea227b07a",
+    "entry": "main",
+    "file": "ezhil.parg",
+    "source_hash": "sha256:dc6d56b8d84943f86051a4d7273a93c7abd31b5876b915cb7ab8c4b7e0e4a2a4"
+  },
+  "kind": "semalume.semantics",
+  "language": "ezhil",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "ezhil.smls",
+    "hash": "sha256:cee45210023eafba3917429920ec0b40bc60e7245f4718ec29825baedf1b4059"
+  },
+  "vocabulary_version": "1.0.0"
+}

@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "savi"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:2b2812a62f4220d8aa1183c2cf5485393f4159a6e5e7b62d99a13a2994bd50ef",
+      "path": "savi.parg.json",
+      "source_file_hash": "sha256:b6a7696c61d4549b1db99299d8b183b790454da95d4794cfff283a7d6ce95699",
+      "source_hash": "sha256:b6a7696c61d4549b1db99299d8b183b790454da95d4794cfff283a7d6ce95699"
+    },
+    "semantics": {
+      "checksum": "sha256:19abe52fc9e38fbac2b2f4e5b4c003bc2b5d2d614e72719e53f36edb57623acc",
+      "path": "savi.smls.json",
+      "source_file_hash": "sha256:877b739f197e11187695f3fb55ad2542c5cd5ed7795f5c3373ce4007994f7261"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.savi"
+  ],
+  "id": "savi",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.savi.SaviLexer",
+    "upstream_file": "pygments/lexers/savi.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "savi.parg",
+    "semantics": "savi.smls"
+  },
+  "title": "Savi",
+  "version": "1.0.0"
+}

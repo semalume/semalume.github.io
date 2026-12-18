@@ -1,0 +1,56 @@
+{
+  "aliases": [
+    "snbt"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:781b4098a6e8086f4c8db9675a86ca2d23b19924e4d2d479690c1f3366f73e0e",
+      "path": "snbt.parg.json",
+      "source_file_hash": "sha256:0cde9c53c34b9bcf515ca945cf982f309cbf8949a34911cfdc1ffcef935e4fb3",
+      "source_hash": "sha256:0cde9c53c34b9bcf515ca945cf982f309cbf8949a34911cfdc1ffcef935e4fb3"
+    },
+    "semantics": {
+      "checksum": "sha256:b149b9809fb4041dd4ba7ff6fff395d3041ab7698660af3c201ab83a7a00e076",
+      "path": "snbt.smls.json",
+      "source_file_hash": "sha256:6a8f30c88634d2f501d1c72deddac868415f051f068ec8cfd89dd07a9126b34c"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.snbt"
+  ],
+  "id": "snbt",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/snbt"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "The (true|false) Keyword.Constant literal rule is unreachable in Pygments because the Name.Attribute rule precedes literals in both compound and list states and matches those words first; it is omitted."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.minecraft.SNBTLexer",
+    "upstream_file": "pygments/lexers/minecraft.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "snbt.parg",
+    "semantics": "snbt.smls"
+  },
+  "title": "SNBT",
+  "version": "1.0.0"
+}

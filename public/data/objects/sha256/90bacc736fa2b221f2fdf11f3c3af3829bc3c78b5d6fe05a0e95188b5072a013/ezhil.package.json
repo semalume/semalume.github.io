@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "ezhil"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:6232c342af5e4f60caeb25d12acf244ff6027d7fae1f63b8956db6bea227b07a",
+      "path": "ezhil.parg.json",
+      "source_file_hash": "sha256:dc6d56b8d84943f86051a4d7273a93c7abd31b5876b915cb7ab8c4b7e0e4a2a4",
+      "source_hash": "sha256:dc6d56b8d84943f86051a4d7273a93c7abd31b5876b915cb7ab8c4b7e0e4a2a4"
+    },
+    "semantics": {
+      "checksum": "sha256:89e3dbab0a5cb635f16eb79be967392ec3633dbed2bb1f1683bc5b971a8349eb",
+      "path": "ezhil.smls.json",
+      "source_file_hash": "sha256:cee45210023eafba3917429920ec0b40bc60e7245f4718ec29825baedf1b4059"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.n"
+  ],
+  "id": "ezhil",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-ezhil"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.ezhil.EzhilLexer",
+    "upstream_file": "pygments/lexers/ezhil.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "ezhil.parg",
+    "semantics": "ezhil.smls"
+  },
+  "title": "Ezhil",
+  "version": "1.0.0"
+}

@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "mysql"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:ad9d4c626e93c565a532110b7262dd72aeb9cb71a880d75294587dc6dc5e17a4",
+      "path": "mysql.parg.json",
+      "source_file_hash": "sha256:21424a055cd9a74b452da303e93b7f110f632a3537f479c9dca2dacb406ad90c",
+      "source_hash": "sha256:21424a055cd9a74b452da303e93b7f110f632a3537f479c9dca2dacb406ad90c"
+    },
+    "semantics": {
+      "checksum": "sha256:668590b5f36588d4addae9871be646144ef5861aa670565e21d1543cd9706487",
+      "path": "mysql.smls.json",
+      "source_file_hash": "sha256:9f194558e2decef8fd30a6e075b82a4b798d86300e36bdca8a4f981704c88f24"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "mysql",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-mysql"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.sql.MySqlLexer",
+    "upstream_file": "pygments/lexers/sql.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "mysql.parg",
+    "semantics": "mysql.smls"
+  },
+  "title": "MySQL",
+  "version": "1.0.0"
+}

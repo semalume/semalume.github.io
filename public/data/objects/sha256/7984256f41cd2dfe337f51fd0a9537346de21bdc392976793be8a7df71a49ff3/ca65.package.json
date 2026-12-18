@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "ca65"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:fb1ace11a1a474735b5094d1d25f63cf9291ebcdd1b9250d826032406b50c694",
+      "path": "ca65.parg.json",
+      "source_file_hash": "sha256:82338bc5a1ae807d4d620f1156b8e9225d27b04c6f9362554031c59e763daefb",
+      "source_hash": "sha256:82338bc5a1ae807d4d620f1156b8e9225d27b04c6f9362554031c59e763daefb"
+    },
+    "semantics": {
+      "checksum": "sha256:e8eb0ea65a42b0a8947582fd394e7537060c1f3c7b384423c2b45d10c4e06bb1",
+      "path": "ca65.smls.json",
+      "source_file_hash": "sha256:cab7b12c3be5bf83cfe96ff6d071727fc61b2e9159e658797cfdbdbfb431eb12"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.s"
+  ],
+  "id": "ca65",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.asm.Ca65Lexer",
+    "upstream_file": "pygments/lexers/asm.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "ca65.parg",
+    "semantics": "ca65.smls"
+  },
+  "title": "ca65 assembler",
+  "version": "1.0.0"
+}

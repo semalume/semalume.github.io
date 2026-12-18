@@ -1,0 +1,137 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "cirru_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.escape",
+      "selector": "cirru_escape_char"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.function",
+      "selector": "cirru_func_word"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "cirru_line_nl"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.variable",
+      "selector": "cirru_line_var"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number",
+      "selector": "cirru_number"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "cirru_op_comma"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "cirru_op_dollar"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "cirru_op_lparen"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "cirru_op_rparen"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "cirru_qclose"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "cirru_qopen"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "cirru_reset_nl"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "cirru_root_nl"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "cirru_spaces"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.escape",
+      "selector": "cirru_string_backslash"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "cirru_string_text"
+    }
+  ],
+  "checksum": "sha256:01114dd317c43dd139465e1e241424e3f79bb5db55f5f939731d7907da6bb242",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:5b7b6d75d83e5e5e9651214339479a4e5336b70cd58221e66c3d477d3dfaa4cd",
+    "entry": "main",
+    "file": "cirru.parg",
+    "source_hash": "sha256:114c68d258791cef3c7ea8c62dc7893bae623be684fe2237a00235fa97718dc0"
+  },
+  "kind": "semalume.semantics",
+  "language": "cirru",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "cirru.smls",
+    "hash": "sha256:10565d9dcc572cdd20b926e2b16df99927297c681119ac6288cf02d260069990"
+  },
+  "vocabulary_version": "1.0.0"
+}

@@ -1,0 +1,56 @@
+{
+  "aliases": [
+    "chaiscript",
+    "chai"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:22c0c35c54f543447245d02a814ef1197dc3f0d3b8c55330ce925bf304841284",
+      "path": "chaiscript.parg.json",
+      "source_file_hash": "sha256:54e0d97327d3072e2dba271fdcb0efc80adc027d6aaedf1d1842f5781e32e1bb",
+      "source_hash": "sha256:54e0d97327d3072e2dba271fdcb0efc80adc027d6aaedf1d1842f5781e32e1bb"
+    },
+    "semantics": {
+      "checksum": "sha256:8a2c852d11802e3bf0511c60172627cce51de38d8886988f7556bb7b6f37cf51",
+      "path": "chaiscript.smls.json",
+      "source_file_hash": "sha256:744dbc1592a41a6bb743932557730885ebfae28818cad5ac9582b4f5dcf0092c"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.chai"
+  ],
+  "id": "chaiscript",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-chaiscript",
+    "application/x-chaiscript"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.scripting.ChaiscriptLexer",
+    "upstream_file": "pygments/lexers/scripting.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "chaiscript.parg",
+    "semantics": "chaiscript.smls"
+  },
+  "title": "ChaiScript",
+  "version": "1.0.0"
+}

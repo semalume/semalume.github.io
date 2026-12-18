@@ -1,0 +1,95 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.builtin",
+      "selector": "rq_builtin"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.single",
+      "selector": "rq_dq"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "rq_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "rq_keyword"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "rq_name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.integer",
+      "selector": "rq_number"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "rq_operator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "rq_punct"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.single",
+      "selector": "rq_sq"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "rq_ws"
+    }
+  ],
+  "checksum": "sha256:b2661bf8ec164b50295525c647087b4e27574159fc2a35fe7b81c57f7320bdd9",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:8137299e2089258248c82485332c718903711c3d5b93e5ce6effd7d511822740",
+    "entry": "main",
+    "file": "rql.parg",
+    "source_hash": "sha256:829884dcf0cdedefb94679285e20390024731975595be1d60dfc9a3b33307676"
+  },
+  "kind": "semalume.semantics",
+  "language": "rql",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "rql.smls",
+    "hash": "sha256:c1ce7dfdfe38ac2a2b3b96880aa1c6a4931518daef6129819645edecd946c1d3"
+  },
+  "vocabulary_version": "1.0.0"
+}

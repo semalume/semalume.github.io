@@ -1,0 +1,57 @@
+{
+  "aliases": [
+    "parasail"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:a97f8dcc10459cd74415d2ea7ca2089041681dbd93a130182bfaace02375f509",
+      "path": "parasail.parg.json",
+      "source_file_hash": "sha256:a6e89e91bbf412090747f88575b44091fe1bfd6481550577b5df2bdf71d904e5",
+      "source_hash": "sha256:a6e89e91bbf412090747f88575b44091fe1bfd6481550577b5df2bdf71d904e5"
+    },
+    "semantics": {
+      "checksum": "sha256:4a863fa60690ab9cd882da7c92c615c620bc333696f352f95e1b56c0c11c339a",
+      "path": "parasail.smls.json",
+      "source_file_hash": "sha256:72b4fbb84209405c72937440dffaee6b95d18f7d23a5a928160e50de55b3f8bd"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.psi",
+    "*.psl"
+  ],
+  "id": "parasail",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-parasail"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "Leading word-boundary lookbehind covers ASCII word characters only; Pygments uses Unicode word boundaries."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.parasail.ParaSailLexer",
+    "upstream_file": "pygments/lexers/parasail.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "parasail.parg",
+    "semantics": "parasail.smls"
+  },
+  "title": "ParaSail",
+  "version": "1.0.0"
+}

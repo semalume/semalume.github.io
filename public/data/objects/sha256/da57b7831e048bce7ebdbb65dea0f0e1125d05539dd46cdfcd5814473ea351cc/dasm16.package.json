@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "dasm16"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:8e317cebbce0398fd8e0d95044e5b5ca32c98d91ea69c9cbc4051f3c98f8d898",
+      "path": "dasm16.parg.json",
+      "source_file_hash": "sha256:a327b047c7a6d5d09676dc6fb5f47de0abfd7315ff0841ccdb14bee613a752e5",
+      "source_hash": "sha256:a327b047c7a6d5d09676dc6fb5f47de0abfd7315ff0841ccdb14bee613a752e5"
+    },
+    "semantics": {
+      "checksum": "sha256:36521f55c2adfb1956f4314863ce12de1389e509d053511cbe5cc1d454d82fa7",
+      "path": "dasm16.smls.json",
+      "source_file_hash": "sha256:302ffff3a940d062c212ab5ac32d0e25d53f69a3829967cf0d302f8ad9ad74ad"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.dasm16",
+    "*.dasm"
+  ],
+  "id": "dasm16",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-dasm16"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.asm.Dasm16Lexer",
+    "upstream_file": "pygments/lexers/asm.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "dasm16.parg",
+    "semantics": "dasm16.smls"
+  },
+  "title": "DASM16",
+  "version": "1.0.0"
+}

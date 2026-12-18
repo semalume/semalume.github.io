@@ -1,0 +1,83 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "rcg_comment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "rcg_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "rcg_keyword"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "rcg_name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "rcg_operator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "rcg_text_char"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "rcg_text_line"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "rcg_ws_text"
+    }
+  ],
+  "checksum": "sha256:c694f48ef70800efadafb21aed5615362489e2b40b5a693dd6f10080dcf4f06a",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:739ad1de230cbfa4f1c8badf11d9d7fdc4e23848d562ad31f17d9a814248de5d",
+    "entry": "main",
+    "file": "roboconf_graph.parg",
+    "source_hash": "sha256:f8f7bb8306d8abc7a46d5267141bec23cb4a66e2bf09062240e8eb9f81b101cc"
+  },
+  "kind": "semalume.semantics",
+  "language": "roboconf_graph",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "roboconf_graph.smls",
+    "hash": "sha256:fb1ea7b9758a57decc7c7af39a20d1d982075b15823fc913c745e661078bc3a9"
+  },
+  "vocabulary_version": "1.0.0"
+}

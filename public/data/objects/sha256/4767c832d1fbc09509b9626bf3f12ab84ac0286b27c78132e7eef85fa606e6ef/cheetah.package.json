@@ -1,0 +1,59 @@
+{
+  "aliases": [
+    "cheetah",
+    "spitfire"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:48728e5fd98fd8e7460533004ecb433b879087834fb4a9373a13deb54b151351",
+      "path": "cheetah.parg.json",
+      "source_file_hash": "sha256:1d301213fe9f2b3f24f0c898efb2c8ed1b7f7af601150e3e64c379bf7ad93f1d",
+      "source_hash": "sha256:1d301213fe9f2b3f24f0c898efb2c8ed1b7f7af601150e3e64c379bf7ad93f1d"
+    },
+    "semantics": {
+      "checksum": "sha256:ba1ee007725ad8faec99ed635c669221dd5b1a7bc06a886ce0cf4e9447711e56",
+      "path": "cheetah.smls.json",
+      "source_file_hash": "sha256:d5935b8c4628ed4d74ce4b3cf1eca826f534ef2dd421c312b65b6eb5a3e0ce38"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.tmpl",
+    "*.spt"
+  ],
+  "id": "cheetah",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "application/x-cheetah",
+    "application/x-spitfire"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "Cheetah Python expression chunks use the inlined PythonLexer port; ^ anchors at chunk boundaries follow the nested-lexer start semantics."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.CheetahLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "cheetah.parg",
+    "semantics": "cheetah.smls"
+  },
+  "title": "Cheetah",
+  "version": "1.0.0"
+}

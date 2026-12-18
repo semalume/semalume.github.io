@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "limbo"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:b79da41d4355a1b5c549ded4156001ba2d142cf39d44d5186b7620dc3e72a3c4",
+      "path": "limbo.parg.json",
+      "source_file_hash": "sha256:903ad4576ccd940e6647d499bcf631d397a16a8a41718bd8d4b58b2fd34c872c",
+      "source_hash": "sha256:903ad4576ccd940e6647d499bcf631d397a16a8a41718bd8d4b58b2fd34c872c"
+    },
+    "semantics": {
+      "checksum": "sha256:7f74e4c9de05c5fb651cac2318cf63f23d43338a1f096b8500816313c96d5433",
+      "path": "limbo.smls.json",
+      "source_file_hash": "sha256:38427d9350fabf74184bfaf4acb33e9714117964a1c9fb57855e8ddc93b80958"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.b"
+  ],
+  "id": "limbo",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/limbo"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.inferno.LimboLexer",
+    "upstream_file": "pygments/lexers/inferno.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "limbo.parg",
+    "semantics": "limbo.smls"
+  },
+  "title": "Limbo",
+  "version": "1.0.0"
+}

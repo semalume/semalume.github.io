@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "flatline"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:a7de8905014d5d814d16282db351d9e2a11f294bb25284e4dc24af23872faba9",
+      "path": "flatline.parg.json",
+      "source_file_hash": "sha256:1460416f2e37f9fbd07892a042ae09984511a14ecc437a996fcbd566f8675710",
+      "source_hash": "sha256:1460416f2e37f9fbd07892a042ae09984511a14ecc437a996fcbd566f8675710"
+    },
+    "semantics": {
+      "checksum": "sha256:171a9ad671bda75c4a31a70b2348a1d1b6a2c6bd59dc79cde0fac32d391877bd",
+      "path": "flatline.smls.json",
+      "source_file_hash": "sha256:ec101a9b4554ce05b114d9c29ea07fc9a8e79ccaa18a62b3cfe5820a67b72d5e"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "flatline",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-flatline"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.dsls.FlatlineLexer",
+    "upstream_file": "pygments/lexers/dsls.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "flatline.parg",
+    "semantics": "flatline.smls"
+  },
+  "title": "Flatline",
+  "version": "1.0.0"
+}

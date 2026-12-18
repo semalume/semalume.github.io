@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "procfile"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:96ebe12c6a6f35737365c06ab6b3c561709e816798415f8ef0d6caba3f9e2eaa",
+      "path": "procfile.parg.json",
+      "source_file_hash": "sha256:f571240eb3a92cf7a740d3e04995e14b1bf1a7668255ba2196df77748cbeb5e6",
+      "source_hash": "sha256:f571240eb3a92cf7a740d3e04995e14b1bf1a7668255ba2196df77748cbeb5e6"
+    },
+    "semantics": {
+      "checksum": "sha256:b10218626239d46e423e19be226400a482a62514ddc7e37fc51e67eb2a5947a2",
+      "path": "procfile.smls.json",
+      "source_file_hash": "sha256:f8096da1c8cc6139168b8f2bb5934f1522541124ca3979319920320bcdfd96e5"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "Procfile"
+  ],
+  "id": "procfile",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.procfile.ProcfileLexer",
+    "upstream_file": "pygments/lexers/procfile.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "procfile.parg",
+    "semantics": "procfile.smls"
+  },
+  "title": "Procfile",
+  "version": "1.0.0"
+}

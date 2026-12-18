@@ -1,0 +1,101 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.builtin",
+      "selector": "pd_builtin"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "pd_comment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "pd_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.float",
+      "selector": "pd_float"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.integer",
+      "selector": "pd_int"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "pd_keyword"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "pd_name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "pd_operator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "pd_punct"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.variable",
+      "selector": "pd_var"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "pd_ws"
+    }
+  ],
+  "checksum": "sha256:52dcd9b2be72ead511ed147608cc6eb528ba7c44e575f96473740407b8e128d4",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:b57ba011db3c17fdb3cb1eff4befc80912a13b4d6e0ab9715daa3bf39f02e055",
+    "entry": "main",
+    "file": "pddl.parg",
+    "source_hash": "sha256:b82f4e0141784d3be37aef7d1feed6a9a85e74d8b708c4119296cbbdbc9167d5"
+  },
+  "kind": "semalume.semantics",
+  "language": "pddl",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "pddl.smls",
+    "hash": "sha256:9e62d7ba523a8d812a42503732c07bf4dfeb3dab03cb10def2e701ff43f93997"
+  },
+  "vocabulary_version": "1.0.0"
+}

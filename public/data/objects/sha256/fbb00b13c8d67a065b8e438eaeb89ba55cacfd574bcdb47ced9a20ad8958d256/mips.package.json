@@ -1,0 +1,53 @@
+{
+  "aliases": [
+    "mips"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:0b3d2f51fa7e3cfc02e5f1b8a91b7342092748db0b85fb854800a4fbdb83720c",
+      "path": "mips.parg.json",
+      "source_file_hash": "sha256:d46388e964801c094c69f90e305db9a2f2a91226ccec92092921e1957822cb17",
+      "source_hash": "sha256:d46388e964801c094c69f90e305db9a2f2a91226ccec92092921e1957822cb17"
+    },
+    "semantics": {
+      "checksum": "sha256:7a60e3f1b860a1345739c52f290c1b04439ce23026374c8c59e8c4db7047735b",
+      "path": "mips.smls.json",
+      "source_file_hash": "sha256:bfac7f5049f8b6386b40446905757f6d5fbdcbd27b44797af0cc597130f59846"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.mips",
+    "*.MIPS"
+  ],
+  "id": "mips",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.mips.MIPSLexer",
+    "upstream_file": "pygments/lexers/mips.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "mips.parg",
+    "semantics": "mips.smls"
+  },
+  "title": "MIPS",
+  "version": "1.0.0"
+}

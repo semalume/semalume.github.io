@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "mask"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:bd777ba8777a7f41628af0afe87c740504a8438405fbc92909f3df1bd1081ea6",
+      "path": "mask.parg.json",
+      "source_file_hash": "sha256:f051979bb3df70d69a24a7aee6a8a2595278e5a75e2d235d47fd34b1f2ef54d1",
+      "source_hash": "sha256:f051979bb3df70d69a24a7aee6a8a2595278e5a75e2d235d47fd34b1f2ef54d1"
+    },
+    "semantics": {
+      "checksum": "sha256:299b956e9c4b7393a29341551395c17c302e02a91f09d7a87907c0d2474f5fca",
+      "path": "mask.smls.json",
+      "source_file_hash": "sha256:a0999b01cab6ecbfb3f3e1b4414eef76dedbcec99ecf8f927a60131629645b32"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.mask"
+  ],
+  "id": "mask",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-mask"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.javascript.MaskLexer",
+    "upstream_file": "pygments/lexers/javascript.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "mask.parg",
+    "semantics": "mask.smls"
+  },
+  "title": "Mask",
+  "version": "1.0.0"
+}

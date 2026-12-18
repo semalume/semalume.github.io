@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "blueprint"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:49b0ffb5f68b3bba308f9053149408ea957bcc4823fbe8e3d673a6420a16b899",
+      "path": "blueprint.parg.json",
+      "source_file_hash": "sha256:32ca3b4563e510b5f30c9a49324326ac7bba8d9cf43bddbf191c909eb04b5473",
+      "source_hash": "sha256:32ca3b4563e510b5f30c9a49324326ac7bba8d9cf43bddbf191c909eb04b5473"
+    },
+    "semantics": {
+      "checksum": "sha256:ee2eb2cd7af9c1ab8796198b96324764affe51dd66db82197045cf34962d2d14",
+      "path": "blueprint.smls.json",
+      "source_file_hash": "sha256:fa3ef1106873db0656b9b4ff8ca9990f05ed09713352b4c61a72a91957349b6e"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.blp"
+  ],
+  "id": "blueprint",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-blueprint"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.blueprint.BlueprintLexer",
+    "upstream_file": "pygments/lexers/blueprint.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "blueprint.parg",
+    "semantics": "blueprint.smls"
+  },
+  "title": "Blueprint",
+  "version": "1.0.0"
+}

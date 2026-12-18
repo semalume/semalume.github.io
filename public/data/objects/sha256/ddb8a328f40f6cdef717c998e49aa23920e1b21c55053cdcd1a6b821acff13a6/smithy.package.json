@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "smithy"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:d110de731aeccc317a57f50beaaa21af1782f6eed6c3a1cfe9e1b70a953a9795",
+      "path": "smithy.parg.json",
+      "source_file_hash": "sha256:3828350dfe96347ed0194df21aacb62aacec9d56a6dc3995ec07f16324cd8496",
+      "source_hash": "sha256:3828350dfe96347ed0194df21aacb62aacec9d56a6dc3995ec07f16324cd8496"
+    },
+    "semantics": {
+      "checksum": "sha256:315615a9abe00614b653ab9b8112169c9f84f77d7ef592cb280aab626dc2e073",
+      "path": "smithy.smls.json",
+      "source_file_hash": "sha256:c7d709b6b28f50b8323c0b38b9b11590cc190b608f3913a4033112c474538c75"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.smithy"
+  ],
+  "id": "smithy",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.smithy.SmithyLexer",
+    "upstream_file": "pygments/lexers/smithy.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "smithy.parg",
+    "semantics": "smithy.smls"
+  },
+  "title": "Smithy",
+  "version": "1.0.0"
+}

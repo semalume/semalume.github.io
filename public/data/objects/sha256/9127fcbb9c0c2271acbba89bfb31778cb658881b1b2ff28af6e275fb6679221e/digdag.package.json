@@ -1,0 +1,60 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:1d0f8f2d27dc0336d1a37c62ceae677d2bda6114639c6fed5376d9c7774527b7",
+      "path": "digdag.parg.json",
+      "source_file_hash": "sha256:ebc13170e72998f55b2f350fed613e262d8b958d0f24db6c3d7e85d6fb3e4f2a",
+      "source_hash": "sha256:ebc13170e72998f55b2f350fed613e262d8b958d0f24db6c3d7e85d6fb3e4f2a"
+    },
+    "semantics": {
+      "checksum": "sha256:358f5a4397fad749f8b191a809f8e47577a7494f15a87c5a3e7475affbe7cc6a",
+      "path": "digdag.smls.json",
+      "source_file_hash": "sha256:ed5b23adef195261be0abd2e96d6142d70cf884e9f2164b2419cec8b55488f6f"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.dig"
+  ],
+  "id": "digdag",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "application/x-digdag"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Digdag",
+    "upstream_file": "lib/rouge/lexers/digdag.rb",
+    "upstream_tag": "digdag",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "digdag.parg",
+    "semantics": "digdag.smls"
+  },
+  "title": "digdag",
+  "version": "1.0.0"
+}

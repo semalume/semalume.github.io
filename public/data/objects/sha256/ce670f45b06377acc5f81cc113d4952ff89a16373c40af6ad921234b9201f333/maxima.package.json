@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "maxima",
+    "macsyma"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:affe4901033b5744e6491d585624d0180ad9ce1e6a4d1c89b7e09301d07ededa",
+      "path": "maxima.parg.json",
+      "source_file_hash": "sha256:1b49d8d641ba2ea4f5ec2c0ff062b3b88351ce5a294f742d80ac3702747c938f",
+      "source_hash": "sha256:1b49d8d641ba2ea4f5ec2c0ff062b3b88351ce5a294f742d80ac3702747c938f"
+    },
+    "semantics": {
+      "checksum": "sha256:ae84196ad66c345ba645d2024ff2a531090eab76390b48e8024e14dddd0dce66",
+      "path": "maxima.smls.json",
+      "source_file_hash": "sha256:bd9b27908bb736b38e4bebc8586798f8e963c407c33642794af5ec614752db23"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.mac",
+    "*.max"
+  ],
+  "id": "maxima",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.maxima.MaximaLexer",
+    "upstream_file": "pygments/lexers/maxima.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "maxima.parg",
+    "semantics": "maxima.smls"
+  },
+  "title": "Maxima",
+  "version": "1.0.0"
+}

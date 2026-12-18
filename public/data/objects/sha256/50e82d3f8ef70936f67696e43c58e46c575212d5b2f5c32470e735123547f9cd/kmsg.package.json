@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "kmsg",
+    "dmesg"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:7eb1d3d2fcd07673a5e6b4af591909da69a3b89c5aff6b421f5f7acb1ed7ca47",
+      "path": "kmsg.parg.json",
+      "source_file_hash": "sha256:00bcf06caa76d1b531cd2ef58aad9bae3b8e3fa1f74a38a02df3233cd8d3004c",
+      "source_hash": "sha256:00bcf06caa76d1b531cd2ef58aad9bae3b8e3fa1f74a38a02df3233cd8d3004c"
+    },
+    "semantics": {
+      "checksum": "sha256:b91f89c751e0c3581ece130e8a4bd5be00354ad2a593471fe95d1c1ba0003506",
+      "path": "kmsg.smls.json",
+      "source_file_hash": "sha256:7f20b10e6d2e7b292960df072e12d70919ac28b1a23a2140d53fd4cf6bbba93b"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.kmsg",
+    "*.dmesg"
+  ],
+  "id": "kmsg",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.textfmts.KernelLogLexer",
+    "upstream_file": "pygments/lexers/textfmts.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "kmsg.parg",
+    "semantics": "kmsg.smls"
+  },
+  "title": "Kernel log",
+  "version": "1.0.0"
+}

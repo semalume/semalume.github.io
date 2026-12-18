@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "ooc"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:6594e0e0071065ea60baf8438460d35f3bf23912ec845778e42e1be63f78b71b",
+      "path": "ooc.parg.json",
+      "source_file_hash": "sha256:1fdd47abed219c841b8ea60247de2df5028e3ace70d9279265484b45f36fecc1",
+      "source_hash": "sha256:1fdd47abed219c841b8ea60247de2df5028e3ace70d9279265484b45f36fecc1"
+    },
+    "semantics": {
+      "checksum": "sha256:633ff688a85adedd01acf7c8fe2c3b86e7774ef70676b2bf007ab53d72324d8f",
+      "path": "ooc.smls.json",
+      "source_file_hash": "sha256:06508557effbf94e678372ed88f107f5d7a037f0f487ee0fb4674836dbc7d4d0"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.ooc"
+  ],
+  "id": "ooc",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-ooc"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.ooc.OocLexer",
+    "upstream_file": "pygments/lexers/ooc.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "ooc.parg",
+    "semantics": "ooc.smls"
+  },
+  "title": "Ooc",
+  "version": "1.0.0"
+}

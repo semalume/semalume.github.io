@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "bare"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:525c01c2ff356bf2cbc1095a508b85884a5a13043e49a1f8b209b4774aea182b",
+      "path": "bare.parg.json",
+      "source_file_hash": "sha256:c95444412780c1f474bdbd44d58cdead6604589d2220ce3fde0fb2a61289ed21",
+      "source_hash": "sha256:c95444412780c1f474bdbd44d58cdead6604589d2220ce3fde0fb2a61289ed21"
+    },
+    "semantics": {
+      "checksum": "sha256:13b7239ca8f0712507bb13fb2eb88510aed99a5e4d86af7531906d9625605a49",
+      "path": "bare.smls.json",
+      "source_file_hash": "sha256:3a4f80a408efc341995162f970a91151e89b1c6612e16659cf3bf1aaa3c8cf4b"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.bare"
+  ],
+  "id": "bare",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.bare.BareLexer",
+    "upstream_file": "pygments/lexers/bare.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "bare.parg",
+    "semantics": "bare.smls"
+  },
+  "title": "BARE",
+  "version": "1.0.0"
+}

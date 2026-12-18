@@ -1,0 +1,60 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:8079eb548bc39a64a8f4111ae49ce18cceb9f75924cc5bb1d0477b87a95b6afc",
+      "path": "io.parg.json",
+      "source_file_hash": "sha256:deb02414248ab2fed3c2c7581999033e28b54fdbb76906f3763b6d01667f2a0f",
+      "source_hash": "sha256:deb02414248ab2fed3c2c7581999033e28b54fdbb76906f3763b6d01667f2a0f"
+    },
+    "semantics": {
+      "checksum": "sha256:a9ceaef6fb834a7712a9deb11ea8cd18780b059ccf687da9643a2bb87e7a3efa",
+      "path": "io.smls.json",
+      "source_file_hash": "sha256:5a7f198cc48b3f0bc0497caf04e05f6581ae3eeee9b796e5f019ff0817476f04"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.io"
+  ],
+  "id": "io",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-iosrc"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::IO",
+    "upstream_file": "lib/rouge/lexers/io.rb",
+    "upstream_tag": "io",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "io.parg",
+    "semantics": "io.smls"
+  },
+  "title": "Io",
+  "version": "1.0.0"
+}

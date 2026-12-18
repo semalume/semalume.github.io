@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "odin"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:d23ab1919a515ba177b0f45cd61debf1eb67da6892e517f64c07c9d2baa3bfc8",
+      "path": "odin.parg.json",
+      "source_file_hash": "sha256:6b0424e7197b316f2053639d4cde32b98250bceb11c7edb9eaa2e219f54e257b",
+      "source_hash": "sha256:6b0424e7197b316f2053639d4cde32b98250bceb11c7edb9eaa2e219f54e257b"
+    },
+    "semantics": {
+      "checksum": "sha256:cec02842cb7267947f4233edfa3e44d6c3a073f2e7e99b3e1b294105a6c2923b",
+      "path": "odin.smls.json",
+      "source_file_hash": "sha256:a8424d57ddd54c11407956494b63b654487bbacc3bf624f390224e91a4a1cbf4"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.odin"
+  ],
+  "id": "odin",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/odin"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.archetype.OdinLexer",
+    "upstream_file": "pygments/lexers/archetype.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "odin.parg",
+    "semantics": "odin.smls"
+  },
+  "title": "ODIN",
+  "version": "1.0.0"
+}

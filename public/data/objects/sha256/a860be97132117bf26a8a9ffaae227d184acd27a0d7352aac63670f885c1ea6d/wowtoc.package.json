@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "wowtoc"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:be0a58d17ac63bdd3b3855743697a867f687db7dfd7ac8ce77be2b1a21538f26",
+      "path": "wowtoc.parg.json",
+      "source_file_hash": "sha256:f03632c62b5deeb4448609995780f5d10b7fa5fc7f5913f33f47b3a3818881bf",
+      "source_hash": "sha256:f03632c62b5deeb4448609995780f5d10b7fa5fc7f5913f33f47b3a3818881bf"
+    },
+    "semantics": {
+      "checksum": "sha256:10717e8a68d2e0dedb5dc130c0a25410e6b3beaf888b0c48ae0ba5b3fb7e8842",
+      "path": "wowtoc.smls.json",
+      "source_file_hash": "sha256:46e121a59bc0698e39a15d3b3ecf7367da80913303d71a135e2963aa3121d6cd"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.toc"
+  ],
+  "id": "wowtoc",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.wowtoc.WoWTocLexer",
+    "upstream_file": "pygments/lexers/wowtoc.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "wowtoc.parg",
+    "semantics": "wowtoc.smls"
+  },
+  "title": "World of Warcraft TOC",
+  "version": "1.0.0"
+}

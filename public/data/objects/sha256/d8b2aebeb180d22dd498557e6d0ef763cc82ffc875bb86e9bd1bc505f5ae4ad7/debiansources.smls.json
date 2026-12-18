@@ -1,0 +1,113 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "ds_colon"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "ds_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "ds_field_ws"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "ds_key"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "ds_nl"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "ds_sb_blank"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "ds_sb_colon"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "ds_sb_end"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "ds_sb_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "ds_sb_keyword"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "ds_sb_line"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "ds_sb_ws"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "ds_val"
+    }
+  ],
+  "checksum": "sha256:6e66dd275f714cdd1ffe7734b9d4d9048ae311ee2d3e6a5a8dc5f8d22e44f67e",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:54b74c6fc9c3427f06fe46f2ecda4bd3a7236230941a81699b3ee5f532339fc6",
+    "entry": "main",
+    "file": "debiansources.parg",
+    "source_hash": "sha256:97a933966ad27cf054e9df0244bda1e05e6bef751a6c32008997fe2e60ce4a6c"
+  },
+  "kind": "semalume.semantics",
+  "language": "debiansources",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "debiansources.smls",
+    "hash": "sha256:85da01fe57f52faae836b31262702a3c5952a18418a9a251c41b9e5cfdbdb439"
+  },
+  "vocabulary_version": "1.0.0"
+}
