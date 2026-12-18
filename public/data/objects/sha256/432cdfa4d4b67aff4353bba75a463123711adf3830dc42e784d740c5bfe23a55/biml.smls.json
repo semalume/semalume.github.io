@@ -1,0 +1,311 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.attribute",
+      "selector": "attribute"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "biml_csharp_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "biml_csharp_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.attribute",
+      "selector": "biml_dir_attr_eq"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.attribute",
+      "selector": "biml_dir_bare"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "biml_dir_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "biml_dir_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "selector": "biml_dq_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "selector": "biml_dq_content"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "selector": "biml_dq_lt"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "selector": "biml_dq_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.single",
+      "selector": "biml_sq_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.single",
+      "selector": "biml_sq_content"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.single",
+      "selector": "biml_sq_lt"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "selector": "biml_sq_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "biml_value_unquoted"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "cdata"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "close_tag"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "comment_block"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number",
+      "selector": "cs_bin_number"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.char",
+      "selector": "cs_char"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.class",
+      "selector": "cs_class_name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "cs_comment_block"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.line",
+      "selector": "cs_comment_line"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.function",
+      "selector": "cs_function"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number",
+      "selector": "cs_hex_number"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "cs_identifier"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "cs_keyword"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "cs_keyword_class"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "cs_keyword_ns"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.type",
+      "selector": "cs_keyword_type"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.namespace",
+      "selector": "cs_namespace_name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number",
+      "selector": "cs_number"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "cs_punct"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "cs_string"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "cs_ws"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "cs_xmldoc_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "cs_xmldoc_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "doctype"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "end_tag"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.entity",
+      "selector": "entity"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "error_char"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "open_tag"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "processing_instruction"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "tag_ws"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "text_run"
+    }
+  ],
+  "checksum": "sha256:91125479111c89978bb52034b8b5c851b8170c678a404f109fbb54ba3a761b02",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:ae091e537d0ce2cc95313705932e92b43883c45e802149ffdd2ddd357804804e",
+    "entry": "main",
+    "file": "biml.parg",
+    "source_hash": "sha256:b9dc5e3db4d05c1bbe8fa6c5cf851607282cba97c05ba262fdefe47ea2a2c7a9"
+  },
+  "kind": "semalume.semantics",
+  "language": "biml",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "biml.smls",
+    "hash": "sha256:40d3956e89173fdd902bc57d00bdbcf1c1235e100e2fc9f4ca17b56a511940d2"
+  },
+  "vocabulary_version": "1.0.0"
+}

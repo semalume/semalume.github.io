@@ -1,0 +1,179 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.attribute",
+      "selector": "snbt_attribute"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "snbt_brace_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "snbt_brace_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "snbt_bracket_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "snbt_bracket_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "snbt_compound_err"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.float",
+      "selector": "snbt_float_dot"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.float",
+      "selector": "snbt_float_exp"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.integer",
+      "selector": "snbt_int"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "snbt_list_err"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "snbt_operator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "snbt_reset_ws"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "selector": "snbt_sd_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "snbt_sd_err"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.escape",
+      "selector": "snbt_sd_escape"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "selector": "snbt_sd_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "selector": "snbt_sd_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.single",
+      "selector": "snbt_ss_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "snbt_ss_err"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.escape",
+      "selector": "snbt_ss_escape"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.single",
+      "selector": "snbt_ss_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.single",
+      "selector": "snbt_ss_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "snbt_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "snbt_ws"
+    }
+  ],
+  "checksum": "sha256:b149b9809fb4041dd4ba7ff6fff395d3041ab7698660af3c201ab83a7a00e076",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:781b4098a6e8086f4c8db9675a86ca2d23b19924e4d2d479690c1f3366f73e0e",
+    "entry": "main",
+    "file": "snbt.parg",
+    "source_hash": "sha256:0cde9c53c34b9bcf515ca945cf982f309cbf8949a34911cfdc1ffcef935e4fb3"
+  },
+  "kind": "semalume.semantics",
+  "language": "snbt",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "snbt.smls",
+    "hash": "sha256:6a8f30c88634d2f501d1c72deddac868415f051f068ec8cfd89dd07a9126b34c"
+  },
+  "vocabulary_version": "1.0.0"
+}

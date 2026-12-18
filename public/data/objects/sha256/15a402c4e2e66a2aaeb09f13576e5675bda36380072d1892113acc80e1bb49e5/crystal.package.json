@@ -1,0 +1,66 @@
+{
+  "aliases": [
+    "cr"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:5006185193316c6c86d072c27e2784b0b24ee5be25f2dd8490013c40a3b60e28",
+      "path": "crystal.parg.json",
+      "source_file_hash": "sha256:ea97e34debe83b279541eadb5b7b9a30c9c50cf27e8f747876f4e90089b87824",
+      "source_hash": "sha256:ea97e34debe83b279541eadb5b7b9a30c9c50cf27e8f747876f4e90089b87824"
+    },
+    "semantics": {
+      "checksum": "sha256:259ccf047273df338c3556328c49217952fc6a01823abf084487029cfcc978fa",
+      "path": "crystal.smls.json",
+      "source_file_hash": "sha256:066a017e212b17cc05b0e1b2a0f44e915860f704ca52b3d27f7242ca1781ac97"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.cr"
+  ],
+  "id": "crystal",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-crystal",
+    "application/x-crystal"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [
+      "Up to 16 heredocs opened on one line are queued in PARG state slots and resolved FIFO; Rouge uses an unbounded @heredoc_queue.",
+      "Sigil-string delimiters are any non-word, non-space, non-} character: the four paired openers ({, [, (, <) keep their enumerated nesting rules, and all other delimiters are matched via PARG stack state atoms (push/peek/pop), so nested generic-delimiter sigils keep the outer delimiter."
+    ],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Crystal",
+    "upstream_file": "lib/rouge/lexers/crystal.rb",
+    "upstream_tag": "crystal",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "crystal.parg",
+    "semantics": "crystal.smls"
+  },
+  "title": "Crystal",
+  "version": "1.0.0"
+}

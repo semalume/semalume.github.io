@@ -1,0 +1,56 @@
+{
+  "aliases": [
+    "scaml"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:f581063e3044253edeab9ad7fc4b79f319085e272eb9f49d899eaf4a78fa4cfe",
+      "path": "scaml.parg.json",
+      "source_file_hash": "sha256:eae54dd52fbed0140e5187c8a68255d8d065189821d0f67e3b6775cc1e006a40",
+      "source_hash": "sha256:eae54dd52fbed0140e5187c8a68255d8d065189821d0f67e3b6775cc1e006a40"
+    },
+    "semantics": {
+      "checksum": "sha256:1037b5b93fadd0c6248c3e2bbc91c26e8651743ff65884c234be02a0d11ec846",
+      "path": "scaml.smls.json",
+      "source_file_hash": "sha256:cfb8139e417c6a5cc0d24b7e31cd0d1ab234694147b4113c587008e1304dfacb"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.scaml"
+  ],
+  "id": "scaml",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-scaml"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "Scala code segments passed to using(ScalaLexer) are tokenized by an inlined Pygments ScalaLexer subset; import-path qualification and a few rare Scala constructs may differ from the full ScalaLexer state machine."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.html.ScamlLexer",
+    "upstream_file": "pygments/lexers/html.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "scaml.parg",
+    "semantics": "scaml.smls"
+  },
+  "title": "Scaml",
+  "version": "1.0.0"
+}

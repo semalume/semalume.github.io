@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "unicon"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:00618c008032d8ca981cc84aed00cad8e4eb68770c317921106965185ac23cc4",
+      "path": "unicon.parg.json",
+      "source_file_hash": "sha256:fbfdd04defd4053e79d61f5fdf78be43bb582b98d75273109cdbe586d65a3477",
+      "source_hash": "sha256:fbfdd04defd4053e79d61f5fdf78be43bb582b98d75273109cdbe586d65a3477"
+    },
+    "semantics": {
+      "checksum": "sha256:29764863eff6004e5891f9a9a34de4e815a25487ff9d1fb8da94a4eeac0a5173",
+      "path": "unicon.smls.json",
+      "source_file_hash": "sha256:1625148073f2c23f438581665214f1e8a72b3262cacd8333fec4e21407fa89c8"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.icn"
+  ],
+  "id": "unicon",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/unicon"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.unicon.UniconLexer",
+    "upstream_file": "pygments/lexers/unicon.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "unicon.parg",
+    "semantics": "unicon.smls"
+  },
+  "title": "Unicon",
+  "version": "1.0.0"
+}

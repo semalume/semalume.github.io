@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "zone"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:10144bdcc94bd4adaca998a880c36ca98aff9e8d058bd2fa63e23efbaf8a2990",
+      "path": "zone.parg.json",
+      "source_file_hash": "sha256:cf3ece30f05fdb8b1be51f3c81cf091c11812be1d4de59502f96fd9e3b53d6e9",
+      "source_hash": "sha256:cf3ece30f05fdb8b1be51f3c81cf091c11812be1d4de59502f96fd9e3b53d6e9"
+    },
+    "semantics": {
+      "checksum": "sha256:b261f952c2581a44ec819b6e314c6964abd78b97fdf397c33207c348df4e29f2",
+      "path": "zone.smls.json",
+      "source_file_hash": "sha256:749bc7bc4c819238a4e239f871675d4f3f8526f6bf7a88ad97c12c39ef0ffb80"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.zone"
+  ],
+  "id": "zone",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/dns"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.dns.DnsZoneLexer",
+    "upstream_file": "pygments/lexers/dns.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "zone.parg",
+    "semantics": "zone.smls"
+  },
+  "title": "Zone",
+  "version": "1.0.0"
+}

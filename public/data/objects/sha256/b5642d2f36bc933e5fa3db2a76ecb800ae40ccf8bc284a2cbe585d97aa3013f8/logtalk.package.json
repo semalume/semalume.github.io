@@ -1,0 +1,57 @@
+{
+  "aliases": [
+    "logtalk"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:77bc1c81b2afa2d5bec4c750d824d1f4d158ac3841cba3e374d8b93d7a2533d5",
+      "path": "logtalk.parg.json",
+      "source_file_hash": "sha256:94428f39da9d1a28b642a5b285a1ef1fe7f304014dcca15e786673ddd9b73d35",
+      "source_hash": "sha256:94428f39da9d1a28b642a5b285a1ef1fe7f304014dcca15e786673ddd9b73d35"
+    },
+    "semantics": {
+      "checksum": "sha256:08a70e30fcb0fc8a9e89ad1c1fb0b228e405aee50babcda08bbc138c10999c6b",
+      "path": "logtalk.smls.json",
+      "source_file_hash": "sha256:e5e02c20856ed8e7969d6b02499094cc21af2efca0bd50b4888004007eab3634"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.lgt",
+    "*.logtalk"
+  ],
+  "id": "logtalk",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-logtalk"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "PARG behind-guards accept only literal or character-class bodies, so leading \\b boundaries use the built-in ASCII WORD class instead of Python's Unicode \\w; keyword matches adjacent to non-ASCII word characters may differ."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.prolog.LogtalkLexer",
+    "upstream_file": "pygments/lexers/prolog.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "logtalk.parg",
+    "semantics": "logtalk.smls"
+  },
+  "title": "Logtalk",
+  "version": "1.0.0"
+}

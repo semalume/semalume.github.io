@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "debian.sources"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:54b74c6fc9c3427f06fe46f2ecda4bd3a7236230941a81699b3ee5f532339fc6",
+      "path": "debiansources.parg.json",
+      "source_file_hash": "sha256:97a933966ad27cf054e9df0244bda1e05e6bef751a6c32008997fe2e60ce4a6c",
+      "source_hash": "sha256:97a933966ad27cf054e9df0244bda1e05e6bef751a6c32008997fe2e60ce4a6c"
+    },
+    "semantics": {
+      "checksum": "sha256:6e66dd275f714cdd1ffe7734b9d4d9048ae311ee2d3e6a5a8dc5f8d22e44f67e",
+      "path": "debiansources.smls.json",
+      "source_file_hash": "sha256:85da01fe57f52faae836b31262702a3c5952a18418a9a251c41b9e5cfdbdb439"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.sources"
+  ],
+  "id": "debiansources",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.installers.DebianSourcesLexer",
+    "upstream_file": "pygments/lexers/installers.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "debiansources.parg",
+    "semantics": "debiansources.smls"
+  },
+  "title": "Debian Sources file",
+  "version": "1.0.0"
+}

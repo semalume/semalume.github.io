@@ -1,0 +1,57 @@
+{
+  "aliases": [
+    "ldapconf",
+    "ldaprc"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:d97d9b01efddc0844d14f679f09fc41cc6bd0017962dd0d7e08f272ac9822a9b",
+      "path": "ldapconf.parg.json",
+      "source_file_hash": "sha256:d8767e7534a08e293123eab0a6facdb619a508bcca12b420374c032b6ffe58a4",
+      "source_hash": "sha256:d8767e7534a08e293123eab0a6facdb619a508bcca12b420374c032b6ffe58a4"
+    },
+    "semantics": {
+      "checksum": "sha256:8dd41879b1aa0461690fd8b60e225869f4c3855670e668981ba0b1dbffd71806",
+      "path": "ldapconf.smls.json",
+      "source_file_hash": "sha256:33a50864c0a11822ea663148bd052c450f7c559d6ce45fc9d4955d168cddcafd"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    ".ldaprc",
+    "ldaprc",
+    "ldap.conf"
+  ],
+  "id": "ldapconf",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-ldapconf"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.ldap.LdaprcLexer",
+    "upstream_file": "pygments/lexers/ldap.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "ldapconf.parg",
+    "semantics": "ldapconf.smls"
+  },
+  "title": "LDAP configuration file",
+  "version": "1.0.0"
+}

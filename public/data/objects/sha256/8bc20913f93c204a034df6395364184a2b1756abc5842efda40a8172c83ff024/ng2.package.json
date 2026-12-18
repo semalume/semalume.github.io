@@ -1,0 +1,50 @@
+{
+  "aliases": [
+    "ng2"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:44ee52a732ea03d86235563bcbe7ff24eba96564408bbf886cb3982f668cc155",
+      "path": "ng2.parg.json",
+      "source_file_hash": "sha256:0720cfcef84f08164e819f8be2406397cfe8c049df38e6cec43af8ecaee6ffe1",
+      "source_hash": "sha256:0720cfcef84f08164e819f8be2406397cfe8c049df38e6cec43af8ecaee6ffe1"
+    },
+    "semantics": {
+      "checksum": "sha256:45612d8bdf7219967027b2d5fae8c66d3b2f1cc748094a8221cb2e78c618fc42",
+      "path": "ng2.smls.json",
+      "source_file_hash": "sha256:85cdbfceffcb4b6d6ba63095b2debcace1556941f1cb00c0fd0853eb83f98c9f"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "ng2",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.Angular2Lexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "ng2.parg",
+    "semantics": "ng2.smls"
+  },
+  "title": "Angular2",
+  "version": "1.0.0"
+}

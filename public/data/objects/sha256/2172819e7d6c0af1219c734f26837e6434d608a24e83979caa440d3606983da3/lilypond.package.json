@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "lilypond"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:b62339ef760a641e7b3d459bfd097a691254ff34f7b4a2be2b770e7e7804ca7a",
+      "path": "lilypond.parg.json",
+      "source_file_hash": "sha256:62cca951a43c56636e88bbf8211b7953ef536cf88ea89d4e6399c9acccde397e",
+      "source_hash": "sha256:62cca951a43c56636e88bbf8211b7953ef536cf88ea89d4e6399c9acccde397e"
+    },
+    "semantics": {
+      "checksum": "sha256:cf8d09e27cc8f49cbfb0c5b6903b2caeec4dcc62a1785c6cc34d5f3ddf389bbd",
+      "path": "lilypond.smls.json",
+      "source_file_hash": "sha256:7780bf01250c3850fbe4e27c3f4868a72d810f6c62f020326b5baed466bf7669"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.ly"
+  ],
+  "id": "lilypond",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.lilypond.LilyPondLexer",
+    "upstream_file": "pygments/lexers/lilypond.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "lilypond.parg",
+    "semantics": "lilypond.smls"
+  },
+  "title": "LilyPond",
+  "version": "1.0.0"
+}

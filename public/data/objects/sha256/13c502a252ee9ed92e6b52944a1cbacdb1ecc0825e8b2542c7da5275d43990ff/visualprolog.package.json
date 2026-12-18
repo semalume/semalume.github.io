@@ -1,0 +1,56 @@
+{
+  "aliases": [
+    "visualprolog"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:008d5e53165c97f7a332ea1547b2af75d05180341e6b31d035df269314537410",
+      "path": "visualprolog.parg.json",
+      "source_file_hash": "sha256:58fce78c73cf8fa93d9889e125c7a6f8714f72c014b3db740d7e496bd1ea3229",
+      "source_hash": "sha256:58fce78c73cf8fa93d9889e125c7a6f8714f72c014b3db740d7e496bd1ea3229"
+    },
+    "semantics": {
+      "checksum": "sha256:c8c4a070e399afc609cc14ca42822ff582896c4b97238ac9e9ce626d6d481086",
+      "path": "visualprolog.smls.json",
+      "source_file_hash": "sha256:6d3751817d54499dbd9b5b353b3644160f249df188709d3915183a195e8352ae"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.pro",
+    "*.cl",
+    "*.i",
+    "*.pack",
+    "*.ph"
+  ],
+  "id": "visualprolog",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.vip.VisualPrologLexer",
+    "upstream_file": "pygments/lexers/vip.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "visualprolog.parg",
+    "semantics": "visualprolog.smls"
+  },
+  "title": "Visual Prolog",
+  "version": "1.0.0"
+}

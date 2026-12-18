@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "minid"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:d8a334681266d3d021330ad2829bec2d710918d10bce1ecc2fb09f925ece1389",
+      "path": "minid.parg.json",
+      "source_file_hash": "sha256:1e870cb6220178f317e16524798d324e50bbd60f9721d602230f30a21c505e1a",
+      "source_hash": "sha256:1e870cb6220178f317e16524798d324e50bbd60f9721d602230f30a21c505e1a"
+    },
+    "semantics": {
+      "checksum": "sha256:84be70e54decaa0954a17cc67d10642d5227f7f9246a3e5f2bf21faf674c47e2",
+      "path": "minid.smls.json",
+      "source_file_hash": "sha256:318841bca10df14207a3b8472a142427a23107431bcf2b618b3ce1c53815d2ea"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "minid",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-minidsrc"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.d.MiniDLexer",
+    "upstream_file": "pygments/lexers/d.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "minid.parg",
+    "semantics": "minid.smls"
+  },
+  "title": "MiniD",
+  "version": "1.0.0"
+}

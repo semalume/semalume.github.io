@@ -1,0 +1,119 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "sv_comment_block"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "sv_comment_doc"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.line",
+      "selector": "sv_comment_single"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "sv_cont"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.decorator",
+      "selector": "sv_decorator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.emphasis",
+      "selector": "sv_emph"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "sv_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "sv_keyword"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "sv_name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.integer",
+      "selector": "sv_number"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "sv_operator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "sv_punct"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.type",
+      "selector": "sv_type"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "sv_ws"
+    }
+  ],
+  "checksum": "sha256:b1e5adfba1a066f46705579a7d0c00da68a9105943c9b1f611455b0f7ce451bb",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:d63dde78dea8fbc79d12e75dba813ee89ac0fecef6b1c2811f86048a68b506d8",
+    "entry": "main",
+    "file": "silver.parg",
+    "source_hash": "sha256:d7d92b7804afe2670f0d20ee36503ade5923ec1266763619ff1fdb7fcf2b78af"
+  },
+  "kind": "semalume.semantics",
+  "language": "silver",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "silver.smls",
+    "hash": "sha256:796ca7e88a629056272f25379773addf24135a9d93d1b4994085355c6ad3fa47"
+  },
+  "vocabulary_version": "1.0.0"
+}

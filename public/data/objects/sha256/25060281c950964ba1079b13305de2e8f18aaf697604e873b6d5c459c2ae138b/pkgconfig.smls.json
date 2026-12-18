@@ -1,0 +1,113 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.attribute",
+      "selector": "pc_attr"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.line",
+      "selector": "pc_comment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.attribute",
+      "selector": "pc_curly_attr"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "pc_curly_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.interpolation",
+      "selector": "pc_interp_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.interpolation",
+      "selector": "pc_interp_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "pc_interp_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "pc_operator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "pc_punct"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "pc_sp_tail"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "pc_tag"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "pc_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "pc_ws"
+    }
+  ],
+  "checksum": "sha256:e17ab5677017c257403acd8434b172984d403339c3835276708c91f30a966b0b",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:bbb0b41272f7e53a195ddfab14caef00208c682d72a3f6ba2949ea004272d12e",
+    "entry": "main",
+    "file": "pkgconfig.parg",
+    "source_hash": "sha256:c13d997c6d5077ffe81d92664eb266a9c18d8d4afefa510c2f725c9114914e64"
+  },
+  "kind": "semalume.semantics",
+  "language": "pkgconfig",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "pkgconfig.smls",
+    "hash": "sha256:22023940d588a043a791004da41ec90da4437511e53c3c085a3ffc197ae82439"
+  },
+  "vocabulary_version": "1.0.0"
+}

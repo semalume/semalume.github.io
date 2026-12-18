@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "idl"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:975e67510e2531d0f6581d22b22525d011a8a34e6c61cf0feffc93b2342793d0",
+      "path": "idl.parg.json",
+      "source_file_hash": "sha256:39e1312bb5c09f6eeb960e655754e17a7ba0ca95eb1c4b6aeb3d95bbac078a38",
+      "source_hash": "sha256:39e1312bb5c09f6eeb960e655754e17a7ba0ca95eb1c4b6aeb3d95bbac078a38"
+    },
+    "semantics": {
+      "checksum": "sha256:e7cc76d187f54e990ce51479570fdff65714204cf421349925eacf07021d6c2e",
+      "path": "idl.smls.json",
+      "source_file_hash": "sha256:5f94cb2123344095b9612d7e6f8a75021c50d918bed0a13ffc8174748a5d445b"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.pro"
+  ],
+  "id": "idl",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/idl"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.idl.IDLLexer",
+    "upstream_file": "pygments/lexers/idl.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "idl.parg",
+    "semantics": "idl.smls"
+  },
+  "title": "IDL",
+  "version": "1.0.0"
+}

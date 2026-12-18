@@ -1,0 +1,58 @@
+{
+  "aliases": [
+    "wikitext",
+    "mediawiki"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:236ab753bd1c5691c69f447059ed639d6b839aa56e0fb8b5dc1043a5bde69174",
+      "path": "wikitext.parg.json",
+      "source_file_hash": "sha256:23366fd4333ab68019f0376a0d26a6a7984a4e16099e6eb0fdbf2884b7efb82a",
+      "source_hash": "sha256:23366fd4333ab68019f0376a0d26a6a7984a4e16099e6eb0fdbf2884b7efb82a"
+    },
+    "semantics": {
+      "checksum": "sha256:2f6a0c116e81650712748054bce3159b8f9771ea3fdae9fb77523224c5542692",
+      "path": "wikitext.smls.json",
+      "source_file_hash": "sha256:bf95458d5bea5c8ade5cd15b7c0129639ddfec09e6985aa8ff3a033af349c69c"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "wikitext",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-wiki"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "using(this, state=...) sub-lexing groups in bygroup rules are captured as text (File/Image wikilinks, tables, language converter, tag attributes)",
+      "Delegated external lexers (TeX for math/chem/ce, JSON for templatedata) are captured as text",
+      "Heading backreference expanded to a fixed {2,6} equals-run",
+      "Whitespace quantifier before end-of-line anchors constrained to non-newline whitespace"
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.markup.WikitextLexer",
+    "upstream_file": "pygments/lexers/markup.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "wikitext.parg",
+    "semantics": "wikitext.smls"
+  },
+  "title": "Wikitext",
+  "version": "1.0.0"
+}

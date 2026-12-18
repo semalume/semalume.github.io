@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "futhark"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:01dd261cd7381e86a2155e0f801fbcfc508806c79c83266eb5deb41d077a4a51",
+      "path": "futhark.parg.json",
+      "source_file_hash": "sha256:34928c8859683428cd122a47cf1b1f0d6855a04bed4876133246fc59ac634ad9",
+      "source_hash": "sha256:34928c8859683428cd122a47cf1b1f0d6855a04bed4876133246fc59ac634ad9"
+    },
+    "semantics": {
+      "checksum": "sha256:8bd9bdd86ddfb74569cc038f51002582ce2f7d04bc5bb3f6f5b755d416c7a22c",
+      "path": "futhark.smls.json",
+      "source_file_hash": "sha256:2e405a75cf4beb7bbe0b76a6bb71d9cc643109d6eb19e84495e20bae2dfdbea9"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.fut"
+  ],
+  "id": "futhark",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-futhark"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.futhark.FutharkLexer",
+    "upstream_file": "pygments/lexers/futhark.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "futhark.parg",
+    "semantics": "futhark.smls"
+  },
+  "title": "Futhark",
+  "version": "1.0.0"
+}

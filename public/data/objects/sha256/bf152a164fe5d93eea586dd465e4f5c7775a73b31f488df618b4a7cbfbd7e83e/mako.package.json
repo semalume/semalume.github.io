@@ -1,0 +1,58 @@
+{
+  "aliases": [
+    "mako"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:b7b10bf3ea7f051889844e7f6375faca95aceb27d83d164e43f3cae136462a47",
+      "path": "mako.parg.json",
+      "source_file_hash": "sha256:3fddce0a1c8d22b0164063569f9e29a5bc75c75c2f7271d38c8ac20097c983e5",
+      "source_hash": "sha256:3fddce0a1c8d22b0164063569f9e29a5bc75c75c2f7271d38c8ac20097c983e5"
+    },
+    "semantics": {
+      "checksum": "sha256:f2eb931ca396abd4580417d4810c1a4b5dd0d415eb09f2aaa435e87fd1a8b998",
+      "path": "mako.smls.json",
+      "source_file_hash": "sha256:2e30d30f52622103264e784feaf56e6d7b0c7ba832c0361518a3d4768ec0759d"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.mao"
+  ],
+  "id": "mako",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "application/x-mako"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "MakoLexer's ondeftags state is unreachable upstream because its <%(?=...) trigger is shadowed by the preceding (<%)([\\w.:]+) rule; omitted.",
+      "PythonLexer's Unicode XID_Start/XID_Continue identifier classes are approximated with Unicode general-category classes.",
+      "The soft-keywords-inner using(this) re-lexing of the intermediate text is implemented with the inlined Python root subset."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.MakoLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "mako.parg",
+    "semantics": "mako.smls"
+  },
+  "title": "Mako",
+  "version": "1.0.0"
+}

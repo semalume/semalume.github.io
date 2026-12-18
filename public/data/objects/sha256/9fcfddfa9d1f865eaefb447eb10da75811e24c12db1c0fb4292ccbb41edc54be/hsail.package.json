@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "hsail",
+    "hsa"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:b0e76380745fca26f97b66d4fa9e845a900aeabc4f9c4e211aae0287afed1b10",
+      "path": "hsail.parg.json",
+      "source_file_hash": "sha256:e471b86bed45944d46baf43f9dfc2fa28c1c96423563c55aafaf5b7a74026e09",
+      "source_hash": "sha256:e471b86bed45944d46baf43f9dfc2fa28c1c96423563c55aafaf5b7a74026e09"
+    },
+    "semantics": {
+      "checksum": "sha256:01fad4396e6a485dd2cfa12634e32af9bccdd354e4d2f3304e004ceebf7bf4e8",
+      "path": "hsail.smls.json",
+      "source_file_hash": "sha256:171755d67b46533bf84b3e587c9d48ae2d9cb945dae3d9bd754351a7e6813fc8"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.hsail"
+  ],
+  "id": "hsail",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-hsail"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.asm.HsailLexer",
+    "upstream_file": "pygments/lexers/asm.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "hsail.parg",
+    "semantics": "hsail.smls"
+  },
+  "title": "HSAIL",
+  "version": "1.0.0"
+}

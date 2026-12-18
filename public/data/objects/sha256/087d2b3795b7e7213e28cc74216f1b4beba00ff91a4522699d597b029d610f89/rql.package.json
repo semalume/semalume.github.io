@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "rql"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:8137299e2089258248c82485332c718903711c3d5b93e5ce6effd7d511822740",
+      "path": "rql.parg.json",
+      "source_file_hash": "sha256:829884dcf0cdedefb94679285e20390024731975595be1d60dfc9a3b33307676",
+      "source_hash": "sha256:829884dcf0cdedefb94679285e20390024731975595be1d60dfc9a3b33307676"
+    },
+    "semantics": {
+      "checksum": "sha256:b2661bf8ec164b50295525c647087b4e27574159fc2a35fe7b81c57f7320bdd9",
+      "path": "rql.smls.json",
+      "source_file_hash": "sha256:c1ce7dfdfe38ac2a2b3b96880aa1c6a4931518daef6129819645edecd946c1d3"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.rql"
+  ],
+  "id": "rql",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-rql"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.sql.RqlLexer",
+    "upstream_file": "pygments/lexers/sql.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "rql.parg",
+    "semantics": "rql.smls"
+  },
+  "title": "RQL",
+  "version": "1.0.0"
+}

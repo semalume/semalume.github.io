@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "forth"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:02abb28a6788d054b137180ff5b622fb9aa771de9c3b3f35c839018d333a0a97",
+      "path": "forth.parg.json",
+      "source_file_hash": "sha256:27593b53d950c0d22d75faa42be5f48d6a2559b0b1591f0ebb84bb84b84ecfba",
+      "source_hash": "sha256:27593b53d950c0d22d75faa42be5f48d6a2559b0b1591f0ebb84bb84b84ecfba"
+    },
+    "semantics": {
+      "checksum": "sha256:f5fa26f65eddfc5777a0291c93ff8108bd35ca8eee6e011c50eee9e6c4dd91f8",
+      "path": "forth.smls.json",
+      "source_file_hash": "sha256:49c46272bd157b124a950498949b36acf7ba0992463fd410d3f01ab45103b9ef"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.frt",
+    "*.fs"
+  ],
+  "id": "forth",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "application/x-forth"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.forth.ForthLexer",
+    "upstream_file": "pygments/lexers/forth.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "forth.parg",
+    "semantics": "forth.smls"
+  },
+  "title": "Forth",
+  "version": "1.0.0"
+}

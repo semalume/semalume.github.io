@@ -1,0 +1,65 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:83e0659ccf8fbcb2a92aaabba58b57374f08533a6544f5895f271af9bd3a964f",
+      "path": "mojo.parg.json",
+      "source_file_hash": "sha256:24a55bacfa335fc7cddb2f43c6470435cee6c2a35959b1e5a6ef25b2c0228c92",
+      "source_hash": "sha256:24a55bacfa335fc7cddb2f43c6470435cee6c2a35959b1e5a6ef25b2c0228c92"
+    },
+    "semantics": {
+      "checksum": "sha256:bf3121085d4570404c3ab7d62df432cddaf27000a3f3930fa8d69f9720372f71",
+      "path": "mojo.smls.json",
+      "source_file_hash": "sha256:615c283fc81a16259858122a18f31b620321e334af07b79a0cf751a98a8d3180"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.mojo",
+    "*.🔥"
+  ],
+  "id": "mojo",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-mojo",
+    "application/x-mojo"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [
+      "Rouge's :raise and :yield states are defined but never entered by any rule or transition; they have no lexical behavior and are omitted. All reachable states are modeled.",
+      "Ruby's Unicode-aware \\b / [[:word:]] boundary checks are modeled with Unicode general-category classes (letters, Nl, Nd, marks, Pc, ZWNJ/ZWJ)."
+    ],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Mojo",
+    "upstream_file": "lib/rouge/lexers/mojo.rb",
+    "upstream_tag": "mojo",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "mojo.parg",
+    "semantics": "mojo.smls"
+  },
+  "title": "Mojo",
+  "version": "1.0.0"
+}

@@ -1,0 +1,60 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:0ce466256de37461c27e94ac02c010e35dd700489b0c9294f7a64245a8c04459",
+      "path": "elm.parg.json",
+      "source_file_hash": "sha256:43ba9afd6a663aae2fe26d9512828b3a5b1b96af3e342d090217b70c5bfa394c",
+      "source_hash": "sha256:43ba9afd6a663aae2fe26d9512828b3a5b1b96af3e342d090217b70c5bfa394c"
+    },
+    "semantics": {
+      "checksum": "sha256:658d455acffd26ceab2bf8c312bf700dfd7934ad37558c95f02dd64bf64a1300",
+      "path": "elm.smls.json",
+      "source_file_hash": "sha256:7b1b6dcb17b4b9fb7aebf02e9a28a1a253be19c8b2c7cfc1df876a9f5af40038"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.elm"
+  ],
+  "id": "elm",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-elm"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Elm",
+    "upstream_file": "lib/rouge/lexers/elm.rb",
+    "upstream_tag": "elm",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "elm.parg",
+    "semantics": "elm.smls"
+  },
+  "title": "Elm",
+  "version": "1.0.0"
+}

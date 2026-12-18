@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "snobol"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:b23116a28f4e2090c83e4e732809b42f071550b89fdfacf9c66594aa00fdfcb5",
+      "path": "snobol.parg.json",
+      "source_file_hash": "sha256:20520fda9e7bf2d15fbaab47fd96e93f676514d61adc5254eda12d691634c403",
+      "source_hash": "sha256:20520fda9e7bf2d15fbaab47fd96e93f676514d61adc5254eda12d691634c403"
+    },
+    "semantics": {
+      "checksum": "sha256:51ae09a43f961bc26c9b86048d82be43ec6e4ae2399bf7b4fdd6c4b58dac27ca",
+      "path": "snobol.smls.json",
+      "source_file_hash": "sha256:a8ffa6a1078038a78ef163ab3fff370eefb0c225614dad6d5c34d85582e8d258"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.snobol"
+  ],
+  "id": "snobol",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-snobol"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.snobol.SnobolLexer",
+    "upstream_file": "pygments/lexers/snobol.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "snobol.parg",
+    "semantics": "snobol.smls"
+  },
+  "title": "Snobol",
+  "version": "1.0.0"
+}

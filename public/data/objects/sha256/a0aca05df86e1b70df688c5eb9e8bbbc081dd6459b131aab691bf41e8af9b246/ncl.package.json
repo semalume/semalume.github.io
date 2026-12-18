@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "ncl"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:80812d8a2f75d878a1c49ca1fd14ebfbd9abbd0326bf1ae3b05cb93a8d227db6",
+      "path": "ncl.parg.json",
+      "source_file_hash": "sha256:f83d9b99a4688e3c05c800536a4ea116433c86cd7a85828e09259ec168fbc974",
+      "source_hash": "sha256:f83d9b99a4688e3c05c800536a4ea116433c86cd7a85828e09259ec168fbc974"
+    },
+    "semantics": {
+      "checksum": "sha256:aa904e44a939cafac4ce22e10362ec9e4dcf821b88a87558eb167fe862b5c173",
+      "path": "ncl.smls.json",
+      "source_file_hash": "sha256:65e43ba13dc1cbbfa3a9bfc40b02a10e327c0d2879240a1a2a55f945857c4ee2"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.ncl"
+  ],
+  "id": "ncl",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/ncl"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.ncl.NCLLexer",
+    "upstream_file": "pygments/lexers/ncl.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "ncl.parg",
+    "semantics": "ncl.smls"
+  },
+  "title": "NCL",
+  "version": "1.0.0"
+}

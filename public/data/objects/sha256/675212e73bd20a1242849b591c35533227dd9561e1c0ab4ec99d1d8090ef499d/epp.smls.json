@@ -1,0 +1,73 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "epp_text_any"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "epp_text_run"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "tpl_comment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "tpl_preproc_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "tpl_preproc_open"
+    }
+  ],
+  "checksum": "sha256:83e3368113067b7abc5732fd8c5ad305603e9683c5c96cc2af2a6c8d812c29cf",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [
+    {
+      "entry": "main",
+      "language": "puppet",
+      "max_depth": 4,
+      "selector": "puppet_code",
+      "selector_kind": "rule"
+    }
+  ],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:ad274636a7cbb88d6b5724bea3a2007612a2ab96cc9024e524753c5b00bc7d63",
+    "entry": "main",
+    "file": "epp.parg",
+    "source_hash": "sha256:28e2aa9b5b27473a86f13696f846d9ba88cb83a2ee00dc52eccd6facaa0fd5f5"
+  },
+  "kind": "semalume.semantics",
+  "language": "epp",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "epp.smls",
+    "hash": "sha256:6c09eb0670bb9159c2b0b160884842e3436aeebf784b24e5220a31531b410d78"
+  },
+  "vocabulary_version": "1.0.0"
+}

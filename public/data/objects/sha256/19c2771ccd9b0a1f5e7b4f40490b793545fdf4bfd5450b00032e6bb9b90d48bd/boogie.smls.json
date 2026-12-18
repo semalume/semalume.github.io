@@ -1,0 +1,119 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "bg_comment_block"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "bg_comment_doc"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.line",
+      "selector": "bg_comment_single"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "bg_cont"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.emphasis",
+      "selector": "bg_emph"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "bg_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "bg_keyword"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "bg_name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.integer",
+      "selector": "bg_number"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "bg_operator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "bg_punct"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.reserved",
+      "selector": "bg_reserved"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.type",
+      "selector": "bg_type"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "bg_ws"
+    }
+  ],
+  "checksum": "sha256:d221679367c7cd54fc47520326feb83b8061ca3e678cd441b8a670776e72f71e",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:a6a68ac1f374a129f7384b167246d3cab8fd3d387d46aafb30e4ba2df2b79a7f",
+    "entry": "main",
+    "file": "boogie.parg",
+    "source_hash": "sha256:e9bbfc5d0e887b848116fb2b9984e902fe0c19799c7f8a59d608c9775c0ea921"
+  },
+  "kind": "semalume.semantics",
+  "language": "boogie",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "boogie.smls",
+    "hash": "sha256:7d90728320129b057564b5d3fa082b6ba5fd21b53e9344bcd855b1cb59ab2f36"
+  },
+  "vocabulary_version": "1.0.0"
+}

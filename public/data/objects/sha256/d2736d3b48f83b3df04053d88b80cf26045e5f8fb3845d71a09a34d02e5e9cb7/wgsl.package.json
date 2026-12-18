@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "wgsl"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:4fd5de7dd0c1168148a4bb75d480a024d55f6d952e2d15f05e6fb77afe968b88",
+      "path": "wgsl.parg.json",
+      "source_file_hash": "sha256:294fe0671f001c06118a7ce327bef235eea51de6ecd9f01411ba176916cb0a87",
+      "source_hash": "sha256:294fe0671f001c06118a7ce327bef235eea51de6ecd9f01411ba176916cb0a87"
+    },
+    "semantics": {
+      "checksum": "sha256:052c3393dfe405dd4e7b27382080929e693ddbf36489b3610b43fdd307b89ccf",
+      "path": "wgsl.smls.json",
+      "source_file_hash": "sha256:e3b5bf85ddd85c05ace390139df2dfc713fd4e8f46a40ef335d71ef0ec3ea12f"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.wgsl"
+  ],
+  "id": "wgsl",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/wgsl"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.wgsl.WgslLexer",
+    "upstream_file": "pygments/lexers/wgsl.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "wgsl.parg",
+    "semantics": "wgsl.smls"
+  },
+  "title": "WebGPU Shading Language",
+  "version": "1.0.0"
+}

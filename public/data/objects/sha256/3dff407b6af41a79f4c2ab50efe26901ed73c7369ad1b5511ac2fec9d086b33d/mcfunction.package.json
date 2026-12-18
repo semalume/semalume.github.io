@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "mcfunction",
+    "mcf"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:9b00f552207dd02d01a47a9b6cbb361863669e44a790c31d2535799386d328a8",
+      "path": "mcfunction.parg.json",
+      "source_file_hash": "sha256:aa8eb47b4d95dd130b4b72bf1f89185014b09043aab3c20ad0b6949df5e00912",
+      "source_hash": "sha256:aa8eb47b4d95dd130b4b72bf1f89185014b09043aab3c20ad0b6949df5e00912"
+    },
+    "semantics": {
+      "checksum": "sha256:3bd0a9b23105270ad00eec696bb9fe48f3b3d4aae9e1fd5ee6f783e652c15604",
+      "path": "mcfunction.smls.json",
+      "source_file_hash": "sha256:aa24161e17f6434a9d3d0373843c911886096c73cfd25cd183e48ac29989f0c8"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.mcfunction"
+  ],
+  "id": "mcfunction",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/mcfunction"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.minecraft.MCFunctionLexer",
+    "upstream_file": "pygments/lexers/minecraft.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "mcfunction.parg",
+    "semantics": "mcfunction.smls"
+  },
+  "title": "MCFunction",
+  "version": "1.0.0"
+}

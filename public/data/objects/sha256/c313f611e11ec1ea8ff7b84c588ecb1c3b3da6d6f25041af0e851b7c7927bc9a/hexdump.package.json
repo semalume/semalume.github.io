@@ -1,0 +1,50 @@
+{
+  "aliases": [
+    "hexdump"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:d1cb9685925ca4a3d2c7a4742fe2eb905eba84391d6ca4f032e263b731f8ac9d",
+      "path": "hexdump.parg.json",
+      "source_file_hash": "sha256:1187ca25eb2f62fce967799b5e28fec5bccba9375cd4b98cd401ca804281eb04",
+      "source_hash": "sha256:1187ca25eb2f62fce967799b5e28fec5bccba9375cd4b98cd401ca804281eb04"
+    },
+    "semantics": {
+      "checksum": "sha256:a5e466f47bb064a9236e589bb250503527d6b7815b71407ef5a509548939e41d",
+      "path": "hexdump.smls.json",
+      "source_file_hash": "sha256:585f506597039e611fd52f4ce7b5a8ea560755b897df41fbd2ae6f1728219352"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "hexdump",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.hexdump.HexdumpLexer",
+    "upstream_file": "pygments/lexers/hexdump.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "hexdump.parg",
+    "semantics": "hexdump.smls"
+  },
+  "title": "Hexdump",
+  "version": "1.0.0"
+}

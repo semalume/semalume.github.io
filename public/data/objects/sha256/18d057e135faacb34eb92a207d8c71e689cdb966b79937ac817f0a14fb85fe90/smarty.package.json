@@ -1,0 +1,62 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:a6249312528faab3d69507b92c3e8b918789277dfa3c38454bc8a7166e1066a1",
+      "path": "smarty.parg.json",
+      "source_file_hash": "sha256:0163e9e3a473eb64de520ff834c777eea3ca7f0b59d993f9cbde70c7a081ea1f",
+      "source_hash": "sha256:0163e9e3a473eb64de520ff834c777eea3ca7f0b59d993f9cbde70c7a081ea1f"
+    },
+    "semantics": {
+      "checksum": "sha256:cb0fa19aa65075d62fb64a92dd5c990b3e71675f549af04582b98e8cc94787dd",
+      "path": "smarty.smls.json",
+      "source_file_hash": "sha256:09f227447a8c0aec466b4e2f4d7bcad2b2d04af7cb1c5742619a4ffbf5b72444"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.tpl",
+    "*.smarty"
+  ],
+  "id": "smarty",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "application/x-smarty",
+    "text/x-smarty"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Smarty",
+    "upstream_file": "lib/rouge/lexers/smarty.rb",
+    "upstream_tag": "smarty",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "smarty.parg",
+    "semantics": "smarty.smls"
+  },
+  "title": "Smarty",
+  "version": "1.0.0"
+}

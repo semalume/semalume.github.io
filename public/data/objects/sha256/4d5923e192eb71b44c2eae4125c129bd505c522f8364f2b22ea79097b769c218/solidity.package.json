@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "solidity"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:55a6aedfb5f2c36e494499d34669ad082a264fd424ccd2d627c6b9417b19aee3",
+      "path": "solidity.parg.json",
+      "source_file_hash": "sha256:2bbbb02bad3c447b20cbb85aee60caeaf8643b59a43426da0872a67c0daaa261",
+      "source_hash": "sha256:2bbbb02bad3c447b20cbb85aee60caeaf8643b59a43426da0872a67c0daaa261"
+    },
+    "semantics": {
+      "checksum": "sha256:5d063b9a66fed0ad71bdb05649ee46bf709a034052c09711eb733da0a1a234c9",
+      "path": "solidity.smls.json",
+      "source_file_hash": "sha256:be16b8cbe23f9c5ffed899de6c8a9e9f050c3627dcb323e35b86e2042aa4b8c1"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.sol"
+  ],
+  "id": "solidity",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.solidity.SolidityLexer",
+    "upstream_file": "pygments/lexers/solidity.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "solidity.parg",
+    "semantics": "solidity.smls"
+  },
+  "title": "Solidity",
+  "version": "1.0.0"
+}

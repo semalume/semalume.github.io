@@ -1,0 +1,56 @@
+{
+  "aliases": [
+    "tcsh",
+    "csh"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:78e3cd7291cebe03c4bf1ba004762ab96de18637166f5b747d17c6c0abe639c3",
+      "path": "tcsh.parg.json",
+      "source_file_hash": "sha256:6b3d88642ea2131570aa4216160b3728d009eeda7ede9d6055b3f7a674cdda43",
+      "source_hash": "sha256:6b3d88642ea2131570aa4216160b3728d009eeda7ede9d6055b3f7a674cdda43"
+    },
+    "semantics": {
+      "checksum": "sha256:158fa416319c8c197a753b211084c47116be53ebfae9f7adeb06e56e57b28c25",
+      "path": "tcsh.smls.json",
+      "source_file_hash": "sha256:eae3c1e939388c8a9b1d42a907914fe2d13bac6a201099c1625cf621859a7540"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.tcsh",
+    "*.csh"
+  ],
+  "id": "tcsh",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "application/x-csh"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.shell.TcshLexer",
+    "upstream_file": "pygments/lexers/shell.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "tcsh.parg",
+    "semantics": "tcsh.smls"
+  },
+  "title": "Tcsh",
+  "version": "1.0.0"
+}

@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "ebnf"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:496271eff9fb62c9dcdfc7db6a69268a60cec57458387ccb83aecb3f00bd871d",
+      "path": "ebnf.parg.json",
+      "source_file_hash": "sha256:102c249f8c90aada43099bee7556e364d5ea214df87678a690d43d4c50e0ab6a",
+      "source_hash": "sha256:102c249f8c90aada43099bee7556e364d5ea214df87678a690d43d4c50e0ab6a"
+    },
+    "semantics": {
+      "checksum": "sha256:ea54cf6562b94db71a39389a79c2d9a63a7ab3dc102f25a6cb5e029b6b45ff16",
+      "path": "ebnf.smls.json",
+      "source_file_hash": "sha256:67286556339c3aa67df3f9ba49d86d84b338f823f66485ccf29e6509db82bec1"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.ebnf"
+  ],
+  "id": "ebnf",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-ebnf"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.parsers.EbnfLexer",
+    "upstream_file": "pygments/lexers/parsers.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "ebnf.parg",
+    "semantics": "ebnf.smls"
+  },
+  "title": "EBNF",
+  "version": "1.0.0"
+}

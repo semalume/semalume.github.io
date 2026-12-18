@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "gnuplot"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:4ff0b1f085351c33139599a323644655c9bbfcfb20b4e21465c5717d3b575edb",
+      "path": "gnuplot.parg.json",
+      "source_file_hash": "sha256:c626575aebf55b0b14d624a7154612eac46cb59c52f34020b24b44f8ef8b9272",
+      "source_hash": "sha256:c626575aebf55b0b14d624a7154612eac46cb59c52f34020b24b44f8ef8b9272"
+    },
+    "semantics": {
+      "checksum": "sha256:8aae1af65b643f62956587aad47b0f31d3a51ba971de272587e0f0cfe9330396",
+      "path": "gnuplot.smls.json",
+      "source_file_hash": "sha256:2e543ddb6e0a8d146da63da60d016ad90686870fae3c7e82c44fbd5e78642dae"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.plot",
+    "*.plt"
+  ],
+  "id": "gnuplot",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-gnuplot"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.graphics.GnuplotLexer",
+    "upstream_file": "pygments/lexers/graphics.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "gnuplot.parg",
+    "semantics": "gnuplot.smls"
+  },
+  "title": "Gnuplot",
+  "version": "1.0.0"
+}

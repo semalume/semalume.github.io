@@ -1,0 +1,62 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:c9ea78abd31d85f86b4784383cdd5b28312c0302df267c44aa3792148b1b8d94",
+      "path": "lustre.parg.json",
+      "source_file_hash": "sha256:62e61917849c734791f5468351c438e1561196c18e6c08b773291d462f9e7f7d",
+      "source_hash": "sha256:62e61917849c734791f5468351c438e1561196c18e6c08b773291d462f9e7f7d"
+    },
+    "semantics": {
+      "checksum": "sha256:b28e532befe76344ad3ccb382ca64837b57efebb987470a35da01a3fbe768864",
+      "path": "lustre.smls.json",
+      "source_file_hash": "sha256:4514ebb0848b788c8dbbf6f1401c68833ec2bd64476ed87a3536d72c03239a59"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.lus"
+  ],
+  "id": "lustre",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-lustre"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [
+      "Rouge classifies only '.' char literals as Str::Char (others Error); Semalume classifies all char literals as string.char."
+    ],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Lustre",
+    "upstream_file": "lib/rouge/lexers/lustre.rb",
+    "upstream_tag": "lustre",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "lustre.parg",
+    "semantics": "lustre.smls"
+  },
+  "title": "Lustre",
+  "version": "1.0.0"
+}

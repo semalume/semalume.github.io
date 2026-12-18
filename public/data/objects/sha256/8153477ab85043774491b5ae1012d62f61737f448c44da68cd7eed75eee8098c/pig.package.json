@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "pig"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:c4912de7c92f243d3aed6b0a9ef23c4e0ee25fd015321cb01ac08fde715576f1",
+      "path": "pig.parg.json",
+      "source_file_hash": "sha256:7eba5933ee5ee8a95d1aa73aa630fb8a4f2638722814f972795df6bdc4bd72a6",
+      "source_hash": "sha256:7eba5933ee5ee8a95d1aa73aa630fb8a4f2638722814f972795df6bdc4bd72a6"
+    },
+    "semantics": {
+      "checksum": "sha256:ae87b21a1231199735451b1a1a9ec6e27d8c1ad8950a47c37c54e471df4cd563",
+      "path": "pig.smls.json",
+      "source_file_hash": "sha256:9d032d351ed85132dad28d908117e50d1e43b0436d60dcee8c3da82a02fc57df"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.pig"
+  ],
+  "id": "pig",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-pig"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.jvm.PigLexer",
+    "upstream_file": "pygments/lexers/jvm.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "pig.parg",
+    "semantics": "pig.smls"
+  },
+  "title": "Pig",
+  "version": "1.0.0"
+}

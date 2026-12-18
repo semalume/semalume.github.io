@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "wren"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:3c963ce94187af97e7fd16452a53833ac87a60f6371b8f8c30ea7218eacb60e7",
+      "path": "wren.parg.json",
+      "source_file_hash": "sha256:d55a51adca75b9d8c86c18ec8704958cf58abc86f218978eac64fd5a33b942ea",
+      "source_hash": "sha256:d55a51adca75b9d8c86c18ec8704958cf58abc86f218978eac64fd5a33b942ea"
+    },
+    "semantics": {
+      "checksum": "sha256:2a67cd32afceeef4cc01b96a731681d39dd790faad59c34a6e13b2679efb6faa",
+      "path": "wren.smls.json",
+      "source_file_hash": "sha256:a47df8efa6f6027859706689e00b938ccace4e5bc5d6ac45823b1bae816afc14"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.wren"
+  ],
+  "id": "wren",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.wren.WrenLexer",
+    "upstream_file": "pygments/lexers/wren.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "wren.parg",
+    "semantics": "wren.smls"
+  },
+  "title": "Wren",
+  "version": "1.0.0"
+}

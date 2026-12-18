@@ -1,0 +1,58 @@
+{
+  "aliases": [
+    "pot",
+    "po"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:64c2664951900cdbd5bcd3ba7941e921068d7ac657c4169206dcbc42acc6fdc4",
+      "path": "gettext.parg.json",
+      "source_file_hash": "sha256:f326b732f41b05d3517ce10b05c9238f33563733fd37244f05fd65ad4e2fb2f5",
+      "source_hash": "sha256:f326b732f41b05d3517ce10b05c9238f33563733fd37244f05fd65ad4e2fb2f5"
+    },
+    "semantics": {
+      "checksum": "sha256:74c2b1f46cecc5637555bb208d8c343985b474b909f787ef134c98acad570de4",
+      "path": "gettext.smls.json",
+      "source_file_hash": "sha256:cd8eb2f674a930742b79fb9bf2b0dc615cb96921e8b0560060088d39365add3c"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.pot",
+    "*.po"
+  ],
+  "id": "gettext",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "application/x-gettext",
+    "text/x-gettext",
+    "text/gettext"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.textfmts.GettextLexer",
+    "upstream_file": "pygments/lexers/textfmts.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "gettext.parg",
+    "semantics": "gettext.smls"
+  },
+  "title": "Gettext Catalog",
+  "version": "1.0.0"
+}

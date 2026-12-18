@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "ride"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:26919fbf8188eda3e7cc22ebde96f552badd0b87d33e4d8c017295d1ad63572e",
+      "path": "ride.parg.json",
+      "source_file_hash": "sha256:8d2a881489ac4ddd06b727486e5cbc210503a261f9f19a9f838edc3d37604418",
+      "source_hash": "sha256:8d2a881489ac4ddd06b727486e5cbc210503a261f9f19a9f838edc3d37604418"
+    },
+    "semantics": {
+      "checksum": "sha256:d5a49556cc6af61d4ee5d630b7bd44242022158d54cbd985300f1ad20ef2fd5c",
+      "path": "ride.smls.json",
+      "source_file_hash": "sha256:42ffbc99dbba8438c3cf4b90cb1990229d729ccd32a51c50f4b8f11ba908b2a2"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.ride"
+  ],
+  "id": "ride",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-ride"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.ride.RideLexer",
+    "upstream_file": "pygments/lexers/ride.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "ride.parg",
+    "semantics": "ride.smls"
+  },
+  "title": "Ride",
+  "version": "1.0.0"
+}

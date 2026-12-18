@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "easytrieve"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:af9adcd31343b7bf2ef5e4ce2a6dcc758f06bfc072f7faa6f92447be18336218",
+      "path": "easytrieve.parg.json",
+      "source_file_hash": "sha256:01e89eb612215eab7a23833421644ca70874488c2a15199fd1e0c5303db519e8",
+      "source_hash": "sha256:01e89eb612215eab7a23833421644ca70874488c2a15199fd1e0c5303db519e8"
+    },
+    "semantics": {
+      "checksum": "sha256:27449446cf3ede8cee922640b548a2d1d710d70e07aeb785b11750b826c612aa",
+      "path": "easytrieve.smls.json",
+      "source_file_hash": "sha256:b56043df70086536e7f7fcf7c71b0bf1c87ebb3480ffc0deae45b9b58c337ceb"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.ezt",
+    "*.mac"
+  ],
+  "id": "easytrieve",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-easytrieve"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.scripting.EasytrieveLexer",
+    "upstream_file": "pygments/lexers/scripting.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "easytrieve.parg",
+    "semantics": "easytrieve.smls"
+  },
+  "title": "Easytrieve",
+  "version": "1.0.0"
+}

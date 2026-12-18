@@ -1,0 +1,62 @@
+{
+  "aliases": [
+    "bf"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:008e6a296b127cb86584671d09a03b74e90a0ff6c2c3334a23c68e709f94de9f",
+      "path": "brainfuck.parg.json",
+      "source_file_hash": "sha256:388f9d32d6fff911c85c32ae860dd22937d76e870407f05cc8d88feaea7cd23c",
+      "source_hash": "sha256:388f9d32d6fff911c85c32ae860dd22937d76e870407f05cc8d88feaea7cd23c"
+    },
+    "semantics": {
+      "checksum": "sha256:007bab2d41d1e886eacb6d8df79f71cc7cde2156d976ecf2391ea54fb2f257c6",
+      "path": "brainfuck.smls.json",
+      "source_file_hash": "sha256:95cdd3b3a3170b81fb6046786434b7bd18942497dd4f3dbf03fb8f6dfd56fa41"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.b",
+    "*.bf"
+  ],
+  "id": "brainfuck",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-brainfuck"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Brainfuck",
+    "upstream_file": "lib/rouge/lexers/brainfuck.rb",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "brainfuck.parg",
+    "semantics": "brainfuck.smls"
+  },
+  "title": "Brainfuck",
+  "version": "1.0.0"
+}

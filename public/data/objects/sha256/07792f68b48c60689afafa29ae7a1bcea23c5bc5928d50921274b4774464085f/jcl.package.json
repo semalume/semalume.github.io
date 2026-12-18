@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "jcl"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:c6ce27c7310b2b7abe792ce4b6443e8b5fd23920e9edeef8a6be8a9d324a3323",
+      "path": "jcl.parg.json",
+      "source_file_hash": "sha256:0e7cbba1b2486a4f9415af655a7d24cd5d4ee1c95d10c9277ed172898231b2f2",
+      "source_hash": "sha256:0e7cbba1b2486a4f9415af655a7d24cd5d4ee1c95d10c9277ed172898231b2f2"
+    },
+    "semantics": {
+      "checksum": "sha256:6430dd8b731f73d509e516d4547f0016cce5dcf29328395ad16cbd03994e2e6f",
+      "path": "jcl.smls.json",
+      "source_file_hash": "sha256:cfd2b2e31467696994d20ca19ab39df11b4d2362e664ede1be768586eef5e96a"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.jcl"
+  ],
+  "id": "jcl",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-jcl"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.scripting.JclLexer",
+    "upstream_file": "pygments/lexers/scripting.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "jcl.parg",
+    "semantics": "jcl.smls"
+  },
+  "title": "JCL",
+  "version": "1.0.0"
+}

@@ -1,0 +1,56 @@
+{
+  "aliases": [
+    "numba_ir",
+    "numbair"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:854895ede9e4771472ce7b09b4a38b92c9c6ed965d752c0ce93f2a4cdc226ec6",
+      "path": "numba_ir.parg.json",
+      "source_file_hash": "sha256:df7e3f8d612b0bb0db59acc17c81ef409eb1ef01eee06cbb9a3b43da7b5c1ee8",
+      "source_hash": "sha256:df7e3f8d612b0bb0db59acc17c81ef409eb1ef01eee06cbb9a3b43da7b5c1ee8"
+    },
+    "semantics": {
+      "checksum": "sha256:7894df7f14af4916b73848aac9cf7cb2dbb93d4647dc5481623a34e8cc04bfaa",
+      "path": "numba_ir.smls.json",
+      "source_file_hash": "sha256:e9d39cf571e58dc39403f6a9dd9d8f299bac5ee9bae137cb929acff8c9ecd356"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.numba_ir"
+  ],
+  "id": "numba_ir",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-numba_ir",
+    "text/x-numbair"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.numbair.NumbaIRLexer",
+    "upstream_file": "pygments/lexers/numbair.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "numba_ir.parg",
+    "semantics": "numba_ir.smls"
+  },
+  "title": "Numba_IR",
+  "version": "1.0.0"
+}

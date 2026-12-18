@@ -1,0 +1,56 @@
+{
+  "aliases": [
+    "octave"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:8dbd83beaab5913c08440f8afdd2fffcb9d9f46131c197f5cc7beb1bfd5d9aa1",
+      "path": "octave.parg.json",
+      "source_file_hash": "sha256:44a56f778dc42f8bf616bfddea02571e987ba60710195a510c1079521cd54756",
+      "source_hash": "sha256:44a56f778dc42f8bf616bfddea02571e987ba60710195a510c1079521cd54756"
+    },
+    "semantics": {
+      "checksum": "sha256:72b5d7be1032ace9ef117b82d12ac6ab3f5d6b3d2b2de8a9f66a517a81cb921f",
+      "path": "octave.smls.json",
+      "source_file_hash": "sha256:8f2a8fba87579075a1c57b0bbcc6ccaf9d2d102567e6d4396dd043149f7d9602"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.m"
+  ],
+  "id": "octave",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/octave"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "Unicode word-character lookbehind for transpose quotes approximated with ASCII word characters plus ')', ']' and '.'."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.matlab.OctaveLexer",
+    "upstream_file": "pygments/lexers/matlab.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "octave.parg",
+    "semantics": "octave.smls"
+  },
+  "title": "Octave",
+  "version": "1.0.0"
+}
