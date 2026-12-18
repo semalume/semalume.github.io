@@ -5,10 +5,14 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "npm run check:data",
     "build": "astro build && newsmlg2 emit --config spoke.yaml",
     "preview": "astro preview",
     "check": "astro check",
-    "check:conformance": "node scripts/site-conformance-check.mjs"
+    "check:conformance": "node scripts/site-conformance-check.mjs",
+    "build:data": "node scripts/build-data-assets.mjs",
+    "check:data": "node scripts/build-data-assets.mjs --verify",
+    "check:data:source": "node scripts/build-data-assets.mjs --check"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

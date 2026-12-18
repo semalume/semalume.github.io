@@ -1,0 +1,56 @@
+{
+  "aliases": [
+    "fennel",
+    "fnl"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:baa2b189b688b0968fef125fa79f2aed48d2f7d8c2794c8f05a639a6f9121754",
+      "path": "fennel.parg.json",
+      "source_file_hash": "sha256:52d44383c62cc3392817dfc93f03a9276f7ce7aa42184b2b5497f198341c235b",
+      "source_hash": "sha256:52d44383c62cc3392817dfc93f03a9276f7ce7aa42184b2b5497f198341c235b"
+    },
+    "semantics": {
+      "checksum": "sha256:e3cbd3da6bc1274b48364af3dd26079bfafef68f5524f4ca10227620638a8217",
+      "path": "fennel.smls.json",
+      "source_file_hash": "sha256:90de9062c51a1764e636f1ba13ee553e52c890f973892d1041f22a0b31d9e73d"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.fnl",
+    "*.fnlm"
+  ],
+  "id": "fennel",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-fennel"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.lisp.FennelLexer",
+    "upstream_file": "pygments/lexers/lisp.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "fennel.parg",
+    "semantics": "fennel.smls"
+  },
+  "title": "Fennel",
+  "version": "1.0.0"
+}

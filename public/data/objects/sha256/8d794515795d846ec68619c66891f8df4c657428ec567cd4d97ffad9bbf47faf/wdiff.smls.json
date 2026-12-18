@@ -1,0 +1,95 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.deleted",
+      "selector": "wd_del_close_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.deleted",
+      "selector": "wd_del_norm_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.deleted",
+      "selector": "wd_del_open_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.deleted",
+      "selector": "wd_del_other_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.inserted",
+      "selector": "wd_ins_close_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.inserted",
+      "selector": "wd_ins_norm_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.inserted",
+      "selector": "wd_ins_open_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.inserted",
+      "selector": "wd_ins_other_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "wd_root_norm_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "wd_root_other_tok"
+    }
+  ],
+  "checksum": "sha256:c82d1664a0390734859aeed5af52d2197ea4d16452f065552106c35e6d6be455",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:e13ef9c4fa6e45fe889daa8d0d2bae66af902d729961d7878b59af2e253c9b5b",
+    "entry": "main",
+    "file": "wdiff.parg",
+    "source_hash": "sha256:bb2cb56255a1dd1dda18c08752eb71eeb5ecc811c79ae13ff285cf817a8a6b94"
+  },
+  "kind": "semalume.semantics",
+  "language": "wdiff",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "wdiff.smls",
+    "hash": "sha256:e9ba29d0cf6f45d24b00f1f54ca28844a4e52289d96b93a04a385e39730366b5"
+  },
+  "vocabulary_version": "1.0.0"
+}

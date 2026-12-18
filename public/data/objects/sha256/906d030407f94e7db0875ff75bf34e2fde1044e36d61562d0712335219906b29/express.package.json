@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "express",
+    "exp"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:55f7fb54d08d40481f34bdae539f2062392b1ec3d2b6cdfb92fb86bba4c2494d",
+      "path": "express.parg.json",
+      "source_file_hash": "sha256:b2ff1fb5af96e90fed8eb59cc70859987357727555b9bafaa23f0ae0e6814154",
+      "source_hash": "sha256:b2ff1fb5af96e90fed8eb59cc70859987357727555b9bafaa23f0ae0e6814154"
+    },
+    "semantics": {
+      "checksum": "sha256:c5605f767a9466fc344b7344409897fc8233fb7ae87686f28375e6e1e6ec92ef",
+      "path": "express.smls.json",
+      "source_file_hash": "sha256:200abb020285acba89ef4aae4d63774d23b9ecc1412c0a527aa69c308e47ba1b"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "syntax",
+  "entries": [
+    {
+      "grammar_entry": "syntax",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.exp",
+    "*.express"
+  ],
+  "id": "express",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-express"
+  ],
+  "provenance": {
+    "attribution": "Port based on lutaml/expressir-grammar (commit 82b75ca347c1dc0655cb1339d2b797acea4a66a4), BSD-2-Clause; styling taxonomy informed by TRThurman/EXPRESSsuite TextMate grammars.",
+    "deviations": [
+      "Mechanical capture-name pass: leaf `str` captures renamed to `<rule>_str`, and simpleId duplicated per identifier context (schemaId_str, entityId_str, ...) so `.smls` rule bindings can distinguish identifier roles; grammar structure unchanged.",
+      "Added grammar test accepts for conformance harness.",
+      "op_query_end is unreachable in the upstream grammar (queryExpression omits it) and its binding is omitted.",
+      "Comment tokens include their delimiters; separate delimiter punctuation tokens are not split out."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": false,
+    "upstream": "expressir-grammar",
+    "upstream_class": "expressir-grammar (grammars/express.parg)",
+    "upstream_file": "grammars/express.parg",
+    "upstream_version": "0.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "express.parg",
+    "semantics": "express.smls"
+  },
+  "title": "EXPRESS",
+  "version": "1.0.0"
+}

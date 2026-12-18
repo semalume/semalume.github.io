@@ -1,0 +1,64 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:669e5e140cf3db08f9e65c34684cc6980c063a65d4f99a7c0115965a2d401379",
+      "path": "slice.parg.json",
+      "source_file_hash": "sha256:402101d7e410c28d33772eac200c9ca3ea4a16198f64c253566fc048547be913",
+      "source_hash": "sha256:402101d7e410c28d33772eac200c9ca3ea4a16198f64c253566fc048547be913"
+    },
+    "semantics": {
+      "checksum": "sha256:20e3202fc90c52826dabc20358f55824ef2858f5e1f8a14e298f2030055f1d0e",
+      "path": "slice.smls.json",
+      "source_file_hash": "sha256:3b929fe7fe7024c26439f402f0ee0fb18eac72436d7aa89a7cf879a66210bf3e"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.ice"
+  ],
+  "id": "slice",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/slice"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [
+      "Function-header detection follows Rouge root regex semantics; signature/recurse segments containing pathological constructs (semicolons or braces inside strings/comments, or braces inside function signatures) are tokenized by the inline C scanner and may differ from Rouge substring re-lexing.",
+      "Preprocessor include filenames use canonical role comment to match Rouge rendered theme styles (Rouge Comment::PreprocFile inherits Comment, not Preproc).",
+      "Ruby Unicode-aware \\b boundary on the case keyword is approximated with an ASCII word-char lookbehind; non-ASCII word chars immediately before case may differ."
+    ],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Slice",
+    "upstream_file": "lib/rouge/lexers/slice.rb",
+    "upstream_tag": "slice",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "slice.parg",
+    "semantics": "slice.smls"
+  },
+  "title": "Slice",
+  "version": "1.0.0"
+}

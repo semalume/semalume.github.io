@@ -1,0 +1,53 @@
+{
+  "aliases": [
+    "trafficscript",
+    "rts"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:20a3a995ed168e1f06c21574246fa5d7c08856ed4d50f4503f760a9177342c2d",
+      "path": "trafficscript.parg.json",
+      "source_file_hash": "sha256:007c3f35fbbbc2f635fcffbe6f21ba71147571a79e4810232f3332f8c00bacc9",
+      "source_hash": "sha256:007c3f35fbbbc2f635fcffbe6f21ba71147571a79e4810232f3332f8c00bacc9"
+    },
+    "semantics": {
+      "checksum": "sha256:801c2e3f1652f48c062fb93b7daa576b06944b441832242f2862b3b82a426390",
+      "path": "trafficscript.smls.json",
+      "source_file_hash": "sha256:9443db1db8148745849d375da4c768335cdaa45cfc84b74115455ba9a139803d"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.rts"
+  ],
+  "id": "trafficscript",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.trafficscript.RtsLexer",
+    "upstream_file": "pygments/lexers/trafficscript.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "trafficscript.parg",
+    "semantics": "trafficscript.smls"
+  },
+  "title": "TrafficScript",
+  "version": "1.0.0"
+}

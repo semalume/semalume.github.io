@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "pkgconfig"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:ead3e6f6a63fdfecadac3c2c783e3150d5e937d6c1bed5878bafef69e36a6eff",
+      "path": "pkgconfig.parg.json",
+      "source_file_hash": "sha256:c13d997c6d5077ffe81d92664eb266a9c18d8d4afefa510c2f725c9114914e64",
+      "source_hash": "sha256:c13d997c6d5077ffe81d92664eb266a9c18d8d4afefa510c2f725c9114914e64"
+    },
+    "semantics": {
+      "checksum": "sha256:d281e0c2257282f9882565901cfc5f4c46758c3c26b04650e7fdcd1277178582",
+      "path": "pkgconfig.smls.json",
+      "source_file_hash": "sha256:22023940d588a043a791004da41ec90da4437511e53c3c085a3ffc197ae82439"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.pc"
+  ],
+  "id": "pkgconfig",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.configs.PkgConfigLexer",
+    "upstream_file": "pygments/lexers/configs.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "pkgconfig.parg",
+    "semantics": "pkgconfig.smls"
+  },
+  "title": "PkgConfig",
+  "version": "1.0.0"
+}

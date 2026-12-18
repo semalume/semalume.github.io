@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "bc"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:44e25aea508a2e62cf59de0699f0fd9dad4973eca166576fc655d7cf8cd695e7",
+      "path": "bc.parg.json",
+      "source_file_hash": "sha256:52434de075abd540cf88aa2288ac8b0ce87885749931a448ffd9990f8ee34c5b",
+      "source_hash": "sha256:52434de075abd540cf88aa2288ac8b0ce87885749931a448ffd9990f8ee34c5b"
+    },
+    "semantics": {
+      "checksum": "sha256:d1bec8ce138b539254166223dec62b49da9a62f2fe0ec1108bac4399b6f86183",
+      "path": "bc.smls.json",
+      "source_file_hash": "sha256:fd0677b1ec3f497064ad4ba3e1df7413f00b2afe49e4562234e6f6a2fc857084"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.bc"
+  ],
+  "id": "bc",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.algebra.BCLexer",
+    "upstream_file": "pygments/lexers/algebra.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "bc.parg",
+    "semantics": "bc.smls"
+  },
+  "title": "BC",
+  "version": "1.0.0"
+}

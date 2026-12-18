@@ -1,0 +1,113 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.builtin",
+      "selector": "flat_builtin"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "flat_invalid"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "flat_keyword"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.function",
+      "selector": "flat_name_function"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.variable",
+      "selector": "flat_name_variable"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.float",
+      "selector": "flat_number_float"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.integer",
+      "selector": "flat_number_integer"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "flat_punctuation"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "flat_string"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.char",
+      "selector": "flat_string_char"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.symbol",
+      "selector": "flat_string_symbol"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "flat_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "flat_whitespace"
+    }
+  ],
+  "checksum": "sha256:463c610d7d5c05ac9d156e890ef03bc865602d46121df3b02597fdbceb55c1d6",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:1d139ea84fbf66311d642c248db3c5084b505601cb4b05a1814006a72fd7df34",
+    "entry": "main",
+    "file": "flatline.parg",
+    "source_hash": "sha256:1460416f2e37f9fbd07892a042ae09984511a14ecc437a996fcbd566f8675710"
+  },
+  "kind": "semalume.semantics",
+  "language": "flatline",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "flatline.smls",
+    "hash": "sha256:ec101a9b4554ce05b114d9c29ea07fc9a8e79ccaa18a62b3cfe5820a67b72d5e"
+  },
+  "vocabulary_version": "1.0.0"
+}

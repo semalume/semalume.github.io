@@ -1,0 +1,125 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.builtin",
+      "selector": "mo_builtin"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.entity",
+      "selector": "mo_entity_hash"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.entity",
+      "selector": "mo_entity_var"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "mo_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.exception",
+      "selector": "mo_exception"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.function",
+      "selector": "mo_func_name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "mo_func_op"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.variable.instance",
+      "selector": "mo_instance"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "mo_keyword"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.integer",
+      "selector": "mo_number_full"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.integer",
+      "selector": "mo_number_zero"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "mo_operator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "mo_string"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "mo_variable"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "mo_ws_text"
+    }
+  ],
+  "checksum": "sha256:5e2fb6a43ce20817b279055cd6d676a3c953baf2262bef3f36feb90916fe50e7",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:800a321cb1b0b82c34d089d24ced2c209350e985ddf2d52637d9300120b040ac",
+    "entry": "main",
+    "file": "moocode.parg",
+    "source_hash": "sha256:27c1beb0bfb0516376afd6cda13b4b16c718cf832b357757ea24f971bc9282cb"
+  },
+  "kind": "semalume.semantics",
+  "language": "moocode",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "moocode.smls",
+    "hash": "sha256:ac8e5b77acc2c6e1c4d22a10801f1963bdf951b7b9ad32a54766c39b8dab6077"
+  },
+  "vocabulary_version": "1.0.0"
+}

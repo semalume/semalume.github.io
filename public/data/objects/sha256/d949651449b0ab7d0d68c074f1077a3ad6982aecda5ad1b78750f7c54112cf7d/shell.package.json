@@ -1,0 +1,93 @@
+{
+  "aliases": [
+    "bash",
+    "zsh",
+    "ksh",
+    "sh"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:641c152d55a3fb3417380f54afa3888521db0ab4e9868b0789c6e76d30a5dfed",
+      "path": "shell.parg.json",
+      "source_file_hash": "sha256:cadf7d75b0d9850a3919dd662ac19cc931e3fdbc8ea347dd6272ea4201d7ebf3",
+      "source_hash": "sha256:cadf7d75b0d9850a3919dd662ac19cc931e3fdbc8ea347dd6272ea4201d7ebf3"
+    },
+    "semantics": {
+      "checksum": "sha256:31ef9aa0153857371addd335587d31d9c6d81b5e16fd02c0c6cacfc29d27ce03",
+      "path": "shell.smls.json",
+      "source_file_hash": "sha256:0bcbc9015cb866ab968ecf1faf6d03032413e8e2f340b51416ec3477c8a4bbf7"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.sh",
+    "*.bash",
+    "*.zsh",
+    "*.ksh",
+    ".bashrc",
+    ".kshrc",
+    ".profile",
+    ".zshenv",
+    ".zprofile",
+    ".zshrc",
+    ".zlogin",
+    ".zlogout",
+    "zshenv",
+    "zprofile",
+    "zshrc",
+    "zlogin",
+    "zlogout",
+    "APKBUILD",
+    "PKGBUILD",
+    "*.ebuild",
+    "*.eclass",
+    "*.exheres-0",
+    "*.exlib"
+  ],
+  "id": "shell",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "application/x-sh",
+    "application/x-shellscript",
+    "text/x-sh",
+    "text/x-shellscript"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [
+      "Heredoc terminator matching is exact for the common delimiter table EOF, EOT, END, HEREDOC, TEXT, DATA, INPUT, OUTPUT, SQL, JSON, YAML, PYTHON, RUBY, SHELL, SCRIPT, CONFIG; other delimiter words use a heuristic terminator (the first word-only line matching Rouge heredoc-line syntax) because PARG has no backreference to the opening delimiter.",
+      "Rouge's :data Num rule (\\d+(?= |\\Z)) is shadowed by the preceding Text rule and unreachable; the port reproduces Rouge's Text classification for digits."
+    ],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Shell",
+    "upstream_file": "lib/rouge/lexers/shell.rb",
+    "upstream_tag": "shell",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "shell.parg",
+    "semantics": "shell.smls"
+  },
+  "title": "Shell",
+  "version": "1.0.0"
+}

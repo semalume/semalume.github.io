@@ -1,0 +1,95 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "comment_line"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.declaration",
+      "selector": "decl_colon"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.entity",
+      "selector": "entity"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.hex",
+      "selector": "hex_number"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "newline"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number",
+      "selector": "number"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "preproc"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "punctuation"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "spaces"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "string_double"
+    }
+  ],
+  "checksum": "sha256:d9ca4860870f62945dc41a2aabb59fc7b45112f6f8e33dd2b31fb0cd1470bb5c",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:931d296a99fd3e72b909ac7c66536380158ab5901235f6a7d30c586b7d18a81d",
+    "entry": "main",
+    "file": "cmhg.parg",
+    "source_hash": "sha256:8baae3a809ab180b2fec0f1a95a8414bd4db6b57f06f17d9c75d23ab86860b33"
+  },
+  "kind": "semalume.semantics",
+  "language": "cmhg",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "cmhg.smls",
+    "hash": "sha256:b157fa306443ab991ba9c08b15520062a9dbbb13f8f6392fd4df5c15289997e3"
+  },
+  "vocabulary_version": "1.0.0"
+}

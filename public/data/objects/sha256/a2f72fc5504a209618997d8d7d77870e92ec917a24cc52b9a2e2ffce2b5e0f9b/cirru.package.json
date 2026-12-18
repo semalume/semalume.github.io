@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "cirru"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:11ec9df48707db57ec6ebcdfe71f7cb1e6dde05a88f6cb6a4990688ee89d30d8",
+      "path": "cirru.parg.json",
+      "source_file_hash": "sha256:114c68d258791cef3c7ea8c62dc7893bae623be684fe2237a00235fa97718dc0",
+      "source_hash": "sha256:114c68d258791cef3c7ea8c62dc7893bae623be684fe2237a00235fa97718dc0"
+    },
+    "semantics": {
+      "checksum": "sha256:3a1dd9b0966a603230b707f47068ef6bf326e686ae369493823c1d229d026f6c",
+      "path": "cirru.smls.json",
+      "source_file_hash": "sha256:10565d9dcc572cdd20b926e2b16df99927297c681119ac6288cf02d260069990"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.cirru"
+  ],
+  "id": "cirru",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-cirru"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.webmisc.CirruLexer",
+    "upstream_file": "pygments/lexers/webmisc.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "cirru.parg",
+    "semantics": "cirru.smls"
+  },
+  "title": "Cirru",
+  "version": "1.0.0"
+}

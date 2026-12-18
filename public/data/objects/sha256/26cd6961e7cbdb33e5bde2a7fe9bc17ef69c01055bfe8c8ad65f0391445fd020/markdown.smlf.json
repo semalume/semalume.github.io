@@ -1,0 +1,66 @@
+{
+  "constructs": {
+    "blocks": {
+      "callouts": [],
+      "fences": [
+        {
+          "allow_info": true,
+          "marker": "```",
+          "min_length": 3
+        },
+        {
+          "allow_info": true,
+          "marker": "~~~",
+          "min_length": 3
+        }
+      ],
+      "headings": [
+        {
+          "marker": "#",
+          "max_level": 6,
+          "space_after": true,
+          "trim_indent": true
+        }
+      ],
+      "lists": [
+        {
+          "bullets": [
+            "-",
+            "*",
+            "+"
+          ],
+          "indent": "content",
+          "ordered": [
+            ".",
+            ")"
+          ],
+          "repeat": false
+        }
+      ],
+      "tables": [
+        {
+          "align_columns": true,
+          "delimiter": "|"
+        }
+      ]
+    },
+    "no_space_after": [],
+    "no_space_before": [],
+    "on_type_triggers": [
+      "\n"
+    ],
+    "pairs": [],
+    "separators": [],
+    "space_after": []
+  },
+  "kind": "semalume.formatting",
+  "language": "markdown",
+  "options": {
+    "final_newline": true,
+    "indent_width": 2,
+    "line_ending": "lf",
+    "line_width": 80,
+    "max_blank_lines": 1
+  },
+  "schema_version": "1.0.0"
+}

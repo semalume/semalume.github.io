@@ -1,0 +1,58 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:d6ebe3d429494916f780bf7600f83f9a13018babfdfa46db77fe5c77e0833d39",
+      "path": "idlang.parg.json",
+      "source_file_hash": "sha256:bc971d73cf3b2c6093236ba560600473643628af6f7c820c54cb1c4c103145f5",
+      "source_hash": "sha256:bc971d73cf3b2c6093236ba560600473643628af6f7c820c54cb1c4c103145f5"
+    },
+    "semantics": {
+      "checksum": "sha256:6e228b3336418444f6ff2b864875269a45f75e1ca02ac51e84e16daacb2f11d6",
+      "path": "idlang.smls.json",
+      "source_file_hash": "sha256:dd9822acfc5249212a49f895b0b6f9c2991185c5178ead648042797adf9c81e8"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.idl"
+  ],
+  "id": "idlang",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::IDLang",
+    "upstream_file": "lib/rouge/lexers/idlang.rb",
+    "upstream_tag": "idlang",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "idlang.parg",
+    "semantics": "idlang.smls"
+  },
+  "title": "IDL",
+  "version": "1.0.0"
+}

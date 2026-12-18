@@ -1,0 +1,113 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "maxima_comment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.constant",
+      "selector": "maxima_constant"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.float",
+      "selector": "maxima_float"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.function",
+      "selector": "maxima_function"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.integer",
+      "selector": "maxima_integer"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "maxima_keyword"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "maxima_operator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator.word",
+      "selector": "maxima_opword"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "maxima_punct"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "maxima_string"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "maxima_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.variable",
+      "selector": "maxima_variable"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "maxima_whitespace"
+    }
+  ],
+  "checksum": "sha256:c7ee6844063c8d8b26f6dbdb748a5d22d6cc4ea36d27e176a4c98c2aea9d8fda",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:b18451d3fd2ef1f200ac380e04835fdef6983237337f70784e8cc37078cf074a",
+    "entry": "main",
+    "file": "maxima.parg",
+    "source_hash": "sha256:1b49d8d641ba2ea4f5ec2c0ff062b3b88351ce5a294f742d80ac3702747c938f"
+  },
+  "kind": "semalume.semantics",
+  "language": "maxima",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "maxima.smls",
+    "hash": "sha256:bd9b27908bb736b38e4bebc8586798f8e963c407c33642794af5ec614752db23"
+  },
+  "vocabulary_version": "1.0.0"
+}

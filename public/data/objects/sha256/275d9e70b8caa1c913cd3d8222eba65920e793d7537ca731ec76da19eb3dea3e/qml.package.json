@@ -1,0 +1,61 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:e7816145a7e29dad4a8c1bc46f7dccba6f403e7c85115e1013f23e4046ab6a99",
+      "path": "qml.parg.json",
+      "source_file_hash": "sha256:98138f95bf5e50f17bc0656c2e7fa21f792bb6231e46e40090af74fd06786d7b",
+      "source_hash": "sha256:98138f95bf5e50f17bc0656c2e7fa21f792bb6231e46e40090af74fd06786d7b"
+    },
+    "semantics": {
+      "checksum": "sha256:fe4cf8cf2fb6566e0cc19d203bc37dd085c3c739a741989371144c51702db46b",
+      "path": "qml.smls.json",
+      "source_file_hash": "sha256:fb9f8a464beef129ebaddd3524728c66f6b521c9bbe5ed95215f4bfba530d0e8"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.qml"
+  ],
+  "id": "qml",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "application/x-qml",
+    "text/x-qml"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Qml",
+    "upstream_file": "lib/rouge/lexers/qml.rb",
+    "upstream_tag": "qml",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "qml.parg",
+    "semantics": "qml.smls"
+  },
+  "title": "QML",
+  "version": "1.0.0"
+}

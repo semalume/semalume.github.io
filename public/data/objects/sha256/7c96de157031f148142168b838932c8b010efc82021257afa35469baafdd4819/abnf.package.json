@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "abnf"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:5c077fb59400cdd2077de6d3ecfc1d23bc11a9a97e6b2d3b6298ccf631135506",
+      "path": "abnf.parg.json",
+      "source_file_hash": "sha256:e5f46f61ad59467794dd62bfb4e731d9b9cf45e51bb1a43fe20d470256d4261e",
+      "source_hash": "sha256:e5f46f61ad59467794dd62bfb4e731d9b9cf45e51bb1a43fe20d470256d4261e"
+    },
+    "semantics": {
+      "checksum": "sha256:dc8804e16c744034b6545f3152323c2fe5d3f7c32c66ab73bef04f85a8c4782f",
+      "path": "abnf.smls.json",
+      "source_file_hash": "sha256:2aa88da778941c64cbf53891d9325fbed0787ae850ef53eadd1843ab20542f9d"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.abnf"
+  ],
+  "id": "abnf",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-abnf"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.grammar_notation.AbnfLexer",
+    "upstream_file": "pygments/lexers/grammar_notation.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "abnf.parg",
+    "semantics": "abnf.smls"
+  },
+  "title": "ABNF",
+  "version": "1.0.0"
+}

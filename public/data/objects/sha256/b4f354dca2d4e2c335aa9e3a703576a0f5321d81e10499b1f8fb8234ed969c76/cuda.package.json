@@ -1,0 +1,64 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:3c9bccf4c8b5c85446b0ecd1ccab675ae9424bb09cab974cc89c327d6a201d3d",
+      "path": "cuda.parg.json",
+      "source_file_hash": "sha256:6b6febb0125ed1d450f04361456f8df610745c5451d964cbbcccfa665ed5b861",
+      "source_hash": "sha256:6b6febb0125ed1d450f04361456f8df610745c5451d964cbbcccfa665ed5b861"
+    },
+    "semantics": {
+      "checksum": "sha256:fa5cb7a67647ac54d471ee44d7481d4b2cecbf6512ed15edee2815d33bb05895",
+      "path": "cuda.smls.json",
+      "source_file_hash": "sha256:e4e2dea19c52bada4938de79aab5a642f2858ecb8830dec8b3ec2e1c56484bf7"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.cu",
+    "*.cuh"
+  ],
+  "id": "cuda",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [
+      "CUDA keyword and type tables extend the C++ tables generated from Rouge::Lexers::CUDA; raw string literals use the bounded-delimiter approximation inherited from the C++ grammar (PARG has no backreference).",
+      "The inherited C function-header rule is retained; its recurse segments are tokenized with restricted CUDA/C++ rules rather than by full fresh-root lexing, so pathological return-argument or signature content may be tokenized by the inline rules.",
+      "Preprocessor include filenames use canonical role comment to match Rouge rendered theme styles (Rouge Comment::PreprocFile inherits Comment, not Preproc), following the C port.",
+      "Ruby word-boundary semantics (\\b) are approximated with the Unicode boundary_char lookahead; non-ASCII word characters adjacent to keyword boundaries may differ."
+    ],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::CUDA",
+    "upstream_file": "lib/rouge/lexers/cuda.rb",
+    "upstream_tag": "cuda",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "cuda.parg",
+    "semantics": "cuda.smls"
+  },
+  "title": "CUDA",
+  "version": "1.0.0"
+}

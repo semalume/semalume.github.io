@@ -1,0 +1,77 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "comment_line"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "eq"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "key"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "section_header"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "spacing"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.escape",
+      "selector": "value_escape"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "value_text"
+    }
+  ],
+  "checksum": "sha256:83bdc95dc5978c25b0d17f5b4b1465b258d923813217136742c0555e56904fee",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:a22fb35f4a101cbd157c0fa8fe165984505de535cab23c1d049a116dd43604b5",
+    "entry": "main",
+    "file": "systemd.parg",
+    "source_hash": "sha256:6f341b861996829889a937a56c873ffa3ae857efc0b799d067f04bb17ebb1296"
+  },
+  "kind": "semalume.semantics",
+  "language": "systemd",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "systemd.smls",
+    "hash": "sha256:60da7b0379cac6bebbfad739534767fbb2b01eea6e8e95157baea93748bd9516"
+  },
+  "vocabulary_version": "1.0.0"
+}

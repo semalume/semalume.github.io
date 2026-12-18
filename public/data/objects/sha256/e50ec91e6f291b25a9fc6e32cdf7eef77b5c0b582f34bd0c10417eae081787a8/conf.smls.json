@@ -1,0 +1,71 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "comment_line"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number",
+      "selector": "number"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "selector": "string_double"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.single",
+      "selector": "string_single"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "text"
+    }
+  ],
+  "checksum": "sha256:20a36664efa1310fe38f14032b175d66a6bc18b323ab072c802deb4f659235ae",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:e3a564f5206f8539ebab6908128336a41f38497bfbd0f67185da16e134b00d30",
+    "entry": "main",
+    "file": "conf.parg",
+    "source_hash": "sha256:5985af0de50ddc41b8221f5b97a0a8aa22e00f2f9087b40c5d526868b4ed2a3a"
+  },
+  "kind": "semalume.semantics",
+  "language": "conf",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "conf.smls",
+    "hash": "sha256:6874d388a0dc6b890e1549676979959069534bfab6585231f2e892fba6c74ae8"
+  },
+  "vocabulary_version": "1.0.0"
+}
