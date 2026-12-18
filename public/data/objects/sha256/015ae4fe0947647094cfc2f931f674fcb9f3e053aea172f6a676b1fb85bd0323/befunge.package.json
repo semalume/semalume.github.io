@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "befunge"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:daeb03240be64f4410e52009d584fc4b634b5501bfa939b534dea316a8dcffc5",
+      "path": "befunge.parg.json",
+      "source_file_hash": "sha256:66763d62b8d52c75987b1f56a7f6d935dbe7f10494ab7e00f57edccf093af809",
+      "source_hash": "sha256:66763d62b8d52c75987b1f56a7f6d935dbe7f10494ab7e00f57edccf093af809"
+    },
+    "semantics": {
+      "checksum": "sha256:bb0948c730a49fcbb06135c8adc3e80805cc6c1daaf1f1d3571deb5380cfcd1e",
+      "path": "befunge.smls.json",
+      "source_file_hash": "sha256:0107123695edfa278ff2f2e0616ea1a8749a3a78bca14c42a04d39d0780d02aa"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.befunge"
+  ],
+  "id": "befunge",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "application/x-befunge"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.esoteric.BefungeLexer",
+    "upstream_file": "pygments/lexers/esoteric.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "befunge.parg",
+    "semantics": "befunge.smls"
+  },
+  "title": "Befunge",
+  "version": "1.0.0"
+}

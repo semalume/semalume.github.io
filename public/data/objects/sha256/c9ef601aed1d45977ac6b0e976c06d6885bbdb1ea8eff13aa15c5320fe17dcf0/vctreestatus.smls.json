@@ -1,0 +1,95 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.deleted",
+      "selector": "vc_deleted"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.error",
+      "selector": "vc_error_ac"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.error",
+      "selector": "vc_error_c"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.inserted",
+      "selector": "vc_inserted"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "vc_preproc_line"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "vc_preproc_q"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "vc_string_plain"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "vc_string_plus"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "vc_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "vc_ws"
+    }
+  ],
+  "checksum": "sha256:0696eef63949f75973059463f3c98616b6f657891f515b2bf4b58fc7759eeec9",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:82c7d93b3037558bee6429b1119a67e9f564d93fa8a440f266a7f09dd8e75222",
+    "entry": "main",
+    "file": "vctreestatus.parg",
+    "source_hash": "sha256:805691637fa64f5edddd57776ac82af9a62949315e4e6feed6e52a536856153a"
+  },
+  "kind": "semalume.semantics",
+  "language": "vctreestatus",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "vctreestatus.smls",
+    "hash": "sha256:5357375d245d8586525f56094100a0bd16ac6ea050a2741a5acac2c6a28b84ff"
+  },
+  "vocabulary_version": "1.0.0"
+}

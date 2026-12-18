@@ -1,0 +1,59 @@
+{
+  "aliases": [
+    "foxpro",
+    "vfp",
+    "clipper",
+    "xbase"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:2482a675bb21aaa43483cd641819049f587b0c452d1d2471b7f7a1e7c97fc0b1",
+      "path": "foxpro.parg.json",
+      "source_file_hash": "sha256:6ba1919e580d5ec9eacbe74ca7cddaf5b8b1ce5b0177f524bff5207a863f4c1c",
+      "source_hash": "sha256:6ba1919e580d5ec9eacbe74ca7cddaf5b8b1ce5b0177f524bff5207a863f4c1c"
+    },
+    "semantics": {
+      "checksum": "sha256:dc49cb89a8e2b3679fd76f056b7295d5b4e034b81d4dce09e747f82f6930f383",
+      "path": "foxpro.smls.json",
+      "source_file_hash": "sha256:4cc7c8ee0cb15ceeeae157db33635fff624a51cd842be18a50db5022610b70a4"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.PRG",
+    "*.prg"
+  ],
+  "id": "foxpro",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "Leading word-boundary lookbehind and lookbehind guards cover ASCII word characters only; Pygments uses Unicode word boundaries.",
+      "Case-insensitive keyword matching uses ASCII case folding; Pygments re.IGNORECASE also case-folds a few non-ASCII characters (e.g. U+017F, U+212A)."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.foxpro.FoxProLexer",
+    "upstream_file": "pygments/lexers/foxpro.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "foxpro.parg",
+    "semantics": "foxpro.smls"
+  },
+  "title": "FoxPro",
+  "version": "1.0.0"
+}

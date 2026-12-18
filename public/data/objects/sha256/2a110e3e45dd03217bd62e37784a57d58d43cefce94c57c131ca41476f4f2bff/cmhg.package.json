@@ -1,0 +1,57 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:931d296a99fd3e72b909ac7c66536380158ab5901235f6a7d30c586b7d18a81d",
+      "path": "cmhg.parg.json",
+      "source_file_hash": "sha256:8baae3a809ab180b2fec0f1a95a8414bd4db6b57f06f17d9c75d23ab86860b33",
+      "source_hash": "sha256:8baae3a809ab180b2fec0f1a95a8414bd4db6b57f06f17d9c75d23ab86860b33"
+    },
+    "semantics": {
+      "checksum": "sha256:d9ca4860870f62945dc41a2aabb59fc7b45112f6f8e33dd2b31fb0cd1470bb5c",
+      "path": "cmhg.smls.json",
+      "source_file_hash": "sha256:b157fa306443ab991ba9c08b15520062a9dbbb13f8f6392fd4df5c15289997e3"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.cmhg"
+  ],
+  "id": "cmhg",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::CMHG",
+    "upstream_file": "lib/rouge/lexers/cmhg.rb",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "cmhg.parg",
+    "semantics": "cmhg.smls"
+  },
+  "title": "CMHG",
+  "version": "1.0.0"
+}

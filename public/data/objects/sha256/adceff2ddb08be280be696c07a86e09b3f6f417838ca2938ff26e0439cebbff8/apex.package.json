@@ -1,0 +1,63 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:f93fb9c724ebdfdb18c7756ba238581678e7fcc276beb0edb1a0307d6e539476",
+      "path": "apex.parg.json",
+      "source_file_hash": "sha256:502a0d07296208efb83392fba2d6cb3f5cae9c91f7b2758a824ebe6b8fdd154c",
+      "source_hash": "sha256:502a0d07296208efb83392fba2d6cb3f5cae9c91f7b2758a824ebe6b8fdd154c"
+    },
+    "semantics": {
+      "checksum": "sha256:1f58737f69ae53dff66b2ae11978170382949be998c8c199311b2414dc89c835",
+      "path": "apex.smls.json",
+      "source_file_hash": "sha256:d0b17ae528bb96ec35809431453cc1b33a72fe70b9469ad3c2c72d76ea9fe5fb"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.cls"
+  ],
+  "id": "apex",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-apex"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [
+      "Case-insensitive keyword and identifier matching uses ASCII case folding; Rouge's Ruby /i and downcase/upcase also case-fold U+017F and U+212A, which are not modeled.",
+      "Rouge quirk preserved: single-quoted string body and closing quote are classified as Literal.String.Double (string.quoted.double), and the 'String' type keyword comparison is unreachable because the set entry is capitalized while matching is done on a lowercased token."
+    ],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Apex",
+    "upstream_file": "lib/rouge/lexers/apex.rb",
+    "upstream_tag": "apex",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "apex.parg",
+    "semantics": "apex.smls"
+  },
+  "title": "Apex",
+  "version": "1.0.0"
+}

@@ -1,0 +1,71 @@
+{
+  "aliases": [
+    "dockerfile",
+    "Dockerfile",
+    "containerfile",
+    "Containerfile"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:11f5c108261e2667ff088f9f35bf38fe4212b6c81ba38bffc14c742b7cad47b0",
+      "path": "docker.parg.json",
+      "source_file_hash": "sha256:b1186cd4c8767238f6f9418165ce2b23e3644187aefde8621ef6be2831f1d730",
+      "source_hash": "sha256:b1186cd4c8767238f6f9418165ce2b23e3644187aefde8621ef6be2831f1d730"
+    },
+    "semantics": {
+      "checksum": "sha256:ec481ce6d2cf88eb483d1ae51fc0cb275b4b59c26ec29263964e29b306a7a3e1",
+      "path": "docker.smls.json",
+      "source_file_hash": "sha256:9cec2d298ce4b5c1506e9ee68b7528cee4921d7e7e43e0afa14f006f75441a60"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "Dockerfile",
+    "Dockerfile.*",
+    "*.Dockerfile",
+    "*.docker",
+    "Containerfile",
+    "Containerfile.*",
+    "*.Containerfile"
+  ],
+  "id": "docker",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-dockerfile-config"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Docker",
+    "upstream_file": "lib/rouge/lexers/docker.rb",
+    "upstream_tag": "docker",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "docker.parg",
+    "semantics": "docker.smls"
+  },
+  "title": "Docker",
+  "version": "1.0.0"
+}

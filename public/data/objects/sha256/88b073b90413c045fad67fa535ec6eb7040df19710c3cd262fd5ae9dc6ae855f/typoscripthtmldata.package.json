@@ -1,0 +1,50 @@
+{
+  "aliases": [
+    "typoscripthtmldata"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:06ed666ecc8f06097052d6e7c32e35d69d52bb43e162f7da803c0f54d5b0390f",
+      "path": "typoscripthtmldata.parg.json",
+      "source_file_hash": "sha256:2abdaf9bdef1d265ca8f92edc5e6ed82cfc3a7707b47d39fe32faed89685f7c0",
+      "source_hash": "sha256:2abdaf9bdef1d265ca8f92edc5e6ed82cfc3a7707b47d39fe32faed89685f7c0"
+    },
+    "semantics": {
+      "checksum": "sha256:e285dcb7f3e18b7c0a07ef9425e67cfd6cdf893a0a949e95350475174db40a5f",
+      "path": "typoscripthtmldata.smls.json",
+      "source_file_hash": "sha256:a1fbcbc75a8802dd8b6e6272059fdbf02a364c0da2067f2e80556385a0196bdc"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "typoscripthtmldata",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.typoscript.TypoScriptHtmlDataLexer",
+    "upstream_file": "pygments/lexers/typoscript.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "typoscripthtmldata.parg",
+    "semantics": "typoscripthtmldata.smls"
+  },
+  "title": "TypoScriptHtmlData",
+  "version": "1.0.0"
+}

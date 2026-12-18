@@ -1,0 +1,101 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "si_arch_keyword"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "si_assignment_invalid"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "si_assignment_ws"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.line",
+      "selector": "si_comment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "si_keyword"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "si_operator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "si_root_invalid"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "si_value_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "si_value_ws"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.variable",
+      "selector": "si_variable"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "si_ws"
+    }
+  ],
+  "checksum": "sha256:c928585a671452f7a7bfdd42732b451eee643d1cfd01aa69cbce7e32040850d0",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:a2553d0225212da43eb00ebe22bfb0ee37d141540ee5a0f7748dd98d83dbdcdb",
+    "entry": "main",
+    "file": "srcinfo.parg",
+    "source_hash": "sha256:e7cc61da316ad42a4cc3c33ffd5d7f88e47ef5dae13c9496093624823bd491a7"
+  },
+  "kind": "semalume.semantics",
+  "language": "srcinfo",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "srcinfo.smls",
+    "hash": "sha256:3cdfeac411a82601a77a13647c46bb0ca71c6bb1e55ffc7c61c1236257cab122"
+  },
+  "vocabulary_version": "1.0.0"
+}

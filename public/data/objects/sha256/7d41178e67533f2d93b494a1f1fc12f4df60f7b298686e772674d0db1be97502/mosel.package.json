@@ -1,0 +1,61 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:8fd0c847813a827be34fb45bc39b0f515e6da007b379079a435eb4199207fed3",
+      "path": "mosel.parg.json",
+      "source_file_hash": "sha256:cc285b43812790a6d2dc3eddfee64e3d07af7ede5c1da255b499db532f0d70ad",
+      "source_hash": "sha256:cc285b43812790a6d2dc3eddfee64e3d07af7ede5c1da255b499db532f0d70ad"
+    },
+    "semantics": {
+      "checksum": "sha256:3111c2462d0995de13789834a38621f755b8a71a653d6f5dd0b8ec121626dcc9",
+      "path": "mosel.smls.json",
+      "source_file_hash": "sha256:e0fcb9d9395bcdc1a2c5f7bc26c81501fe7f57253dd8d421390a3754c1e17aca"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.mos",
+    "*.mos"
+  ],
+  "id": "mosel",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-mosel"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Mosel",
+    "upstream_file": "lib/rouge/lexers/mosel.rb",
+    "upstream_tag": "mosel",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "mosel.parg",
+    "semantics": "mosel.smls"
+  },
+  "title": "Mosel",
+  "version": "1.0.0"
+}

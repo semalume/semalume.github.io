@@ -23,14 +23,17 @@
 //   -h, --help         Show this help.
 //
 // Baseline enforced:
-//   1. Required routes serve content: /, /privacy/, /terms/, 404 handling,
-//      sitemap, robots, and the NewsML-G2 feed.
+//   1. Required routes serve content: /, /privacy/, /terms/, /data/, 404
+//      handling, sitemap, robots, and the NewsML-G2 feed.
 //   2. Home page carries the network chrome: Ribose attribution, copyright,
 //      ribose.com link, GitHub link, theme toggle, mobile nav, content
 //      license link.
-//   3. Internal links resolve: every local href in the built HTML maps to a
+//   3. The /data page and published registry index, bundle manifests and
+//      tarballs are present, parse, and match their recorded checksums.
+//   4. Internal links resolve: every local href in the built HTML maps to a
 //      file (directory mode) or returns a non-error response (URL mode).
 
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, resolve, sep } from "node:path";
 import { parseArgs } from "node:util";
@@ -60,12 +63,18 @@ const REQUIRED_ROUTES = [
     label: "/news-data/newsml.xml",
     routes: ["/news-data/newsml.xml"],
   },
+  {
+    id: "data",
+    label: "/data/ (data distribution)",
+    routes: ["/data/", "/data"],
+  },
 ];
 
 const MAX_REPORTED_BROKEN = 25;
 const GROUP_ROUTES = "Required routes";
 const GROUP_ELEMENTS = "Home page elements";
 const GROUP_LINKS = "Internal link integrity";
+const GROUP_DATA = "Data distribution";
 
 const results = [];
 const context = { mode: null, target: null, origin: null };
@@ -580,6 +589,174 @@ function crawlFilesystem(root, origin) {
   return { pages: htmlFiles.length, checked, broken };
 }
 
+// ---------------------------------------------------------------------------
+// Data distribution checks (/data/, registry index, bundle manifests/tarballs)
+// ---------------------------------------------------------------------------
+
+function canonicalJsonValue(value) {
+  if (value === null || value === undefined) return "null";
+  if (Array.isArray(value)) {
+    return `[${value.map((item) => canonicalJsonValue(item)).join(",")}]`;
+  }
+  if (typeof value === "object") {
+    const keys = Object.keys(value)
+      .filter((key) => value[key] !== undefined)
+      .sort();
+    return `{${keys
+      .map((key) => `${JSON.stringify(key)}:${canonicalJsonValue(value[key])}`)
+      .join(",")}}`;
+  }
+  if (typeof value === "number") {
+    return Number.isFinite(value) ? String(value) : "null";
+  }
+  return JSON.stringify(value);
+}
+
+function canonicalManifestChecksum(manifest) {
+  const { checksum: _checksum, ...payload } = manifest;
+  return `sha256:${createHash("sha256")
+    .update(Buffer.from(canonicalJsonValue(payload), "utf8"))
+    .digest("hex")}`;
+}
+
+function sha256FileTag(path) {
+  return `sha256:${createHash("sha256").update(readFileSync(path)).digest("hex")}`;
+}
+
+function urlPathname(raw) {
+  try {
+    return safeDecode(new URL(raw).pathname);
+  } catch {
+    return null;
+  }
+}
+
+function checkDataPageContent(html) {
+  const text = htmlToText(html);
+  if (/semalume data/i.test(text)) {
+    pass(GROUP_DATA, "data page documents the semalume data CLI", "found in page text");
+  } else {
+    fail(
+      GROUP_DATA,
+      "data page documents the semalume data CLI",
+      "no \"semalume data\" text on /data/",
+    );
+  }
+  if (/registry/i.test(text) && /bundle/i.test(text)) {
+    pass(GROUP_DATA, "data page documents registry and bundles");
+  } else {
+    fail(
+      GROUP_DATA,
+      "data page documents registry and bundles",
+      "missing registry/bundle wording on /data/",
+    );
+  }
+  const hrefs = extractHrefs(html);
+  if (hrefs.some((href) => /bundle\.schema\.json|collection\.schema\.json/.test(href))) {
+    pass(GROUP_DATA, "data page links data distribution schemas");
+  } else {
+    fail(
+      GROUP_DATA,
+      "data page links data distribution schemas",
+      "no bundle/collection schema link on /data/",
+    );
+  }
+}
+
+function checkDataAssetsFilesystem(root) {
+  const indexPath = findFsFile(root, "/data/index.json");
+  if (!indexPath) {
+    fail(
+      GROUP_DATA,
+      "/data/index.json (published registry index)",
+      "missing dist/data/index.json (run npm run build:data)",
+    );
+    return;
+  }
+  let index;
+  try {
+    index = JSON.parse(readFileSync(indexPath, "utf8"));
+  } catch (err) {
+    fail(GROUP_DATA, "/data/index.json (published registry index)", `invalid JSON: ${err.message}`);
+    return;
+  }
+  if (index.kind !== "semalume.registry") {
+    fail(
+      GROUP_DATA,
+      "/data/index.json (published registry index)",
+      `expected kind semalume.registry, got ${JSON.stringify(index.kind)}`,
+    );
+    return;
+  }
+  const bundles = Array.isArray(index.bundles) ? index.bundles : [];
+  if (bundles.length === 0) {
+    fail(GROUP_DATA, "/data/index.json bundles", "no bundles in registry index");
+    return;
+  }
+  pass(GROUP_DATA, "/data/index.json (published registry index)", `${bundles.length} bundle(s)`);
+
+  for (const bundle of bundles) {
+    const version = bundle.bundle_version;
+    const manifestPathname = urlPathname(bundle.manifest_url);
+    const manifestFile = manifestPathname
+      ? findFsFile(root, manifestPathname)
+      : null;
+    if (!manifestFile) {
+      fail(
+        GROUP_DATA,
+        `bundle ${version} manifest`,
+        `missing file for ${bundle.manifest_url}`,
+      );
+    } else {
+      try {
+        const manifest = JSON.parse(readFileSync(manifestFile, "utf8"));
+        if (manifest.kind !== "semalume.bundle") {
+          fail(GROUP_DATA, `bundle ${version} manifest`, `unexpected kind ${JSON.stringify(manifest.kind)}`);
+        } else if (manifest.checksum !== bundle.checksum) {
+          fail(
+            GROUP_DATA,
+            `bundle ${version} manifest`,
+            `manifest checksum ${manifest.checksum} != registry ${bundle.checksum}`,
+          );
+        } else if (canonicalManifestChecksum(manifest) !== manifest.checksum) {
+          fail(GROUP_DATA, `bundle ${version} manifest`, "canonical checksum mismatch");
+        } else {
+          pass(GROUP_DATA, `bundle ${version} manifest`, relativeToRoot(root, manifestFile));
+        }
+      } catch (err) {
+        fail(GROUP_DATA, `bundle ${version} manifest`, `invalid JSON: ${err.message}`);
+      }
+    }
+
+    const tarballPathname = urlPathname(bundle.tarball_url);
+    const tarballFile = tarballPathname
+      ? findFsFile(root, tarballPathname)
+      : null;
+    if (!tarballFile) {
+      fail(
+        GROUP_DATA,
+        `bundle ${version} tarball`,
+        `missing file for ${bundle.tarball_url}`,
+      );
+    } else {
+      const digest = sha256FileTag(tarballFile);
+      if (digest !== bundle.tarball_sha256) {
+        fail(
+          GROUP_DATA,
+          `bundle ${version} tarball`,
+          `sha256 ${digest} != registry ${bundle.tarball_sha256}`,
+        );
+      } else {
+        pass(
+          GROUP_DATA,
+          `bundle ${version} tarball`,
+          `${relativeToRoot(root, tarballFile)} (${digest})`,
+        );
+      }
+    }
+  }
+}
+
 function checkFilesystem() {
   const root = resolve(siteDir);
   if (!existsSync(root) || !statSync(root).isDirectory()) {
@@ -602,6 +779,7 @@ function checkFilesystem() {
   }
 
   let homeHtml = null;
+  let dataHtml = null;
   for (const spec of REQUIRED_ROUTES) {
     if (spec.kind === "404") {
       const file = findFsFile(root, "/404.html");
@@ -636,6 +814,9 @@ function checkFilesystem() {
       if (spec.id === "home") {
         homeHtml = readFileSync(found.file, "utf8");
       }
+      if (spec.id === "data") {
+        dataHtml = readFileSync(found.file, "utf8");
+      }
     } else {
       fail(
         GROUP_ROUTES,
@@ -654,6 +835,13 @@ function checkFilesystem() {
       "home page missing or empty",
     );
   }
+
+  if (dataHtml) {
+    checkDataPageContent(dataHtml);
+  } else {
+    skip(GROUP_DATA, "data page content checks", "data page missing or empty");
+  }
+  checkDataAssetsFilesystem(root);
 
   if (homeHtml) {
     const crawl = crawlFilesystem(root, origin);
@@ -704,14 +892,15 @@ function joinBase(base, route) {
   return url;
 }
 
-async function fetchWithTimeout(url, timeoutMs) {
+async function fetchWithTimeout(url, timeoutMs, init = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     return await fetch(url, {
       redirect: "follow",
+      ...init,
       signal: controller.signal,
-      headers: { "user-agent": "ribose-site-conformance/1.0" },
+      headers: { "user-agent": "ribose-site-conformance/1.0", ...(init.headers || {}) },
     });
   } finally {
     clearTimeout(timer);
@@ -857,6 +1046,88 @@ async function crawlRemote(base, homeUrl) {
   };
 }
 
+async function checkDataAssetsRemote(base) {
+  let index;
+  try {
+    const response = await fetchWithTimeout(
+      joinBase(base, "/data/index.json"),
+      timeout,
+    );
+    if (!response.ok) {
+      await discardBody(response);
+      fail(
+        GROUP_DATA,
+        "/data/index.json (published registry index)",
+        `HTTP ${response.status}`,
+      );
+      return;
+    }
+    index = JSON.parse(await response.text());
+  } catch (err) {
+    fail(
+      GROUP_DATA,
+      "/data/index.json (published registry index)",
+      describeFetchError(err),
+    );
+    return;
+  }
+  if (index.kind !== "semalume.registry") {
+    fail(
+      GROUP_DATA,
+      "/data/index.json (published registry index)",
+      `expected kind semalume.registry, got ${JSON.stringify(index.kind)}`,
+    );
+    return;
+  }
+  const bundles = Array.isArray(index.bundles) ? index.bundles : [];
+  if (bundles.length === 0) {
+    fail(GROUP_DATA, "/data/index.json bundles", "no bundles in registry index");
+    return;
+  }
+  pass(GROUP_DATA, "/data/index.json (published registry index)", `${bundles.length} bundle(s)`);
+
+  for (const bundle of bundles) {
+    const version = bundle.bundle_version;
+    try {
+      const response = await fetchWithTimeout(bundle.manifest_url, timeout);
+      if (!response.ok) {
+        await discardBody(response);
+        fail(GROUP_DATA, `bundle ${version} manifest`, `HTTP ${response.status}`);
+      } else {
+        const manifest = JSON.parse(await response.text());
+        if (manifest.kind !== "semalume.bundle") {
+          fail(GROUP_DATA, `bundle ${version} manifest`, `unexpected kind ${JSON.stringify(manifest.kind)}`);
+        } else if (manifest.checksum !== bundle.checksum) {
+          fail(
+            GROUP_DATA,
+            `bundle ${version} manifest`,
+            `manifest checksum ${manifest.checksum} != registry ${bundle.checksum}`,
+          );
+        } else if (canonicalManifestChecksum(manifest) !== manifest.checksum) {
+          fail(GROUP_DATA, `bundle ${version} manifest`, "canonical checksum mismatch");
+        } else {
+          pass(GROUP_DATA, `bundle ${version} manifest`, bundle.manifest_url);
+        }
+      }
+    } catch (err) {
+      fail(GROUP_DATA, `bundle ${version} manifest`, describeFetchError(err));
+    }
+    try {
+      const response = await fetchWithTimeout(bundle.tarball_url, timeout, {
+        method: "HEAD",
+      });
+      await discardBody(response);
+      if (response.ok) {
+        pass(GROUP_DATA, `bundle ${version} tarball`, bundle.tarball_url);
+      } else {
+        fail(GROUP_DATA, `bundle ${version} tarball`, `HTTP ${response.status}`);
+      }
+    } catch (err) {
+      fail(GROUP_DATA, `bundle ${version} tarball`, describeFetchError(err));
+    }
+  }
+}
+
 async function checkRemote() {
   let base;
   try {
@@ -883,6 +1154,7 @@ async function checkRemote() {
   }
 
   let homeHtml = null;
+  let dataHtml = null;
   for (const spec of REQUIRED_ROUTES) {
     if (spec.kind === "404") {
       const outcome = await probe404(base);
@@ -902,6 +1174,7 @@ async function checkRemote() {
         `${outcome.route} (200, ${outcome.bytes} bytes)`,
       );
       if (spec.id === "home") homeHtml = outcome.body;
+      if (spec.id === "data") dataHtml = outcome.body;
     } else {
       fail(GROUP_ROUTES, spec.label, outcome.detail);
     }
@@ -949,6 +1222,13 @@ async function checkRemote() {
       "home page missing; crawl skipped",
     );
   }
+
+  if (dataHtml) {
+    checkDataPageContent(dataHtml);
+  } else {
+    skip(GROUP_DATA, "data page content checks", "data page missing or empty");
+  }
+  await checkDataAssetsRemote(base);
 }
 
 // ---------------------------------------------------------------------------

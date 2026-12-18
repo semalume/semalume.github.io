@@ -1,0 +1,67 @@
+{
+  "aliases": [
+    "visualbasic"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:e7b1052a2dc6912c23df3d425494d22abe7d2d0ba58e1adc5c7076e40a4e28b1",
+      "path": "vb.parg.json",
+      "source_file_hash": "sha256:1ba3e3111ea02771ce2835ed1cd65cff6b8922b6ca56c89cb81f7b6c51c7b1c2",
+      "source_hash": "sha256:1ba3e3111ea02771ce2835ed1cd65cff6b8922b6ca56c89cb81f7b6c51c7b1c2"
+    },
+    "semantics": {
+      "checksum": "sha256:ac379ae9a064a5740e2ee20164d33bab92b96f7559e03e3ee433e67d6f058f5d",
+      "path": "vb.smls.json",
+      "source_file_hash": "sha256:cf47ab8cffef6830390042fde966ccd5abd7b3f935887767f4bebbe31d999020"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.vbs",
+    "*.vb"
+  ],
+  "id": "vb",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-visualbasic",
+    "application/x-visualbasic"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [
+      "Unreachable upstream rules are not modeled as separate grammar rules because earlier Rouge rules always consume their opening character: the line-start <...> attribute state (newline rule after \\s+), &H/&O integer literals (operator consumes &), Literal.Date #...# (punctuation consumes #), the _ line-continuation rule (identifier consumes _), := (punctuation consumes :), and leading-dot floats (punctuation consumes .).",
+      "Keyword lookup in Rouge's upper-case identifier callback is case-sensitive; the grammar reproduces this exactly (e.g. lowercase dim/if are Name, Single resolves to Keyword because keywords is checked before keywords_type)."
+    ],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::VisualBasic",
+    "upstream_file": "lib/rouge/lexers/vb.rb",
+    "upstream_tag": "vb",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "vb.parg",
+    "semantics": "vb.smls"
+  },
+  "title": "Visual Basic",
+  "version": "1.0.0"
+}

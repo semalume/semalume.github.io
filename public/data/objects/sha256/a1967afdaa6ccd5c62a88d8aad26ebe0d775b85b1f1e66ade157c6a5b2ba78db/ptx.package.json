@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "ptx"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:a2ce5e5a3afa4736a5fd214c01bcfc10b136c11c7d52234f01c7d24e9bd801cc",
+      "path": "ptx.parg.json",
+      "source_file_hash": "sha256:89ffddea54d63eb3a23fee019039d71a3e0846f0f859304eaf903c3006a7ae3a",
+      "source_hash": "sha256:89ffddea54d63eb3a23fee019039d71a3e0846f0f859304eaf903c3006a7ae3a"
+    },
+    "semantics": {
+      "checksum": "sha256:b44f065f9d29f2a94358e531d01d1f873f3cbe16ec6a386b9fc8d2c60bcc6ead",
+      "path": "ptx.smls.json",
+      "source_file_hash": "sha256:08e48cac4bc737223595fc01ce152e88b0b82ca4058a0aa6af9752abd2b3cd99"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.ptx"
+  ],
+  "id": "ptx",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-ptx"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.ptx.PtxLexer",
+    "upstream_file": "pygments/lexers/ptx.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "ptx.parg",
+    "semantics": "ptx.smls"
+  },
+  "title": "PTX",
+  "version": "1.0.0"
+}

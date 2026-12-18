@@ -1,0 +1,119 @@
+{
+  "base_url": "https://www.semalume.org/data",
+  "bundles": [
+    {
+      "bundle_version": "1.0.0",
+      "checksum": "sha256:1ec9fe819152d43b8a956763000be92b4d072a2fde2398136c93bd6d98fd35d2",
+      "counts": {
+        "formatting": 3,
+        "languages": 371,
+        "themes": 78,
+        "total": 452
+      },
+      "manifest": {
+        "bytes": 908487,
+        "sha256": "sha256:d4ad26c786de066223edc60565ec0186e0c0aa6f46674836e57c3211d95c8339",
+        "site_path": "/data/bundles/1.0.0/semalume.bundle.json",
+        "url": "https://www.semalume.org/data/bundles/1.0.0/semalume.bundle.json"
+      },
+      "runtime_compat": {
+        "max": "1.0.0",
+        "min": "0.1.0"
+      },
+      "tarball": {
+        "bytes": 7433676,
+        "sha256": "sha256:0d0b6b9d7bee0f42f19d63717c6e2d4d8c7ce736b04bb5aeb62138d05c80d2c3",
+        "site_path": "/data/bundles/1.0.0.tar.gz",
+        "url": "https://www.semalume.org/data/bundles/1.0.0.tar.gz"
+      },
+      "vocabulary_version": "1.0.0"
+    }
+  ],
+  "counts": {
+    "formatting": 3,
+    "languages": 371,
+    "themes": 78,
+    "total": 452
+  },
+  "kind": "semalume.site-data-metadata",
+  "licenses": [
+    {
+      "count": 370,
+      "id": "BSD-2-Clause"
+    },
+    {
+      "count": 235,
+      "id": "MIT"
+    }
+  ],
+  "registry": {
+    "artifact_count": 452,
+    "counts": {
+      "formatting": 3,
+      "languages": 371,
+      "themes": 78,
+      "total": 452
+    },
+    "licenses": [
+      {
+        "count": 370,
+        "id": "BSD-2-Clause"
+      },
+      {
+        "count": 235,
+        "id": "MIT"
+      }
+    ],
+    "provenance_count": 449,
+    "registry_version": "1.0.0",
+    "schema_version": "1.0.0",
+    "sha256": "sha256:f5627abda0ece977e34e41a6026ff6ae409a689d1f0f1e3aae0c918427d0709b",
+    "site_path": "/data/index.json",
+    "url": "https://www.semalume.org/data/index.json",
+    "vocabulary": {
+      "sha256": "sha256:49abaacb35ec83befd5757c4124c98e5c92b912d8a5653c9388b1ea035f53050",
+      "site_path": "/data/objects/sha256/49abaacb35ec83befd5757c4124c98e5c92b912d8a5653c9388b1ea035f53050/vocabulary.json",
+      "url": "https://www.semalume.org/data/objects/sha256/49abaacb35ec83befd5757c4124c98e5c92b912d8a5653c9388b1ea035f53050/vocabulary.json",
+      "version": "1.0.0"
+    },
+    "vocabulary_version": "1.0.0"
+  },
+  "schema_version": "1.0.0",
+  "schemas": [
+    {
+      "description": "Self-contained bundle of language, theme and formatting artifacts plus the vocabulary, with file hashes and content-addressed URLs.",
+      "file": "bundle.schema.json",
+      "kind": "semalume.bundle",
+      "title": "Bundle manifest",
+      "url": "https://github.com/semalume/grammars/blob/main/schema/bundle.schema.json"
+    },
+    {
+      "description": "Named set of version constraints over languages, themes and formatting packages, with aliases and embedded-language inclusion.",
+      "file": "collection.schema.json",
+      "kind": "semalume.collection",
+      "title": "Collection manifest",
+      "url": "https://github.com/semalume/grammars/blob/main/schema/collection.schema.json"
+    },
+    {
+      "description": "Pinned resolution of a collection: exact versions, checksums and language pairing proofs, sorted by (kind, id).",
+      "file": "lockfile.schema.json",
+      "kind": "semalume.lock",
+      "title": "Lock manifest",
+      "url": "https://github.com/semalume/grammars/blob/main/schema/lockfile.schema.json"
+    },
+    {
+      "description": "Published registry index at /data/index.json: bundles, artifact refs with URLs and file hashes, vocabulary, licenses and provenance.",
+      "file": "registry.schema.json",
+      "kind": "semalume.registry",
+      "title": "Registry index",
+      "url": "https://github.com/semalume/grammars/blob/main/schema/registry.schema.json"
+    },
+    {
+      "description": "Local shared-cache layout index (<cache>/index.json) over immutable objects/sha256 blobs and materialized views.",
+      "file": "cache-index.schema.json",
+      "kind": "semalume.cache-index",
+      "title": "Shared cache index",
+      "url": "https://github.com/semalume/grammars/blob/main/schema/cache-index.schema.json"
+    }
+  ]
+}

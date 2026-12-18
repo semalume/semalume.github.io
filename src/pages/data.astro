@@ -1,0 +1,457 @@
+---
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import Base from '../layouts/Base.astro'
+
+const metadata = JSON.parse(
+  readFileSync(join(process.cwd(), 'src/data/data-distribution.json'), 'utf8'),
+)
+
+interface BundleMetadata {
+  bundle_version: string
+  vocabulary_version: string
+  runtime_compat: { min: string; max?: string }
+  checksum: string
+  manifest: { url: string; site_path: string; sha256: string; bytes: number }
+  tarball: { url: string; site_path: string; sha256: string; bytes: number }
+  counts: { languages: number; themes: number; formatting: number; total: number }
+}
+
+interface LicenseCount {
+  id: string
+  count: number
+}
+
+interface SchemaCard {
+  kind: string
+  file: string
+  title: string
+  description: string
+  url: string
+}
+
+const bundles = [...(metadata.bundles as BundleMetadata[])].reverse()
+const latest = bundles[0]
+const registry = metadata.registry
+const counts = metadata.counts
+const licenses = metadata.licenses as LicenseCount[]
+const schemaCards = metadata.schemas as SchemaCard[]
+
+const formatBytes = (bytes: number) => {
+  if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(2)} MB`
+  if (bytes >= 1024) return `${(bytes / 1024).toFixed(1)} KB`
+  return `${bytes} B`
+}
+
+const registryUrl = registry.url
+const bundleVersion = latest.bundle_version
+
+const installCommands = `# Install one language (plus its embedded-language closure)
+semalume data install json --registry ${registryUrl}
+
+# Install a theme or formatting package by id
+semalume data install theme:github --registry ${registryUrl}
+semalume data install formatting:markdown --registry ${registryUrl}
+
+# Inspect and verify the local shared cache
+semalume data list
+semalume data verify`
+
+const sampleCollection = `{
+  "kind": "semalume.collection",
+  "schema_version": "1.0.0",
+  "id": "docs-default",
+  "version": "1.0.0",
+  "title": "Documentation default collection",
+  "languages": [
+    { "id": "json", "version": "^1.0.0" },
+    { "id": "markdown", "version": "*" }
+  ],
+  "themes": [
+    { "id": "github", "version": "^1.0.0" }
+  ],
+  "formatting": [
+    { "id": "markdown", "version": "^1.0.0" }
+  ],
+  "include_embedded": true
+}`
+
+const collectionCommands = `# Resolve the collection against the published registry and pin exact versions
+semalume data lock --collection semalume.collection.json \\
+  --registry ${registryUrl} \\
+  --out semalume.lock.json
+
+# Preload the pinned artifacts into the shared cache (verified by checksum)
+semalume data fetch --collection semalume.collection.json \\
+  --lockfile semalume.lock.json \\
+  --registry ${registryUrl}
+
+# Later, offline against the pinned lockfile
+semalume data fetch --collection semalume.collection.json \\
+  --lockfile semalume.lock.json --offline`
+
+const offlineCommands = `curl -LO ${latest.tarball.url}
+mkdir -p semalume-bundle
+tar -xzf ${bundleVersion}.tar.gz -C semalume-bundle
+semalume data install json --bundle ./semalume-bundle`
+
+const stats = [
+  { label: 'Bundle version', value: bundleVersion, detail: 'latest published bundle' },
+  { label: 'Registry version', value: registry.registry_version, detail: 'index.json' },
+  { label: 'Vocabulary version', value: registry.vocabulary_version, detail: 'canonical roles + modifiers' },
+  { label: 'Languages', value: String(counts.languages), detail: 'PARG + Sema packages' },
+  { label: 'Themes', value: String(counts.themes), detail: 'sealed theme artifacts' },
+  { label: 'Formatting packages', value: String(counts.formatting), detail: 'formatters' },
+]
+---
+
+<Base
+  title="Data distribution"
+  description="Versioned Semalume data distribution: registry index, bundle downloads, checksums, schemas, and collection/lockfile preload instructions for the semalume data CLI."
+>
+  <section class="py-16">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">DATA DISTRIBUTION</p>
+    <h1 class="mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+      Versioned data, verified by checksum.
+    </h1>
+    <p class="mt-5 max-w-3xl text-lg leading-8 text-mist-300">
+      Every Semalume language package, theme, formatting package and the shared vocabulary is
+      published as a content-addressed data bundle. Install individual artifacts with the
+      <code class="font-mono text-sm text-beam-cyan">semalume data</code> CLI, pin a collection in a
+      lockfile, or download the complete bundle tarball — every file is checked against its
+      SHA-256 digest.
+    </p>
+
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a
+        class="rounded-lg bg-white px-5 py-3 text-sm font-semibold text-ink-950 transition hover:bg-beam-cyan"
+        href={latest.tarball.site_path}
+        download
+      >
+        Download bundle {bundleVersion} (.tar.gz)
+      </a>
+      <a
+        class="rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-mist-100 transition hover:border-white/30"
+        href={registry.site_path}
+      >
+        Registry index
+      </a>
+      <a
+        class="rounded-lg px-5 py-3 text-sm font-semibold text-mist-300 transition hover:text-white"
+        href="#install"
+      >
+        Install &amp; preload ↓
+      </a>
+      <a
+        class="rounded-lg px-5 py-3 text-sm font-semibold text-mist-300 transition hover:text-white"
+        href="#schemas"
+      >
+        Schemas ↓
+      </a>
+    </div>
+
+    <dl class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {stats.map((stat) => (
+        <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+          <dt class="font-mono text-xs uppercase tracking-widest text-mist-500">{stat.label}</dt>
+          <dd class="mt-2 text-2xl font-semibold text-white">{stat.value}</dd>
+          <dd class="mt-1 text-sm text-mist-500">{stat.detail}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section id="bundles" class="border-t border-white/10 py-16">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">PUBLISHED BUNDLES</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+      Stable, versioned URLs.
+    </h2>
+    <p class="mt-4 max-w-3xl leading-7 text-mist-300">
+      Each bundle version is immutable once published: a manifest, a deterministic tarball, and
+      content-addressed object URLs of the form
+      <code class="font-mono text-sm text-beam-cyan">/data/objects/sha256/&lt;hex&gt;/&lt;basename&gt;</code>.
+      The bundle manifest carries a canonical checksum over its own contents; the registry index
+      also records the tarball SHA-256.
+    </p>
+
+    <div class="mt-10 grid gap-5">
+      {bundles.map((bundle) => (
+        <article class="rounded-2xl border border-white/10 bg-ink-900/60 p-6">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p class="font-mono text-xs tracking-widest text-beam-violet">SEMALUME.BUNDLE</p>
+              <h3 class="mt-2 text-2xl font-semibold text-white">Bundle {bundle.bundle_version}</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-mist-500">
+              <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1">
+                runtime ≥ {bundle.runtime_compat.min}
+              </span>
+              {bundle.runtime_compat.max && (
+                <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1">
+                  runtime &lt; {bundle.runtime_compat.max}
+                </span>
+              )}
+              <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1">
+                vocabulary {bundle.vocabulary_version}
+              </span>
+            </div>
+          </div>
+
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a
+              class="rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-ink-950 transition hover:bg-beam-cyan"
+              href={bundle.tarball.site_path}
+              download
+            >
+              Download .tar.gz ({formatBytes(bundle.tarball.bytes)})
+            </a>
+            <a
+              class="rounded-lg border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-mist-100 transition hover:border-white/30"
+              href={bundle.manifest.site_path}
+            >
+              Bundle manifest
+            </a>
+          </div>
+
+          <dl class="mt-6 grid gap-4 text-sm sm:grid-cols-2">
+            <div class="min-w-0">
+              <dt class="font-mono text-[11px] uppercase tracking-widest text-mist-500">Tarball URL</dt>
+              <dd class="mt-1 break-all">
+                <a class="font-mono text-xs text-beam-cyan hover:text-white" href={bundle.tarball.site_path}>
+                  {bundle.tarball.url}
+                </a>
+              </dd>
+            </div>
+            <div class="min-w-0">
+              <dt class="font-mono text-[11px] uppercase tracking-widest text-mist-500">Manifest URL</dt>
+              <dd class="mt-1 break-all">
+                <a class="font-mono text-xs text-beam-cyan hover:text-white" href={bundle.manifest.site_path}>
+                  {bundle.manifest.url}
+                </a>
+              </dd>
+            </div>
+            <div class="min-w-0 sm:col-span-2">
+              <dt class="font-mono text-[11px] uppercase tracking-widest text-mist-500">Bundle checksum (canonical manifest)</dt>
+              <dd class="mt-1">
+                <code class="block break-all rounded-lg border border-white/10 bg-ink-950/70 px-3 py-2 font-mono text-xs text-mist-300">{bundle.checksum}</code>
+              </dd>
+            </div>
+            <div class="min-w-0 sm:col-span-2">
+              <dt class="font-mono text-[11px] uppercase tracking-widest text-mist-500">Tarball SHA-256</dt>
+              <dd class="mt-1">
+                <code class="block break-all rounded-lg border border-white/10 bg-ink-950/70 px-3 py-2 font-mono text-xs text-mist-300">{bundle.tarball.sha256}</code>
+              </dd>
+            </div>
+            <div class="min-w-0 sm:col-span-2">
+              <dt class="font-mono text-[11px] uppercase tracking-widest text-mist-500">Manifest file SHA-256</dt>
+              <dd class="mt-1">
+                <code class="block break-all rounded-lg border border-white/10 bg-ink-950/70 px-3 py-2 font-mono text-xs text-mist-300">{bundle.manifest.sha256}</code>
+              </dd>
+            </div>
+          </dl>
+
+          <div class="mt-5 flex flex-wrap gap-2 font-mono text-xs text-mist-300">
+            <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1">
+              {bundle.counts.languages} languages
+            </span>
+            <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1">
+              {bundle.counts.themes} themes
+            </span>
+            <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1">
+              {bundle.counts.formatting} formatting packages
+            </span>
+            <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1">
+              {bundle.counts.total} artifacts total
+            </span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="registry" class="border-t border-white/10 py-16">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">REGISTRY &amp; LICENSES</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+      One index for every artifact.
+    </h2>
+    <p class="mt-4 max-w-3xl leading-7 text-mist-300">
+      The published registry index (<code class="font-mono text-sm text-beam-cyan">semalume.registry</code>)
+      lists the bundles, every artifact ref with its content-addressed URLs and file SHA-256 digests,
+      the canonical vocabulary, license aggregation and provenance. The
+      <code class="font-mono text-sm text-beam-cyan">semalume data</code> CLI reads this index from
+      <code class="font-mono text-sm text-beam-cyan">{registryUrl}</code> by default.
+    </p>
+
+    <div class="mt-10 grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
+      <div class="rounded-2xl border border-white/10 bg-ink-900/60 p-6">
+        <h3 class="text-xl font-semibold text-white">Registry index</h3>
+        <dl class="mt-5 grid gap-4 text-sm sm:grid-cols-2">
+          <div>
+            <dt class="font-mono text-[11px] uppercase tracking-widest text-mist-500">Registry version</dt>
+            <dd class="mt-1 font-mono text-mist-100">{registry.registry_version}</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[11px] uppercase tracking-widest text-mist-500">Schema version</dt>
+            <dd class="mt-1 font-mono text-mist-100">{registry.schema_version}</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[11px] uppercase tracking-widest text-mist-500">Artifacts</dt>
+            <dd class="mt-1 font-mono text-mist-100">{registry.artifact_count}</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[11px] uppercase tracking-widest text-mist-500">Provenance records</dt>
+            <dd class="mt-1 font-mono text-mist-100">{registry.provenance_count}</dd>
+          </div>
+          <div class="min-w-0 sm:col-span-2">
+            <dt class="font-mono text-[11px] uppercase tracking-widest text-mist-500">Registry URL</dt>
+            <dd class="mt-1 break-all">
+              <a class="font-mono text-xs text-beam-cyan hover:text-white" href={registry.site_path}>
+                {registry.url}
+              </a>
+            </dd>
+          </div>
+          <div class="min-w-0 sm:col-span-2">
+            <dt class="font-mono text-[11px] uppercase tracking-widest text-mist-500">Registry index SHA-256</dt>
+            <dd class="mt-1">
+              <code class="block break-all rounded-lg border border-white/10 bg-ink-950/70 px-3 py-2 font-mono text-xs text-mist-300">{registry.sha256}</code>
+            </dd>
+          </div>
+        </dl>
+
+        <div class="mt-6 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+          <p class="font-mono text-xs tracking-widest text-beam-violet">VOCABULARY {registry.vocabulary.version}</p>
+          <p class="mt-2 break-all">
+            <a class="font-mono text-xs text-beam-cyan hover:text-white" href={registry.vocabulary.site_path}>
+              {registry.vocabulary.url}
+            </a>
+          </p>
+          <p class="mt-2">
+            <code class="block break-all rounded-lg border border-white/10 bg-ink-950/70 px-3 py-2 font-mono text-xs text-mist-300">{registry.vocabulary.sha256}</code>
+          </p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+        <h3 class="text-xl font-semibold text-white">Licenses</h3>
+        <p class="mt-2 text-sm leading-6 text-mist-300">
+          Artifact counts aggregated by license from the registry. Ported grammars carry their
+          upstream provenance — Rouge 5.1.0 (MIT) and Pygments 2.20.0 (BSD-2-Clause) — so one
+          artifact can count under more than one license.
+        </p>
+        <ul class="mt-4 divide-y divide-white/10">
+          {licenses.map((license) => (
+            <li class="flex items-center justify-between gap-4 py-3">
+              <span class="font-mono text-sm text-beam-cyan">{license.id}</span>
+              <span class="text-sm text-mist-300">{license.count} artifact{license.count === 1 ? '' : 's'}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-4 text-sm leading-6 text-mist-500">
+          The site build verifies manifest checksums, tarball digests, registry cross-references and
+          object bytes; a stale or invalid bundle fails the build before deploy.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="border-t border-white/10 py-16">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">INSTALL &amp; PRELOAD</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+      Fetch once. Verify every byte.
+    </h2>
+    <p class="mt-4 max-w-3xl leading-7 text-mist-300">
+      The shared data cache is populated through the <code class="font-mono text-sm text-beam-cyan">semalume data</code>
+      CLI (Ruby runtime). Downloads go to <code class="font-mono text-sm text-beam-cyan">$SEMALUME_CACHE</code>,
+      <code class="font-mono text-sm text-beam-cyan">$XDG_CACHE_HOME/semalume</code>, or
+      <code class="font-mono text-sm text-beam-cyan">~/.cache/semalume</code>; the core runtimes read the cache offline.
+    </p>
+
+    <div class="mt-10 grid gap-5 lg:grid-cols-2">
+      <div class="rounded-2xl border border-white/10 bg-ink-900/60 p-6">
+        <h3 class="text-xl font-semibold text-white">Install from the registry</h3>
+        <p class="mt-2 text-sm leading-6 text-mist-300">
+          Install a language by id (its embedded-language closure is included automatically), or
+          install a theme or formatting package with the kind prefix.
+        </p>
+        <pre class="mt-4 overflow-x-auto rounded-xl border border-white/10 bg-ink-950/80 p-4 font-mono text-xs leading-6 text-mist-300">{installCommands}</pre>
+      </div>
+
+      <div class="rounded-2xl border border-white/10 bg-ink-900/60 p-6">
+        <h3 class="text-xl font-semibold text-white">Install from a bundle tarball (offline)</h3>
+        <p class="mt-2 text-sm leading-6 text-mist-300">
+          The versioned tarball is self-contained: it holds the manifest, vocabulary and every
+          artifact file. Extract it and point <code class="font-mono text-sm text-beam-cyan">--bundle</code>
+          at the extracted directory.
+        </p>
+        <pre class="mt-4 overflow-x-auto rounded-xl border border-white/10 bg-ink-950/80 p-4 font-mono text-xs leading-6 text-mist-300">{offlineCommands}</pre>
+      </div>
+    </div>
+
+    <div class="mt-5 rounded-2xl border border-white/10 bg-ink-900/60 p-6">
+      <h3 class="text-xl font-semibold text-white">Collections and lockfiles</h3>
+      <p class="mt-2 max-w-3xl text-sm leading-6 text-mist-300">
+        A <code class="font-mono text-sm text-beam-cyan">semalume.collection</code> names the languages,
+        themes and formatting packages you need with semver constraints
+        (<code class="font-mono text-xs text-beam-cyan">*</code>, exact, <code class="font-mono text-xs text-beam-cyan">^</code>,
+        <code class="font-mono text-xs text-beam-cyan">~</code>, comparisons and comma conjunctions).
+        Resolving it against the published registry pins exact versions and checksums in a
+        <code class="font-mono text-sm text-beam-cyan">semalume.lock</code>; fetching verifies and
+        preloads those exact artifacts.
+      </p>
+
+      <div class="mt-5 grid gap-5 lg:grid-cols-2">
+        <div class="min-w-0">
+          <p class="font-mono text-xs uppercase tracking-widest text-beam-violet">semalume.collection.json</p>
+          <pre class="mt-2 overflow-x-auto rounded-xl border border-white/10 bg-ink-950/80 p-4 font-mono text-xs leading-6 text-mist-300">{sampleCollection}</pre>
+        </div>
+        <div class="min-w-0">
+          <p class="font-mono text-xs uppercase tracking-widest text-beam-violet">resolve, pin, preload</p>
+          <pre class="mt-2 overflow-x-auto rounded-xl border border-white/10 bg-ink-950/80 p-4 font-mono text-xs leading-6 text-mist-300">{collectionCommands}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="schemas" class="border-t border-white/10 py-16">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">SCHEMAS &amp; SPECIFICATIONS</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+      Plain canonical JSON, one contract.
+    </h2>
+    <p class="mt-4 max-w-3xl leading-7 text-mist-300">
+      Every data-distribution manifest is canonical JSON validated against a JSON Schema (contract
+      v1). Schemas live in
+      <a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/grammars">semalume/grammars</a>;
+      the distribution contract is specified in SML 9.
+    </p>
+
+    <div class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {schemaCards.map((schema) => (
+        <article class="flex flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+          <p class="font-mono text-xs tracking-widest text-beam-violet">{schema.kind}</p>
+          <h3 class="mt-2 text-lg font-semibold text-white">{schema.title}</h3>
+          <p class="mt-2 flex-1 text-sm leading-6 text-mist-300">{schema.description}</p>
+          <p class="mt-4">
+            <a class="font-mono text-xs text-beam-cyan hover:text-white" href={schema.url}>
+              {schema.file} →
+            </a>
+          </p>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a
+        class="rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-mist-100 transition hover:border-white/30"
+        href="https://github.com/semalume/docs/blob/main/sources/9/document.adoc"
+      >
+        SML 9 — data distribution
+      </a>
+      <a
+        class="rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-mist-100 transition hover:border-white/30"
+        href="https://github.com/semalume/grammars#data-distribution-bundle-and-registry"
+      >
+        grammars data tools
+      </a>
+    </div>
+  </section>
+</Base>

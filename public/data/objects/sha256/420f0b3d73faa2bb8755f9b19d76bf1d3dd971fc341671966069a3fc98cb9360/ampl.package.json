@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "ampl"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:484d24597350f346dd58d65b8dae4be785fc9a9df6094d79896f5a605d35d5e7",
+      "path": "ampl.parg.json",
+      "source_file_hash": "sha256:f9edc3b6af9d565bb1c82ffc453465dd1e040cd5bb38f7c6d7917fd4cac86e79",
+      "source_hash": "sha256:f9edc3b6af9d565bb1c82ffc453465dd1e040cd5bb38f7c6d7917fd4cac86e79"
+    },
+    "semantics": {
+      "checksum": "sha256:57bffdd8d7e25b0423829b2ff0b51a39f1361c032b1c5d6255b24a81e7bb3ca7",
+      "path": "ampl.smls.json",
+      "source_file_hash": "sha256:3a84b3d160b41ad4d8575e8446a7e8a6dca73fcd19bb9feaade08f66a15689f6"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.run"
+  ],
+  "id": "ampl",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.ampl.AmplLexer",
+    "upstream_file": "pygments/lexers/ampl.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "ampl.parg",
+    "semantics": "ampl.smls"
+  },
+  "title": "Ampl",
+  "version": "1.0.0"
+}

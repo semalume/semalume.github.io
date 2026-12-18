@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "rd"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:18f6c5dc424532ce4debd21521b0d6e56be7e3dd0aa275b53fee4f7697eea7f5",
+      "path": "rd.parg.json",
+      "source_file_hash": "sha256:ea6b747cf22c7a9ae2badee1e4253a7e351ad32e67611a59107e4b1f4bf6be4c",
+      "source_hash": "sha256:ea6b747cf22c7a9ae2badee1e4253a7e351ad32e67611a59107e4b1f4bf6be4c"
+    },
+    "semantics": {
+      "checksum": "sha256:d86c8abfc3ab3a341696a724e2e12ab89d907d0f885a7aacdb51c8b9fe980c0a",
+      "path": "rd.smls.json",
+      "source_file_hash": "sha256:104cfed0029cf3c203b810ff1ceb84b56a83febd8dc4e5077f1c2de8d2684732"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.Rd"
+  ],
+  "id": "rd",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-r-doc"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.r.RdLexer",
+    "upstream_file": "pygments/lexers/r.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "rd.parg",
+    "semantics": "rd.smls"
+  },
+  "title": "Rd",
+  "version": "1.0.0"
+}

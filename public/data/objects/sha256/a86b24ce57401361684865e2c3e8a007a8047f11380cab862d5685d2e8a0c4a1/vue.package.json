@@ -1,0 +1,72 @@
+{
+  "aliases": [
+    "vuejs"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:5e9cde05a3571237c956ae3d6b50d2e7146d01e6279c90d5fa19c6dd165e27e2",
+      "path": "vue.parg.json",
+      "source_file_hash": "sha256:ddedfffcd68c3b554accbb94d9916dec2c0a5baa9afd9eccce61665659ba7018",
+      "source_hash": "sha256:ddedfffcd68c3b554accbb94d9916dec2c0a5baa9afd9eccce61665659ba7018"
+    },
+    "semantics": {
+      "checksum": "sha256:6d0b78407c8d224a592ea07afb7e1b3574e670154f85d2ca01f52586c52b73dd",
+      "path": "vue.smls.json",
+      "source_file_hash": "sha256:2fca4113e6cc53b3cd1e201c46329eaa279daa8057df9791c956f54b1dc8a189"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.vue"
+  ],
+  "id": "vue",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-vue",
+    "application/x-vue"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [
+      "Inherits Rouge::Lexers::HTML. <template> content delegates to Rouge's TemplateHTML (HTML plus the prepended Vue attribute rule). This port models TemplateHTML inline: HTML text/entity/comment/doctype/CDATA/PI/tags/close-tags plus Vue attribute tokenization, with the same inlined Javascript and CSS subsets as the HTML parent grammar. State-sensitive Javascript constructs (regex literals, template literals, function/class declaration reshaping, expression/statement state distinctions, object-literal attribute states, decorators, shebangs) and CSS at-rule edge states are not modeled; remaining embedded constructs fall back to the inlined subset or error tokens.",
+      "Rouge's Vue lexer delegates template/style/script content through lookup_lang results, which are lexer classes; class-level continue_lex resets delegated lexer state on every '<'/brace chunk. The grammar models fresh-per-chunk tokenization for the inlined subsets, and equivalent token roles for typical content.",
+      "Template and style lang attributes: only the default lang (TemplateHTML/CSS) and template lang=\"html\" are modeled exactly. Other lookup_lang values (css, javascript, sass, scss, coffee) are routed through the PlainText fallback where modeled language subsets are absent; the port is partial for these unmodelled embedded-language delegations. Unknown lang values genuinely map to Rouge PlainText and are modeled as plain text chunks.",
+      "Rouge's <script> state mixes HTML's script_content, which always delegates to the persistent @javascript instance regardless of any lang attribute; the grammar reproduces this (lang attributes are tokenized but script content remains Javascript).",
+      "Rouge's template interpolation ({{ ... }}) delegates stateful Javascript chunks split at braces and supports nested brace pushes; the port models the recursive brace structure with the inlined Javascript subset over brace-delimited chunks. String/comment state persistence across braces inside interpolations is approximated.",
+      "lookup_lang lowercases and strips quote characters from lang values; quoted/unquoted supported values are matched case-insensitively, but multiple lang attributes on one opening tag and quote-interleaved values are not modeled (last-wins semantics).",
+      "Malformed empty unquoted attribute values leave Rouge in the :attr state consuming Error characters and cascading into later markup; that recovery path is not modeled and is covered by recovery-tagged corpus cases.",
+      "Rouge \\p{Word} in tag/attribute name classes is approximated by Unicode general categories L/M/Nd/Nl/Pc plus ZWNJ/ZWJ; other Alphabetic symbols are not matched."
+    ],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Vue",
+    "upstream_file": "lib/rouge/lexers/vue.rb",
+    "upstream_tag": "vue",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "vue.parg",
+    "semantics": "vue.smls"
+  },
+  "title": "Vue",
+  "version": "1.0.0"
+}

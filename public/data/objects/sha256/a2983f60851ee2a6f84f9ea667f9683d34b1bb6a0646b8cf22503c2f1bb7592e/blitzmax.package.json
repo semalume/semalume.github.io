@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "blitzmax",
+    "bmax"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:9892e9a1d045395a90052149ea6f46187c8ede3e323fdf2c5323f91e128386d5",
+      "path": "blitzmax.parg.json",
+      "source_file_hash": "sha256:6ea5c1dcd328ebea52f5f72a9dec45994fca3c115afeeb48d045200f26f191dc",
+      "source_hash": "sha256:6ea5c1dcd328ebea52f5f72a9dec45994fca3c115afeeb48d045200f26f191dc"
+    },
+    "semantics": {
+      "checksum": "sha256:40cc4787fc0d93a7373d918dfc6451d6905a69a23f08d4d69f6d839c2d2fd2a9",
+      "path": "blitzmax.smls.json",
+      "source_file_hash": "sha256:f192e7050f9112342a0b60736d6ca8e431a20ed597deff6a1ec5d2819765e324"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.bmx"
+  ],
+  "id": "blitzmax",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-bmx"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.basic.BlitzMaxLexer",
+    "upstream_file": "pygments/lexers/basic.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "blitzmax.parg",
+    "semantics": "blitzmax.smls"
+  },
+  "title": "BlitzMax",
+  "version": "1.0.0"
+}

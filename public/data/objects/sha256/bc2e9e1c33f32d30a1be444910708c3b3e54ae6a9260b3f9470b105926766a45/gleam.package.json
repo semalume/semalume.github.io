@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "gleam"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:c3ae3a4807bfc5a46c1bbfb06fbf4b63a299638e2d2e6d39940c41275cbb8eed",
+      "path": "gleam.parg.json",
+      "source_file_hash": "sha256:9cba5d5d15935bf5b2bb2ec90cd3bc43026da9ba3ecf98380185f4bb2d2f12ce",
+      "source_hash": "sha256:9cba5d5d15935bf5b2bb2ec90cd3bc43026da9ba3ecf98380185f4bb2d2f12ce"
+    },
+    "semantics": {
+      "checksum": "sha256:fe6b370fb2d83b292e6ae7ec33fa01555de4bae239efc5a5d83ab02003c27529",
+      "path": "gleam.smls.json",
+      "source_file_hash": "sha256:8c3c4894e0bb02e02af54f1571c80abe0d550c80bc17e274f5c0ab9f6fe3f6de"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.gleam"
+  ],
+  "id": "gleam",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-gleam"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.gleam.GleamLexer",
+    "upstream_file": "pygments/lexers/gleam.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "gleam.parg",
+    "semantics": "gleam.smls"
+  },
+  "title": "Gleam",
+  "version": "1.0.0"
+}

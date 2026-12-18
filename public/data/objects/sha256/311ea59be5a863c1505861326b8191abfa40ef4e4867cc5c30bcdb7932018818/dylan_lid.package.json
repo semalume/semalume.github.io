@@ -1,0 +1,56 @@
+{
+  "aliases": [
+    "dylan-lid",
+    "lid"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:8878789bc1d17b67dead05153eff9f0ea7715c2436725d780a9d29038f60ead7",
+      "path": "dylan_lid.parg.json",
+      "source_file_hash": "sha256:898e5e0b5e0344cb355b297c7505874cba8290ef5da8758f01014cae5bb63b6f",
+      "source_hash": "sha256:898e5e0b5e0344cb355b297c7505874cba8290ef5da8758f01014cae5bb63b6f"
+    },
+    "semantics": {
+      "checksum": "sha256:ef69f9563eab2854787842b0e9be382b04048657553434e49448a92c25f3cd0b",
+      "path": "dylan_lid.smls.json",
+      "source_file_hash": "sha256:60e0c7381cc96df620190bf7ab6a8df8a189af149808892fe9b8dc939e2e5360"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.lid",
+    "*.hdp"
+  ],
+  "id": "dylan_lid",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-dylan-lid"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.dylan.DylanLidLexer",
+    "upstream_file": "pygments/lexers/dylan.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "dylan_lid.parg",
+    "semantics": "dylan_lid.smls"
+  },
+  "title": "DylanLID",
+  "version": "1.0.0"
+}

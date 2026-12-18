@@ -1,0 +1,64 @@
+{
+  "aliases": [
+    "eruby",
+    "rhtml"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:3730a21d4fd88e38205af69c5e375a3a521a2f53a8e59774e0ad6b23a0f2e5e4",
+      "path": "erb.parg.json",
+      "source_file_hash": "sha256:d50fcb80f71e7f5ffee88c6896c4fa26d9e7d250a1406d7739274d328c4a13c6",
+      "source_hash": "sha256:d50fcb80f71e7f5ffee88c6896c4fa26d9e7d250a1406d7739274d328c4a13c6"
+    },
+    "semantics": {
+      "checksum": "sha256:5635ed09f7b09c01b7b0ca7f2105149006346b3b0486e1ff38097b6ccc7e96b3",
+      "path": "erb.smls.json",
+      "source_file_hash": "sha256:62ca2da6fa2ac9dbc50e5fddeb650e2b9af483950db408d61f76259eabd6fe93"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.erb",
+    "*.erubis",
+    "*.rhtml",
+    "*.eruby"
+  ],
+  "id": "erb",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::ERB",
+    "upstream_file": "lib/rouge/lexers/erb.rb",
+    "upstream_tag": "erb",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "erb.parg",
+    "semantics": "erb.smls"
+  },
+  "title": "ERB",
+  "version": "1.0.0"
+}
