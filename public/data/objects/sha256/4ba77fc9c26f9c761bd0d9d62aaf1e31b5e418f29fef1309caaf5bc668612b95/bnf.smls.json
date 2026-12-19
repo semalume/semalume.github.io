@@ -1,0 +1,65 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.class",
+      "selector": "bnf_class"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "bnf_operator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "bnf_punct_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "bnf_punct_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "bnf_text"
+    }
+  ],
+  "checksum": "sha256:c850d2472de9bf824a0be36576a611805bd55151e8ead984f03827ea25e32ffc",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:8d6ecf846d0d420178fed536f4adf0d805398351e2b195c7eed68c2f184fd9f5",
+    "entry": "main",
+    "file": "bnf.parg",
+    "source_hash": "sha256:904a92cb7ffb57ba2bb270322abed5db023186b2ac8ddfd2583a1e198a13087b"
+  },
+  "kind": "semalume.semantics",
+  "language": "bnf",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "bnf.smls",
+    "hash": "sha256:74863cc27edcd0e4783bbfd9da0f31cb6a98dd9bbe5963424b833cba3bbc8de6"
+  },
+  "vocabulary_version": "1.0.0"
+}

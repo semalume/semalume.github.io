@@ -1,0 +1,53 @@
+{
+  "aliases": [
+    "hare"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:55d61585174368dfb953f1b32c78cbd15bb19e7f90f83f72f41515fb735b1f41",
+      "path": "hare.parg.json",
+      "source_file_hash": "sha256:26cd9131bd0fd01240924dc063cf9c7a55aea335896aaac931d42d17aa229205",
+      "source_hash": "sha256:26cd9131bd0fd01240924dc063cf9c7a55aea335896aaac931d42d17aa229205"
+    },
+    "semantics": {
+      "checksum": "sha256:27a66373696b1ae335f6a78f05f0541aa937be21d2aaf909d3f7afa07dfba7b1",
+      "path": "hare.smls.json",
+      "source_file_hash": "sha256:69475726e8630fe10eb05cb49cda37aec56a5efebffe4bd562726dbaa2db37b5"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.ha"
+  ],
+  "id": "hare",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-hare"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.hare.HareLexer",
+    "upstream_file": "pygments/lexers/hare.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "hare.parg",
+    "semantics": "hare.smls"
+  },
+  "title": "Hare"
+}

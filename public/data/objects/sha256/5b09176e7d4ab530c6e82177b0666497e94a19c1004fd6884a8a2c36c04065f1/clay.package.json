@@ -1,0 +1,53 @@
+{
+  "aliases": [
+    "clay"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:09687f95e8475abf0c502ad167339bf7a30f36048c0c1dc63e4f7ac59edc67cf",
+      "path": "clay.parg.json",
+      "source_file_hash": "sha256:772281e8823a7b34fe11d43937bcce64a2a72e3f8afa4263cfb578e9d64b3291",
+      "source_hash": "sha256:772281e8823a7b34fe11d43937bcce64a2a72e3f8afa4263cfb578e9d64b3291"
+    },
+    "semantics": {
+      "checksum": "sha256:153649a9a0cf356381c00bd7e61e11f0597c6eb9131f387d20fba10379cdfff8",
+      "path": "clay.smls.json",
+      "source_file_hash": "sha256:3433cd928a16064b35a4772e117639842a12c5617997a9b7388cec3f6f79c3a0"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.clay"
+  ],
+  "id": "clay",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-clay"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.c_like.ClayLexer",
+    "upstream_file": "pygments/lexers/c_like.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "clay.parg",
+    "semantics": "clay.smls"
+  },
+  "title": "Clay"
+}

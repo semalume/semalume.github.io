@@ -1,0 +1,755 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.attribute",
+      "selector": "attr_name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.attribute",
+      "selector": "attr_name_bare"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "attr_value_dq"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "attr_value_sq"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "attr_value_unquoted"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "close_end_tag"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "close_junk_post"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "close_junk_pre"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "close_name_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "close_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "close_ws_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "css_at_keyword"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "css_at_operator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "css_block_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "css_block_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.constant",
+      "selector": "css_bool"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.builtin",
+      "selector": "css_builtin_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.class",
+      "selector": "css_class"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.other",
+      "selector": "css_color_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "css_comment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "literal",
+      "selector": "css_custom_prop"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.decorator",
+      "selector": "css_decorator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.single",
+      "selector": "css_dq_string"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "css_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.function",
+      "selector": "css_function_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.function",
+      "selector": "css_hash_function"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.other",
+      "selector": "css_hex_color"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "css_important"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number",
+      "selector": "css_number"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "css_prop_colon"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.label",
+      "selector": "css_prop_label"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.property",
+      "selector": "css_prop_property"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "css_prop_ws"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number",
+      "selector": "css_root_number"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "css_root_operator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "css_semicolon"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "selector": "css_sq_string"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "css_tag"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.other",
+      "selector": "css_url_body"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "css_url_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.function",
+      "selector": "css_url_kw"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "css_url_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "css_value_name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "css_value_operator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "css_value_punct"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "css_ws"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "html_cdata"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "html_comment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "html_doctype"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.entity",
+      "selector": "html_entity"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "html_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "html_pi"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "html_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.binary",
+      "selector": "js_bin"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.builtin",
+      "selector": "js_builtin_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.function",
+      "selector": "js_call_function_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "js_call_keyword_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "js_comment_block"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.line",
+      "selector": "js_comment_line"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.constant",
+      "selector": "js_const_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.declaration",
+      "selector": "js_decl_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.delimiter",
+      "selector": "js_dq_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.escape",
+      "selector": "js_dq_escape"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.delimiter",
+      "selector": "js_dq_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "selector": "js_dq_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "js_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.float",
+      "selector": "js_float"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.hex",
+      "selector": "js_hex"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.other",
+      "selector": "js_ident"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.integer",
+      "selector": "js_integer"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "js_keyword_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.octal",
+      "selector": "js_oct"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "js_operator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "js_operator_single"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "js_punct"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.reserved",
+      "selector": "js_reserved_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.delimiter",
+      "selector": "js_sq_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.escape",
+      "selector": "js_sq_escape"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.delimiter",
+      "selector": "js_sq_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.single",
+      "selector": "js_sq_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "js_ws"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "open_mark"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "script_close_tag"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "script_open_tag"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "style_close_tag"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "style_open_tag"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.interpolation",
+      "selector": "svelte_attr_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "svelte_await_head_kw"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "svelte_await_kw"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "svelte_await_ws"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "svelte_brace_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "svelte_brace_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "svelte_catch_then_kw"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "svelte_debug_html_kw"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "svelte_dq_quote"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.interpolation",
+      "selector": "svelte_dq_template_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "svelte_dq_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "svelte_else_if_kw"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "svelte_else_kw"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "svelte_else_ws"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.interpolation",
+      "selector": "svelte_root_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "svelte_root_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "svelte_root_ws"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.interpolation",
+      "selector": "svelte_shorthand_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.variable",
+      "selector": "svelte_shorthand_name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.interpolation",
+      "selector": "svelte_shorthand_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "svelte_shorthand_ws1"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "svelte_shorthand_ws2"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "svelte_sq_quote"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.interpolation",
+      "selector": "svelte_sq_template_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "svelte_sq_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "svelte_tag_invalid"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "svelte_tag_keyword"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.interpolation",
+      "selector": "svelte_template_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "svelte_template_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "tag_end"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "tag_invalid"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "tag_name_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "tag_start_ws"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "tag_ws"
+    }
+  ],
+  "checksum": "sha256:da51790386a75b33e471e143236c00d93633a7210cd26482c84d3d1c96ce10a4",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:9098800995a3d6ff000ee2d5d6e2cb827d4eeb53ad90fc6da9efdf3cfdcd6fad",
+    "entry": "main",
+    "file": "svelte.parg",
+    "source_hash": "sha256:2e6651705d270870944228ce9bed5f07012b354a144fa687d4e7f482e4a768ac"
+  },
+  "kind": "semalume.semantics",
+  "language": "svelte",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "svelte.smls",
+    "hash": "sha256:2269e9edf59e5f601a91f01f13b3068384889e1e426a0375fd2d630b87de9b04"
+  },
+  "vocabulary_version": "1.0.0"
+}

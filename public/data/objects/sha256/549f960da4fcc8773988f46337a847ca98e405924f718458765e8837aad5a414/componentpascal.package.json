@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "componentpascal",
+    "cp"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:f15afca20308e16b19e0cd17ba1a75d1a50ddb7b6fe39b4d9ac688fe12f79594",
+      "path": "componentpascal.parg.json",
+      "source_file_hash": "sha256:cc6788aa872a18ed18f01f2df6695e5d9d6b665c292d0f0bb741ff4c61114dca",
+      "source_hash": "sha256:cc6788aa872a18ed18f01f2df6695e5d9d6b665c292d0f0bb741ff4c61114dca"
+    },
+    "semantics": {
+      "checksum": "sha256:7b97f46f3b945535dddece636085d13f8929a1e4bb68e6ddc70b7023288d6d45",
+      "path": "componentpascal.smls.json",
+      "source_file_hash": "sha256:6e5f5c20104f8314dfd1d77466764491e130e9b75442b302b337b380cb20db86"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.cp",
+    "*.cps"
+  ],
+  "id": "componentpascal",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-component-pascal"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.oberon.ComponentPascalLexer",
+    "upstream_file": "pygments/lexers/oberon.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "componentpascal.parg",
+    "semantics": "componentpascal.smls"
+  },
+  "title": "Component Pascal"
+}

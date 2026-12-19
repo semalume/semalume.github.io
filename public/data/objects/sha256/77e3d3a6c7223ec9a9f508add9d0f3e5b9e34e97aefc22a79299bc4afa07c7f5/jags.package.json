@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "jags"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:7c1cfefd11748c813395d1658f37fc40b1e2843f1fed3ca8431a19836e398b4a",
+      "path": "jags.parg.json",
+      "source_file_hash": "sha256:8fe985a5f21a86a3ed6092401149234842740de732bbc39a8aad28967e1c685a",
+      "source_hash": "sha256:8fe985a5f21a86a3ed6092401149234842740de732bbc39a8aad28967e1c685a"
+    },
+    "semantics": {
+      "checksum": "sha256:c63ae65d9b37dfe77bf0c5799447b1254f4a3fc17390cbd9965e86aca69aeb41",
+      "path": "jags.smls.json",
+      "source_file_hash": "sha256:73b9931172ab325036d06cc63b17e9ae1ac63daf89487634c709315d4197dc4e"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.jag",
+    "*.bug"
+  ],
+  "id": "jags",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.modeling.JagsLexer",
+    "upstream_file": "pygments/lexers/modeling.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "jags.parg",
+    "semantics": "jags.smls"
+  },
+  "title": "JAGS"
+}

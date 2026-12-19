@@ -1,0 +1,56 @@
+{
+  "aliases": [
+    "blitzbasic",
+    "b3d",
+    "bplus"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:1cf700da0a1e3e12e0600e9216e7ad90e1ffd92d1ffe0b819d949e0a4e59d700",
+      "path": "blitzbasic.parg.json",
+      "source_file_hash": "sha256:f9bcfdbd9d068cff3d0fcc4886cb0ebbeac814015a9f2771126acd6d74e612ce",
+      "source_hash": "sha256:f9bcfdbd9d068cff3d0fcc4886cb0ebbeac814015a9f2771126acd6d74e612ce"
+    },
+    "semantics": {
+      "checksum": "sha256:9df2be9b458d0d11cee3557cb1a6b3c0138fc89ab74d8f894bd5d0336aceadae",
+      "path": "blitzbasic.smls.json",
+      "source_file_hash": "sha256:bb094f79d70b26f80752fb16001093bdda56568c1ababbd7da7f3b15f9f4a000"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.bb",
+    "*.decls"
+  ],
+  "id": "blitzbasic",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-bb"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.basic.BlitzBasicLexer",
+    "upstream_file": "pygments/lexers/basic.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "blitzbasic.parg",
+    "semantics": "blitzbasic.smls"
+  },
+  "title": "BlitzBasic"
+}

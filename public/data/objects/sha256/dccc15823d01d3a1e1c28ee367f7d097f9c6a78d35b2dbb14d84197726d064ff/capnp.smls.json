@@ -1,0 +1,161 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.attribute",
+      "selector": "cn_ann_dollar"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.attribute",
+      "selector": "cn_ann_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.attribute",
+      "selector": "cn_annexp_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.attribute",
+      "selector": "cn_annexp_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.attribute",
+      "selector": "cn_annexp_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.line",
+      "selector": "cn_comment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.decorator",
+      "selector": "cn_decorator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "literal",
+      "selector": "cn_expr_eq"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "literal",
+      "selector": "cn_expr_literal"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "cn_keyword"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "cn_name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "literal",
+      "selector": "cn_parenexp_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "literal",
+      "selector": "cn_parenexp_literal"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "literal",
+      "selector": "cn_parenexp_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.class",
+      "selector": "cn_parentype_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.class",
+      "selector": "cn_parentype_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.class",
+      "selector": "cn_parentype_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "cn_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.class",
+      "selector": "cn_type_colon"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.class",
+      "selector": "cn_type_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "cn_ws"
+    }
+  ],
+  "checksum": "sha256:30f859b2622e8b91e585b7c70a304425e60cf029fa6fef3d31043d954df79986",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:e44377536ac56137d18bb6b9f867adaa724a076d47802ae044f0c089f115a4f8",
+    "entry": "main",
+    "file": "capnp.parg",
+    "source_hash": "sha256:b40f2858450080310e0defd3fadcd213eb8457a43a049b83898d17b347018ad5"
+  },
+  "kind": "semalume.semantics",
+  "language": "capnp",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "capnp.smls",
+    "hash": "sha256:354f44abd2b8b63efa1f3190ca10e02a51ec2ca5413a5d55dd0ea5a82f15290a"
+  },
+  "vocabulary_version": "1.0.0"
+}

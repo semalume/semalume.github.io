@@ -1,0 +1,107 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.other",
+      "selector": "code_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.type",
+      "selector": "doc_type_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.control",
+      "selector": "marker_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "literal.date",
+      "selector": "month_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.integer",
+      "selector": "number_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "operator_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "other_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.namespace",
+      "selector": "publisher_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "punct_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "stage_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "word_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "literal.date",
+      "selector": "year_tok"
+    }
+  ],
+  "checksum": "sha256:c23857567cca7b4bd9438420f1ff131ffb4b8d7cceecd3342f1c6a8014ddbf2d",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:f96efdc9d3f130211b448c843e3f57cc7a7acb2a9ae44c8d2fd190166b8f86af",
+    "entry": "main",
+    "file": "pubid.parg",
+    "source_hash": "sha256:73c52a07b54fa0ffdfff9f3fce9cc5db26d3750e12f014e3890b1282094a10d7"
+  },
+  "kind": "semalume.semantics",
+  "language": "pubid",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "pubid.smls",
+    "hash": "sha256:282d781cc6a2ae4dab314c039a7390054eceecc552f0a12a73f40f8eef676cb3"
+  },
+  "vocabulary_version": "1.0.0"
+}

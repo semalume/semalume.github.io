@@ -1,0 +1,63 @@
+{
+  "aliases": [
+    "duel",
+    "jbst",
+    "jsonml+bst"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:f4328cd10f727cce1adfdfecbe0d0cb346d816855efb2fd85029fad166e08a69",
+      "path": "duel.parg.json",
+      "source_file_hash": "sha256:eac95728b09620a9b0051ef5ba006e6fcb32cc231319addcd0a355e063a88577",
+      "source_hash": "sha256:eac95728b09620a9b0051ef5ba006e6fcb32cc231319addcd0a355e063a88577"
+    },
+    "semantics": {
+      "checksum": "sha256:7758f7a1606d61c594d146340cc4fddf25a48fe9bfb0e969ce0f469d10192dd6",
+      "path": "duel.smls.json",
+      "source_file_hash": "sha256:acec37916bbead04a43c904180c2d6bc78bc5091987adf6d27e7f793ad874509"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.duel",
+    "*.jbst"
+  ],
+  "id": "duel",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-duel",
+    "text/x-jbst"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "The upstream <%$...:...%> and <%--...--%> tag rules are shadowed by the earlier <%...%> rule (which always matches when %> is present); the port models the observable tokenization and omits the unreachable rules.",
+      "Embedded JavascriptLexer tokens are modeled inline with boundary-aware rules for the enclosing Duel tag and script block; pathological JS constructs that would span the enclosing boundary are tokenized up to the boundary.",
+      "HTML style-content delegation to Pygments CssLexer is not modeled: style start/end tags tokenize as ordinary HTML tags and style bodies are tokenized as HTML text/entities instead of CSS tokens.",
+      "The leading Unicode \\b check of the JS Keyword.Reserved rule (constructor|from|as) is approximated with ASCII word-character lookbehind; the trailing word boundary uses Unicode categories %p{L}/%p{N}/_.",
+      "Python's \\w character class and JS identifier classes are approximated with Unicode general categories."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.webmisc.DuelLexer",
+    "upstream_file": "pygments/lexers/webmisc.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "duel.parg",
+    "semantics": "duel.smls"
+  },
+  "title": "Duel"
+}

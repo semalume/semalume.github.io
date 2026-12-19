@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "koka"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:fd315a6c6d13b02283e90efd61d18a50848a2094371a47a83a52877cb3435af5",
+      "path": "koka.parg.json",
+      "source_file_hash": "sha256:1aee8d3b7b2449f85b60a4bc1c98aad155de178ab540c209d4684940d7a867ca",
+      "source_hash": "sha256:1aee8d3b7b2449f85b60a4bc1c98aad155de178ab540c209d4684940d7a867ca"
+    },
+    "semantics": {
+      "checksum": "sha256:e5d04edaa42a1a38bc6d6195bc1a51ce18ddd89d8bf50f5a596219e87ff71c94",
+      "path": "koka.smls.json",
+      "source_file_hash": "sha256:5f15e22db427911d9ee80c9ebd09d346a77e246c67ba68b08e3fce028fc371aa"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.kk",
+    "*.kki"
+  ],
+  "id": "koka",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-koka"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.haskell.KokaLexer",
+    "upstream_file": "pygments/lexers/haskell.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "koka.parg",
+    "semantics": "koka.smls"
+  },
+  "title": "Koka"
+}

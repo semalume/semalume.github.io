@@ -1,0 +1,59 @@
+{
+  "aliases": [
+    "maple"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:51d616dc029e482f884d8fe9151596b8bbb1388168aff0479890f39628770955",
+      "path": "maple.parg.json",
+      "source_file_hash": "sha256:e2f4e60d2fccd83fab893d1c53092cd3043322e192b31f01379addc7be54833e",
+      "source_hash": "sha256:e2f4e60d2fccd83fab893d1c53092cd3043322e192b31f01379addc7be54833e"
+    },
+    "semantics": {
+      "checksum": "sha256:62961729c5118035a418cff9f35f67f7262ea5b53c2ecf2e46f7c8e14f30b503",
+      "path": "maple.smls.json",
+      "source_file_hash": "sha256:c9d1d6272d8c25026f33ec7a3a7289845c8776567f87a0b344fa378794273c95"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.mpl",
+    "*.mi",
+    "*.mm"
+  ],
+  "id": "maple",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-maple"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "Single-quote uneval nesting is modeled with four PARG state slots; nesting deeper than four levels (quote runs longer than four) falls back to error chars instead of opening another recursive region.",
+      "Greedy single-quote opener backtracking enumerates literal opener runs down to length 1..6 after the arbitrary-length state-slot match; opener runs longer than six without a matching closer select a six-quote opener.",
+      "Pygments Unicode word-boundary leading checks are approximated with PARG ASCII lookbehind (non-ASCII word characters preceding keywords are not treated as word-adjacent)."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.maple.MapleLexer",
+    "upstream_file": "pygments/lexers/maple.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "maple.parg",
+    "semantics": "maple.smls"
+  },
+  "title": "Maple"
+}

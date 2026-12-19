@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "cfengine3",
+    "cf3"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:3851abadc3b223010eda929538cbcc649b5a11e3cb3033c37d76db9a694cb63b",
+      "path": "cfengine3.parg.json",
+      "source_file_hash": "sha256:248f2926a837c85a3e39f7a070c431c4b4839791baafa648b88c4367c733a6a0",
+      "source_hash": "sha256:248f2926a837c85a3e39f7a070c431c4b4839791baafa648b88c4367c733a6a0"
+    },
+    "semantics": {
+      "checksum": "sha256:95e8d84a0a0e33989f017768581ba3141f59ca741e2642aca8ac511fc3308c24",
+      "path": "cfengine3.smls.json",
+      "source_file_hash": "sha256:c4d7227d21e052e853169e4f0b3f5896ab459b4c34639959520677e54a05286b"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.cf"
+  ],
+  "id": "cfengine3",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.configs.Cfengine3Lexer",
+    "upstream_file": "pygments/lexers/configs.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "cfengine3.parg",
+    "semantics": "cfengine3.smls"
+  },
+  "title": "CFEngine3"
+}

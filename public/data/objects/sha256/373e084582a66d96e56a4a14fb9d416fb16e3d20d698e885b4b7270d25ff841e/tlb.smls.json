@@ -1,0 +1,107 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "tlb_comment_block"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "tlb_comment_line"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "tlb_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "tlb_name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number",
+      "selector": "tlb_number"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "tlb_operator_multi"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "tlb_operator_single"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "tlb_punct"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "tlb_tag_dollar"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "tlb_tag_hash"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "tlb_tag_word"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "tlb_ws"
+    }
+  ],
+  "checksum": "sha256:9efab8fd0374fa4ab0c5c4cad7d8695db5e4a52fb0631ae800b267d38b40b90d",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:7732ae8cfec79d9545f65fa95ca5eb719fd2b40ed3d1591b6303417621415319",
+    "entry": "main",
+    "file": "tlb.parg",
+    "source_hash": "sha256:cc61a6005c220facc3c6c1d2d5a0619888111040bb88f6a237db7b603bda6ed2"
+  },
+  "kind": "semalume.semantics",
+  "language": "tlb",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "tlb.smls",
+    "hash": "sha256:b495a93ef33b89f4d255a868012b8ed2e31ebdf7e137dfcb51df55b8cccee1bc"
+  },
+  "vocabulary_version": "1.0.0"
+}

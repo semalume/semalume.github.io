@@ -1,0 +1,56 @@
+{
+  "aliases": [
+    "xslt"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:756680fd2f5bf9f726c4b40343de9b1e5af830cf41bfd900e226345d4b7db484",
+      "path": "xslt.parg.json",
+      "source_file_hash": "sha256:8ddf64a66bfe8ac49565ede26c687ce8b6c0504bd5a69e5d083c0ab269e5e19c",
+      "source_hash": "sha256:8ddf64a66bfe8ac49565ede26c687ce8b6c0504bd5a69e5d083c0ab269e5e19c"
+    },
+    "semantics": {
+      "checksum": "sha256:2886570db9f2b3f3d5146eef048e68406cece647b4e6cf5ebe83297eee0b3863",
+      "path": "xslt.smls.json",
+      "source_file_hash": "sha256:2718761a1843ccdc9908a23bf4b05c7688aaf1efb7326bf295e03e9f7980316d"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.xsl",
+    "*.xslt",
+    "*.xpl"
+  ],
+  "id": "xslt",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "application/xsl+xml",
+    "application/xslt+xml"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.html.XsltLexer",
+    "upstream_file": "pygments/lexers/html.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "xslt.parg",
+    "semantics": "xslt.smls"
+  },
+  "title": "XSLT"
+}

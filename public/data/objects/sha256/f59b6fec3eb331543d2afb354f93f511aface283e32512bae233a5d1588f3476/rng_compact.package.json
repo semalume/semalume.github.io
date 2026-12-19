@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "rng-compact",
+    "rnc"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:fdad5c44c5ac2b4b8fc326a586930906e3d63f235096c7559b7bcab024e90499",
+      "path": "rng_compact.parg.json",
+      "source_file_hash": "sha256:c9a621fa77373dad36ece659884e91139f79ecc9741773dbe68e4d8d09fecfba",
+      "source_hash": "sha256:c9a621fa77373dad36ece659884e91139f79ecc9741773dbe68e4d8d09fecfba"
+    },
+    "semantics": {
+      "checksum": "sha256:dabca28fd8d72b43996bb875d99e20b0bb3aee0b92bf2369e8d8f1848a61150c",
+      "path": "rng_compact.smls.json",
+      "source_file_hash": "sha256:29394408a4e2f75ac628fe8988294d70da525a7a02c31e1eaab7dc8bd0619bee"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.rnc"
+  ],
+  "id": "rng_compact",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.rnc.RNCCompactLexer",
+    "upstream_file": "pygments/lexers/rnc.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "rng_compact.parg",
+    "semantics": "rng_compact.smls"
+  },
+  "title": "Relax-NG Compact"
+}

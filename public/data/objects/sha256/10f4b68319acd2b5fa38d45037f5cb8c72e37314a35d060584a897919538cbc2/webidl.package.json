@@ -1,0 +1,51 @@
+{
+  "aliases": [
+    "webidl"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:e1ad12c59fd9af1929194ef683aea144038412b6ffb39ee86d8bcb7a60586ec7",
+      "path": "webidl.parg.json",
+      "source_file_hash": "sha256:29be52497b7bdc0ae15aae980c80748c67dcaf19462dc567298866ceac3071da",
+      "source_hash": "sha256:29be52497b7bdc0ae15aae980c80748c67dcaf19462dc567298866ceac3071da"
+    },
+    "semantics": {
+      "checksum": "sha256:1f48436f6e76abf7165f1b33a313e20a33ca79144d985839cddc08a9de47c13e",
+      "path": "webidl.smls.json",
+      "source_file_hash": "sha256:8a9a3573d0602945fefd07b6c59cbb292efa50b90c28b09371dfec05c2d349ff"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.webidl"
+  ],
+  "id": "webidl",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.webidl.WebIDLLexer",
+    "upstream_file": "pygments/lexers/webidl.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "webidl.parg",
+    "semantics": "webidl.smls"
+  },
+  "title": "Web IDL"
+}

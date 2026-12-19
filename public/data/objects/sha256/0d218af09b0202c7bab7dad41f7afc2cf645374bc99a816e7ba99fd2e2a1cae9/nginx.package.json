@@ -1,0 +1,59 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:d842f85d4cbde131a67b87abf5c74c8a3d507f48a3ff4ebafb0dec9604d30741",
+      "path": "nginx.parg.json",
+      "source_file_hash": "sha256:c02536f86d0160215f40fcefbb75dfdd936b34ac2a365f9f33c5b53536feb3ea",
+      "source_hash": "sha256:c02536f86d0160215f40fcefbb75dfdd936b34ac2a365f9f33c5b53536feb3ea"
+    },
+    "semantics": {
+      "checksum": "sha256:034a2c4d5cc6b327d87dec7e53c856b0c421f4decefd943099a7b77d21a99833",
+      "path": "nginx.smls.json",
+      "source_file_hash": "sha256:c6cceefc12789e7fef3afdde2c0bd0540084a02f79c6499fb02ab1f660f32bbb"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "nginx.conf"
+  ],
+  "id": "nginx",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-nginx-conf"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Nginx",
+    "upstream_file": "lib/rouge/lexers/nginx.rb",
+    "upstream_tag": "nginx",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "nginx.parg",
+    "semantics": "nginx.smls"
+  },
+  "title": "nginx"
+}

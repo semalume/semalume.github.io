@@ -1,0 +1,53 @@
+{
+  "aliases": [
+    "carbon"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:0735d160e904d138d33b14962cb0ef3d290dfae2a0236bf03e29f067059cfcbb",
+      "path": "carbon.parg.json",
+      "source_file_hash": "sha256:e8e793425161427f203f50eb027481ed13b5cdf1fe9387440f6846117196f032",
+      "source_hash": "sha256:e8e793425161427f203f50eb027481ed13b5cdf1fe9387440f6846117196f032"
+    },
+    "semantics": {
+      "checksum": "sha256:a6f2e570840a9bda49ae8b93337ee2b4abfb3e74f1aea5ae016714e1cdf9be1b",
+      "path": "carbon.smls.json",
+      "source_file_hash": "sha256:76c6bf84c5de221561890fbfbd73fcfef82022d5588652258f27bf64a089189c"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.carbon"
+  ],
+  "id": "carbon",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-carbon"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.carbon.CarbonLexer",
+    "upstream_file": "pygments/lexers/carbon.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "carbon.parg",
+    "semantics": "carbon.smls"
+  },
+  "title": "Carbon"
+}

@@ -1,0 +1,101 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "ri_at"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.line",
+      "selector": "ri_comment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "literal",
+      "selector": "ri_dq"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "ri_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "ri_kw"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "ri_name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "ri_nl"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "ri_op"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "ri_punct"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "literal",
+      "selector": "ri_sq"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "ri_ws"
+    }
+  ],
+  "checksum": "sha256:ec6efbe446189a672f013b73f765cc04e603e1de76098d10dfc0ee75985f4518",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:d4e6fdc8363202bdd6a34ed451d6989f50c2021bb359f08462a81b64c2ea645d",
+    "entry": "main",
+    "file": "rita.parg",
+    "source_hash": "sha256:5369f3dcbbd65e9394528436ff09571c39e0c2bbbd27053dddabea1254a56e86"
+  },
+  "kind": "semalume.semantics",
+  "language": "rita",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "rita.smls",
+    "hash": "sha256:f31ce8b13e50c22daff239e66446e945e65a3218ad131851e6c910b98a8715be"
+  },
+  "vocabulary_version": "1.0.0"
+}

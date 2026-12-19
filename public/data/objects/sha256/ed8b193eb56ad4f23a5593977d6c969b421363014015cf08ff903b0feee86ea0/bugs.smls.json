@@ -1,0 +1,119 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "bugs_assign"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "bugs_brace"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.builtin",
+      "selector": "bugs_builtin"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.line",
+      "selector": "bugs_comment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "bugs_invalid"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "bugs_model_brace"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.namespace",
+      "selector": "bugs_model_keyword"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "bugs_model_space"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "bugs_name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number",
+      "selector": "bugs_number"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "bugs_op"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "bugs_punct"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.reserved",
+      "selector": "bugs_reserved"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "bugs_ws"
+    }
+  ],
+  "checksum": "sha256:61863794949e3ff6f6ac439ef1ff0f4cabc6a7d675199801ff094b5d80a31e6c",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:a007d6fd2715c56e8b3bd9b28c33e0d4548334cc2bca649fe81f2394dd6c506c",
+    "entry": "main",
+    "file": "bugs.parg",
+    "source_hash": "sha256:ca2bf3faf6e9ced2e2a355221a112f0b704dac61f10c330ab7a57e61e5f2a45d"
+  },
+  "kind": "semalume.semantics",
+  "language": "bugs",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "bugs.smls",
+    "hash": "sha256:a1e19627e6db3d36b5e7162cc034f0d02b58decd116df2d07a0d4e0c029ca4b6"
+  },
+  "vocabulary_version": "1.0.0"
+}

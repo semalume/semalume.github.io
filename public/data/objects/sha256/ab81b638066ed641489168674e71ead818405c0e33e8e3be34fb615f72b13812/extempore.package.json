@@ -1,0 +1,51 @@
+{
+  "aliases": [
+    "extempore"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:24c085062c6aec0ba249b3092a101fd5528a07d4febb68e5b39a925481105b1c",
+      "path": "extempore.parg.json",
+      "source_file_hash": "sha256:f3197ac3707425155855dafa8302e876561e7de39092a4cd258eca0d73d516d1",
+      "source_hash": "sha256:f3197ac3707425155855dafa8302e876561e7de39092a4cd258eca0d73d516d1"
+    },
+    "semantics": {
+      "checksum": "sha256:35490508bd07d5894fb16f423321a6798d6a1f783270bccbb75a78daec4af163",
+      "path": "extempore.smls.json",
+      "source_file_hash": "sha256:64952ab7270ecd39ea012e10c4f5cf31c63097e02a1c8310e6aacc06f269457d"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.xtm"
+  ],
+  "id": "extempore",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.lisp.XtlangLexer",
+    "upstream_file": "pygments/lexers/lisp.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "extempore.parg",
+    "semantics": "extempore.smls"
+  },
+  "title": "xtlang"
+}

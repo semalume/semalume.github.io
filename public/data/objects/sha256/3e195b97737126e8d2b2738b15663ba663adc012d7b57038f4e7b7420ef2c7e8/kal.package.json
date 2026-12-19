@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "kal"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:b5aaf6bef6ac829e984c0a92175bb1eb49b3aedad42ae460ec382e100308801f",
+      "path": "kal.parg.json",
+      "source_file_hash": "sha256:fa1250b732251046553be9e0d64c7ea16cf054c7db0fb8bf54a77edd2e7a7929",
+      "source_hash": "sha256:fa1250b732251046553be9e0d64c7ea16cf054c7db0fb8bf54a77edd2e7a7929"
+    },
+    "semantics": {
+      "checksum": "sha256:bac54975f534c03a76935b4065f2c9393ee0acd6da33cbb09ba8b6409873a3ad",
+      "path": "kal.smls.json",
+      "source_file_hash": "sha256:26bbf3cb0ee984292c32a8141230984ab228ba0112f369c858c93ef7a90fb182"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.kal"
+  ],
+  "id": "kal",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/kal",
+    "application/kal"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.javascript.KalLexer",
+    "upstream_file": "pygments/lexers/javascript.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "kal.parg",
+    "semantics": "kal.smls"
+  },
+  "title": "Kal"
+}

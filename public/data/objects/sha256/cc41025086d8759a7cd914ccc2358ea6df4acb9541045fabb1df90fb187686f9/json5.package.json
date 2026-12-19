@@ -1,0 +1,62 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:f8f98a883c35c9fbcc3e4705937dab16cd10519c5595bdcd535927a4e0f91d72",
+      "path": "json5.parg.json",
+      "source_file_hash": "sha256:080c31402a9229bb658b775159fd99ebaaf97cfcd9d97cdf90efa719a76c3f47",
+      "source_hash": "sha256:080c31402a9229bb658b775159fd99ebaaf97cfcd9d97cdf90efa719a76c3f47"
+    },
+    "semantics": {
+      "checksum": "sha256:ed9a14a3ac697c7066d7a9e5e830fce7d1f301db2b596016416151f672208b5a",
+      "path": "json5.smls.json",
+      "source_file_hash": "sha256:cbb76c2960205cd070bf362ec29fc5d03afdd659d34681e0f33529481d944ad1"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.json5"
+  ],
+  "id": "json5",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "application/json5",
+    "application/x-json5"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [
+      "Identifier continuation characters approximate Ruby's Unicode Word property with Unicode general categories L, M, Nd, Nl, Pc plus ZWNJ/ZWJ; exotic Word-only characters are not matched."
+    ],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::JSON5",
+    "upstream_file": "lib/rouge/lexers/json5.rb",
+    "upstream_tag": "json5",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "json5.parg",
+    "semantics": "json5.smls"
+  },
+  "title": "JSON5"
+}

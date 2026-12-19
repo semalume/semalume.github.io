@@ -1,0 +1,125 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.attribute",
+      "selector": "irc_attr"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "irc_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.inserted",
+      "selector": "irc_inserted"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "irc_kw"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "irc_log_comment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "irc_msg_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "irc_msg_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "irc_nick_a"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "irc_nick_b"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "irc_rest_a"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "irc_rest_b"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "irc_tag"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "irc_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "irc_timestamp"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "irc_ws_newline"
+    }
+  ],
+  "checksum": "sha256:81c2ec4f214e35a0fbe5ab29377cdb155a8509eff8a0651c2895b1353cfbb0c2",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:fec404727aeac37d8686e3f09b855303c89ef7375c265b04c56e867913a62dd4",
+    "entry": "main",
+    "file": "irc.parg",
+    "source_hash": "sha256:e0bbffcd072fd7cf25f31632c47e34607fb14a6bbe32a4ec3a83f07c3bf7e2d2"
+  },
+  "kind": "semalume.semantics",
+  "language": "irc",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "irc.smls",
+    "hash": "sha256:fbdb4a3ce65170d12e6a428ab168f585111be9771a73195af2cd4e29e72f4b9c"
+  },
+  "vocabulary_version": "1.0.0"
+}

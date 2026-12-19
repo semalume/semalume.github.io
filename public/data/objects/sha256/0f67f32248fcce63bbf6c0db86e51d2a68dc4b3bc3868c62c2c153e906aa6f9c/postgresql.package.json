@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "postgresql",
+    "postgres"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:a430c43a6017bc594a2ff02cb06f3f61dea83013144acc29cfc7df46a47a6e1a",
+      "path": "postgresql.parg.json",
+      "source_file_hash": "sha256:aa3ccc30a0aa13b0a5a05558a151704a8fe86f6d8f6c94de8a8ce7fcfda4d4b6",
+      "source_hash": "sha256:aa3ccc30a0aa13b0a5a05558a151704a8fe86f6d8f6c94de8a8ce7fcfda4d4b6"
+    },
+    "semantics": {
+      "checksum": "sha256:4d9b7caba02da48cf73bacf322bddccbcf8a7b7a0cd77fb1b0b690547e27bea3",
+      "path": "postgresql.smls.json",
+      "source_file_hash": "sha256:1f3c25cc6b5aa36f376964ce2f4f085ff8a9e8912ca9c5407e051faf94f7dd3f"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "postgresql",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-postgresql"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.sql.PostgresLexer",
+    "upstream_file": "pygments/lexers/sql.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "postgresql.parg",
+    "semantics": "postgresql.smls"
+  },
+  "title": "PostgreSQL SQL dialect"
+}

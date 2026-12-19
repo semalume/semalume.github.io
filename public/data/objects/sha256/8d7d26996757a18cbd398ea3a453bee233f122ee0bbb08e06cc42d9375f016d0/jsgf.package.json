@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "jsgf"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:ee6c5267c4f65183790df373c12c20a0bde466aeb3ffdebf79702755f1d7723c",
+      "path": "jsgf.parg.json",
+      "source_file_hash": "sha256:2464359a12c2712fde143caa0f5fdfe2470871ba18e42ae2dc6faba07043c519",
+      "source_hash": "sha256:2464359a12c2712fde143caa0f5fdfe2470871ba18e42ae2dc6faba07043c519"
+    },
+    "semantics": {
+      "checksum": "sha256:f919e320cce647aca42a4b7d0aa871a786b79dca60ae0a6868e241f99ec36afe",
+      "path": "jsgf.smls.json",
+      "source_file_hash": "sha256:14a9195f30621dd5bf8e49891b65f11bb89febc8e1cafe41fb9284dc4806a9cd"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.jsgf"
+  ],
+  "id": "jsgf",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "application/jsgf",
+    "application/x-jsgf",
+    "text/jsgf"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.grammar_notation.JsgfLexer",
+    "upstream_file": "pygments/lexers/grammar_notation.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "jsgf.parg",
+    "semantics": "jsgf.smls"
+  },
+  "title": "JSGF"
+}

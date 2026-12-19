@@ -1,0 +1,51 @@
+{
+  "aliases": [
+    "wdiff"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:fce9caae371427ccf1f013324879ca9e07115ee815f4fcbfb363ae37a03bbfef",
+      "path": "wdiff.parg.json",
+      "source_file_hash": "sha256:bb2cb56255a1dd1dda18c08752eb71eeb5ecc811c79ae13ff285cf817a8a6b94",
+      "source_hash": "sha256:bb2cb56255a1dd1dda18c08752eb71eeb5ecc811c79ae13ff285cf817a8a6b94"
+    },
+    "semantics": {
+      "checksum": "sha256:4e958f8ad528904cfb472478b24cc31b26a21577d67df0e2520abddf5e051900",
+      "path": "wdiff.smls.json",
+      "source_file_hash": "sha256:e9ba29d0cf6f45d24b00f1f54ca28844a4e52289d96b93a04a385e39730366b5"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.wdiff"
+  ],
+  "id": "wdiff",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.diff.WDiffLexer",
+    "upstream_file": "pygments/lexers/diff.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "wdiff.parg",
+    "semantics": "wdiff.smls"
+  },
+  "title": "WDiff"
+}

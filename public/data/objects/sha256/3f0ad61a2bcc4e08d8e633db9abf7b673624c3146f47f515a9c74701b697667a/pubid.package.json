@@ -1,0 +1,57 @@
+{
+  "aliases": [
+    "pubid"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:f96efdc9d3f130211b448c843e3f57cc7a7acb2a9ae44c8d2fd190166b8f86af",
+      "path": "pubid.parg.json",
+      "source_file_hash": "sha256:73c52a07b54fa0ffdfff9f3fce9cc5db26d3750e12f014e3890b1282094a10d7",
+      "source_hash": "sha256:73c52a07b54fa0ffdfff9f3fce9cc5db26d3750e12f014e3890b1282094a10d7"
+    },
+    "semantics": {
+      "checksum": "sha256:c23857567cca7b4bd9438420f1ff131ffb4b8d7cceecd3342f1c6a8014ddbf2d",
+      "path": "pubid.smls.json",
+      "source_file_hash": "sha256:282d781cc6a2ae4dab314c039a7390054eceecc552f0a12a73f40f8eef676cb3"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.pubid"
+  ],
+  "id": "pubid",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-pubid"
+  ],
+  "provenance": {
+    "attribution": "Based on the PubID grammar project (pubid-grammar) and the pubid monorepo (lib/pubid), both BSD-2-Clause.",
+    "deviations": [
+      "Broad highlight-oriented lexer for PubID identifier classes rather than a per-flavor parse tree.",
+      "Publisher, stage, document-type, marker, date, number, and separator tokens are classified by role; whitespace is left to the runtime gap policy.",
+      "Accepts any non-whitespace input through a fallback text token; identifiers are not validated against a flavor schema."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": false,
+    "upstream": "pubid-grammar",
+    "upstream_class": "PubidIso",
+    "upstream_file": "grammars/iso.parg",
+    "upstream_version": "0.5.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "pubid.parg",
+    "semantics": "pubid.smls"
+  },
+  "title": "PubID"
+}

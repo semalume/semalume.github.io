@@ -1,0 +1,298 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "annotated_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "annotated_content"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.escape",
+      "selector": "annotated_lang"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.escape",
+      "selector": "annotated_lang_b"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "annotated_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "annotation_tag"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "basic_space"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "colon_punct"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.namespace",
+      "selector": "element_keyword_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.namespace",
+      "selector": "examples_keyword_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.declaration",
+      "selector": "feature_keyword_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "gherkin_comment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "gherkin_newline"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "invalid_char"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "invalid_non_nl"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "rest_of_line_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.function",
+      "selector": "step_keyword"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "step_string"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "step_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.variable",
+      "selector": "step_variable"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "table_cell"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.variable",
+      "selector": "table_header_cell"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "table_newline"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "table_pipe"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "unknown_keyword_tok"
+    }
+  ],
+  "checksum": "sha256:d4e9bea1f8f582670c64b9d4115bffa38366392866127af37a4c3e26626d2751",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [
+    {
+      "entry": "main",
+      "language": "c",
+      "max_depth": 4,
+      "selector": "annotated_content_c",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "cpp",
+      "max_depth": 4,
+      "selector": "annotated_content_cpp",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "css",
+      "max_depth": 4,
+      "selector": "annotated_content_css",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "go",
+      "max_depth": 4,
+      "selector": "annotated_content_go",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "html",
+      "max_depth": 4,
+      "selector": "annotated_content_html",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "java",
+      "max_depth": 4,
+      "selector": "annotated_content_java",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "javascript",
+      "max_depth": 4,
+      "selector": "annotated_content_javascript",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "json",
+      "max_depth": 4,
+      "selector": "annotated_content_json",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "python",
+      "max_depth": 4,
+      "selector": "annotated_content_python",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "ruby",
+      "max_depth": 4,
+      "selector": "annotated_content_ruby",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "rust",
+      "max_depth": 4,
+      "selector": "annotated_content_rust",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "shell",
+      "max_depth": 4,
+      "selector": "annotated_content_shell",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "sql",
+      "max_depth": 4,
+      "selector": "annotated_content_sql",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "typescript",
+      "max_depth": 4,
+      "selector": "annotated_content_typescript",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "xml",
+      "max_depth": 4,
+      "selector": "annotated_content_xml",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "yaml",
+      "max_depth": 4,
+      "selector": "annotated_content_yaml",
+      "selector_kind": "rule"
+    }
+  ],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:2452bf4fa9bbe99cb1322b83401b74f25b48b481a35fd63d21c40a24a2e105c4",
+    "entry": "main",
+    "file": "gherkin.parg",
+    "source_hash": "sha256:3b6d2ec597879264995554ac53a126ba2d0e17531feca0548d9285207f14d2c6"
+  },
+  "kind": "semalume.semantics",
+  "language": "gherkin",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "gherkin.smls",
+    "hash": "sha256:6ba5cf9c519abdbc4034caf8f77ba920cc221f408047b5f0a221bd05933a0711"
+  },
+  "vocabulary_version": "1.0.0"
+}

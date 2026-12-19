@@ -1,0 +1,53 @@
+{
+  "aliases": [
+    "codeql",
+    "ql"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:473ea8bab423de7de3ea6d272c697b321e4ae9d8b4e2586d99d421e5a76d9b8e",
+      "path": "codeql.parg.json",
+      "source_file_hash": "sha256:eddd57844fc4f7900f49f56aa33fe257b35b0072f9296d5b4708827f92bfa8ec",
+      "source_hash": "sha256:eddd57844fc4f7900f49f56aa33fe257b35b0072f9296d5b4708827f92bfa8ec"
+    },
+    "semantics": {
+      "checksum": "sha256:a7a46a1062b56bd31823504ddcf50bcb30afc1101a72f059ad2c25bae1c3f06c",
+      "path": "codeql.smls.json",
+      "source_file_hash": "sha256:833d3c13fba51cb0326b45a75407c72f8b712ec79a31c0c0ac386895646c55db"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.ql",
+    "*.qll"
+  ],
+  "id": "codeql",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.codeql.CodeQLLexer",
+    "upstream_file": "pygments/lexers/codeql.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "codeql.parg",
+    "semantics": "codeql.smls"
+  },
+  "title": "CodeQL"
+}

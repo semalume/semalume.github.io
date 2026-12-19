@@ -1,0 +1,51 @@
+{
+  "aliases": [
+    "zephir"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:1053b104f68fc57384890be7e2277a3e7dab147155ee9f292d35fef48dd3808b",
+      "path": "zephir.parg.json",
+      "source_file_hash": "sha256:88ceace143ca9798b160c4b4e7473e382d8dcb0ca2590a76882bcdba172a45da",
+      "source_hash": "sha256:88ceace143ca9798b160c4b4e7473e382d8dcb0ca2590a76882bcdba172a45da"
+    },
+    "semantics": {
+      "checksum": "sha256:b162392d74cf9f7fbad7310dd81858f45f3677dfe4b57b270420acb0cb005d29",
+      "path": "zephir.smls.json",
+      "source_file_hash": "sha256:fb35568a296622a6f9061511f116289ef85f392192a0ceefd0ef49ce76c2a45b"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.zep"
+  ],
+  "id": "zephir",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.php.ZephirLexer",
+    "upstream_file": "pygments/lexers/php.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "zephir.parg",
+    "semantics": "zephir.smls"
+  },
+  "title": "Zephir"
+}

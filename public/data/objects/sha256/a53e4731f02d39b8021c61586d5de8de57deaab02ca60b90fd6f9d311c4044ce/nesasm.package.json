@@ -1,0 +1,59 @@
+{
+  "aliases": [
+    "nes"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:f8d770f802c2c6629155d54c420aed0f19c49caff9cc9168d3ea2906624f884a",
+      "path": "nesasm.parg.json",
+      "source_file_hash": "sha256:0b5ed80973098e34e83aed97728e69b77ceed1e0a991fe6c190e626be84db332",
+      "source_hash": "sha256:0b5ed80973098e34e83aed97728e69b77ceed1e0a991fe6c190e626be84db332"
+    },
+    "semantics": {
+      "checksum": "sha256:fd268d57424e6ba2f9b2b468caaa87da712cdb5f3e02da49f0605b65136596be",
+      "path": "nesasm.smls.json",
+      "source_file_hash": "sha256:c40324009a2f54f45f290e0a184e7648b99c62c2d00dd04afb972f182287b461"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.nesasm"
+  ],
+  "id": "nesasm",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::NesAsm",
+    "upstream_file": "lib/rouge/lexers/nesasm.rb",
+    "upstream_tag": "nesasm",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "nesasm.parg",
+    "semantics": "nesasm.smls"
+  },
+  "title": "NesAsm"
+}

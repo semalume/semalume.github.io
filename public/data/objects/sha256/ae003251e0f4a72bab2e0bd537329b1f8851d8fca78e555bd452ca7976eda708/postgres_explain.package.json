@@ -1,0 +1,53 @@
+{
+  "aliases": [
+    "postgres-explain"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:20966a3e56e9d6989149967dd8f4cd9248bc39d28f9869d2ba273d4670324a87",
+      "path": "postgres_explain.parg.json",
+      "source_file_hash": "sha256:c2785c849125e2fd777243a1060a52be82d7e16f9f85301846f90e32084388b0",
+      "source_hash": "sha256:c2785c849125e2fd777243a1060a52be82d7e16f9f85301846f90e32084388b0"
+    },
+    "semantics": {
+      "checksum": "sha256:72ffad3939c5feebd56842df7cc722851fe65da3c1b93ad84983f067202046d9",
+      "path": "postgres_explain.smls.json",
+      "source_file_hash": "sha256:536cf158de53b1c5dc8b0ca12b78e3182a60fdaec0906b7013c02f45f6b4cf9f"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.explain"
+  ],
+  "id": "postgres_explain",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-postgresql-explain"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.sql.PostgresExplainLexer",
+    "upstream_file": "pygments/lexers/sql.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "postgres_explain.parg",
+    "semantics": "postgres_explain.smls"
+  },
+  "title": "PostgreSQL EXPLAIN dialect"
+}

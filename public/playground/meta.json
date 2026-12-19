@@ -4,7 +4,7 @@
   "registry_version": "1.0.0",
   "vocabulary_version": "1.0.0",
   "counts": {
-    "languages": 560,
+    "languages": 565,
     "themes": 78
   },
   "languages": [
@@ -2144,6 +2144,15 @@
       ]
     },
     {
+      "id": "lml",
+      "title": "LML",
+      "description": "LutaML Model Language (LML) — declarative model, mapping and instance documents (RS 3001 / RS 3010).",
+      "aliases": [
+        "lml",
+        "lutaml"
+      ]
+    },
+    {
       "id": "logos",
       "title": "Logos",
       "description": "Logos + Objective-C source code with preprocessor directives.",
@@ -2790,6 +2799,14 @@
       ]
     },
     {
+      "id": "output",
+      "title": "Text output",
+      "description": "Simple lexer that highlights everything as Token.Generic.Output.",
+      "aliases": [
+        "output"
+      ]
+    },
+    {
       "id": "p4",
       "title": "P4",
       "description": "P4 programming language grammar for Semalume.",
@@ -2817,6 +2834,15 @@
       "description": "ParaSail parallel programming language.",
       "aliases": [
         "parasail"
+      ]
+    },
+    {
+      "id": "parg",
+      "title": "PARG",
+      "description": "PARG/PG grammar language for parsanol grammars.",
+      "aliases": [
+        "parg",
+        "pg"
       ]
     },
     {
@@ -3076,6 +3102,14 @@
       "description": "NVIDIA Parallel Thread Execution (PTX) assembly source.",
       "aliases": [
         "ptx"
+      ]
+    },
+    {
+      "id": "pubid",
+      "title": "PubID",
+      "description": "Syntax highlighting grammar for PubID standard document identifiers.",
+      "aliases": [
+        "pubid"
       ]
     },
     {
@@ -3486,6 +3520,14 @@
       "title": "sed",
       "description": "sed, the ultimate stream editor",
       "aliases": []
+    },
+    {
+      "id": "sema",
+      "title": "Sema",
+      "description": "Semalume semantics DSL (.smls) grammar for Semalume.",
+      "aliases": [
+        "smls"
+      ]
     },
     {
       "id": "sgf",

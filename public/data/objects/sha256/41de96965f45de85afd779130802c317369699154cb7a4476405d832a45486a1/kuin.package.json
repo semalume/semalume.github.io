@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "kuin"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:40b44f5e9c6a78533b42f22d87389b4e72e997389e0f0b30d43fa09092ecf5b2",
+      "path": "kuin.parg.json",
+      "source_file_hash": "sha256:efd757593b6a98298764091df79d6942554013e8d5fe90849899747b1374cf88",
+      "source_hash": "sha256:efd757593b6a98298764091df79d6942554013e8d5fe90849899747b1374cf88"
+    },
+    "semantics": {
+      "checksum": "sha256:38b8ebe1c130aaccdb265c37e60f0a6031c3f942b983b016e268a896ebf86751",
+      "path": "kuin.smls.json",
+      "source_file_hash": "sha256:5d7766e0c58a9b14bf02353ef9a61b498d73189566f92b475bba86533a25192c"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.kn"
+  ],
+  "id": "kuin",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "PARG behind-guards accept only literal or character-class bodies, so leading \\b boundaries use the built-in ASCII WORD class instead of Python's Unicode \\w; keyword matches adjacent to non-ASCII word characters may differ.",
+      "The using(this) whitespace groups of block headers are modelled directly from the constrained group shape (spaces/tabs/newlines are whitespace, '|' is text, other whitespace is invalid) instead of re-lexing the group with the root state."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.kuin.KuinLexer",
+    "upstream_file": "pygments/lexers/kuin.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "kuin.parg",
+    "semantics": "kuin.smls"
+  },
+  "title": "Kuin"
+}
