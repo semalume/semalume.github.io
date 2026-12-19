@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "npm run check:data",
+    "prebuild": "npm run check:data && node scripts/build-playground-meta.mjs",
     "build": "astro build && newsmlg2 emit --config spoke.yaml",
     "preview": "astro preview",
     "check": "astro check",
