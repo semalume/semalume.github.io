@@ -39,6 +39,35 @@ npm run check:data:source -- --source ../grammars/dist/data
 `npm run build` runs `check:data` first, and the deploy workflow runs the
 same gate before publishing, so stale or invalid bundles fail the build.
 
+### Automated snapshot refresh and staleness
+
+The `Refresh data snapshot` workflow (`.github/workflows/refresh-data.yml`)
+downloads the latest `semalume-data` artifact from the grammars `registry`
+workflow (or a specific `run_id` via `workflow_dispatch`, or a
+`semalume-data-updated` `repository_dispatch` event), then runs:
+
+```sh
+node scripts/refresh-data-assets.mjs --source <extracted semalume-data dir>
+node scripts/check-data-staleness.mjs --registry <dir>/index.json
+```
+
+`refresh-data-assets.mjs` validates the source tree, skips work when the
+snapshot already matches (same registry version, bundle checksums, vocabulary
+and artifact counts), otherwise regenerates `public/data/` +
+`src/data/data-distribution.json` with `build-data-assets.mjs` and re-runs it
+with `--verify` and `--check`. When files changed the workflow commits to the
+`automated/data-snapshot-refresh` branch and opens or updates a pull request.
+
+`check-data-staleness.mjs` (also `npm run check:staleness`, wired into the
+build-check and deploy workflows) enforces the pinned-bundle policy by default:
+the recorded registry/bundle checksums must match the generated files. Pass
+`--registry FILE|DIR|URL` or `--registry-url URL` (or set
+`SEMALUME_REGISTRY_URL`) to compare the snapshot with the latest registry and
+fail when the snapshot lags it. Cross-repo dispatch needs the
+`SITE_DISPATCH_TOKEN` secret on the grammars repository (optional; a missing
+secret skips the dispatch and the refresh workflow still works via
+`workflow_dispatch`).
+
 ## Deployment
 
 Pushes to `main` build the site with GitHub Actions and deploy it to GitHub

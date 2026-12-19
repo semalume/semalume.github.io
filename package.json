@@ -11,8 +11,10 @@
     "check": "astro check",
     "check:conformance": "node scripts/site-conformance-check.mjs",
     "build:data": "node scripts/build-data-assets.mjs",
+    "refresh:data": "node scripts/refresh-data-assets.mjs",
     "check:data": "node scripts/build-data-assets.mjs --verify",
-    "check:data:source": "node scripts/build-data-assets.mjs --check"
+    "check:data:source": "node scripts/build-data-assets.mjs --check",
+    "check:staleness": "node scripts/check-data-staleness.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

@@ -25,6 +25,8 @@ jobs:
           node-version: 24
       - name: Validate data distribution assets
         run: npm run check:data
+      - name: Check data snapshot staleness
+        run: npm run check:staleness
       - name: Install, build, and upload
         uses: withastro/action@v6
         with:

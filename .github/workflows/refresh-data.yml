@@ -1,0 +1,104 @@
+name: Refresh data snapshot
+
+# Downloads the latest `semalume-data` artifact from the grammars registry
+# workflow, regenerates public/data/ + src/data/data-distribution.json
+# deterministically, verifies the snapshot against the source and opens or
+# updates a pull request when the snapshot changed.
+#
+# Triggers: workflow_dispatch (optional run_id); repository_dispatch with
+# event_type `semalume-data-updated` (optional client_payload.run_id, sent by
+# the grammars registry workflow when SITE_DISPATCH_TOKEN is configured).
+#
+# Token: SEMALUME_DATA_TOKEN should be able to read actions artifacts of
+# semalume/grammars and write contents/pull-requests here. When grammars is
+# public the default GITHUB_TOKEN is used as a fallback.
+
+on:
+  repository_dispatch:
+    types: [semalume-data-updated]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: grammars registry workflow run id (optional; default latest successful)
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: read
+
+concurrency:
+  group: data-snapshot-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.SEMALUME_DATA_TOKEN || github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Resolve registry run
+        id: run
+        env:
+          INPUT_RUN_ID: ${{ inputs.run_id || github.event.client_payload.run_id || '' }}
+        run: |
+          set -euo pipefail
+          RUN_ID="$INPUT_RUN_ID"
+          if [ -z "$RUN_ID" ]; then
+            RUN_ID=$(gh api "repos/semalume/grammars/actions/workflows/registry.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].id')
+          fi
+          if [ -z "$RUN_ID" ] || [ "$RUN_ID" = "null" ]; then
+            echo "no successful registry workflow run found"
+            exit 1
+          fi
+          echo "run_id=$RUN_ID" >> "$GITHUB_OUTPUT"
+
+      - name: Download semalume-data artifact
+        run: |
+          set -euo pipefail
+          gh run download "${{ steps.run.outputs.run_id }}" \
+            --repo semalume/grammars --name semalume-data --dir "$RUNNER_TEMP/semalume-data"
+
+      - name: Refresh data snapshot and verify
+        run: |
+          set -euo pipefail
+          node scripts/refresh-data-assets.mjs --source "$RUNNER_TEMP/semalume-data" --json > "$RUNNER_TEMP/refresh.json"
+          cat "$RUNNER_TEMP/refresh.json"
+          node scripts/check-data-staleness.mjs --registry "$RUNNER_TEMP/semalume-data/index.json"
+
+      - name: Open or update pull request
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- public/data src/data/data-distribution.json; then
+            echo "data snapshot already current; no pull request created"
+            exit 0
+          fi
+          MESSAGE=$(node -e 'const fs=require("fs");const s=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));process.stdout.write(s.status + " registry " + s.registry_version + " (" + s.counts.total + " artifacts)")' "$RUNNER_TEMP/refresh.json")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BRANCH="automated/data-snapshot-refresh"
+          git checkout -B "$BRANCH"
+          git add public/data src/data/data-distribution.json
+          git commit -m "chore(data): refresh snapshot from registry run ${{ steps.run.outputs.run_id }}" -m "$MESSAGE"
+          git push --force-with-lease origin "$BRANCH"
+          if gh pr view "$BRANCH" --json number >/dev/null 2>&1; then
+            echo "pull request already exists for $BRANCH"
+          else
+            cat > "$RUNNER_TEMP/pr-body.md" <<'EOF'
+          Automated refresh of the site data snapshot from semalume/grammars registry run ${{ steps.run.outputs.run_id }}.
+
+          - source: semalume/grammars registry workflow artifact semalume-data
+          - generated with scripts/refresh-data-assets.mjs (build-data-assets --verify and --check passed)
+          - staleness verified with scripts/check-data-staleness.mjs against the source registry index
+          EOF
+            gh pr create --base main --head "$BRANCH" \
+              --title "chore(data): refresh snapshot from registry" \
+              --body-file "$RUNNER_TEMP/pr-body.md"
+          fi

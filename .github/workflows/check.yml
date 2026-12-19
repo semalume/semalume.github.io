@@ -18,5 +18,7 @@ jobs:
         run: npm ci
       - name: Validate data distribution assets
         run: npm run check:data
+      - name: Check data snapshot staleness
+        run: npm run check:staleness
       - name: Build site
         run: npm run build
