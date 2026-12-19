@@ -1,0 +1,14 @@
+{
+  "kind": "semalume.register",
+  "schema_version": "1.0.0",
+  "id": "semalume-site-playground",
+  "title": "Semalume playground register",
+  "description": "Routes playground language, theme, and vocabulary lookups to the published semalume.registry index. Every language and theme in the registry is exposed on the site without code changes; unlisted keys resolve through default_source by artifact id. Relative locations resolve against this register's URL, so ../data/index.json points at /data/index.json.",
+  "default_source": "site",
+  "sources": {
+    "site": {
+      "kind": "registry",
+      "index": "../data/index.json"
+    }
+  }
+}

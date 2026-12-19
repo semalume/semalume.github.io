@@ -10,6 +10,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "check:conformance": "node scripts/site-conformance-check.mjs",
+    "check:register": "node scripts/test-register-loader.mjs",
+    "build:playground-meta": "node scripts/build-playground-meta.mjs",
     "build:data": "node scripts/build-data-assets.mjs",
     "refresh:data": "node scripts/refresh-data-assets.mjs",
     "check:data": "node scripts/build-data-assets.mjs --verify",
