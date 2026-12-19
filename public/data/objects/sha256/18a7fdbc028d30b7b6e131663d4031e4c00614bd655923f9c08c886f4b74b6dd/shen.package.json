@@ -1,0 +1,58 @@
+{
+  "aliases": [
+    "shen"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:46e6dfabe22300afbc82fb8a6e59294e133f1ad3d2fce8176cabd3fe83db2d9d",
+      "path": "shen.parg.json",
+      "source_file_hash": "sha256:dcacd90f806e13cca6aaedeed817d6d40bc3badb3a562458a59363c8cd745e72",
+      "source_hash": "sha256:dcacd90f806e13cca6aaedeed817d6d40bc3badb3a562458a59363c8cd745e72"
+    },
+    "semantics": {
+      "checksum": "sha256:9e4ea5e3cd9b895f70c49bd345177463d90aa066d9f0f22959d6939eb0acd2da",
+      "path": "shen.smls.json",
+      "source_file_hash": "sha256:9048fb21d49f3f01c5b50687d5f1afd1847dab6046b3c895e2534afc4673781b"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.shen"
+  ],
+  "id": "shen",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-shen",
+    "application/x-shen"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "value.istitle() in the signature callback is approximated by a DFA over general categories (uppercase Lu/Lt, lowercase Ll); Python's Unicode Other_Uppercase/Other_Lowercase properties (e.g. Roman numerals) are not classified as cased.",
+      "Pygments raises UnboundLocalError for a declaration form cut at EOF ('(define', '(datatype', ...); those inputs are out of scope.",
+      "Upstream duplicates the trailing token when a declaration handler hits EOF right after t1 ('(define ' / '(define x'); the duplicate is not reproduced because token streams are contiguous."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.lisp.ShenLexer",
+    "upstream_file": "pygments/lexers/lisp.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "shen.parg",
+    "semantics": "shen.smls"
+  },
+  "title": "Shen"
+}

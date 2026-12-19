@@ -1,0 +1,245 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "hyb_attr_dot"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.attribute",
+      "selector": "hyb_attr_name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.builtin",
+      "selector": "hyb_builtin"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.char",
+      "selector": "hyb_char"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "hyb_class_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.declaration",
+      "selector": "hyb_class_kw"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.class",
+      "selector": "hyb_class_name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "hyb_class_state_nl"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "hyb_class_ws"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "hyb_comment_block"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.line",
+      "selector": "hyb_comment_line"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.decorator",
+      "selector": "hyb_decorator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.float",
+      "selector": "hyb_float"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.hex",
+      "selector": "hyb_hex"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "hyb_import_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.namespace",
+      "selector": "hyb_import_kw"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.namespace",
+      "selector": "hyb_import_name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "hyb_import_state_nl"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "hyb_import_ws"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.integer",
+      "selector": "hyb_int"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "hyb_keyword"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.constant",
+      "selector": "hyb_keyword_const"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.declaration",
+      "selector": "hyb_keyword_decl"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.label",
+      "selector": "hyb_label"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "hyb_method_kw"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.function",
+      "selector": "hyb_method_name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "hyb_method_paren"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "hyb_method_ws"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "hyb_name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "hyb_nl"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "hyb_operator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "hyb_root_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "hyb_string"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.type",
+      "selector": "hyb_type"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "hyb_ws"
+    }
+  ],
+  "checksum": "sha256:cf2cd59b35d314703a660dec47d801c33fb98200904861a7cce58354c7710726",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:3eb205eaaa2481549b5e6220ca29d9c08d8945a090dea0fbbca08d859083f6f0",
+    "entry": "main",
+    "file": "hybris.parg",
+    "source_hash": "sha256:930a5ef9669a9acba9f3cb77a9a113621909d9efee2e09a282cc45b69bd2b44d"
+  },
+  "kind": "semalume.semantics",
+  "language": "hybris",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "hybris.smls",
+    "hash": "sha256:0a4925216f490095f8ebe725361c4eb11551ca6e3153c51d18d4847c0536668f"
+  },
+  "vocabulary_version": "1.0.0"
+}

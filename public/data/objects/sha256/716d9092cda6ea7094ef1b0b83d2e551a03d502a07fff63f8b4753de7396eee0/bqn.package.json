@@ -1,0 +1,51 @@
+{
+  "aliases": [
+    "bqn"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:6e92ad79067dc89965138c70f0c31abba59adffa7e50e2b8244b339549958b6f",
+      "path": "bqn.parg.json",
+      "source_file_hash": "sha256:d9ac88140322c2329a6ced68b9bae22b549dffd67cbcefbd4e44e1764d42d0b9",
+      "source_hash": "sha256:d9ac88140322c2329a6ced68b9bae22b549dffd67cbcefbd4e44e1764d42d0b9"
+    },
+    "semantics": {
+      "checksum": "sha256:14d09ff0786821bb2256f3db47639ca3d6c771a11855de66122192c5d6ee28a4",
+      "path": "bqn.smls.json",
+      "source_file_hash": "sha256:ab8a07e8cc5ddf78a3a36ac99aa6696d2cc83ac3da24e83eedab611590f1feeb"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.bqn"
+  ],
+  "id": "bqn",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.bqn.BQNLexer",
+    "upstream_file": "pygments/lexers/bqn.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "bqn.parg",
+    "semantics": "bqn.smls"
+  },
+  "title": "BQN"
+}

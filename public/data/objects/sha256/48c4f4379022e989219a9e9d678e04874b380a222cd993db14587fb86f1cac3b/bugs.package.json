@@ -1,0 +1,53 @@
+{
+  "aliases": [
+    "bugs",
+    "winbugs",
+    "openbugs"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:a007d6fd2715c56e8b3bd9b28c33e0d4548334cc2bca649fe81f2394dd6c506c",
+      "path": "bugs.parg.json",
+      "source_file_hash": "sha256:ca2bf3faf6e9ced2e2a355221a112f0b704dac61f10c330ab7a57e61e5f2a45d",
+      "source_hash": "sha256:ca2bf3faf6e9ced2e2a355221a112f0b704dac61f10c330ab7a57e61e5f2a45d"
+    },
+    "semantics": {
+      "checksum": "sha256:61863794949e3ff6f6ac439ef1ff0f4cabc6a7d675199801ff094b5d80a31e6c",
+      "path": "bugs.smls.json",
+      "source_file_hash": "sha256:a1e19627e6db3d36b5e7162cc034f0d02b58decd116df2d07a0d4e0c029ca4b6"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.bug"
+  ],
+  "id": "bugs",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.modeling.BugsLexer",
+    "upstream_file": "pygments/lexers/modeling.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "bugs.parg",
+    "semantics": "bugs.smls"
+  },
+  "title": "BUGS"
+}

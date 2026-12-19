@@ -1,0 +1,51 @@
+{
+  "aliases": [
+    "arrow"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:bcaced7e6f2c872ba042fd3d966f675b1cf1198cb5bd5d83ea22107b43c7b861",
+      "path": "arrow.parg.json",
+      "source_file_hash": "sha256:de0dcaffa9856f34914d9ce259a34fcb7d769824d6f7a3c170821ee4597d71b0",
+      "source_hash": "sha256:de0dcaffa9856f34914d9ce259a34fcb7d769824d6f7a3c170821ee4597d71b0"
+    },
+    "semantics": {
+      "checksum": "sha256:73f6744a6a67d9cec4e9c4cabb4bc930465cdc24168263e43ff59951dcf28b37",
+      "path": "arrow.smls.json",
+      "source_file_hash": "sha256:598d8ca2d8d781e66f76240ced59568ff5b41ba30e159f6ef23e9fe092cfe10c"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.arw"
+  ],
+  "id": "arrow",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.arrow.ArrowLexer",
+    "upstream_file": "pygments/lexers/arrow.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "arrow.parg",
+    "semantics": "arrow.smls"
+  },
+  "title": "Arrow"
+}

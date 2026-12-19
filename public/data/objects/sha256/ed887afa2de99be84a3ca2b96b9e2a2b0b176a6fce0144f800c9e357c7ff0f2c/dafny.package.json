@@ -1,0 +1,59 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:4cdc5f87df6ccb9c1aac82b537b9abde94b34b2269cbc65d710ae6202970212b",
+      "path": "dafny.parg.json",
+      "source_file_hash": "sha256:8866102f763212ee76c1ad9c844f51b8411d780100a8d1ccc4d3bd6201f8d567",
+      "source_hash": "sha256:8866102f763212ee76c1ad9c844f51b8411d780100a8d1ccc4d3bd6201f8d567"
+    },
+    "semantics": {
+      "checksum": "sha256:f4fea5dddd73e7403a2b82bb825ea4bd2161132f8f9f10f5ea9bb60f082a88db",
+      "path": "dafny.smls.json",
+      "source_file_hash": "sha256:0e306ddefe8d413cc0524eb8f9e2193b06e9f2189ac809f4a055759caa7d04e3"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.dfy"
+  ],
+  "id": "dafny",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-dafny"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Dafny",
+    "upstream_file": "lib/rouge/lexers/dafny.rb",
+    "upstream_tag": "dafny",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "dafny.parg",
+    "semantics": "dafny.smls"
+  },
+  "title": "Dafny"
+}

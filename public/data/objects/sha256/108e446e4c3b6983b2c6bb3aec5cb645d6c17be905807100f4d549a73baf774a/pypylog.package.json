@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "pypylog",
+    "pypy"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:825a1057dcf8f3c894ba16cee54039ed231771b5554cfd92655016bf86f4e998",
+      "path": "pypylog.parg.json",
+      "source_file_hash": "sha256:01f4fda13fb3287b438e2cf0724ecd53a3b7a0ff5bc9f135374aef87e558ecfb",
+      "source_hash": "sha256:01f4fda13fb3287b438e2cf0724ecd53a3b7a0ff5bc9f135374aef87e558ecfb"
+    },
+    "semantics": {
+      "checksum": "sha256:34161176f8ef25d3625d67787cd84cda6eefdd764bb9d23ed4477b2cb0f72046",
+      "path": "pypylog.smls.json",
+      "source_file_hash": "sha256:694e1c106e4ba5e3e7d82bbfda02683d657c5414e984bc71117286afc0d8c54e"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.pypylog"
+  ],
+  "id": "pypylog",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "application/x-pypylog"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.console.PyPyLogLexer",
+    "upstream_file": "pygments/lexers/console.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "pypylog.parg",
+    "semantics": "pypylog.smls"
+  },
+  "title": "PyPy Log"
+}

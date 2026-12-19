@@ -1,0 +1,56 @@
+{
+  "aliases": [
+    "red",
+    "red/system"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:31ec9a400139bebac52809f506032b706f1a3a0b4bd8f81e24db8a2809cff4ea",
+      "path": "red.parg.json",
+      "source_file_hash": "sha256:cf4835412212f43d39beab2e42ed06ef618d224470078adc4d84e88054fa0935",
+      "source_hash": "sha256:cf4835412212f43d39beab2e42ed06ef618d224470078adc4d84e88054fa0935"
+    },
+    "semantics": {
+      "checksum": "sha256:49e8462f4cc6382919184b749302dafb7702671ed05bd1b9d5ed60dd8024e575",
+      "path": "red.smls.json",
+      "source_file_hash": "sha256:7d9863348d868f28afe6fbf590cff5031b845d679fee6398006b3fd52a55fc47"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.red",
+    "*.reds"
+  ],
+  "id": "red",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-red",
+    "text/x-red-system"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.rebol.RedLexer",
+    "upstream_file": "pygments/lexers/rebol.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "red.parg",
+    "semantics": "red.smls"
+  },
+  "title": "Red"
+}

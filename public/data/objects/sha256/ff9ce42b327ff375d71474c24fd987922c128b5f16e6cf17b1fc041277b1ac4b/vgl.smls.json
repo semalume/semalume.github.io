@@ -1,0 +1,101 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "vgl_comment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.constant",
+      "selector": "vgl_const"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.constant",
+      "selector": "vgl_declare"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "vgl_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "vgl_keyword"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "vgl_name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "vgl_newlines"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number",
+      "selector": "vgl_number"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "vgl_operator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "vgl_string"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "vgl_ws"
+    }
+  ],
+  "checksum": "sha256:b00360fe549730fdc2a68d538f907f1eaae9b57e953749a29762d476ba175a92",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:3ced41c0588976b3983d254b7aef1fca66687172e2a75db87e02c742e82d8481",
+    "entry": "main",
+    "file": "vgl.parg",
+    "source_hash": "sha256:9c36584c6bf090ccd43b7c64683c3d1aeec6869e8f9ef62d679029817d8d4cb6"
+  },
+  "kind": "semalume.semantics",
+  "language": "vgl",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "vgl.smls",
+    "hash": "sha256:97657bd70ca11a24ba79a85709690461e7d8892324e6b5a046ba8564746852c8"
+  },
+  "vocabulary_version": "1.0.0"
+}

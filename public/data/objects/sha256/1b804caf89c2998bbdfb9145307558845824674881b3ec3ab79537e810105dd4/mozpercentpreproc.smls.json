@@ -1,0 +1,149 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.class",
+      "selector": "mzp_class"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "mzp_defined_kw"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "mzp_defined_lparen"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "mzp_expr_newline"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "mzp_expr_other"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "mzp_expr_ws"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "mzp_exprstart_invalid"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "mzp_exprstart_nl"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "mzp_exprstart_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "mzp_name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number",
+      "selector": "mzp_number"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "mzp_operator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "other",
+      "selector": "mzp_other"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "mzp_paren"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "mzp_preproc_hash"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "mzp_preproc_keyword"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "mzp_preproc_literal"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "mzp_root_ws"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.variable",
+      "selector": "mzp_variable"
+    }
+  ],
+  "checksum": "sha256:9c0cb7295b3396e7e3006f6ee38d8e6a368163c7893f4c5f33ef9d4c7c41cb96",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:e501a9ab057a8b1df45db9b0af53332651f71b6875d2d34a716a1afc4cc2f6d1",
+    "entry": "main",
+    "file": "mozpercentpreproc.parg",
+    "source_hash": "sha256:19bf051f819588d85f57493f999cf64bd5acaac8976a89395cbe3756199f4e93"
+  },
+  "kind": "semalume.semantics",
+  "language": "mozpercentpreproc",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "mozpercentpreproc.smls",
+    "hash": "sha256:5f67074def77efba28d5b0c8fe376e4de37cba458a0192c7e1a9c1eec7ccc97a"
+  },
+  "vocabulary_version": "1.0.0"
+}

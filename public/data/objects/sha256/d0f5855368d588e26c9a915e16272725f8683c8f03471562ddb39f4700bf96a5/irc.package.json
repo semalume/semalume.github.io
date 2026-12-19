@@ -1,0 +1,53 @@
+{
+  "aliases": [
+    "irc"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:fec404727aeac37d8686e3f09b855303c89ef7375c265b04c56e867913a62dd4",
+      "path": "irc.parg.json",
+      "source_file_hash": "sha256:e0bbffcd072fd7cf25f31632c47e34607fb14a6bbe32a4ec3a83f07c3bf7e2d2",
+      "source_hash": "sha256:e0bbffcd072fd7cf25f31632c47e34607fb14a6bbe32a4ec3a83f07c3bf7e2d2"
+    },
+    "semantics": {
+      "checksum": "sha256:81c2ec4f214e35a0fbe5ab29377cdb155a8509eff8a0651c2895b1353cfbb0c2",
+      "path": "irc.smls.json",
+      "source_file_hash": "sha256:fbdb4a3ce65170d12e6a428ab168f585111be9771a73195af2cd4e29e72f4b9c"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.weechatlog"
+  ],
+  "id": "irc",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-irclog"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.textfmts.IrcLogsLexer",
+    "upstream_file": "pygments/lexers/textfmts.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "irc.parg",
+    "semantics": "irc.smls"
+  },
+  "title": "IRC logs"
+}

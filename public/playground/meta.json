@@ -1,0 +1,5473 @@
+{
+  "kind": "semalume.playground-meta",
+  "schema_version": "1.0.0",
+  "registry_version": "1.0.0",
+  "vocabulary_version": "1.0.0",
+  "counts": {
+    "languages": 565,
+    "themes": 78
+  },
+  "languages": [
+    {
+      "id": "abap",
+      "title": "ABAP",
+      "description": "SAP Advanced Business Application Programming language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "abnf",
+      "title": "ABNF",
+      "description": "IETF 7405 Augmented Backus-Naur Form grammar notation.",
+      "aliases": [
+        "abnf"
+      ]
+    },
+    {
+      "id": "actionscript",
+      "title": "ActionScript",
+      "description": "ActionScript",
+      "aliases": [
+        "as",
+        "as3"
+      ]
+    },
+    {
+      "id": "ada",
+      "title": "Ada",
+      "description": "The Ada 2012 programming language",
+      "aliases": []
+    },
+    {
+      "id": "addmusick",
+      "title": "AddmusicK",
+      "description": "AddmusicK and Ramekin MML (https://smwc.me/s/37906, https://codeberg.org/jneen/ramekin)",
+      "aliases": [
+        "ramekin",
+        "addmusickff",
+        "amk",
+        "rmk"
+      ]
+    },
+    {
+      "id": "adl",
+      "title": "ADL",
+      "description": "Archetype Definition Language (ADL) for openEHR archetypes.",
+      "aliases": [
+        "adl"
+      ]
+    },
+    {
+      "id": "adoc",
+      "title": "AsciiDoc",
+      "description": "AsciiDoc markup language.",
+      "aliases": [
+        "adoc",
+        "asciidoc",
+        "ad"
+      ]
+    },
+    {
+      "id": "agda",
+      "title": "Agda",
+      "description": "Agda dependently typed functional programming language.",
+      "aliases": [
+        "agda"
+      ]
+    },
+    {
+      "id": "aheui",
+      "title": "Aheui",
+      "description": "Aheui esoteric language.",
+      "aliases": [
+        "aheui"
+      ]
+    },
+    {
+      "id": "alloy",
+      "title": "Alloy",
+      "description": "For Alloy source code.",
+      "aliases": [
+        "alloy"
+      ]
+    },
+    {
+      "id": "ambienttalk",
+      "title": "AmbientTalk",
+      "description": "AmbientTalk source code.",
+      "aliases": [
+        "ambienttalk",
+        "ambienttalk/2",
+        "at"
+      ]
+    },
+    {
+      "id": "amdgpu",
+      "title": "AMDGPU",
+      "description": "AMD GPU assembly.",
+      "aliases": [
+        "amdgpu"
+      ]
+    },
+    {
+      "id": "ampl",
+      "title": "Ampl",
+      "description": "AMPL mathematical programming language.",
+      "aliases": [
+        "ampl"
+      ]
+    },
+    {
+      "id": "androidbp",
+      "title": "Soong",
+      "description": "Soong (Android.bp) build config language.",
+      "aliases": [
+        "androidbp",
+        "bp",
+        "soong"
+      ]
+    },
+    {
+      "id": "antlr",
+      "title": "ANTLR",
+      "description": "Generic ANTLR lexer.",
+      "aliases": [
+        "antlr"
+      ]
+    },
+    {
+      "id": "apache",
+      "title": "Apache",
+      "description": "Apache HTTP server configuration grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "apdl",
+      "title": "ANSYS parametric design language",
+      "description": "ANSYS parametric design language (APDL) source.",
+      "aliases": [
+        "ansys",
+        "apdl"
+      ]
+    },
+    {
+      "id": "apex",
+      "title": "Apex",
+      "description": "The Apex programming language (provided by salesforce)",
+      "aliases": []
+    },
+    {
+      "id": "apiblueprint",
+      "title": "API Blueprint",
+      "description": "API Blueprint, a Markdown based API description language, grammar for Semalume.",
+      "aliases": [
+        "apib"
+      ]
+    },
+    {
+      "id": "apl",
+      "title": "APL",
+      "description": "APL array programming language.",
+      "aliases": [
+        "apl"
+      ]
+    },
+    {
+      "id": "apple_script",
+      "title": "AppleScript",
+      "description": "The AppleScript scripting language by Apple Inc. grammar for Semalume.",
+      "aliases": [
+        "applescript",
+        "osa"
+      ]
+    },
+    {
+      "id": "arduino",
+      "title": "Arduino",
+      "description": "Arduino sketch language (C++ superset) from Pygments.",
+      "aliases": [
+        "arduino"
+      ]
+    },
+    {
+      "id": "armasm",
+      "title": "ArmAsm",
+      "description": "Arm assembly syntax",
+      "aliases": []
+    },
+    {
+      "id": "arrow",
+      "title": "Arrow",
+      "description": "Arrow programming language.",
+      "aliases": [
+        "arrow"
+      ]
+    },
+    {
+      "id": "arturo",
+      "title": "Arturo",
+      "description": "Arturo programming language.",
+      "aliases": [
+        "arturo",
+        "art"
+      ]
+    },
+    {
+      "id": "asc",
+      "title": "ASCII armored",
+      "description": "ASCII armored files containing -----BEGIN/END ...----- wrapped base64 data.",
+      "aliases": [
+        "asc",
+        "pem"
+      ]
+    },
+    {
+      "id": "asn1",
+      "title": "ASN.1",
+      "description": "ASN.1 (ITU-T X.680) abstract syntax notation: module definitions, types, values, constraints.",
+      "aliases": [
+        "asn1"
+      ]
+    },
+    {
+      "id": "aspectj",
+      "title": "AspectJ",
+      "description": "AspectJ source code.",
+      "aliases": [
+        "aspectj"
+      ]
+    },
+    {
+      "id": "asymptote",
+      "title": "Asymptote",
+      "description": "Asymptote vector graphics language.",
+      "aliases": [
+        "asymptote",
+        "asy"
+      ]
+    },
+    {
+      "id": "augeas",
+      "title": "Augeas",
+      "description": "The Augeas programming language (augeas.net) grammar for Semalume.",
+      "aliases": [
+        "aug"
+      ]
+    },
+    {
+      "id": "autohotkey",
+      "title": "autohotkey",
+      "description": "AutoHotkey scripting language.",
+      "aliases": [
+        "autohotkey",
+        "ahk"
+      ]
+    },
+    {
+      "id": "autoit",
+      "title": "AutoIt",
+      "description": "AutoIt scripting language.",
+      "aliases": [
+        "autoit"
+      ]
+    },
+    {
+      "id": "awk",
+      "title": "Awk",
+      "description": "pattern-directed scanning and processing language",
+      "aliases": []
+    },
+    {
+      "id": "bare",
+      "title": "BARE",
+      "description": "BARE schema language grammar for Semalume.",
+      "aliases": [
+        "bare"
+      ]
+    },
+    {
+      "id": "basemake",
+      "title": "Base Makefile",
+      "description": "Lexer for simple Makefiles (no preprocessing).",
+      "aliases": [
+        "basemake"
+      ]
+    },
+    {
+      "id": "batchfile",
+      "title": "Batchfile",
+      "description": "Windows Batch File",
+      "aliases": [
+        "bat",
+        "batch",
+        "dosbatch",
+        "winbatch"
+      ]
+    },
+    {
+      "id": "bbcbasic",
+      "title": "BBCBASIC",
+      "description": "BBC BASIC syntax grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "bbcode",
+      "title": "BBCode",
+      "description": "BBCode markup.",
+      "aliases": [
+        "bbcode"
+      ]
+    },
+    {
+      "id": "bc",
+      "title": "BC",
+      "description": "bc calculator language.",
+      "aliases": [
+        "bc"
+      ]
+    },
+    {
+      "id": "bdd",
+      "title": "BDD",
+      "description": "BDD (Behavior-driven development) feature descriptions.",
+      "aliases": [
+        "bdd"
+      ]
+    },
+    {
+      "id": "befunge",
+      "title": "Befunge",
+      "description": "Befunge language.",
+      "aliases": [
+        "befunge"
+      ]
+    },
+    {
+      "id": "berry",
+      "title": "Berry",
+      "description": "Berry scripting language sources.",
+      "aliases": [
+        "berry",
+        "be"
+      ]
+    },
+    {
+      "id": "bibtex",
+      "title": "BibTeX",
+      "description": "BibTeX bibliography database grammar for Semalume.",
+      "aliases": [
+        "bib"
+      ]
+    },
+    {
+      "id": "bicep",
+      "title": "Bicep",
+      "description": "Bicep is a domain-specific language (DSL) that uses declarative syntax to deploy Azure resources.",
+      "aliases": []
+    },
+    {
+      "id": "biml",
+      "title": "BIML",
+      "description": "BIML, Business Intelligence Markup Language, grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "blitzbasic",
+      "title": "BlitzBasic",
+      "description": "BlitzBasic source code.",
+      "aliases": [
+        "blitzbasic",
+        "b3d",
+        "bplus"
+      ]
+    },
+    {
+      "id": "blitzmax",
+      "title": "BlitzMax",
+      "description": "BlitzMax source code.",
+      "aliases": [
+        "blitzmax",
+        "bmax"
+      ]
+    },
+    {
+      "id": "blueprint",
+      "title": "Blueprint",
+      "description": "Blueprint UI markup language.",
+      "aliases": [
+        "blueprint"
+      ]
+    },
+    {
+      "id": "bnf",
+      "title": "BNF",
+      "description": "BNF grammar notations.",
+      "aliases": [
+        "bnf"
+      ]
+    },
+    {
+      "id": "boa",
+      "title": "Boa",
+      "description": "Boa programming language.",
+      "aliases": [
+        "boa"
+      ]
+    },
+    {
+      "id": "boo",
+      "title": "Boo",
+      "description": "Boo source code.",
+      "aliases": [
+        "boo"
+      ]
+    },
+    {
+      "id": "boogie",
+      "title": "Boogie",
+      "description": "Boogie intermediate verification language.",
+      "aliases": [
+        "boogie"
+      ]
+    },
+    {
+      "id": "bpf",
+      "title": "BPF",
+      "description": "BPF bytecode syntax",
+      "aliases": []
+    },
+    {
+      "id": "bqn",
+      "title": "BQN",
+      "description": "BQN array programming language.",
+      "aliases": [
+        "bqn"
+      ]
+    },
+    {
+      "id": "brainfuck",
+      "title": "Brainfuck",
+      "description": "Brainfuck grammar for Semalume.",
+      "aliases": [
+        "bf"
+      ]
+    },
+    {
+      "id": "brightscript",
+      "title": "BrightScript",
+      "description": "BrightScript programming language grammar for Semalume.",
+      "aliases": [
+        "bs",
+        "brs"
+      ]
+    },
+    {
+      "id": "bsl",
+      "title": "1C (BSL)",
+      "description": "The 1C:Enterprise programming language",
+      "aliases": []
+    },
+    {
+      "id": "bst",
+      "title": "BST",
+      "description": "BibTeX bibliography style language.",
+      "aliases": [
+        "bst",
+        "bst-pybtex"
+      ]
+    },
+    {
+      "id": "bugs",
+      "title": "BUGS",
+      "description": "OpenBUGS and WinBUGS model files.",
+      "aliases": [
+        "bugs",
+        "winbugs",
+        "openbugs"
+      ]
+    },
+    {
+      "id": "c",
+      "title": "C",
+      "description": "The C programming language",
+      "aliases": []
+    },
+    {
+      "id": "ca65",
+      "title": "ca65 assembler",
+      "description": "ca65 assembler language for the cc65 toolchain.",
+      "aliases": [
+        "ca65"
+      ]
+    },
+    {
+      "id": "cadl",
+      "title": "cADL",
+      "description": "cADL constraint language for openEHR archetypes.",
+      "aliases": [
+        "cadl"
+      ]
+    },
+    {
+      "id": "camkes",
+      "title": "CAmkES",
+      "description": "Basic lexer for the input language for the CAmkES component platform.",
+      "aliases": [
+        "camkes",
+        "idl4"
+      ]
+    },
+    {
+      "id": "capdl",
+      "title": "CapDL",
+      "description": "CapDL capability description language specifications.",
+      "aliases": [
+        "capdl"
+      ]
+    },
+    {
+      "id": "capnp",
+      "title": "Cap'n Proto",
+      "description": "Cap'n Proto schema language.",
+      "aliases": [
+        "capnp"
+      ]
+    },
+    {
+      "id": "carbon",
+      "title": "Carbon",
+      "description": "Carbon programming language.",
+      "aliases": [
+        "carbon"
+      ]
+    },
+    {
+      "id": "cbmbas",
+      "title": "CBM BASIC V2",
+      "description": "CBM BASIC V2 sources.",
+      "aliases": [
+        "cbmbas"
+      ]
+    },
+    {
+      "id": "cddl",
+      "title": "CDDL",
+      "description": "Concise Data Definition Language (CDDL) definitions.",
+      "aliases": [
+        "cddl"
+      ]
+    },
+    {
+      "id": "ceylon",
+      "title": "Ceylon",
+      "description": "Ceylon programming language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "cfengine3",
+      "title": "CFEngine3",
+      "description": "CFEngine3 policy language.",
+      "aliases": [
+        "cfengine3",
+        "cf3"
+      ]
+    },
+    {
+      "id": "cfs",
+      "title": "cfstatement",
+      "description": "Coldfusion statements.",
+      "aliases": [
+        "cfs"
+      ]
+    },
+    {
+      "id": "cfscript",
+      "title": "CFScript",
+      "description": "CFScript, the CFML scripting language grammar for Semalume.",
+      "aliases": [
+        "cfc"
+      ]
+    },
+    {
+      "id": "chaiscript",
+      "title": "ChaiScript",
+      "description": "ChaiScript scripting language grammar for Semalume.",
+      "aliases": [
+        "chaiscript",
+        "chai"
+      ]
+    },
+    {
+      "id": "chapel",
+      "title": "Chapel",
+      "description": "Chapel parallel programming language.",
+      "aliases": [
+        "chapel",
+        "chpl"
+      ]
+    },
+    {
+      "id": "charmci",
+      "title": "Charmci",
+      "description": "For Charm++ interface files (.ci).",
+      "aliases": [
+        "charmci"
+      ]
+    },
+    {
+      "id": "cheetah",
+      "title": "Cheetah",
+      "description": "Cheetah template language grammar for Semalume.",
+      "aliases": [
+        "cheetah",
+        "spitfire"
+      ]
+    },
+    {
+      "id": "cirru",
+      "title": "Cirru",
+      "description": "Cirru indentation-based expression language.",
+      "aliases": [
+        "cirru"
+      ]
+    },
+    {
+      "id": "cisco_ios",
+      "title": "Cisco IOS",
+      "description": "Cisco IOS configuration lexer",
+      "aliases": []
+    },
+    {
+      "id": "clay",
+      "title": "Clay",
+      "description": "Clay programming language.",
+      "aliases": [
+        "clay"
+      ]
+    },
+    {
+      "id": "clean",
+      "title": "Clean",
+      "description": "Clean programming language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "clojure",
+      "title": "Clojure",
+      "description": "Clojure programming language grammar for Semalume.",
+      "aliases": [
+        "clj",
+        "cljs"
+      ]
+    },
+    {
+      "id": "cmake",
+      "title": "CMake",
+      "description": "CMake build system language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "cmhg",
+      "title": "CMHG",
+      "description": "RISC OS CMHG module-header generator grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "cobol",
+      "title": "COBOL",
+      "description": "COBOL (Common Business-Oriented Language) programming language",
+      "aliases": []
+    },
+    {
+      "id": "cobolfree",
+      "title": "COBOLFree",
+      "description": "Lexer for Free format OpenCOBOL code.",
+      "aliases": [
+        "cobolfree"
+      ]
+    },
+    {
+      "id": "codeowners",
+      "title": "CODEOWNERS",
+      "description": "CODEOWNERS grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "codeql",
+      "title": "CodeQL",
+      "description": "CodeQL query language.",
+      "aliases": [
+        "codeql",
+        "ql"
+      ]
+    },
+    {
+      "id": "coffeescript",
+      "title": "CoffeeScript",
+      "description": "The Coffeescript programming language (coffeescript.org)",
+      "aliases": [
+        "coffee",
+        "coffee-script"
+      ]
+    },
+    {
+      "id": "comal",
+      "title": "COMAL-80",
+      "description": "COMAL-80 source code.",
+      "aliases": [
+        "comal",
+        "comal80"
+      ]
+    },
+    {
+      "id": "common_lisp",
+      "title": "Common Lisp",
+      "description": "The Common Lisp variant of Lisp (common-lisp.net).",
+      "aliases": [
+        "cl",
+        "common-lisp",
+        "elisp",
+        "emacs-lisp",
+        "lisp"
+      ]
+    },
+    {
+      "id": "componentpascal",
+      "title": "Component Pascal",
+      "description": "Component Pascal source code.",
+      "aliases": [
+        "componentpascal",
+        "cp"
+      ]
+    },
+    {
+      "id": "conf",
+      "title": "Config File",
+      "description": "Generic configuration-file grammar for Semalume.",
+      "aliases": [
+        "config",
+        "configuration"
+      ]
+    },
+    {
+      "id": "console",
+      "title": "Console",
+      "description": "A generic lexer for shell sessions.",
+      "aliases": [
+        "terminal",
+        "shell_session",
+        "shell-session"
+      ]
+    },
+    {
+      "id": "cplint",
+      "title": "cplint",
+      "description": "cplint files, including CP-logic, Logic Programs with Annotated Disjunctions, Distributional Clauses syntax, ProbLog, DTProbLog.",
+      "aliases": [
+        "cplint"
+      ]
+    },
+    {
+      "id": "cpp",
+      "title": "C++",
+      "description": "The C++ programming language",
+      "aliases": [
+        "c++"
+      ]
+    },
+    {
+      "id": "cpsa",
+      "title": "CPSA",
+      "description": "CPSA protocol analysis language.",
+      "aliases": [
+        "cpsa"
+      ]
+    },
+    {
+      "id": "crmsh",
+      "title": "Crmsh",
+      "description": "Lexer for crmsh configuration files for Pacemaker clusters.",
+      "aliases": [
+        "crmsh",
+        "pcmk"
+      ]
+    },
+    {
+      "id": "croc",
+      "title": "Croc",
+      "description": "Croc programming language.",
+      "aliases": [
+        "croc"
+      ]
+    },
+    {
+      "id": "cryptol",
+      "title": "Cryptol",
+      "description": "Cryptol language grammar.",
+      "aliases": [
+        "cryptol",
+        "cry"
+      ]
+    },
+    {
+      "id": "crystal",
+      "title": "Crystal",
+      "description": "Crystal The Programming Language (crystal-lang.org)",
+      "aliases": [
+        "cr"
+      ]
+    },
+    {
+      "id": "csharp",
+      "title": "C#",
+      "description": "a multi-paradigm language targeting .NET",
+      "aliases": [
+        "c#",
+        "cs"
+      ]
+    },
+    {
+      "id": "csound",
+      "title": "Csound Orchestra",
+      "description": "Csound orchestra language.",
+      "aliases": [
+        "csound",
+        "csound-orc"
+      ]
+    },
+    {
+      "id": "csound_document",
+      "title": "Csound Document",
+      "description": "Csound document language (XML wrapper with orchestra, score and HTML).",
+      "aliases": [
+        "csound-document",
+        "csound-csd"
+      ]
+    },
+    {
+      "id": "csound_score",
+      "title": "Csound Score",
+      "description": "Csound score files.",
+      "aliases": [
+        "csound-score",
+        "csound-sco"
+      ]
+    },
+    {
+      "id": "css",
+      "title": "CSS",
+      "description": "Cascading Style Sheets, used to style web pages",
+      "aliases": []
+    },
+    {
+      "id": "csvs",
+      "title": "csvs",
+      "description": "CSV Schema Language (CSVS) grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "cuda",
+      "title": "CUDA",
+      "description": "Compute Unified Device Architecture, used for programming with NVIDIA GPU",
+      "aliases": []
+    },
+    {
+      "id": "cypher",
+      "title": "Cypher",
+      "description": "Cypher graph query language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "cython",
+      "title": "Cython",
+      "description": "Cython and Pyrex source code (cython.org)",
+      "aliases": [
+        "pyx",
+        "pyrex"
+      ]
+    },
+    {
+      "id": "d",
+      "title": "D",
+      "description": "The D programming language(dlang.org)",
+      "aliases": [
+        "dlang"
+      ]
+    },
+    {
+      "id": "dafny",
+      "title": "Dafny",
+      "description": "Dafny programming language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "dart",
+      "title": "Dart",
+      "description": "The Dart programming language (dart.dev)",
+      "aliases": []
+    },
+    {
+      "id": "dasm16",
+      "title": "DASM16",
+      "description": "DCPU-16 assembly language.",
+      "aliases": [
+        "dasm16"
+      ]
+    },
+    {
+      "id": "datastudio",
+      "title": "Datastudio",
+      "description": "Datastudio scripting language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "dax",
+      "title": "Dax",
+      "description": "Power BI DAX expression language.",
+      "aliases": [
+        "dax"
+      ]
+    },
+    {
+      "id": "debcontrol",
+      "title": "Debian Control file",
+      "description": "Debian control files and apt-cache show outputs.",
+      "aliases": [
+        "debcontrol",
+        "control"
+      ]
+    },
+    {
+      "id": "debiansources",
+      "title": "Debian Sources file",
+      "description": "Debian sources files.",
+      "aliases": [
+        "debian.sources"
+      ]
+    },
+    {
+      "id": "desktop",
+      "title": "Desktop file",
+      "description": "Desktop entry files.",
+      "aliases": [
+        "desktop"
+      ]
+    },
+    {
+      "id": "devicetree",
+      "title": "Devicetree",
+      "description": "Devicetree source files (DTS/DTSI).",
+      "aliases": [
+        "devicetree",
+        "dts"
+      ]
+    },
+    {
+      "id": "dg",
+      "title": "dg",
+      "description": "dg functional and object-oriented programming language.",
+      "aliases": [
+        "dg"
+      ]
+    },
+    {
+      "id": "diff",
+      "title": "Diff",
+      "description": "Unified diff grammar for Semalume.",
+      "aliases": [
+        "patch",
+        "udiff"
+      ]
+    },
+    {
+      "id": "digdag",
+      "title": "digdag",
+      "description": "A simple, open source, multi-cloud workflow engine (https://www.digdag.io/)",
+      "aliases": []
+    },
+    {
+      "id": "docker",
+      "title": "Docker",
+      "description": "Dockerfile syntax grammar for Semalume.",
+      "aliases": [
+        "dockerfile",
+        "Dockerfile",
+        "containerfile",
+        "Containerfile"
+      ]
+    },
+    {
+      "id": "dot",
+      "title": "DOT",
+      "description": "Graphviz DOT graph description language grammar for Semalume.",
+      "aliases": [
+        "graphviz"
+      ]
+    },
+    {
+      "id": "dpatch",
+      "title": "Darcs Patch",
+      "description": "Darcs patch format.",
+      "aliases": [
+        "dpatch"
+      ]
+    },
+    {
+      "id": "dtd",
+      "title": "DTD",
+      "description": "Document Type Definition (DTD) language.",
+      "aliases": [
+        "dtd"
+      ]
+    },
+    {
+      "id": "duel",
+      "title": "Duel",
+      "description": "Duel Views Engine markup with JavaScript code blocks.",
+      "aliases": [
+        "duel",
+        "jbst",
+        "jsonml+bst"
+      ]
+    },
+    {
+      "id": "dylan",
+      "title": "Dylan",
+      "description": "Dylan Language (https://opendylan.org)",
+      "aliases": []
+    },
+    {
+      "id": "dylan_lid",
+      "title": "DylanLID",
+      "description": "Dylan LID (Library Interchange Definition) files.",
+      "aliases": [
+        "dylan-lid",
+        "lid"
+      ]
+    },
+    {
+      "id": "earl_grey",
+      "title": "Earl Grey",
+      "description": "Earl Grey programming language.",
+      "aliases": [
+        "earl-grey",
+        "earlgrey",
+        "eg"
+      ]
+    },
+    {
+      "id": "easytrieve",
+      "title": "Easytrieve",
+      "description": "Easytrieve Plus data extraction and reporting language.",
+      "aliases": [
+        "easytrieve"
+      ]
+    },
+    {
+      "id": "ebnf",
+      "title": "EBNF",
+      "description": "ISO/IEC 14977 EBNF grammars.",
+      "aliases": [
+        "ebnf"
+      ]
+    },
+    {
+      "id": "ec",
+      "title": "eC",
+      "description": "eC programming language with preprocessor directives.",
+      "aliases": [
+        "ec"
+      ]
+    },
+    {
+      "id": "ecl",
+      "title": "ECL",
+      "description": "ECL (Enterprise Control Language)",
+      "aliases": []
+    },
+    {
+      "id": "eex",
+      "title": "EEX",
+      "description": "Embedded Elixir template language grammar for Semalume.",
+      "aliases": [
+        "leex",
+        "heex"
+      ]
+    },
+    {
+      "id": "eiffel",
+      "title": "Eiffel",
+      "description": "Eiffel programming language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "elixir",
+      "title": "Elixir",
+      "description": "Elixir programming language grammar for Semalume.",
+      "aliases": [
+        "exs"
+      ]
+    },
+    {
+      "id": "elm",
+      "title": "Elm",
+      "description": "Elm programming language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "elpi",
+      "title": "Elpi",
+      "description": "Elpi programming language grammar for Semalume.",
+      "aliases": [
+        "elpi"
+      ]
+    },
+    {
+      "id": "email",
+      "title": "Email",
+      "description": "Email (RFC 822-style) message grammar for Semalume.",
+      "aliases": [
+        "eml",
+        "e-mail"
+      ]
+    },
+    {
+      "id": "epp",
+      "title": "EPP",
+      "description": "Embedded Puppet template language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "erb",
+      "title": "ERB",
+      "description": "Embedded Ruby template language grammar for Semalume.",
+      "aliases": [
+        "eruby",
+        "rhtml"
+      ]
+    },
+    {
+      "id": "erlang",
+      "title": "Erlang",
+      "description": "The Erlang programming language (erlang.org)",
+      "aliases": [
+        "erl"
+      ]
+    },
+    {
+      "id": "escape",
+      "title": "Escape",
+      "description": "A generic lexer for including escaped content.",
+      "aliases": [
+        "esc"
+      ]
+    },
+    {
+      "id": "evoque",
+      "title": "Evoque",
+      "description": "For files using the Evoque templating system.",
+      "aliases": [
+        "evoque"
+      ]
+    },
+    {
+      "id": "execline",
+      "title": "execline",
+      "description": "execline scripting language.",
+      "aliases": [
+        "execline"
+      ]
+    },
+    {
+      "id": "express",
+      "title": "EXPRESS",
+      "description": "EXPRESS (ISO 10303-11) data modeling language.",
+      "aliases": [
+        "express",
+        "exp"
+      ]
+    },
+    {
+      "id": "extempore",
+      "title": "xtlang",
+      "description": "Extempore programming environment language (Scheme and xtlang).",
+      "aliases": [
+        "extempore"
+      ]
+    },
+    {
+      "id": "ezhil",
+      "title": "Ezhil",
+      "description": "Ezhil, a Tamil script-based programming language.",
+      "aliases": [
+        "ezhil"
+      ]
+    },
+    {
+      "id": "factor",
+      "title": "Factor",
+      "description": "Factor, the practical stack language, grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "fan",
+      "title": "Fantom",
+      "description": "Fantom programming language grammar for Semalume.",
+      "aliases": [
+        "fan"
+      ]
+    },
+    {
+      "id": "fancy",
+      "title": "Fancy",
+      "description": "Fancy programming language.",
+      "aliases": [
+        "fancy",
+        "fy"
+      ]
+    },
+    {
+      "id": "felix",
+      "title": "Felix",
+      "description": "Felix programming language grammar for Semalume.",
+      "aliases": [
+        "felix",
+        "flx"
+      ]
+    },
+    {
+      "id": "fennel",
+      "title": "Fennel",
+      "description": "Fennel programming language.",
+      "aliases": [
+        "fennel",
+        "fnl"
+      ]
+    },
+    {
+      "id": "fift",
+      "title": "Fift",
+      "description": "Fift language for the TON blockchain.",
+      "aliases": [
+        "fift",
+        "fif"
+      ]
+    },
+    {
+      "id": "fish",
+      "title": "Fish",
+      "description": "Fish shell scripts.",
+      "aliases": [
+        "fish",
+        "fishshell"
+      ]
+    },
+    {
+      "id": "flatline",
+      "title": "Flatline",
+      "description": "Flatline expressions.",
+      "aliases": [
+        "flatline"
+      ]
+    },
+    {
+      "id": "floscript",
+      "title": "FloScript",
+      "description": "FloScript configuration language.",
+      "aliases": [
+        "floscript",
+        "flo"
+      ]
+    },
+    {
+      "id": "fluent",
+      "title": "Fluent",
+      "description": "Fluent localization file grammar for Semalume.",
+      "aliases": [
+        "ftl"
+      ]
+    },
+    {
+      "id": "forth",
+      "title": "Forth",
+      "description": "Forth stack-based programming language.",
+      "aliases": [
+        "forth"
+      ]
+    },
+    {
+      "id": "fortran",
+      "title": "Fortran",
+      "description": "Fortran 2008 (free-form)",
+      "aliases": []
+    },
+    {
+      "id": "fortranfixed",
+      "title": "FortranFixed",
+      "description": "Fixed-format Fortran.",
+      "aliases": [
+        "fortranfixed"
+      ]
+    },
+    {
+      "id": "foxpro",
+      "title": "FoxPro",
+      "description": "Microsoft Visual FoxPro programming language.",
+      "aliases": [
+        "foxpro",
+        "vfp",
+        "clipper",
+        "xbase"
+      ]
+    },
+    {
+      "id": "freefem",
+      "title": "FreeFEM",
+      "description": "The FreeFEM programming language (freefem.org)",
+      "aliases": [
+        "ff"
+      ]
+    },
+    {
+      "id": "fsharp",
+      "title": "FSharp",
+      "description": "F# (fsharp.net)",
+      "aliases": []
+    },
+    {
+      "id": "fstar",
+      "title": "FStar",
+      "description": "F* (FStar) language.",
+      "aliases": [
+        "fstar"
+      ]
+    },
+    {
+      "id": "func",
+      "title": "FunC",
+      "description": "FunC (TON smart contract language) sources.",
+      "aliases": [
+        "func",
+        "fc"
+      ]
+    },
+    {
+      "id": "futhark",
+      "title": "Futhark",
+      "description": "Futhark programming language.",
+      "aliases": [
+        "futhark"
+      ]
+    },
+    {
+      "id": "gap",
+      "title": "GAP",
+      "description": "GAP computer algebra system source code.",
+      "aliases": [
+        "gap"
+      ]
+    },
+    {
+      "id": "gas",
+      "title": "GAS",
+      "description": "For Gas (AT&T) assembly code.",
+      "aliases": [
+        "gas",
+        "asm"
+      ]
+    },
+    {
+      "id": "gcode",
+      "title": "g-code",
+      "description": "G-code source code.",
+      "aliases": [
+        "gcode"
+      ]
+    },
+    {
+      "id": "gdscript",
+      "title": "GDScript",
+      "description": "GDScript (Godot Engine) grammar for Semalume.",
+      "aliases": [
+        "gd",
+        "godot"
+      ]
+    },
+    {
+      "id": "genshitext",
+      "title": "Genshi Text",
+      "description": "A lexer that highlights genshi text templates.",
+      "aliases": [
+        "genshitext"
+      ]
+    },
+    {
+      "id": "gettext",
+      "title": "Gettext Catalog",
+      "description": "Gettext catalog files.",
+      "aliases": [
+        "pot",
+        "po"
+      ]
+    },
+    {
+      "id": "ghc_cmm",
+      "title": "GHC Cmm (C--)",
+      "description": "GHC Cmm is the intermediate representation of the GHC Haskell compiler",
+      "aliases": [
+        "cmm",
+        "ghc-cmm"
+      ]
+    },
+    {
+      "id": "ghc_core",
+      "title": "GHC Core",
+      "description": "Intermediate representation of the GHC Haskell compiler.",
+      "aliases": [
+        "ghc-core"
+      ]
+    },
+    {
+      "id": "gherkin",
+      "title": "Gherkin",
+      "description": "A business-readable spec DSL (github.com/cucumber/cucumber/wiki/Gherkin)",
+      "aliases": [
+        "cucumber",
+        "behat"
+      ]
+    },
+    {
+      "id": "gjs",
+      "title": "Template Tag (gjs)",
+      "description": "Ember.js, JavaScript with <template> tags.",
+      "aliases": []
+    },
+    {
+      "id": "gleam",
+      "title": "Gleam",
+      "description": "Gleam programming language (version 1.0.0).",
+      "aliases": [
+        "gleam"
+      ]
+    },
+    {
+      "id": "glsl",
+      "title": "GLSL",
+      "description": "GLSL shader language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "gnuplot",
+      "title": "Gnuplot",
+      "description": "Gnuplot plotting scripts.",
+      "aliases": [
+        "gnuplot"
+      ]
+    },
+    {
+      "id": "go",
+      "title": "Go",
+      "description": "The Go programming language (http://golang.org)",
+      "aliases": [
+        "golang"
+      ]
+    },
+    {
+      "id": "golo",
+      "title": "Golo",
+      "description": "Golo programming language for Semalume.",
+      "aliases": [
+        "golo"
+      ]
+    },
+    {
+      "id": "gooddata_cl",
+      "title": "GoodData-CL",
+      "description": "GoodData-CL script files.",
+      "aliases": [
+        "gooddata-cl"
+      ]
+    },
+    {
+      "id": "googlesql",
+      "title": "GoogleSQL",
+      "description": "GoogleSQL (ZetaSQL) SQL dialect grammar.",
+      "aliases": [
+        "googlesql",
+        "zetasql"
+      ]
+    },
+    {
+      "id": "gosu",
+      "title": "Gosu",
+      "description": "Gosu programming language.",
+      "aliases": [
+        "gosu"
+      ]
+    },
+    {
+      "id": "gradle",
+      "title": "Gradle",
+      "description": "A powerful build system for the JVM",
+      "aliases": []
+    },
+    {
+      "id": "graphql",
+      "title": "GraphQL",
+      "description": "GraphQL query language and schema definition grammar.",
+      "aliases": []
+    },
+    {
+      "id": "groff",
+      "title": "Groff",
+      "description": "(g)roff typesetting language sources, including manpage sources.",
+      "aliases": [
+        "groff",
+        "nroff",
+        "man"
+      ]
+    },
+    {
+      "id": "groovy",
+      "title": "Groovy",
+      "description": "Groovy programming language grammar for Semalume.",
+      "aliases": [
+        "nextflow",
+        "nf"
+      ]
+    },
+    {
+      "id": "gsql",
+      "title": "GSQL",
+      "description": "TigerGraph GSQL graph query language grammar.",
+      "aliases": [
+        "gsql"
+      ]
+    },
+    {
+      "id": "gts",
+      "title": "Template Tag (gts)",
+      "description": "Ember.js, TypeScript with <template> tags",
+      "aliases": []
+    },
+    {
+      "id": "hack",
+      "title": "Hack",
+      "description": "Hack programming language grammar (HHVM/Hack).",
+      "aliases": [
+        "hh"
+      ]
+    },
+    {
+      "id": "haml",
+      "title": "Haml",
+      "description": "The Haml templating system for Ruby (haml.info)",
+      "aliases": [
+        "HAML"
+      ]
+    },
+    {
+      "id": "handlebars",
+      "title": "Handlebars",
+      "description": "Handlebars and Mustache templating language grammar for Semalume.",
+      "aliases": [
+        "hbs",
+        "mustache"
+      ]
+    },
+    {
+      "id": "hare",
+      "title": "Hare",
+      "description": "Hare programming language.",
+      "aliases": [
+        "hare"
+      ]
+    },
+    {
+      "id": "haskell",
+      "title": "Haskell",
+      "description": "The Haskell programming language (haskell.org)",
+      "aliases": [
+        "hs"
+      ]
+    },
+    {
+      "id": "haxe",
+      "title": "Haxe",
+      "description": "Haxe cross-platform toolkit language grammar.",
+      "aliases": [
+        "hx"
+      ]
+    },
+    {
+      "id": "hcl",
+      "title": "Hashicorp Configuration Language",
+      "description": "Hashicorp Configuration Language, used by Terraform and other Hashicorp tools",
+      "aliases": []
+    },
+    {
+      "id": "hexdump",
+      "title": "Hexdump",
+      "description": "Hex dump output formats produced by hexdump, hd, hexcat, od, xxd and DEBUG.",
+      "aliases": [
+        "hexdump"
+      ]
+    },
+    {
+      "id": "hlsl",
+      "title": "HLSL",
+      "description": "HLSL, the High Level Shading Language for DirectX (docs.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl)",
+      "aliases": []
+    },
+    {
+      "id": "hocon",
+      "title": "HOCON",
+      "description": "Human-Optimized Config Object Notation (HOCON) grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "hql",
+      "title": "HQL",
+      "description": "Hive Query Language SQL dialect.",
+      "aliases": []
+    },
+    {
+      "id": "hsail",
+      "title": "HSAIL",
+      "description": "HSAIL assembly code.",
+      "aliases": [
+        "hsail",
+        "hsa"
+      ]
+    },
+    {
+      "id": "hspec",
+      "title": "Hspec",
+      "description": "Haskell with Hspec testing constructs.",
+      "aliases": [
+        "hspec"
+      ]
+    },
+    {
+      "id": "html",
+      "title": "HTML",
+      "description": "HTML, the markup language of the web",
+      "aliases": []
+    },
+    {
+      "id": "http",
+      "title": "HTTP",
+      "description": "HTTP message-head grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "hxml",
+      "title": "Hxml",
+      "description": "haXe build files.",
+      "aliases": [
+        "haxeml",
+        "hxml"
+      ]
+    },
+    {
+      "id": "hybris",
+      "title": "Hybris",
+      "description": "Hybris scripting language.",
+      "aliases": [
+        "hybris"
+      ]
+    },
+    {
+      "id": "hylang",
+      "title": "HyLang",
+      "description": "The HyLang programming language (hylang.org)",
+      "aliases": [
+        "hy"
+      ]
+    },
+    {
+      "id": "icon",
+      "title": "Icon",
+      "description": "Lexer for Icon.",
+      "aliases": [
+        "icon"
+      ]
+    },
+    {
+      "id": "idl",
+      "title": "IDL",
+      "description": "IDL (Interactive Data Language) source.",
+      "aliases": [
+        "idl"
+      ]
+    },
+    {
+      "id": "idlang",
+      "title": "IDL",
+      "description": "Interactive Data Language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "idris",
+      "title": "Idris",
+      "description": "The Idris programming language (idris-lang.org)",
+      "aliases": [
+        "idr"
+      ]
+    },
+    {
+      "id": "iecst",
+      "title": "IEC 61131-3 Structured Text",
+      "description": "Structured text is a programming language for PLCs (programmable logic controllers).",
+      "aliases": []
+    },
+    {
+      "id": "igorpro",
+      "title": "IgorPro",
+      "description": "WaveMetrics Igor Pro programming language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "inform6",
+      "title": "Inform 6",
+      "description": "Inform 6 interactive fiction language.",
+      "aliases": [
+        "inform6",
+        "i6"
+      ]
+    },
+    {
+      "id": "ini",
+      "title": "INI",
+      "description": "Common INI configuration grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "io",
+      "title": "Io",
+      "description": "Io programming language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "ioke",
+      "title": "Ioke",
+      "description": "Ioke programming language.",
+      "aliases": [
+        "ioke",
+        "ik"
+      ]
+    },
+    {
+      "id": "irb",
+      "title": "Irb",
+      "description": "Shell sessions in IRB or Pry.",
+      "aliases": [
+        "pry"
+      ]
+    },
+    {
+      "id": "irb_output",
+      "title": "IRB Output",
+      "description": "IRB/Pry console output grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "irc",
+      "title": "IRC logs",
+      "description": "IRC logs in irssi, xchat or weechat style.",
+      "aliases": [
+        "irc"
+      ]
+    },
+    {
+      "id": "isabelle",
+      "title": "Isabelle",
+      "description": "Isabelle theories (isabelle.in.tum.de)",
+      "aliases": [
+        "isa",
+        "Isabelle"
+      ]
+    },
+    {
+      "id": "isbl",
+      "title": "ISBL",
+      "description": "The ISBL programming language.",
+      "aliases": []
+    },
+    {
+      "id": "j",
+      "title": "J",
+      "description": "The J programming language (jsoftware.com) grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "jags",
+      "title": "JAGS",
+      "description": "JAGS model description language.",
+      "aliases": [
+        "jags"
+      ]
+    },
+    {
+      "id": "janet",
+      "title": "Janet",
+      "description": "The Janet programming language (janet-lang.org)",
+      "aliases": [
+        "jdn"
+      ]
+    },
+    {
+      "id": "jasmin",
+      "title": "Jasmin",
+      "description": "Jasmin assembly language grammar for Semalume.",
+      "aliases": [
+        "jasmin",
+        "jasminxt"
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java",
+      "description": "The Java programming language (java.com)",
+      "aliases": []
+    },
+    {
+      "id": "javascript",
+      "title": "JavaScript",
+      "description": "JavaScript programming language grammar for Semalume.",
+      "aliases": [
+        "js"
+      ]
+    },
+    {
+      "id": "jcl",
+      "title": "JCL",
+      "description": "Job Control Language (JCL) for mainframe batch jobs.",
+      "aliases": [
+        "jcl"
+      ]
+    },
+    {
+      "id": "jinja",
+      "title": "Jinja",
+      "description": "Jinja/Django template engine grammar for Semalume.",
+      "aliases": [
+        "django"
+      ]
+    },
+    {
+      "id": "jmespath",
+      "title": "JMESPath",
+      "description": "JMESPath queries.",
+      "aliases": [
+        "jmespath",
+        "jp"
+      ]
+    },
+    {
+      "id": "jsgf",
+      "title": "JSGF",
+      "description": "JSpeech Grammar Format grammars.",
+      "aliases": [
+        "jsgf"
+      ]
+    },
+    {
+      "id": "jsl",
+      "title": "JSL",
+      "description": "JMP Scripting Language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "jslt",
+      "title": "JSLT",
+      "description": "JSLT source.",
+      "aliases": [
+        "jslt"
+      ]
+    },
+    {
+      "id": "json",
+      "title": "JSON",
+      "description": "JSON (RFC 8259): the data-interchange grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "json5",
+      "title": "JSON5",
+      "description": "JSON5 extension for JSON (json5.org) grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "json_doc",
+      "title": "Json-doc",
+      "description": "JSON with documentation extensions (comments, ellipsis, unquoted keys).",
+      "aliases": [
+        "jsonc",
+        "json-doc"
+      ]
+    },
+    {
+      "id": "jsonnet",
+      "title": "Jsonnet",
+      "description": "An elegant, formally-specified config language for JSON",
+      "aliases": []
+    },
+    {
+      "id": "jsp",
+      "title": "JSP",
+      "description": "JavaServer Pages",
+      "aliases": []
+    },
+    {
+      "id": "jsx",
+      "title": "JSX",
+      "description": "An XML-like syntax extension to JavaScript (facebook.github.io/jsx/)",
+      "aliases": [
+        "react"
+      ]
+    },
+    {
+      "id": "julia",
+      "title": "Julia",
+      "description": "The Julia programming language",
+      "aliases": [
+        "jl"
+      ]
+    },
+    {
+      "id": "juttle",
+      "title": "Juttle",
+      "description": "For Juttle source code.",
+      "aliases": [
+        "juttle"
+      ]
+    },
+    {
+      "id": "k",
+      "title": "K",
+      "description": "K programming language.",
+      "aliases": [
+        "k"
+      ]
+    },
+    {
+      "id": "kal",
+      "title": "Kal",
+      "description": "Kal programming language.",
+      "aliases": [
+        "kal"
+      ]
+    },
+    {
+      "id": "kconfig",
+      "title": "Kconfig",
+      "description": "Linux-style Kconfig configuration language.",
+      "aliases": [
+        "kconfig",
+        "menuconfig",
+        "linux-config",
+        "kernel-config"
+      ]
+    },
+    {
+      "id": "kick_assembler",
+      "title": "KickAssembler",
+      "description": "Kick assembler NMOS 65xx syntax",
+      "aliases": [
+        "kickass"
+      ]
+    },
+    {
+      "id": "kmsg",
+      "title": "Kernel log",
+      "description": "Linux kernel log (dmesg) output.",
+      "aliases": [
+        "kmsg",
+        "dmesg"
+      ]
+    },
+    {
+      "id": "koka",
+      "title": "Koka",
+      "description": "Lexer for the Koka language.",
+      "aliases": [
+        "koka"
+      ]
+    },
+    {
+      "id": "kotlin",
+      "title": "Kotlin",
+      "description": "Kotlin Programming Language (http://kotlinlang.org)",
+      "aliases": []
+    },
+    {
+      "id": "kql",
+      "title": "Kusto",
+      "description": "Kusto Query Language (KQL) source code.",
+      "aliases": [
+        "kql",
+        "kusto"
+      ]
+    },
+    {
+      "id": "kuin",
+      "title": "Kuin",
+      "description": "Kuin source code grammar for Semalume.",
+      "aliases": [
+        "kuin"
+      ]
+    },
+    {
+      "id": "lasso",
+      "title": "Lasso",
+      "description": "Lasso programming language grammar for Semalume.",
+      "aliases": [
+        "lassoscript"
+      ]
+    },
+    {
+      "id": "ldapconf",
+      "title": "LDAP configuration file",
+      "description": "OpenLDAP configuration files.",
+      "aliases": [
+        "ldapconf",
+        "ldaprc"
+      ]
+    },
+    {
+      "id": "ldif",
+      "title": "LDIF",
+      "description": "LDAP Data Interchange Format grammar for Semalume.",
+      "aliases": [
+        "ldif"
+      ]
+    },
+    {
+      "id": "lean",
+      "title": "Lean",
+      "description": "The Lean programming language (leanprover.github.io)",
+      "aliases": []
+    },
+    {
+      "id": "lean4",
+      "title": "Lean4",
+      "description": "The Lean 4 theorem prover.",
+      "aliases": [
+        "lean4"
+      ]
+    },
+    {
+      "id": "less",
+      "title": "LessCss",
+      "description": "LESS stylesheets.",
+      "aliases": [
+        "less"
+      ]
+    },
+    {
+      "id": "lighttpd",
+      "title": "Lighttpd configuration file",
+      "description": "Lighttpd configuration files.",
+      "aliases": [
+        "lighttpd",
+        "lighty"
+      ]
+    },
+    {
+      "id": "lilypond",
+      "title": "LilyPond",
+      "description": "LilyPond music typesetter input language.",
+      "aliases": [
+        "lilypond"
+      ]
+    },
+    {
+      "id": "limbo",
+      "title": "Limbo",
+      "description": "Limbo programming language.",
+      "aliases": [
+        "limbo"
+      ]
+    },
+    {
+      "id": "liquid",
+      "title": "Liquid",
+      "description": "Liquid is a templating engine for Ruby (liquidmarkup.org)",
+      "aliases": []
+    },
+    {
+      "id": "literate_coffeescript",
+      "title": "Literate CoffeeScript",
+      "description": "Literate CoffeeScript, a Markdown document with indented CoffeeScript code blocks, grammar for Semalume.",
+      "aliases": [
+        "litcoffee"
+      ]
+    },
+    {
+      "id": "literate_haskell",
+      "title": "Literate Haskell",
+      "description": "Literate Haskell, a Markdown-like document with bird-track '>' Haskell code lines, grammar for Semalume.",
+      "aliases": [
+        "lithaskell",
+        "lhaskell",
+        "lhs"
+      ]
+    },
+    {
+      "id": "livescript",
+      "title": "LiveScript",
+      "description": "LiveScript, a language which compiles to JavaScript (livescript.net)",
+      "aliases": [
+        "ls"
+      ]
+    },
+    {
+      "id": "llvm",
+      "title": "LLVM",
+      "description": "LLVM IR grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "llvm_mir",
+      "title": "LLVM-MIR",
+      "description": "LLVM MIR (machine intermediate representation) document grammar for Semalume.",
+      "aliases": [
+        "llvm-mir"
+      ]
+    },
+    {
+      "id": "llvm_mir_body",
+      "title": "LLVM-MIR Body",
+      "description": "LLVM MIR body fragment lexer for Semalume (without the YAML wrapper).",
+      "aliases": [
+        "llvm-mir-body"
+      ]
+    },
+    {
+      "id": "lml",
+      "title": "LML",
+      "description": "LutaML Model Language (LML) — declarative model, mapping and instance documents (RS 3001 / RS 3010).",
+      "aliases": [
+        "lml",
+        "lutaml"
+      ]
+    },
+    {
+      "id": "logos",
+      "title": "Logos",
+      "description": "Logos + Objective-C source code with preprocessor directives.",
+      "aliases": [
+        "logos"
+      ]
+    },
+    {
+      "id": "logtalk",
+      "title": "Logtalk",
+      "description": "Logtalk source code grammar for Semalume.",
+      "aliases": [
+        "logtalk"
+      ]
+    },
+    {
+      "id": "lsl",
+      "title": "LSL",
+      "description": "Second Life's Linden Scripting Language source code.",
+      "aliases": [
+        "lsl"
+      ]
+    },
+    {
+      "id": "lua",
+      "title": "Lua",
+      "description": "Lua programming language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "luau",
+      "title": "Luau",
+      "description": "Luau source code grammar for Semalume.",
+      "aliases": [
+        "luau"
+      ]
+    },
+    {
+      "id": "lustre",
+      "title": "Lustre",
+      "description": "Lustre programming language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "lutin",
+      "title": "Lutin",
+      "description": "The Lutin programming language (Verimag)",
+      "aliases": []
+    },
+    {
+      "id": "m68k",
+      "title": "M68k",
+      "description": "Motorola 68k Assembler",
+      "aliases": []
+    },
+    {
+      "id": "macaulay2",
+      "title": "Macaulay2",
+      "description": "Macaulay2, a software system for research in algebraic geometry.",
+      "aliases": [
+        "macaulay2"
+      ]
+    },
+    {
+      "id": "magik",
+      "title": "Magik",
+      "description": "Magik programming language",
+      "aliases": []
+    },
+    {
+      "id": "make",
+      "title": "Make",
+      "description": "Makefile syntax",
+      "aliases": [
+        "makefile",
+        "mf",
+        "gnumake",
+        "bsdmake"
+      ]
+    },
+    {
+      "id": "mako",
+      "title": "Mako",
+      "description": "Generic Mako template lexer.",
+      "aliases": [
+        "mako"
+      ]
+    },
+    {
+      "id": "maple",
+      "title": "Maple",
+      "description": "Maple computer algebra language.",
+      "aliases": [
+        "maple"
+      ]
+    },
+    {
+      "id": "maql",
+      "title": "MAQL",
+      "description": "GoodData MAQL analytical query language.",
+      "aliases": [
+        "maql"
+      ]
+    },
+    {
+      "id": "markdown",
+      "title": "Markdown",
+      "description": "Markdown, a light-weight markup language for authors, grammar for Semalume.",
+      "aliases": [
+        "md",
+        "mkd"
+      ]
+    },
+    {
+      "id": "mask",
+      "title": "Mask",
+      "description": "Mask markup language.",
+      "aliases": [
+        "mask"
+      ]
+    },
+    {
+      "id": "mason",
+      "title": "Mason",
+      "description": "The HTML::Mason framework template language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "mathematica",
+      "title": "Mathematica",
+      "description": "Wolfram Mathematica (Wolfram Language) grammar for Semalume.",
+      "aliases": [
+        "wl",
+        "wolfram"
+      ]
+    },
+    {
+      "id": "matlab",
+      "title": "MATLAB",
+      "description": "Matlab",
+      "aliases": [
+        "m"
+      ]
+    },
+    {
+      "id": "maxima",
+      "title": "Maxima",
+      "description": "A Maxima lexer. Derived from pygments.lexers.MuPADLexer.",
+      "aliases": [
+        "maxima",
+        "macsyma"
+      ]
+    },
+    {
+      "id": "mcfunction",
+      "title": "MCFunction",
+      "description": "Minecraft mcfunction scripting language lexer.",
+      "aliases": [
+        "mcfunction",
+        "mcf"
+      ]
+    },
+    {
+      "id": "mcschema",
+      "title": "MCSchema",
+      "description": "Minecraft Add-ons data schema language.",
+      "aliases": [
+        "mcschema"
+      ]
+    },
+    {
+      "id": "meson",
+      "title": "Meson",
+      "description": "Meson's specification language (mesonbuild.com)",
+      "aliases": []
+    },
+    {
+      "id": "mime",
+      "title": "MIME",
+      "description": "MIME (Multipurpose Internet Mail Extensions) grammar for Semalume.",
+      "aliases": [
+        "mime"
+      ]
+    },
+    {
+      "id": "minid",
+      "title": "MiniD",
+      "description": "MiniD source language (now known as Croc).",
+      "aliases": [
+        "minid"
+      ]
+    },
+    {
+      "id": "miniscript",
+      "title": "MiniScript",
+      "description": "MiniScript scripting language.",
+      "aliases": [
+        "miniscript",
+        "ms"
+      ]
+    },
+    {
+      "id": "minizinc",
+      "title": "MiniZinc",
+      "description": "MiniZinc constraint modeling language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "mips",
+      "title": "MIPS",
+      "description": "MIPS assembly language.",
+      "aliases": [
+        "mips"
+      ]
+    },
+    {
+      "id": "modelica",
+      "title": "Modelica",
+      "description": "Modelica modeling language.",
+      "aliases": [
+        "modelica"
+      ]
+    },
+    {
+      "id": "modula2",
+      "title": "Modula-2",
+      "description": "Modula-2 and its dialects.",
+      "aliases": [
+        "modula2",
+        "m2"
+      ]
+    },
+    {
+      "id": "moin",
+      "title": "MoinMoin/Trac Wiki markup",
+      "description": "MoinMoin and Trac wiki markup.",
+      "aliases": [
+        "trac-wiki",
+        "moin"
+      ]
+    },
+    {
+      "id": "mojo",
+      "title": "Mojo",
+      "description": "The Mojo programming language (modular.com)",
+      "aliases": []
+    },
+    {
+      "id": "monkey",
+      "title": "Monkey",
+      "description": "Monkey programming language (Monkey X).",
+      "aliases": [
+        "monkey"
+      ]
+    },
+    {
+      "id": "monte",
+      "title": "Monte",
+      "description": "Monte programming language.",
+      "aliases": [
+        "monte"
+      ]
+    },
+    {
+      "id": "moocode",
+      "title": "MOOCode",
+      "description": "MOO scripting language.",
+      "aliases": [
+        "moocode",
+        "moo"
+      ]
+    },
+    {
+      "id": "moonscript",
+      "title": "MoonScript",
+      "description": "MoonScript programming language grammar for Semalume.",
+      "aliases": [
+        "moon"
+      ]
+    },
+    {
+      "id": "mosel",
+      "title": "Mosel",
+      "description": "An optimization language used by Fico's Xpress.",
+      "aliases": []
+    },
+    {
+      "id": "mozhashpreproc",
+      "title": "mozhashpreproc",
+      "description": "Mozilla preprocessor files with '#' as the marker.",
+      "aliases": [
+        "mozhashpreproc"
+      ]
+    },
+    {
+      "id": "mozpercentpreproc",
+      "title": "mozpercentpreproc",
+      "description": "Mozilla preprocessor files with '%' as the marker.",
+      "aliases": [
+        "mozpercentpreproc"
+      ]
+    },
+    {
+      "id": "mql",
+      "title": "MQL",
+      "description": "For MQL4 and MQL5 source code.",
+      "aliases": [
+        "mql",
+        "mq4",
+        "mq5",
+        "mql4",
+        "mql5"
+      ]
+    },
+    {
+      "id": "mscgen",
+      "title": "Mscgen",
+      "description": "Mscgen message sequence chart language.",
+      "aliases": [
+        "mscgen",
+        "msc"
+      ]
+    },
+    {
+      "id": "msgtrans",
+      "title": "MessageTrans",
+      "description": "RISC OS MessageTrans messages grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "mupad",
+      "title": "MuPAD",
+      "description": "MuPAD computer algebra language.",
+      "aliases": [
+        "mupad"
+      ]
+    },
+    {
+      "id": "mxml",
+      "title": "MXML",
+      "description": "MXML markup language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "myghty",
+      "title": "Myghty",
+      "description": "Myghty template language grammar for Semalume.",
+      "aliases": [
+        "myghty"
+      ]
+    },
+    {
+      "id": "mysql",
+      "title": "MySQL",
+      "description": "The Oracle MySQL lexer.",
+      "aliases": [
+        "mysql"
+      ]
+    },
+    {
+      "id": "nasm",
+      "title": "Nasm",
+      "description": "Netwide Assembler (NASM) assembly grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "ncl",
+      "title": "NCL",
+      "description": "NCL (NCAR Command Language).",
+      "aliases": [
+        "ncl"
+      ]
+    },
+    {
+      "id": "nesasm",
+      "title": "NesAsm",
+      "description": "Nesasm3 (6502) assembly grammar for Semalume.",
+      "aliases": [
+        "nes"
+      ]
+    },
+    {
+      "id": "nesc",
+      "title": "nesC",
+      "description": "For nesC source code with preprocessor directives.",
+      "aliases": [
+        "nesc"
+      ]
+    },
+    {
+      "id": "nestedtext",
+      "title": "NestedText",
+      "description": "NestedText human-friendly data format.",
+      "aliases": [
+        "nestedtext",
+        "nt"
+      ]
+    },
+    {
+      "id": "newlisp",
+      "title": "NewLisp",
+      "description": "newLISP source code (version 10.3.0).",
+      "aliases": [
+        "newlisp"
+      ]
+    },
+    {
+      "id": "newspeak",
+      "title": "Newspeak",
+      "description": "Newspeak programming language.",
+      "aliases": [
+        "newspeak"
+      ]
+    },
+    {
+      "id": "ng2",
+      "title": "Angular2",
+      "description": "Angular2 template lexer.",
+      "aliases": [
+        "ng2"
+      ]
+    },
+    {
+      "id": "nginx",
+      "title": "nginx",
+      "description": "nginx configuration grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "nial",
+      "title": "Nial",
+      "description": "Nial programming language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "nim",
+      "title": "Nim",
+      "description": "Nim programming language grammar for Semalume.",
+      "aliases": [
+        "nimrod"
+      ]
+    },
+    {
+      "id": "nit",
+      "title": "Nit",
+      "description": "Nit programming language.",
+      "aliases": [
+        "nit"
+      ]
+    },
+    {
+      "id": "nix",
+      "title": "Nix",
+      "description": "Nix expression language grammar for Semalume.",
+      "aliases": [
+        "nixos"
+      ]
+    },
+    {
+      "id": "notmuch",
+      "title": "Notmuch",
+      "description": "Notmuch email text format.",
+      "aliases": [
+        "notmuch"
+      ]
+    },
+    {
+      "id": "nsis",
+      "title": "NSIS",
+      "description": "NSIS scripts.",
+      "aliases": [
+        "nsis",
+        "nsi",
+        "nsh"
+      ]
+    },
+    {
+      "id": "numba_ir",
+      "title": "Numba_IR",
+      "description": "Numba IR intermediate representation.",
+      "aliases": [
+        "numba_ir",
+        "numbair"
+      ]
+    },
+    {
+      "id": "numpy",
+      "title": "NumPy",
+      "description": "NumPy Python grammar for Semalume (PythonLexer with NumPy builtins).",
+      "aliases": [
+        "numpy"
+      ]
+    },
+    {
+      "id": "nusmv",
+      "title": "NuSMV",
+      "description": "NuSMV model checker input language.",
+      "aliases": [
+        "nusmv"
+      ]
+    },
+    {
+      "id": "objdump",
+      "title": "objdump",
+      "description": "Lexer for the output of objdump -dr.",
+      "aliases": [
+        "objdump"
+      ]
+    },
+    {
+      "id": "objdump_nasm",
+      "title": "objdump-nasm",
+      "description": "For the output of objdump -d -M intel.",
+      "aliases": [
+        "objdump-nasm"
+      ]
+    },
+    {
+      "id": "objective_c",
+      "title": "Objective-C",
+      "description": "an extension of C commonly used to write Apple software",
+      "aliases": [
+        "objc",
+        "obj-c",
+        "obj_c",
+        "objectivec",
+        "objective-c"
+      ]
+    },
+    {
+      "id": "objective_cpp",
+      "title": "Objective-C++",
+      "description": "an extension of C++ uncommonly used to write Apple software",
+      "aliases": [
+        "objcpp",
+        "obj-cpp",
+        "obj_cpp",
+        "objectivecpp",
+        "objc++",
+        "obj-c++",
+        "obj_c++",
+        "objectivec++"
+      ]
+    },
+    {
+      "id": "objective_j",
+      "title": "Objective-J",
+      "description": "Objective-J source code lexer with preprocessor directives.",
+      "aliases": [
+        "objective-j",
+        "objectivej",
+        "obj-j",
+        "objj"
+      ]
+    },
+    {
+      "id": "ocaml",
+      "title": "OCaml",
+      "description": "Objective Caml (ocaml.org)",
+      "aliases": []
+    },
+    {
+      "id": "ocl",
+      "title": "OCL",
+      "description": "OMG Object Constraint Language grammar for Semalume.",
+      "aliases": [
+        "OCL"
+      ]
+    },
+    {
+      "id": "octave",
+      "title": "Octave",
+      "description": "GNU Octave source code.",
+      "aliases": [
+        "octave"
+      ]
+    },
+    {
+      "id": "odin",
+      "title": "ODIN",
+      "description": "ODIN archetype language (openEHR archetype definitions).",
+      "aliases": [
+        "odin"
+      ]
+    },
+    {
+      "id": "omg_idl",
+      "title": "OMG Interface Definition Language",
+      "description": "OMG Interface Definition Language (IDL).",
+      "aliases": [
+        "omg-idl"
+      ]
+    },
+    {
+      "id": "ooc",
+      "title": "Ooc",
+      "description": "Ooc programming language.",
+      "aliases": [
+        "ooc"
+      ]
+    },
+    {
+      "id": "opa",
+      "title": "Opa",
+      "description": "Opa web programming language grammar for Semalume.",
+      "aliases": [
+        "opa"
+      ]
+    },
+    {
+      "id": "openedge",
+      "title": "OpenEdge ABL",
+      "description": "OpenEdge ABL programming language grammar for Semalume.",
+      "aliases": [
+        "abl"
+      ]
+    },
+    {
+      "id": "openscad",
+      "title": "OpenSCAD",
+      "description": "OpenSCAD 3D modelling language.",
+      "aliases": [
+        "openscad"
+      ]
+    },
+    {
+      "id": "opentype_feature_file",
+      "title": "OpenType Feature File",
+      "description": "Feature specifications for an OpenType font (adobe-type-tools.github.io/afdko)",
+      "aliases": [
+        "fea",
+        "opentype",
+        "opentypefeature"
+      ]
+    },
+    {
+      "id": "org",
+      "title": "Org Mode",
+      "description": "Org Mode markup.",
+      "aliases": [
+        "org",
+        "orgmode",
+        "org-mode"
+      ]
+    },
+    {
+      "id": "output",
+      "title": "Text output",
+      "description": "Simple lexer that highlights everything as Token.Generic.Output.",
+      "aliases": [
+        "output"
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "P4",
+      "description": "P4 programming language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "pacmanconf",
+      "title": "PacmanConf",
+      "description": "pacman.conf configuration files.",
+      "aliases": [
+        "pacmanconf"
+      ]
+    },
+    {
+      "id": "pan",
+      "title": "Pan",
+      "description": "Pan configuration language source files.",
+      "aliases": [
+        "pan"
+      ]
+    },
+    {
+      "id": "parasail",
+      "title": "ParaSail",
+      "description": "ParaSail parallel programming language.",
+      "aliases": [
+        "parasail"
+      ]
+    },
+    {
+      "id": "parg",
+      "title": "PARG",
+      "description": "PARG/PG grammar language for parsanol grammars.",
+      "aliases": [
+        "parg",
+        "pg"
+      ]
+    },
+    {
+      "id": "pascal",
+      "title": "Pascal",
+      "description": "Pascal grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "pawn",
+      "title": "Pawn",
+      "description": "Pawn scripting language (SA-MP scripting).",
+      "aliases": [
+        "pawn"
+      ]
+    },
+    {
+      "id": "pddl",
+      "title": "PDDL",
+      "description": "Planning Domain Definition Language.",
+      "aliases": [
+        "pddl"
+      ]
+    },
+    {
+      "id": "pdf",
+      "title": "PDF",
+      "description": "PDF - Portable Document Format (ISO 32000)",
+      "aliases": [
+        "fdf",
+        "cos"
+      ]
+    },
+    {
+      "id": "peg",
+      "title": "PEG",
+      "description": "Parsing Expression Grammars.",
+      "aliases": [
+        "peg"
+      ]
+    },
+    {
+      "id": "perl",
+      "title": "Perl",
+      "description": "The Perl scripting language (perl.org)",
+      "aliases": [
+        "pl"
+      ]
+    },
+    {
+      "id": "perl6",
+      "title": "Perl6",
+      "description": "For Raku (a.k.a. Perl 6) source code.",
+      "aliases": [
+        "perl6",
+        "pl6",
+        "raku"
+      ]
+    },
+    {
+      "id": "phix",
+      "title": "Phix",
+      "description": "Phix programming language.",
+      "aliases": [
+        "phix"
+      ]
+    },
+    {
+      "id": "php",
+      "title": "PHP",
+      "description": "PHP programming language grammar for Semalume.",
+      "aliases": [
+        "php3",
+        "php4",
+        "php5"
+      ]
+    },
+    {
+      "id": "pig",
+      "title": "Pig",
+      "description": "Pig Latin source code.",
+      "aliases": [
+        "pig"
+      ]
+    },
+    {
+      "id": "pike",
+      "title": "Pike",
+      "description": "Pike programming language.",
+      "aliases": [
+        "pike"
+      ]
+    },
+    {
+      "id": "pkgconfig",
+      "title": "PkgConfig",
+      "description": "pkg-config files.",
+      "aliases": [
+        "pkgconfig"
+      ]
+    },
+    {
+      "id": "plaintext",
+      "title": "Plain Text",
+      "description": "Plain text: one lossless text token.",
+      "aliases": [
+        "text"
+      ]
+    },
+    {
+      "id": "plist",
+      "title": "plist",
+      "description": "OpenStep-style property list grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "plpgsql",
+      "title": "PL/pgSQL",
+      "description": "PL/pgSQL procedural language for PostgreSQL.",
+      "aliases": [
+        "plpgsql"
+      ]
+    },
+    {
+      "id": "plsql",
+      "title": "PLSQL",
+      "description": "Procedural Language Structured Query Language for Oracle relational database",
+      "aliases": []
+    },
+    {
+      "id": "pointless",
+      "title": "Pointless",
+      "description": "Pointless source code.",
+      "aliases": [
+        "pointless"
+      ]
+    },
+    {
+      "id": "pony",
+      "title": "Pony",
+      "description": "Pony programming language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "postgres_explain",
+      "title": "PostgreSQL EXPLAIN dialect",
+      "description": "PostgreSQL EXPLAIN output lexer.",
+      "aliases": [
+        "postgres-explain"
+      ]
+    },
+    {
+      "id": "postgresql",
+      "title": "PostgreSQL SQL dialect",
+      "description": "Lexer for the PostgreSQL dialect of SQL.",
+      "aliases": [
+        "postgresql",
+        "postgres"
+      ]
+    },
+    {
+      "id": "postscript",
+      "title": "PostScript",
+      "description": "The PostScript language (adobe.com/devnet/postscript.html)",
+      "aliases": [
+        "postscr",
+        "ps",
+        "eps"
+      ]
+    },
+    {
+      "id": "pov",
+      "title": "POVRay",
+      "description": "Persistence of Vision Raytracer scene files.",
+      "aliases": [
+        "pov"
+      ]
+    },
+    {
+      "id": "powershell",
+      "title": "PowerShell",
+      "description": "PowerShell scripting language",
+      "aliases": [
+        "posh",
+        "microsoftshell",
+        "msshell",
+        "pwsh"
+      ]
+    },
+    {
+      "id": "praat",
+      "title": "Praat",
+      "description": "Praat scripting language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "procfile",
+      "title": "Procfile",
+      "description": "Procfile process definitions.",
+      "aliases": [
+        "procfile"
+      ]
+    },
+    {
+      "id": "prolog",
+      "title": "Prolog",
+      "description": "Prolog programming language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "promela",
+      "title": "Promela",
+      "description": "For the Promela language used with SPIN.",
+      "aliases": [
+        "promela"
+      ]
+    },
+    {
+      "id": "prometheus",
+      "title": "Prometheus",
+      "description": "Prometheus query language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "promql",
+      "title": "PromQL",
+      "description": "Prometheus Query Language.",
+      "aliases": [
+        "promql"
+      ]
+    },
+    {
+      "id": "properties",
+      "title": "Properties",
+      "description": "Java .properties / key-value properties grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "protobuf",
+      "title": "Protobuf",
+      "description": "Protocol Buffers (proto3) grammar for Semalume.",
+      "aliases": [
+        "proto"
+      ]
+    },
+    {
+      "id": "prql",
+      "title": "PRQL",
+      "description": "PRQL query language grammar for Semalume.",
+      "aliases": [
+        "prql"
+      ]
+    },
+    {
+      "id": "ptx",
+      "title": "PTX",
+      "description": "NVIDIA Parallel Thread Execution (PTX) assembly source.",
+      "aliases": [
+        "ptx"
+      ]
+    },
+    {
+      "id": "pubid",
+      "title": "PubID",
+      "description": "Syntax highlighting grammar for PubID standard document identifiers.",
+      "aliases": [
+        "pubid"
+      ]
+    },
+    {
+      "id": "pug",
+      "title": "Pug",
+      "description": "Pug template language grammar for Semalume (variant of Scaml).",
+      "aliases": [
+        "pug",
+        "jade"
+      ]
+    },
+    {
+      "id": "puppet",
+      "title": "Puppet",
+      "description": "Puppet configuration management language grammar for Semalume.",
+      "aliases": [
+        "pp"
+      ]
+    },
+    {
+      "id": "py2tb",
+      "title": "Python 2.x Traceback",
+      "description": "Python 2.x traceback grammar for Semalume.",
+      "aliases": [
+        "py2tb"
+      ]
+    },
+    {
+      "id": "pypylog",
+      "title": "PyPy Log",
+      "description": "PyPy Log file format grammar for Semalume.",
+      "aliases": [
+        "pypylog",
+        "pypy"
+      ]
+    },
+    {
+      "id": "pytb",
+      "title": "Python Traceback",
+      "description": "Python 3 traceback with chained exception headers and Python code lines.",
+      "aliases": [
+        "pytb",
+        "py3tb"
+      ]
+    },
+    {
+      "id": "python",
+      "title": "Python",
+      "description": "Python programming language grammar for Semalume.",
+      "aliases": [
+        "py"
+      ]
+    },
+    {
+      "id": "python2",
+      "title": "Python 2.x",
+      "description": "Python 2.x source code.",
+      "aliases": [
+        "python2",
+        "py2"
+      ]
+    },
+    {
+      "id": "q",
+      "title": "Q",
+      "description": "The Q programming language (kx.com)",
+      "aliases": [
+        "kdb+"
+      ]
+    },
+    {
+      "id": "qbasic",
+      "title": "QBasic",
+      "description": "QBasic source code.",
+      "aliases": [
+        "qbasic",
+        "basic"
+      ]
+    },
+    {
+      "id": "qlik",
+      "title": "Qlik",
+      "description": "Qlik scripting language (QlikView / Qlik Sense load scripts).",
+      "aliases": [
+        "qlik",
+        "qlikview",
+        "qliksense",
+        "qlikscript"
+      ]
+    },
+    {
+      "id": "qml",
+      "title": "QML",
+      "description": "QML, a UI markup language.",
+      "aliases": []
+    },
+    {
+      "id": "qvto",
+      "title": "QVTO",
+      "description": "QVTo (QVT Operational Mapping language).",
+      "aliases": [
+        "qvto",
+        "qvt"
+      ]
+    },
+    {
+      "id": "r",
+      "title": "R",
+      "description": "The R statistics language (r-project.org).",
+      "aliases": [
+        "R",
+        "s",
+        "S"
+      ]
+    },
+    {
+      "id": "racket",
+      "title": "Racket",
+      "description": "Racket is a Lisp descended from Scheme (racket-lang.org).",
+      "aliases": []
+    },
+    {
+      "id": "ragel",
+      "title": "Ragel",
+      "description": "Ragel state machine compiler language.",
+      "aliases": [
+        "ragel"
+      ]
+    },
+    {
+      "id": "ragel_em",
+      "title": "Embedded Ragel",
+      "description": "Ragel embedded state machine language.",
+      "aliases": [
+        "ragel-em"
+      ]
+    },
+    {
+      "id": "rd",
+      "title": "Rd",
+      "description": "R documentation (Rd) files.",
+      "aliases": [
+        "rd"
+      ]
+    },
+    {
+      "id": "reasonml",
+      "title": "ReasonML",
+      "description": "New syntax on top of OCaml ecosystem (reasonml.github.io)",
+      "aliases": []
+    },
+    {
+      "id": "rebol",
+      "title": "REBOL",
+      "description": "REBOL source code.",
+      "aliases": [
+        "rebol"
+      ]
+    },
+    {
+      "id": "red",
+      "title": "Red",
+      "description": "Red programming language grammar for Semalume.",
+      "aliases": [
+        "red",
+        "red/system"
+      ]
+    },
+    {
+      "id": "redcode",
+      "title": "Redcode",
+      "description": "Redcode ICWS'94.",
+      "aliases": [
+        "redcode"
+      ]
+    },
+    {
+      "id": "registry",
+      "title": "Registry",
+      "description": "Windows Registry files produced by regedit.",
+      "aliases": [
+        "registry"
+      ]
+    },
+    {
+      "id": "rego",
+      "title": "Rego",
+      "description": "Rego (Open Policy Agent) policy language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "rell",
+      "title": "Rell",
+      "description": "Rell language for Chromia.",
+      "aliases": [
+        "rell"
+      ]
+    },
+    {
+      "id": "rescript",
+      "title": "ReScript",
+      "description": "The ReScript programming language (rescript-lang.org)",
+      "aliases": []
+    },
+    {
+      "id": "resourcebundle",
+      "title": "ResourceBundle",
+      "description": "ICU resource bundle files.",
+      "aliases": [
+        "resourcebundle",
+        "resource"
+      ]
+    },
+    {
+      "id": "restructuredtext",
+      "title": "reStructuredText",
+      "description": "For reStructuredText markup.",
+      "aliases": [
+        "restructuredtext",
+        "rst",
+        "rest"
+      ]
+    },
+    {
+      "id": "rexx",
+      "title": "Rexx",
+      "description": "Rexx scripting language.",
+      "aliases": [
+        "rexx",
+        "arexx"
+      ]
+    },
+    {
+      "id": "ride",
+      "title": "Ride",
+      "description": "For Ride source code.",
+      "aliases": [
+        "ride"
+      ]
+    },
+    {
+      "id": "rita",
+      "title": "Rita",
+      "description": "RITA DSL.",
+      "aliases": [
+        "rita"
+      ]
+    },
+    {
+      "id": "rml",
+      "title": "RML",
+      "description": "Runtime Monitoring Language (RML) grammar.",
+      "aliases": []
+    },
+    {
+      "id": "rng_compact",
+      "title": "Relax-NG Compact",
+      "description": "RelaxNG-compact syntax.",
+      "aliases": [
+        "rng-compact",
+        "rnc"
+      ]
+    },
+    {
+      "id": "roboconf_graph",
+      "title": "Roboconf Graph",
+      "description": "Roboconf graph files.",
+      "aliases": [
+        "roboconf-graph"
+      ]
+    },
+    {
+      "id": "roboconf_instances",
+      "title": "Roboconf Instances",
+      "description": "Roboconf instances files.",
+      "aliases": [
+        "roboconf-instances"
+      ]
+    },
+    {
+      "id": "robot_framework",
+      "title": "Robot Framework",
+      "description": "Robot Framework is a generic open source automation testing framework (robotframework.org)",
+      "aliases": [
+        "robot",
+        "robot-framework"
+      ]
+    },
+    {
+      "id": "rocq",
+      "title": "Rocq",
+      "description": "The Rocq Prover (rocq-prover.org)",
+      "aliases": [
+        "coq"
+      ]
+    },
+    {
+      "id": "rql",
+      "title": "RQL",
+      "description": "Relation Query Language.",
+      "aliases": [
+        "rql"
+      ]
+    },
+    {
+      "id": "rsl",
+      "title": "RSL",
+      "description": "RSL is the formal specification language used in RAISE (Rigorous Approach to Industrial Software Engineering) method.",
+      "aliases": [
+        "rsl"
+      ]
+    },
+    {
+      "id": "ruby",
+      "title": "Ruby",
+      "description": "Ruby programming language grammar for Semalume.",
+      "aliases": [
+        "rb"
+      ]
+    },
+    {
+      "id": "rust",
+      "title": "Rust",
+      "description": "The Rust programming language (rust-lang.org)",
+      "aliases": [
+        "rs",
+        "rust,no_run",
+        "rs,no_run",
+        "rust,ignore",
+        "rs,ignore",
+        "rust,should_panic",
+        "rs,should_panic"
+      ]
+    },
+    {
+      "id": "sarl",
+      "title": "SARL",
+      "description": "SARL agent-oriented programming language.",
+      "aliases": [
+        "sarl"
+      ]
+    },
+    {
+      "id": "sas",
+      "title": "SAS",
+      "description": "SAS (Statistical Analysis Software)",
+      "aliases": []
+    },
+    {
+      "id": "sass",
+      "title": "Sass",
+      "description": "The Sass stylesheet language (sass-lang.com)",
+      "aliases": []
+    },
+    {
+      "id": "savi",
+      "title": "Savi",
+      "description": "Savi programming language.",
+      "aliases": [
+        "savi"
+      ]
+    },
+    {
+      "id": "scala",
+      "title": "Scala",
+      "description": "The Scala programming language (scala-lang.org)",
+      "aliases": []
+    },
+    {
+      "id": "scaml",
+      "title": "Scaml",
+      "description": "Scaml markup grammar for Semalume (Scala's Haml).",
+      "aliases": [
+        "scaml"
+      ]
+    },
+    {
+      "id": "scdoc",
+      "title": "scdoc",
+      "description": "scdoc manual page source files.",
+      "aliases": [
+        "scdoc",
+        "scd"
+      ]
+    },
+    {
+      "id": "scheme",
+      "title": "Scheme",
+      "description": "Scheme programming language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "scilab",
+      "title": "Scilab",
+      "description": "Scilab scientific computing language.",
+      "aliases": [
+        "scilab"
+      ]
+    },
+    {
+      "id": "scss",
+      "title": "SCSS",
+      "description": "SCSS stylesheets (sass-lang.com)",
+      "aliases": []
+    },
+    {
+      "id": "sed",
+      "title": "sed",
+      "description": "sed, the ultimate stream editor",
+      "aliases": []
+    },
+    {
+      "id": "sema",
+      "title": "Sema",
+      "description": "Semalume semantics DSL (.smls) grammar for Semalume.",
+      "aliases": [
+        "smls"
+      ]
+    },
+    {
+      "id": "sgf",
+      "title": "SmartGameFormat",
+      "description": "Smart Game Format board game records.",
+      "aliases": [
+        "sgf"
+      ]
+    },
+    {
+      "id": "shell",
+      "title": "Shell",
+      "description": "Shell programming language grammar for Semalume.",
+      "aliases": [
+        "bash",
+        "zsh",
+        "ksh",
+        "sh"
+      ]
+    },
+    {
+      "id": "shen",
+      "title": "Shen",
+      "description": "Lexer for Shen source code.",
+      "aliases": [
+        "shen"
+      ]
+    },
+    {
+      "id": "shexc",
+      "title": "ShExC",
+      "description": "ShExC shape expressions language syntax.",
+      "aliases": [
+        "shexc",
+        "shex"
+      ]
+    },
+    {
+      "id": "sieve",
+      "title": "Sieve",
+      "description": "Sieve mail filtering language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "silver",
+      "title": "Silver",
+      "description": "Silver intermediate verification language.",
+      "aliases": [
+        "silver"
+      ]
+    },
+    {
+      "id": "singularity",
+      "title": "Singularity",
+      "description": "Singularity definition files.",
+      "aliases": [
+        "singularity"
+      ]
+    },
+    {
+      "id": "slice",
+      "title": "Slice",
+      "description": "Specification Language for Ice (doc.zeroc.com)",
+      "aliases": []
+    },
+    {
+      "id": "slim",
+      "title": "Slim",
+      "description": "The Slim template language",
+      "aliases": []
+    },
+    {
+      "id": "slurm",
+      "title": "Slurm",
+      "description": "Slurm batch script grammar (SlurmBashLexer).",
+      "aliases": [
+        "slurm",
+        "sbatch"
+      ]
+    },
+    {
+      "id": "smali",
+      "title": "Smali",
+      "description": "Smali (Android/Dalvik) assembly code.",
+      "aliases": [
+        "smali"
+      ]
+    },
+    {
+      "id": "smalltalk",
+      "title": "Smalltalk",
+      "description": "The Smalltalk programming language",
+      "aliases": [
+        "st",
+        "squeak"
+      ]
+    },
+    {
+      "id": "smarty",
+      "title": "Smarty",
+      "description": "Smarty template engine grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "smithy",
+      "title": "Smithy",
+      "description": "Smithy IDL (interface definition language).",
+      "aliases": [
+        "smithy"
+      ]
+    },
+    {
+      "id": "sml",
+      "title": "SML",
+      "description": "Standard ML.",
+      "aliases": [
+        "ml"
+      ]
+    },
+    {
+      "id": "snbt",
+      "title": "SNBT",
+      "description": "Stringified NBT data format used in Minecraft.",
+      "aliases": [
+        "snbt"
+      ]
+    },
+    {
+      "id": "snobol",
+      "title": "Snobol",
+      "description": "SNOBOL4 programming language.",
+      "aliases": [
+        "snobol"
+      ]
+    },
+    {
+      "id": "snowball",
+      "title": "Snowball",
+      "description": "Snowball stemming language source code.",
+      "aliases": [
+        "snowball"
+      ]
+    },
+    {
+      "id": "solidity",
+      "title": "Solidity",
+      "description": "For Solidity source code.",
+      "aliases": [
+        "solidity"
+      ]
+    },
+    {
+      "id": "sophia",
+      "title": "Sophia",
+      "description": "Aeternity Sophia smart contract language.",
+      "aliases": [
+        "sophia"
+      ]
+    },
+    {
+      "id": "sourceslist",
+      "title": "Debian Sourcelist",
+      "description": "Debian sources.list files.",
+      "aliases": [
+        "debsources",
+        "sourceslist",
+        "sources.list"
+      ]
+    },
+    {
+      "id": "sp",
+      "title": "SourcePawn",
+      "description": "SourcePawn source code with preprocessor directives.",
+      "aliases": [
+        "sp"
+      ]
+    },
+    {
+      "id": "sparql",
+      "title": "SPARQL",
+      "description": "SPARQL Semantic Query Language for RDF data grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "spec",
+      "title": "RPMSpec",
+      "description": "RPM .spec files.",
+      "aliases": [
+        "spec"
+      ]
+    },
+    {
+      "id": "spice",
+      "title": "Spice",
+      "description": "Spice programming language.",
+      "aliases": [
+        "spice",
+        "spicelang"
+      ]
+    },
+    {
+      "id": "sqf",
+      "title": "SQF",
+      "description": "Status Quo Function, a Real Virtuality engine scripting language",
+      "aliases": []
+    },
+    {
+      "id": "sql",
+      "title": "SQL",
+      "description": "Structured Query Language, for relational databases",
+      "aliases": []
+    },
+    {
+      "id": "squidconf",
+      "title": "SquidConf",
+      "description": "Squid configuration files.",
+      "aliases": [
+        "squidconf",
+        "squid.conf",
+        "squid"
+      ]
+    },
+    {
+      "id": "srcinfo",
+      "title": "Srcinfo",
+      "description": ".SRCINFO files used by Arch Linux Packages.",
+      "aliases": [
+        "srcinfo"
+      ]
+    },
+    {
+      "id": "ssh",
+      "title": "SSH Config File",
+      "description": "SSH configuration grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "stan",
+      "title": "Stan",
+      "description": "Stan Modeling Language (mc-stan.org)",
+      "aliases": []
+    },
+    {
+      "id": "stata",
+      "title": "Stata",
+      "description": "The Stata programming language (www.stata.com)",
+      "aliases": []
+    },
+    {
+      "id": "supercollider",
+      "title": "SuperCollider",
+      "description": "SuperCollider programming language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "svelte",
+      "title": "Svelte",
+      "description": "Svelte single-file components",
+      "aliases": []
+    },
+    {
+      "id": "swift",
+      "title": "Swift",
+      "description": "Multi paradigm, compiled programming language developed by Apple for iOS and OS X development. (developer.apple.com/swift)",
+      "aliases": []
+    },
+    {
+      "id": "swig",
+      "title": "SWIG",
+      "description": "For SWIG source code.",
+      "aliases": [
+        "swig"
+      ]
+    },
+    {
+      "id": "systemd",
+      "title": "systemd",
+      "description": "systemd unit-file grammar for Semalume.",
+      "aliases": [
+        "unit-file"
+      ]
+    },
+    {
+      "id": "systemverilog",
+      "title": "systemverilog",
+      "description": "SystemVerilog hardware description language grammar for Semalume (IEEE 1800-2009 keywords).",
+      "aliases": [
+        "systemverilog",
+        "sv"
+      ]
+    },
+    {
+      "id": "syzlang",
+      "title": "Syzlang",
+      "description": "Syscall description language used by syzkaller.",
+      "aliases": []
+    },
+    {
+      "id": "syzprog",
+      "title": "Syzprog",
+      "description": "Syzkaller program description language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "tablegen",
+      "title": "TableGen",
+      "description": "LLVM TableGen language.",
+      "aliases": [
+        "tablegen",
+        "td"
+      ]
+    },
+    {
+      "id": "tact",
+      "title": "Tact",
+      "description": "Tact smart contract language.",
+      "aliases": [
+        "tact"
+      ]
+    },
+    {
+      "id": "tads3",
+      "title": "TADS 3",
+      "description": "TADS 3 interactive fiction language.",
+      "aliases": [
+        "tads3"
+      ]
+    },
+    {
+      "id": "tal",
+      "title": "Tal",
+      "description": "Uxntal source code.",
+      "aliases": [
+        "tal",
+        "uxntal"
+      ]
+    },
+    {
+      "id": "tap",
+      "title": "TAP",
+      "description": "Test Anything Protocol (TAP) grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "tasm",
+      "title": "TASM",
+      "description": "TASM (Turbo Assembler) assembly sources.",
+      "aliases": [
+        "tasm"
+      ]
+    },
+    {
+      "id": "tcl",
+      "title": "Tcl",
+      "description": "The Tool Command Language (tcl.tk) grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "tcsh",
+      "title": "Tcsh",
+      "description": "Tcsh shell scripts.",
+      "aliases": [
+        "tcsh",
+        "csh"
+      ]
+    },
+    {
+      "id": "teal",
+      "title": "teal",
+      "description": "Algorand Transaction Execution Approval Language (TEAL).",
+      "aliases": [
+        "teal"
+      ]
+    },
+    {
+      "id": "teratermmacro",
+      "title": "Tera Term macro",
+      "description": "Tera Term macro source code.",
+      "aliases": [
+        "teratermmacro",
+        "teraterm",
+        "ttl"
+      ]
+    },
+    {
+      "id": "termcap",
+      "title": "Termcap",
+      "description": "Termcap database source.",
+      "aliases": [
+        "termcap"
+      ]
+    },
+    {
+      "id": "terminfo",
+      "title": "Terminfo",
+      "description": "Terminfo database source.",
+      "aliases": [
+        "terminfo"
+      ]
+    },
+    {
+      "id": "terraform",
+      "title": "Terraform",
+      "description": "Terraform HCL Interpolations",
+      "aliases": [
+        "tf"
+      ]
+    },
+    {
+      "id": "tex",
+      "title": "TeX",
+      "description": "The TeX typesetting system grammar for Semalume.",
+      "aliases": [
+        "TeX",
+        "LaTeX",
+        "latex"
+      ]
+    },
+    {
+      "id": "thrift",
+      "title": "Thrift",
+      "description": "Apache Thrift interface definition language grammar for Semalume.",
+      "aliases": [
+        "apache-thrift"
+      ]
+    },
+    {
+      "id": "ti",
+      "title": "ThingsDB",
+      "description": "ThingsDB programming language.",
+      "aliases": [
+        "ti",
+        "thingsdb"
+      ]
+    },
+    {
+      "id": "tid",
+      "title": "tiddler",
+      "description": "TiddlyWiki5 markup.",
+      "aliases": [
+        "tid"
+      ]
+    },
+    {
+      "id": "tlb",
+      "title": "Tl-b",
+      "description": "TL-b schema definition language.",
+      "aliases": [
+        "tlb"
+      ]
+    },
+    {
+      "id": "tls",
+      "title": "TLS Presentation Language",
+      "description": "TLS presentation language (RFC 8446).",
+      "aliases": [
+        "tls"
+      ]
+    },
+    {
+      "id": "todotxt",
+      "title": "Todotxt",
+      "description": "Todo.txt todo list format.",
+      "aliases": [
+        "todotxt"
+      ]
+    },
+    {
+      "id": "toml",
+      "title": "TOML",
+      "description": "TOML configuration format grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "trafficscript",
+      "title": "TrafficScript",
+      "description": "TrafficScript (Riverbed Stingray Traffic Manager) scripts.",
+      "aliases": [
+        "trafficscript",
+        "rts"
+      ]
+    },
+    {
+      "id": "tsql",
+      "title": "Transact-SQL",
+      "description": "Transact-SQL (T-SQL) dialect of SQL.",
+      "aliases": [
+        "tsql",
+        "t-sql"
+      ]
+    },
+    {
+      "id": "tsx",
+      "title": "TSX",
+      "description": "TypeScript-compatible JSX (www.typescriptlang.org/docs/handbook/jsx.html)",
+      "aliases": []
+    },
+    {
+      "id": "ttcn3",
+      "title": "TTCN3",
+      "description": "TTCN-3 testing language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "tulip",
+      "title": "Tulip",
+      "description": "The Tulip programming language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "turtle",
+      "title": "Turtle/TriG",
+      "description": "Turtle/TriG RDF graph grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "twig",
+      "title": "Twig",
+      "description": "Twig template engine grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "typescript",
+      "title": "TypeScript",
+      "description": "TypeScript, a superset of JavaScript (https://www.typescriptlang.org/)",
+      "aliases": [
+        "ts"
+      ]
+    },
+    {
+      "id": "typoscript",
+      "title": "TypoScript",
+      "description": "TypoScript configuration language for TYPO3.",
+      "aliases": [
+        "typoscript"
+      ]
+    },
+    {
+      "id": "typoscriptcssdata",
+      "title": "TypoScriptCssData",
+      "description": "TypoScript CSS data blocks: markers, constants and registers.",
+      "aliases": [
+        "typoscriptcssdata"
+      ]
+    },
+    {
+      "id": "typoscripthtmldata",
+      "title": "TypoScriptHtmlData",
+      "description": "TypoScript HTML data blocks: markers, constants and registers.",
+      "aliases": [
+        "typoscripthtmldata"
+      ]
+    },
+    {
+      "id": "typst",
+      "title": "Typst",
+      "description": "Typst document typesetting language grammar for Semalume.",
+      "aliases": [
+        "typst"
+      ]
+    },
+    {
+      "id": "ucode",
+      "title": "ucode",
+      "description": "Icon ucode files.",
+      "aliases": [
+        "ucode"
+      ]
+    },
+    {
+      "id": "ul4",
+      "title": "UL4",
+      "description": "Generic UL4 template language.",
+      "aliases": [
+        "ul4"
+      ]
+    },
+    {
+      "id": "unicon",
+      "title": "Unicon",
+      "description": "Unicon programming language.",
+      "aliases": [
+        "unicon"
+      ]
+    },
+    {
+      "id": "unixconfig",
+      "title": "Unix/Linux config files",
+      "description": "Unix/Linux colon-separated configuration files.",
+      "aliases": [
+        "unixconfig",
+        "linuxconfig"
+      ]
+    },
+    {
+      "id": "urbiscript",
+      "title": "UrbiScript",
+      "description": "UrbiScript source code.",
+      "aliases": [
+        "urbiscript"
+      ]
+    },
+    {
+      "id": "urlencoded",
+      "title": "urlencoded",
+      "description": "urlencoded data.",
+      "aliases": [
+        "urlencoded"
+      ]
+    },
+    {
+      "id": "usd",
+      "title": "USD",
+      "description": "Pixar Universal Scene Description (.usda) lexer.",
+      "aliases": [
+        "usd",
+        "usda"
+      ]
+    },
+    {
+      "id": "vala",
+      "title": "Vala",
+      "description": "Vala programming language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "vb",
+      "title": "Visual Basic",
+      "description": "Visual Basic",
+      "aliases": [
+        "visualbasic"
+      ]
+    },
+    {
+      "id": "vbscript",
+      "title": "VBScript",
+      "description": "VBScript scripting language.",
+      "aliases": [
+        "vbscript"
+      ]
+    },
+    {
+      "id": "vcl",
+      "title": "VCL",
+      "description": "Varnish Configuration Language grammar for Semalume.",
+      "aliases": [
+        "varnishconf",
+        "varnish"
+      ]
+    },
+    {
+      "id": "vclsnippets",
+      "title": "VCLSnippets",
+      "description": "For Varnish Configuration Language snippets.",
+      "aliases": [
+        "vclsnippets",
+        "vclsnippet"
+      ]
+    },
+    {
+      "id": "vctreestatus",
+      "title": "VCTreeStatus",
+      "description": "Version control status output.",
+      "aliases": [
+        "vctreestatus"
+      ]
+    },
+    {
+      "id": "velocity",
+      "title": "Velocity",
+      "description": "Velocity template language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "verifpal",
+      "title": "Verifpal",
+      "description": "Verifpal cryptographic protocol verification language.",
+      "aliases": [
+        "verifpal"
+      ]
+    },
+    {
+      "id": "verilog",
+      "title": "Verilog and System Verilog",
+      "description": "The System Verilog hardware description language",
+      "aliases": []
+    },
+    {
+      "id": "veryl",
+      "title": "Veryl",
+      "description": "Veryl hardware description language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "vgl",
+      "title": "VGL",
+      "description": "SampleManager VGL source code.",
+      "aliases": [
+        "vgl"
+      ]
+    },
+    {
+      "id": "vhdl",
+      "title": "VHDL 2008",
+      "description": "Very High Speed Integrated Circuit Hardware Description Language",
+      "aliases": []
+    },
+    {
+      "id": "viml",
+      "title": "VimL",
+      "description": "VimL, the scripting language for the Vim editor (vim.org).",
+      "aliases": [
+        "vim",
+        "vimscript",
+        "ex"
+      ]
+    },
+    {
+      "id": "visualprolog",
+      "title": "Visual Prolog",
+      "description": "Visual Prolog logic programming language.",
+      "aliases": [
+        "visualprolog"
+      ]
+    },
+    {
+      "id": "visualprologgrammar",
+      "title": "Visual Prolog Grammar",
+      "description": "Lexer for VisualProlog grammar.",
+      "aliases": [
+        "visualprologgrammar"
+      ]
+    },
+    {
+      "id": "vue",
+      "title": "Vue",
+      "description": "Vue.js single-file components",
+      "aliases": [
+        "vuejs"
+      ]
+    },
+    {
+      "id": "vyper",
+      "title": "Vyper",
+      "description": "Vyper smart contract language.",
+      "aliases": [
+        "vyper"
+      ]
+    },
+    {
+      "id": "wast",
+      "title": "WebAssembly",
+      "description": "WebAssembly text format.",
+      "aliases": [
+        "wast",
+        "wat"
+      ]
+    },
+    {
+      "id": "wdiff",
+      "title": "WDiff",
+      "description": "A wdiff lexer.",
+      "aliases": [
+        "wdiff"
+      ]
+    },
+    {
+      "id": "webidl",
+      "title": "Web IDL",
+      "description": "Web IDL grammar for Semalume.",
+      "aliases": [
+        "webidl"
+      ]
+    },
+    {
+      "id": "wgsl",
+      "title": "WebGPU Shading Language",
+      "description": "WebGPU Shading Language (WGSL).",
+      "aliases": [
+        "wgsl"
+      ]
+    },
+    {
+      "id": "whiley",
+      "title": "Whiley",
+      "description": "Whiley programming language.",
+      "aliases": [
+        "whiley"
+      ]
+    },
+    {
+      "id": "wikitext",
+      "title": "Wikitext",
+      "description": "MediaWiki Wikitext.",
+      "aliases": [
+        "wikitext",
+        "mediawiki"
+      ]
+    },
+    {
+      "id": "wollok",
+      "title": "Wollok",
+      "description": "Wollok programming language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "wowtoc",
+      "title": "World of Warcraft TOC",
+      "description": "World of Warcraft addon TOC files.",
+      "aliases": [
+        "wowtoc"
+      ]
+    },
+    {
+      "id": "wren",
+      "title": "Wren",
+      "description": "Wren programming language sources.",
+      "aliases": [
+        "wren"
+      ]
+    },
+    {
+      "id": "x10",
+      "title": "X10",
+      "description": "X10 language.",
+      "aliases": [
+        "x10",
+        "xten"
+      ]
+    },
+    {
+      "id": "xml",
+      "title": "XML",
+      "description": "XML grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "xojo",
+      "title": "Xojo",
+      "description": "Xojo (RealBasic) grammar for Semalume.",
+      "aliases": [
+        "realbasic"
+      ]
+    },
+    {
+      "id": "xorg",
+      "title": "Xorg",
+      "description": "xorg.conf files.",
+      "aliases": [
+        "xorg.conf"
+      ]
+    },
+    {
+      "id": "xpath",
+      "title": "XPath",
+      "description": "XPath 3.1 query grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "xpp",
+      "title": "X++",
+      "description": "X++ programming language for Microsoft Dynamics 365.",
+      "aliases": [
+        "xpp",
+        "x++"
+      ]
+    },
+    {
+      "id": "xquery",
+      "title": "XQuery",
+      "description": "XQuery 3.1 language grammar for Semalume (with XPath 3.1 lexical states).",
+      "aliases": []
+    },
+    {
+      "id": "xslt",
+      "title": "XSLT",
+      "description": "XSLT stylesheet language (XML with XSLT element keywords).",
+      "aliases": [
+        "xslt"
+      ]
+    },
+    {
+      "id": "xtend",
+      "title": "Xtend",
+      "description": "Xtend programming language.",
+      "aliases": [
+        "xtend"
+      ]
+    },
+    {
+      "id": "yaml",
+      "title": "YAML",
+      "description": "YAML data-serialization grammar for Semalume.",
+      "aliases": [
+        "yml"
+      ]
+    },
+    {
+      "id": "yang",
+      "title": "YANG",
+      "description": "YANG 1.1 (RFC 7950) modeling language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "yara",
+      "title": "YARA",
+      "description": "YARA rule language.",
+      "aliases": [
+        "yara",
+        "yar"
+      ]
+    },
+    {
+      "id": "zeek",
+      "title": "Zeek",
+      "description": "Zeek network analysis language grammar.",
+      "aliases": [
+        "zeek",
+        "bro"
+      ]
+    },
+    {
+      "id": "zephir",
+      "title": "Zephir",
+      "description": "Zephir language grammar for Semalume.",
+      "aliases": [
+        "zephir"
+      ]
+    },
+    {
+      "id": "zig",
+      "title": "Zig",
+      "description": "The Zig programming language (ziglang.org)",
+      "aliases": [
+        "zir"
+      ]
+    },
+    {
+      "id": "zone",
+      "title": "Zone",
+      "description": "DNS zone file language.",
+      "aliases": [
+        "zone"
+      ]
+    }
+  ],
+  "themes": [
+    {
+      "id": "base16",
+      "name": "base16",
+      "dark": true,
+      "background": null,
+      "swatches": [
+        "#ba8baf",
+        "#a1b56c",
+        "#585858",
+        "#dc9656",
+        "#181818"
+      ]
+    },
+    {
+      "id": "base16.dark",
+      "name": "base16.dark",
+      "dark": true,
+      "background": "#181818",
+      "swatches": [
+        "#ba8baf",
+        "#a1b56c",
+        "#585858",
+        "#dc9656",
+        "#282828"
+      ]
+    },
+    {
+      "id": "base16.light",
+      "name": "base16.light",
+      "dark": true,
+      "background": null,
+      "swatches": [
+        "#ba8baf",
+        "#a1b56c",
+        "#585858",
+        "#dc9656",
+        "#181818"
+      ]
+    },
+    {
+      "id": "base16.monokai",
+      "name": "base16.monokai",
+      "dark": true,
+      "background": "#272822",
+      "swatches": [
+        "#ae81ff",
+        "#a6e22e",
+        "#75715e",
+        "#fd971f",
+        "#383830"
+      ]
+    },
+    {
+      "id": "base16.monokai.dark",
+      "name": "base16.monokai.dark",
+      "dark": true,
+      "background": "#272822",
+      "swatches": [
+        "#ae81ff",
+        "#a6e22e",
+        "#75715e",
+        "#fd971f",
+        "#383830"
+      ]
+    },
+    {
+      "id": "base16.monokai.light",
+      "name": "base16.monokai.light",
+      "dark": true,
+      "background": null,
+      "swatches": [
+        "#ae81ff",
+        "#a6e22e",
+        "#75715e",
+        "#fd971f",
+        "#272822"
+      ]
+    },
+    {
+      "id": "base16.solarized",
+      "name": "base16.solarized",
+      "dark": true,
+      "background": null,
+      "swatches": [
+        "#6c71c4",
+        "#859900",
+        "#657b83",
+        "#cb4b16",
+        "#002b36"
+      ]
+    },
+    {
+      "id": "base16.solarized.dark",
+      "name": "base16.solarized.dark",
+      "dark": true,
+      "background": "#002b36",
+      "swatches": [
+        "#6c71c4",
+        "#859900",
+        "#657b83",
+        "#cb4b16",
+        "#073642"
+      ]
+    },
+    {
+      "id": "base16.solarized.light",
+      "name": "base16.solarized.light",
+      "dark": true,
+      "background": null,
+      "swatches": [
+        "#6c71c4",
+        "#859900",
+        "#657b83",
+        "#cb4b16",
+        "#002b36"
+      ]
+    },
+    {
+      "id": "bold-flavor",
+      "name": "bold-flavor",
+      "dark": false,
+      "background": "#f6f8fa",
+      "swatches": [
+        "#cf222e",
+        "#8250df",
+        "#0a3069",
+        "#6e7781",
+        "#0550ae"
+      ]
+    },
+    {
+      "id": "bw",
+      "name": "bw",
+      "dark": false,
+      "background": "#ffffff",
+      "swatches": [
+        "#000000"
+      ]
+    },
+    {
+      "id": "colorful",
+      "name": "colorful",
+      "dark": true,
+      "background": "#000000",
+      "swatches": [
+        "#008800",
+        "#0066bb",
+        "#bbbbbb",
+        "#888888",
+        "#6600ee"
+      ]
+    },
+    {
+      "id": "example-flavor",
+      "name": "example-flavor",
+      "dark": false,
+      "background": "#f6f8fa",
+      "swatches": [
+        "#cf222e",
+        "#8250df",
+        "#0a3069",
+        "#6e7781",
+        "#0550ae"
+      ]
+    },
+    {
+      "id": "github",
+      "name": "github",
+      "dark": false,
+      "background": "#f6f8fa",
+      "swatches": [
+        "#cf222e",
+        "#8250df",
+        "#0a3069",
+        "#6e7781",
+        "#0550ae"
+      ]
+    },
+    {
+      "id": "github.dark",
+      "name": "github.dark",
+      "dark": true,
+      "background": "#161b22",
+      "swatches": [
+        "#ff7b72",
+        "#d2a8ff",
+        "#a5d6ff",
+        "#8b949e",
+        "#79c0ff"
+      ]
+    },
+    {
+      "id": "github.light",
+      "name": "github.light",
+      "dark": false,
+      "background": "#f6f8fa",
+      "swatches": [
+        "#cf222e",
+        "#8250df",
+        "#0a3069",
+        "#6e7781",
+        "#0550ae"
+      ]
+    },
+    {
+      "id": "gruvbox",
+      "name": "gruvbox",
+      "dark": true,
+      "background": "#282828",
+      "swatches": [
+        "#fb4934",
+        "#b8bb26",
+        "#928374",
+        "#d3869b",
+        "#8ec07c"
+      ]
+    },
+    {
+      "id": "gruvbox.dark",
+      "name": "gruvbox.dark",
+      "dark": true,
+      "background": "#282828",
+      "swatches": [
+        "#fb4934",
+        "#b8bb26",
+        "#928374",
+        "#d3869b",
+        "#8ec07c"
+      ]
+    },
+    {
+      "id": "gruvbox.light",
+      "name": "gruvbox.light",
+      "dark": false,
+      "background": "#fbf1c7",
+      "swatches": [
+        "#9d0006",
+        "#79740e",
+        "#928374",
+        "#8f3f71",
+        "#427b58"
+      ]
+    },
+    {
+      "id": "igorpro",
+      "name": "igorpro",
+      "dark": true,
+      "background": null,
+      "swatches": [
+        "#0000ff",
+        "#009c00",
+        "#ff0000",
+        "#c34e00"
+      ]
+    },
+    {
+      "id": "magritte",
+      "name": "magritte",
+      "dark": false,
+      "background": "#f3ffff",
+      "swatches": [
+        "#19003a",
+        "#ff0089",
+        "#7c0000",
+        "#006c6c",
+        "#007500"
+      ]
+    },
+    {
+      "id": "metanorma",
+      "name": "Metanorma",
+      "dark": true,
+      "background": null,
+      "swatches": [
+        "#0000FF",
+        "#007575",
+        "#009C00",
+        "#FF0000",
+        "#C34E00"
+      ]
+    },
+    {
+      "id": "molokai",
+      "name": "molokai",
+      "dark": true,
+      "background": "#1b1d1e",
+      "swatches": [
+        "#66d9ef",
+        "#a6e22e",
+        "#d7d787",
+        "#5e5d83",
+        "#af87ff"
+      ]
+    },
+    {
+      "id": "monokai",
+      "name": "monokai",
+      "dark": true,
+      "background": "#49483e",
+      "swatches": [
+        "#66d9ef",
+        "#a6e22e",
+        "#e6db74",
+        "#75715e",
+        "#ae81ff"
+      ]
+    },
+    {
+      "id": "monokai.sublime",
+      "name": "monokai.sublime",
+      "dark": true,
+      "background": "#272822",
+      "swatches": [
+        "#f92672",
+        "#a6e22e",
+        "#e6db74",
+        "#75715e",
+        "#ae81ff"
+      ]
+    },
+    {
+      "id": "ogc",
+      "name": "OGC",
+      "dark": true,
+      "background": null,
+      "swatches": [
+        "#0000FF",
+        "#007575",
+        "#009C00",
+        "#1E90FF",
+        "#C34E00"
+      ]
+    },
+    {
+      "id": "pastie",
+      "name": "pastie",
+      "dark": true,
+      "background": null,
+      "swatches": [
+        "#008800",
+        "#0066bb",
+        "#dd2200",
+        "#888888",
+        "#0000dd"
+      ]
+    },
+    {
+      "id": "pygments.abap",
+      "name": "pygments.abap",
+      "dark": false,
+      "background": "#ffffff",
+      "swatches": [
+        "#0000ff",
+        "#000000",
+        "#55aa22",
+        "#888888",
+        "#33aaff"
+      ]
+    },
+    {
+      "id": "pygments.algol",
+      "name": "pygments.algol",
+      "dark": false,
+      "background": "#ffffff",
+      "swatches": [
+        "#000000",
+        "#666666",
+        "#888888"
+      ]
+    },
+    {
+      "id": "pygments.algol_nu",
+      "name": "pygments.algol_nu",
+      "dark": false,
+      "background": "#ffffff",
+      "swatches": [
+        "#000000",
+        "#666666",
+        "#888888"
+      ]
+    },
+    {
+      "id": "pygments.arduino",
+      "name": "pygments.arduino",
+      "dark": false,
+      "background": "#ffffff",
+      "swatches": [
+        "#728e00",
+        "#d35400",
+        "#7f8c8d",
+        "#95a5a6",
+        "#8a7b52"
+      ]
+    },
+    {
+      "id": "pygments.autumn",
+      "name": "pygments.autumn",
+      "dark": false,
+      "background": "#ffffff",
+      "swatches": [
+        "#0000aa",
+        "#00aa00",
+        "#aa5500",
+        "#aaaaaa",
+        "#009999"
+      ]
+    },
+    {
+      "id": "pygments.borland",
+      "name": "pygments.borland",
+      "dark": false,
+      "background": "#ffffff",
+      "swatches": [
+        "#000080",
+        "#000000",
+        "#0000ff",
+        "#008800"
+      ]
+    },
+    {
+      "id": "pygments.bw",
+      "name": "pygments.bw",
+      "dark": false,
+      "background": "#ffffff",
+      "swatches": [
+        "#000000"
+      ]
+    },
+    {
+      "id": "pygments.coffee",
+      "name": "pygments.coffee",
+      "dark": true,
+      "background": "#262220",
+      "swatches": [
+        "#919191",
+        "#fdd0c0",
+        "#c9b98f",
+        "#70757a",
+        "#87afaf"
+      ]
+    },
+    {
+      "id": "pygments.colorful",
+      "name": "pygments.colorful",
+      "dark": false,
+      "background": "#ffffff",
+      "swatches": [
+        "#008800",
+        "#0066bb",
+        "#000000",
+        "#888888",
+        "#6600ee"
+      ]
+    },
+    {
+      "id": "pygments.default",
+      "name": "pygments.default",
+      "dark": false,
+      "background": "#f8f8f8",
+      "swatches": [
+        "#008000",
+        "#0000ff",
+        "#ba2121",
+        "#3d7b7b",
+        "#666666"
+      ]
+    },
+    {
+      "id": "pygments.dracula",
+      "name": "pygments.dracula",
+      "dark": true,
+      "background": "#282a36",
+      "swatches": [
+        "#ff79c6",
+        "#50fa7b",
+        "#bd93f9",
+        "#6272a4",
+        "#ffb86c"
+      ]
+    },
+    {
+      "id": "pygments.emacs",
+      "name": "pygments.emacs",
+      "dark": false,
+      "background": "#f8f8f8",
+      "swatches": [
+        "#aa22ff",
+        "#00a000",
+        "#bb4444",
+        "#008800",
+        "#666666"
+      ]
+    },
+    {
+      "id": "pygments.friendly",
+      "name": "pygments.friendly",
+      "dark": false,
+      "background": "#f0f0f0",
+      "swatches": [
+        "#007020",
+        "#06287e",
+        "#4070a0",
+        "#60a0b0",
+        "#40a070"
+      ]
+    },
+    {
+      "id": "pygments.friendly_grayscale",
+      "name": "pygments.friendly_grayscale",
+      "dark": false,
+      "background": "#f0f0f0",
+      "swatches": [
+        "#575757",
+        "#3f3f3f",
+        "#717171",
+        "#959595",
+        "#888888"
+      ]
+    },
+    {
+      "id": "pygments.fruity",
+      "name": "pygments.fruity",
+      "dark": true,
+      "background": "#111111",
+      "swatches": [
+        "#fb660a",
+        "#ff0086",
+        "#0086d2",
+        "#008800",
+        "#0086f7"
+      ]
+    },
+    {
+      "id": "pygments.github-dark",
+      "name": "pygments.github-dark",
+      "dark": true,
+      "background": "#0d1117",
+      "swatches": [
+        "#ff7b72",
+        "#d2a8ff",
+        "#a5d6ff",
+        "#8b949e",
+        "#79c0ff"
+      ]
+    },
+    {
+      "id": "pygments.gruvbox-dark",
+      "name": "pygments.gruvbox-dark",
+      "dark": true,
+      "background": "#282828",
+      "swatches": [
+        "#fb4934",
+        "#8ec07c",
+        "#b8bb26",
+        "#928374",
+        "#d3869b"
+      ]
+    },
+    {
+      "id": "pygments.gruvbox-light",
+      "name": "pygments.gruvbox-light",
+      "dark": false,
+      "background": "#fbf1c7",
+      "swatches": [
+        "#9d0006",
+        "#427b58",
+        "#79740e",
+        "#928374",
+        "#8f3f71"
+      ]
+    },
+    {
+      "id": "pygments.igor",
+      "name": "pygments.igor",
+      "dark": false,
+      "background": "#ffffff",
+      "swatches": [
+        "#0000ff",
+        "#c34e00",
+        "#009c00",
+        "#ff0000",
+        "#000000"
+      ]
+    },
+    {
+      "id": "pygments.inkpot",
+      "name": "pygments.inkpot",
+      "dark": true,
+      "background": "#1e1e27",
+      "swatches": [
+        "#808bed",
+        "#c080d0",
+        "#ffcd8b",
+        "#cd8b00",
+        "#f0ad6d"
+      ]
+    },
+    {
+      "id": "pygments.lightbulb",
+      "name": "pygments.lightbulb",
+      "dark": true,
+      "background": "#1d2331",
+      "swatches": [
+        "#ffad66",
+        "#ffd173",
+        "#d5ff80",
+        "#7e8aa1",
+        "#dfbfff"
+      ]
+    },
+    {
+      "id": "pygments.lilypond",
+      "name": "pygments.lilypond",
+      "dark": false,
+      "background": "#ffffff",
+      "swatches": [
+        "#000000",
+        "#ab0909",
+        "#a3aab2",
+        "#976806"
+      ]
+    },
+    {
+      "id": "pygments.lovelace",
+      "name": "pygments.lovelace",
+      "dark": false,
+      "background": "#ffffff",
+      "swatches": [
+        "#2838b0",
+        "#785840",
+        "#b83838",
+        "#888888",
+        "#444444"
+      ]
+    },
+    {
+      "id": "pygments.manni",
+      "name": "pygments.manni",
+      "dark": false,
+      "background": "#f0f3f3",
+      "swatches": [
+        "#006699",
+        "#cc00ff",
+        "#cc3300",
+        "#0099ff",
+        "#ff6600"
+      ]
+    },
+    {
+      "id": "pygments.material",
+      "name": "pygments.material",
+      "dark": true,
+      "background": "#263238",
+      "swatches": [
+        "#bb80b3",
+        "#82aaff",
+        "#c3e88d",
+        "#546e7a",
+        "#f78c6c"
+      ]
+    },
+    {
+      "id": "pygments.monokai",
+      "name": "pygments.monokai",
+      "dark": true,
+      "background": "#272822",
+      "swatches": [
+        "#66d9ef",
+        "#a6e22e",
+        "#e6db74",
+        "#959077",
+        "#ae81ff"
+      ]
+    },
+    {
+      "id": "pygments.murphy",
+      "name": "pygments.murphy",
+      "dark": false,
+      "background": "#ffffff",
+      "swatches": [
+        "#228899",
+        "#55eedd",
+        "#000000",
+        "#666666",
+        "#6600ee"
+      ]
+    },
+    {
+      "id": "pygments.native",
+      "name": "pygments.native",
+      "dark": true,
+      "background": "#202020",
+      "swatches": [
+        "#6ebf26",
+        "#71adff",
+        "#ed9d13",
+        "#ababab",
+        "#51b2fd"
+      ]
+    },
+    {
+      "id": "pygments.nord",
+      "name": "pygments.nord",
+      "dark": true,
+      "background": "#2e3440",
+      "swatches": [
+        "#81a1c1",
+        "#88c0d0",
+        "#a3be8c",
+        "#616e87",
+        "#b48ead"
+      ]
+    },
+    {
+      "id": "pygments.nord-darker",
+      "name": "pygments.nord-darker",
+      "dark": true,
+      "background": "#242933",
+      "swatches": [
+        "#81a1c1",
+        "#88c0d0",
+        "#a3be8c",
+        "#616e87",
+        "#b48ead"
+      ]
+    },
+    {
+      "id": "pygments.one-dark",
+      "name": "pygments.one-dark",
+      "dark": true,
+      "background": "#282c34",
+      "swatches": [
+        "#c678dd",
+        "#61afef",
+        "#98c379",
+        "#7f848e",
+        "#d19a66"
+      ]
+    },
+    {
+      "id": "pygments.paraiso-dark",
+      "name": "pygments.paraiso-dark",
+      "dark": true,
+      "background": "#2f1e2e",
+      "swatches": [
+        "#815ba4",
+        "#06b6ef",
+        "#48b685",
+        "#776e71",
+        "#f99b15"
+      ]
+    },
+    {
+      "id": "pygments.paraiso-light",
+      "name": "pygments.paraiso-light",
+      "dark": false,
+      "background": "#e7e9db",
+      "swatches": [
+        "#815ba4",
+        "#06b6ef",
+        "#48b685",
+        "#8d8687",
+        "#f99b15"
+      ]
+    },
+    {
+      "id": "pygments.pastie",
+      "name": "pygments.pastie",
+      "dark": false,
+      "background": "#ffffff",
+      "swatches": [
+        "#008800",
+        "#0066bb",
+        "#dd2200",
+        "#888888",
+        "#0000dd"
+      ]
+    },
+    {
+      "id": "pygments.perldoc",
+      "name": "pygments.perldoc",
+      "dark": false,
+      "background": "#eeeedd",
+      "swatches": [
+        "#8b008b",
+        "#008b45",
+        "#cd5555",
+        "#228b22",
+        "#b452cd"
+      ]
+    },
+    {
+      "id": "pygments.rainbow_dash",
+      "name": "pygments.rainbow_dash",
+      "dark": false,
+      "background": "#ffffff",
+      "swatches": [
+        "#2c5dcd",
+        "#ff8000",
+        "#00cc66",
+        "#0080ff",
+        "#5918bb"
+      ]
+    },
+    {
+      "id": "pygments.rrt",
+      "name": "pygments.rrt",
+      "dark": true,
+      "background": "#000000",
+      "swatches": [
+        "#ff0000",
+        "#ffff00",
+        "#87ceeb",
+        "#00ff00",
+        "#ff00ff"
+      ]
+    },
+    {
+      "id": "pygments.sas",
+      "name": "pygments.sas",
+      "dark": false,
+      "background": "#ffffff",
+      "swatches": [
+        "#2c2cff",
+        "#000000",
+        "#800080",
+        "#008800",
+        "#2c8553"
+      ]
+    },
+    {
+      "id": "pygments.solarized-dark",
+      "name": "pygments.solarized-dark",
+      "dark": true,
+      "background": "#002b36",
+      "swatches": [
+        "#859900",
+        "#268bd2",
+        "#2aa198",
+        "#586e75"
+      ]
+    },
+    {
+      "id": "pygments.solarized-light",
+      "name": "pygments.solarized-light",
+      "dark": false,
+      "background": "#fdf6e3",
+      "swatches": [
+        "#859900",
+        "#268bd2",
+        "#2aa198",
+        "#93a1a1"
+      ]
+    },
+    {
+      "id": "pygments.staroffice",
+      "name": "pygments.staroffice",
+      "dark": false,
+      "background": "#ffffff",
+      "swatches": [
+        "#000080",
+        "#008000",
+        "#ee0000",
+        "#696969"
+      ]
+    },
+    {
+      "id": "pygments.stata-dark",
+      "name": "pygments.stata-dark",
+      "dark": true,
+      "background": "#232629",
+      "swatches": [
+        "#7686bb",
+        "#6a6aff",
+        "#51cc99",
+        "#777777",
+        "#4fb8cc"
+      ]
+    },
+    {
+      "id": "pygments.stata-light",
+      "name": "pygments.stata-light",
+      "dark": false,
+      "background": "#ffffff",
+      "swatches": [
+        "#353580",
+        "#2c2cff",
+        "#7a2424",
+        "#008800"
+      ]
+    },
+    {
+      "id": "pygments.tango",
+      "name": "pygments.tango",
+      "dark": false,
+      "background": "#f8f8f8",
+      "swatches": [
+        "#204a87",
+        "#000000",
+        "#4e9a06",
+        "#8f5902",
+        "#0000cf"
+      ]
+    },
+    {
+      "id": "pygments.trac",
+      "name": "pygments.trac",
+      "dark": false,
+      "background": "#ffffff",
+      "swatches": [
+        "#000000",
+        "#990000",
+        "#bb8844",
+        "#999988",
+        "#009999"
+      ]
+    },
+    {
+      "id": "pygments.vim",
+      "name": "pygments.vim",
+      "dark": true,
+      "background": "#000000",
+      "swatches": [
+        "#cdcd00",
+        "#cccccc",
+        "#cd0000",
+        "#000080",
+        "#cd00cd"
+      ]
+    },
+    {
+      "id": "pygments.vs",
+      "name": "pygments.vs",
+      "dark": false,
+      "background": "#ffffff",
+      "swatches": [
+        "#0000ff",
+        "#000000",
+        "#a31515",
+        "#008000"
+      ]
+    },
+    {
+      "id": "pygments.xcode",
+      "name": "pygments.xcode",
+      "dark": false,
+      "background": "#ffffff",
+      "swatches": [
+        "#a90d91",
+        "#000000",
+        "#c41a16",
+        "#177500",
+        "#1c01ce"
+      ]
+    },
+    {
+      "id": "pygments.zenburn",
+      "name": "pygments.zenburn",
+      "dark": true,
+      "background": "#3f3f3f",
+      "swatches": [
+        "#efdcbc",
+        "#efef8f",
+        "#cc9393",
+        "#7f9f7f",
+        "#8cd0d3"
+      ]
+    },
+    {
+      "id": "thankful_eyes",
+      "name": "thankful_eyes",
+      "dark": true,
+      "background": "#122b3b",
+      "swatches": [
+        "#f6dd62",
+        "#a8e1fe",
+        "#fff0a6",
+        "#6c8b9f",
+        "#f696db"
+      ]
+    },
+    {
+      "id": "tulip",
+      "name": "tulip",
+      "dark": true,
+      "background": "#231529",
+      "swatches": [
+        "#fff02a",
+        "#41ff5b",
+        "#fff0a6",
+        "#6d6e70",
+        "#9f93e6"
+      ]
+    }
+  ]
+}

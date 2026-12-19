@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "octave"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:5dd165537944675464b59c262184ca2bc8f173101b6f84e12c4704a7c95c175c",
+      "path": "octave.parg.json",
+      "source_file_hash": "sha256:44a56f778dc42f8bf616bfddea02571e987ba60710195a510c1079521cd54756",
+      "source_hash": "sha256:44a56f778dc42f8bf616bfddea02571e987ba60710195a510c1079521cd54756"
+    },
+    "semantics": {
+      "checksum": "sha256:64c210e5908602cc10bd7a0af93d5133802a466c38bb751e1acb0f57e448e920",
+      "path": "octave.smls.json",
+      "source_file_hash": "sha256:8f2a8fba87579075a1c57b0bbcc6ccaf9d2d102567e6d4396dd043149f7d9602"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.m"
+  ],
+  "id": "octave",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/octave"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "Unicode word-character lookbehind for transpose quotes approximated with ASCII word characters plus ')', ']' and '.'."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.matlab.OctaveLexer",
+    "upstream_file": "pygments/lexers/matlab.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "octave.parg",
+    "semantics": "octave.smls"
+  },
+  "title": "Octave"
+}

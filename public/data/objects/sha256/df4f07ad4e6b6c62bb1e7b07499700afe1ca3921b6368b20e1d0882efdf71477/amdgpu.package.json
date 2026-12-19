@@ -1,0 +1,51 @@
+{
+  "aliases": [
+    "amdgpu"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:f97c6fc97c00e824e362827ba428f94d25fcb8ba39b1bae6c0e2bae98ca8fa78",
+      "path": "amdgpu.parg.json",
+      "source_file_hash": "sha256:0e67e6e1943e47319c13ed625c42426ef2c62805cfb31adaff9bce05256f2530",
+      "source_hash": "sha256:0e67e6e1943e47319c13ed625c42426ef2c62805cfb31adaff9bce05256f2530"
+    },
+    "semantics": {
+      "checksum": "sha256:3acf4ca65620c2556739239f88b4c7075d2f3356edc5e0c497702abb2bcda0e0",
+      "path": "amdgpu.smls.json",
+      "source_file_hash": "sha256:fa094cee05b197be89a1e375f45d5a8cc49f4fbc5e143990c6902c50f0f31ad7"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.isa"
+  ],
+  "id": "amdgpu",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.amdgpu.AMDGPULexer",
+    "upstream_file": "pygments/lexers/amdgpu.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "amdgpu.parg",
+    "semantics": "amdgpu.smls"
+  },
+  "title": "AMDGPU"
+}

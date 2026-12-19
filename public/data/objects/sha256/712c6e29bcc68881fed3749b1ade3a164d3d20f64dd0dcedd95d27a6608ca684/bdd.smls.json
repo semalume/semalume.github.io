@@ -1,0 +1,89 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "bdd_comment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "bdd_keyword"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.label",
+      "selector": "bdd_label"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number",
+      "selector": "bdd_number"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "bdd_punct"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "bdd_string"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "bdd_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.variable",
+      "selector": "bdd_variable"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "bdd_ws"
+    }
+  ],
+  "checksum": "sha256:e49f1a2228bb7f0888a2a916b6824e4fd93198f5b52791476b625ec0392c11f2",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:4d1ce8a86033c5156754de2e4ad093394f479e1a12dd49db9c08e1e9ad9fce3d",
+    "entry": "main",
+    "file": "bdd.parg",
+    "source_hash": "sha256:f3f1c89a2ed540cb1b22f0b25a3c7bcb79848d3bd8954cbe077588272e7813e6"
+  },
+  "kind": "semalume.semantics",
+  "language": "bdd",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "bdd.smls",
+    "hash": "sha256:58a33ab7ae7f88e0ba7f366cd776024b899a7b1982d47e7cfde4ecf8996f539c"
+  },
+  "vocabulary_version": "1.0.0"
+}

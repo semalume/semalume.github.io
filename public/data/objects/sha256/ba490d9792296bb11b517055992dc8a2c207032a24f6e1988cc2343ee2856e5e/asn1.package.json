@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "asn1"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:0bfb51d7afb2c8d69095a19a5d7617a2c0cc3f59180eb99bbfdbdb6d64a63f88",
+      "path": "asn1.parg.json",
+      "source_file_hash": "sha256:f5fe9c53a8126be405ead95a22587c2a9c53b675c223e57a4f5fbc07cb94607e",
+      "source_hash": "sha256:f5fe9c53a8126be405ead95a22587c2a9c53b675c223e57a4f5fbc07cb94607e"
+    },
+    "semantics": {
+      "checksum": "sha256:c760c7db7d03c1e7855fbff8011d321a86617b5473f0f824f7d586ccf0515acb",
+      "path": "asn1.smls.json",
+      "source_file_hash": "sha256:6bb937664547aa4cc436fb97f85b887bb391dc78dc6af9efde6f1c702da769e9"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.asn1"
+  ],
+  "id": "asn1",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 Asn1Lexer (BSD-2-Clause).",
+    "deviations": [
+      "Identifiers accept single-letter names; Pygments Asn1Lexer requires at least two characters (regex quirk).",
+      "Nested block comments are matched recursively; unterminated strings fall back to invalid tokens rather than a string state to end of input.",
+      "Two-word type/declaration keywords are single semantic tokens spanning internal whitespace (matching the Pygments token boundary)."
+    ],
+    "license": [
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-17",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_checksum": "sha256:30b6a439e04591d84a2abe36787173a27a46213109c51fc6a1df2faa358fbdae",
+    "upstream_class": "pygments.lexers.Asn1Lexer",
+    "upstream_file": "pygments/lexers/asn1.py",
+    "upstream_tag": "asn1",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "asn1.parg",
+    "semantics": "asn1.smls"
+  },
+  "title": "ASN.1"
+}

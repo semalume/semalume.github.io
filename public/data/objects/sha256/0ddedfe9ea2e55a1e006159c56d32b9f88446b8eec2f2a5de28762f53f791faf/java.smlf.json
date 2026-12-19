@@ -1,0 +1,49 @@
+{
+  "constructs": {
+    "no_space_after": [
+      "."
+    ],
+    "no_space_before": [
+      ":",
+      ",",
+      ";"
+    ],
+    "on_type_triggers": [
+      "}",
+      "]",
+      "\n",
+      ";"
+    ],
+    "pairs": [
+      {
+        "close": "}",
+        "open": "{"
+      },
+      {
+        "close": "]",
+        "open": "["
+      },
+      {
+        "close": ")",
+        "open": "("
+      }
+    ],
+    "separators": [
+      ",",
+      ";"
+    ],
+    "space_after": [
+      ":"
+    ]
+  },
+  "kind": "semalume.formatting",
+  "language": "java",
+  "options": {
+    "final_newline": true,
+    "indent_width": 2,
+    "line_ending": "lf",
+    "line_width": 80,
+    "max_blank_lines": 1
+  },
+  "schema_version": "1.0.0"
+}

@@ -1,0 +1,53 @@
+{
+  "aliases": [
+    "monkey"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:c5f137954f41b3a1bffbd50963ccb0795499af17772f4a826d4c0456ad0702fb",
+      "path": "monkey.parg.json",
+      "source_file_hash": "sha256:c8f4a48c2689469a211bfd1734aafd80d6925b918d08f202870cf960b25b28c0",
+      "source_hash": "sha256:c8f4a48c2689469a211bfd1734aafd80d6925b918d08f202870cf960b25b28c0"
+    },
+    "semantics": {
+      "checksum": "sha256:97ebd99682a43bc4f307cbcc96ffe5abc9611d9688231386aa90bb85f86cb63c",
+      "path": "monkey.smls.json",
+      "source_file_hash": "sha256:87bd9db4da6ff0a4f604b4727cdac6ed5d7f9e2305c87f2824d5bb993e976060"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.monkey"
+  ],
+  "id": "monkey",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-monkey"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.basic.MonkeyLexer",
+    "upstream_file": "pygments/lexers/basic.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "monkey.parg",
+    "semantics": "monkey.smls"
+  },
+  "title": "Monkey"
+}

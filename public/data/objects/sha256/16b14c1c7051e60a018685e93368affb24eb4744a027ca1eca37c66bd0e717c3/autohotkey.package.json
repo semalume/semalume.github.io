@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "autohotkey",
+    "ahk"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:7b60484538e5e3e74f3e2a6add46e2297a9e13b3de3faf44046dac1a044caa22",
+      "path": "autohotkey.parg.json",
+      "source_file_hash": "sha256:6417aaccdde599f8161416b78eaeffe3b389af6b5517fca429e8ae8469986ea7",
+      "source_hash": "sha256:6417aaccdde599f8161416b78eaeffe3b389af6b5517fca429e8ae8469986ea7"
+    },
+    "semantics": {
+      "checksum": "sha256:7d144bb732f4b34bedbb5e55ae02f11ff1ef969c107e504ed2503a79339636be",
+      "path": "autohotkey.smls.json",
+      "source_file_hash": "sha256:8a60718c4866c13526b26a045565e095b2b3ca5bcb43e609202c63e8ffd4db37"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.ahk",
+    "*.ahkl"
+  ],
+  "id": "autohotkey",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-autohotkey"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.automation.AutohotkeyLexer",
+    "upstream_file": "pygments/lexers/automation.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "autohotkey.parg",
+    "semantics": "autohotkey.smls"
+  },
+  "title": "autohotkey"
+}

@@ -20,5 +20,7 @@ jobs:
         run: npm run check:data
       - name: Check data snapshot staleness
         run: npm run check:staleness
+      - name: Test playground register loader
+        run: npm run check:register
       - name: Build site
         run: npm run build

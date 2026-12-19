@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "berry",
+    "be"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:49a78e5a6329548a7800ef71933e34027265fb5fd9473e04fa57679565feed31",
+      "path": "berry.parg.json",
+      "source_file_hash": "sha256:0cbf2b412594b9f68b26dfca6c2ecead0bf6a3d7e8693a0f07b9d0fc7b5b7fda",
+      "source_hash": "sha256:0cbf2b412594b9f68b26dfca6c2ecead0bf6a3d7e8693a0f07b9d0fc7b5b7fda"
+    },
+    "semantics": {
+      "checksum": "sha256:69f3bfb93b047d913de483bdf6019b36654155c1b3899baebf5cfd854ce42572",
+      "path": "berry.smls.json",
+      "source_file_hash": "sha256:4bb2bbf2650c3d48209d874afc208ff75d2b2cb094cf25e2563e0b6e78f3a49a"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.be"
+  ],
+  "id": "berry",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-berry",
+    "application/x-berry"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.berry.BerryLexer",
+    "upstream_file": "pygments/lexers/berry.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "berry.parg",
+    "semantics": "berry.smls"
+  },
+  "title": "Berry"
+}

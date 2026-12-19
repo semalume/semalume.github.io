@@ -68,6 +68,44 @@ fail when the snapshot lags it. Cross-repo dispatch needs the
 secret skips the dispatch and the refresh workflow still works via
 `workflow_dispatch`).
 
+## Playground and language catalog
+
+The playground (`/playground`) and the language catalog (`/grammars`) are
+register-driven: nothing is hardcoded. At boot the playground fetches
+`public/playground/register.json` (kind `semalume.register`), resolves its
+`default_source` to the published registry index (`../data/index.json` → the
+same snapshot as `public/data/index.json`), and builds the language picker and
+theme rail from every `language` and `theme` artifact in the registry. Artifacts
+are fetched on demand from their content-addressed URLs (rebased to the current
+origin for local `/data/` paths) and verified against the registry's
+`file_sha256` with WebCrypto before use.
+
+The friendly names, descriptions, aliases, theme swatches, and sample sources
+are derived from the registry snapshot + package/theme objects by:
+
+```sh
+# Regenerate public/playground/meta.json + public/playground/samples.json.
+# Reads public/data/index.json and the object snapshot; when the sibling
+# ../grammars checkout is present it also picks descriptions from
+# ../grammars/languages/<id>/manifest.json and longest-valid corpus samples
+# from ../grammars/languages/<id>/corpus/cases.json. Override with
+# --grammars DIR (or --no-grammars to skip the corpus).
+npm run build:playground-meta
+
+# Smoke-test register resolution, URL rebasing, and sha256 verification.
+npm run check:register
+```
+
+Both generated files are committed, so `npm run build` works without sibling
+repositories; the build's `prebuild` step also reruns the metadata generator so
+the catalog stays in sync with the snapshot. Rerun
+`npm run build:playground-meta` after refreshing
+`public/data/` with `npm run refresh:data` and whenever new languages are added
+to the registry (for example `parg`, `sema`, `pubid`, `lml`) — they appear on
+the site with no code changes. Without the sibling grammars corpus the script
+keeps the existing `samples.json` unchanged; languages without a sample fall
+back to a short placeholder comment at runtime.
+
 ## Deployment
 
 Pushes to `main` build the site with GitHub Actions and deploy it to GitHub

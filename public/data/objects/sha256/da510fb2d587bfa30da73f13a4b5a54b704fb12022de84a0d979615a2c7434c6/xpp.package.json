@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "xpp",
+    "x++"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:af1b091d177cf09296803dfcfe784155b3f406bcb82c0534f4cd0130cde62126",
+      "path": "xpp.parg.json",
+      "source_file_hash": "sha256:7e3bad85beae977550d71afb8bbd8c7100c2d55a748549063affe493123f65e5",
+      "source_hash": "sha256:7e3bad85beae977550d71afb8bbd8c7100c2d55a748549063affe493123f65e5"
+    },
+    "semantics": {
+      "checksum": "sha256:671df19c746b2c78a246d09f362b9359a447257df220756845b69f9c9a3197dd",
+      "path": "xpp.smls.json",
+      "source_file_hash": "sha256:7e8c3d96f2637f5d0f83bfb32887d5635ca8e1e34d4185e1b04e881ebb3ead3e"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.xpp"
+  ],
+  "id": "xpp",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "The rule 13 verbatim string pattern (r'@\"(\"\"|[^\"])*\"') is unreachable in Pygments because the punctuation rule (which includes '@') precedes it; it is omitted (the '@' is emitted as Punctuation and the remainder lexes through rule 14).",
+      "The rule 16 hex number alternative (0[xX][0-9a-fA-F]+[Ll]?) is unreachable in Pygments because the preceding decimal alternative always matches a leading digit; it is omitted."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.dotnet.XppLexer",
+    "upstream_file": "pygments/lexers/dotnet.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "xpp.parg",
+    "semantics": "xpp.smls"
+  },
+  "title": "X++"
+}

@@ -1,0 +1,107 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.builtin",
+      "selector": "xo_attr"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "xo_comment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.escape",
+      "selector": "xo_end"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "xo_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.escape",
+      "selector": "xo_kw_section"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.escape",
+      "selector": "xo_sec_name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.constant",
+      "selector": "xo_val"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.constant",
+      "selector": "xo_valb"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "xo_ws3"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "xo_ws5"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "xo_ws5b"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "xo_ws_all_text"
+    }
+  ],
+  "checksum": "sha256:5f11d9b24aae111b815648964ce456627da193774e2497e9ae487aefdd8b6b2b",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:d4270dae3037289234d473130fbe1e9bdea89783234af002571049ad8ca415b0",
+    "entry": "main",
+    "file": "xorg.parg",
+    "source_hash": "sha256:e4e8ecd8b35d46acd1a09eab58c4e87689666c2b43f13267c1ca6c7f063ed89c"
+  },
+  "kind": "semalume.semantics",
+  "language": "xorg",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "xorg.smls",
+    "hash": "sha256:3980d1fc20c64e58e3fc4c7894f6712964d3ec0836a63fa46ad00517d7e2f94d"
+  },
+  "vocabulary_version": "1.0.0"
+}

@@ -1,0 +1,41 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.output",
+      "selector": "out_text"
+    }
+  ],
+  "checksum": "sha256:52779d4c6fb40bdd8f915f3d31ee2f52ab3765b93b979042851571548949e1e8",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:fd22801e5b7b5b91691fd123e5e5ce7a06ddd7a47e2a7bc809b0ad6527f7a43d",
+    "entry": "main",
+    "file": "output.parg",
+    "source_hash": "sha256:8bafe424bb1597aaaafbfbb50006717e323cbf3dae644b3ce9400aa6a0fd5de4"
+  },
+  "kind": "semalume.semantics",
+  "language": "output",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "output.smls",
+    "hash": "sha256:d5a9b066acf7038c428da868f304bdf62ea349aa7fe17d49b0546fb32878a2c3"
+  },
+  "vocabulary_version": "1.0.0"
+}

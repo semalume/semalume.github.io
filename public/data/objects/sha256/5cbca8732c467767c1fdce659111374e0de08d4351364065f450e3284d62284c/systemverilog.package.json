@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "systemverilog",
+    "sv"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:386d8fdad2b01241b2b02fb8ed7bdd333fba24682121964297a41ccdaa7ddbb0",
+      "path": "systemverilog.parg.json",
+      "source_file_hash": "sha256:4a89a5975cacb132e555b29304f4d61c3162a0f0616d0153bd513be7f0374316",
+      "source_hash": "sha256:4a89a5975cacb132e555b29304f4d61c3162a0f0616d0153bd513be7f0374316"
+    },
+    "semantics": {
+      "checksum": "sha256:4ff5753bfeda8483961a4679adc2efcfb391576dcf7ea5e0f3f2ae37a684745e",
+      "path": "systemverilog.smls.json",
+      "source_file_hash": "sha256:9ad094f1fffff6b22885d992fb32dafdcf6068ce475c88c354a46fb789f6e28f"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.sv",
+    "*.svh"
+  ],
+  "id": "systemverilog",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-systemverilog"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.hdl.SystemVerilogLexer",
+    "upstream_file": "pygments/lexers/hdl.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "systemverilog.parg",
+    "semantics": "systemverilog.smls"
+  },
+  "title": "systemverilog"
+}

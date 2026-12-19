@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "terminfo"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:f2ce16fb7595bf9cf829e476658fba2ad8e1bcc6db77d85fa63d2a05d2be5004",
+      "path": "terminfo.parg.json",
+      "source_file_hash": "sha256:6715df35f265e0ce1fb917ad48795996cb824821145e2220ab4f78158b8af663",
+      "source_hash": "sha256:6715df35f265e0ce1fb917ad48795996cb824821145e2220ab4f78158b8af663"
+    },
+    "semantics": {
+      "checksum": "sha256:7953910921e9858c251f6779fbe91ea37a3aceb3ec2aeb14049fda02396705a1",
+      "path": "terminfo.smls.json",
+      "source_file_hash": "sha256:bc96053001755dabf607b7464ac6f884f484f2de1a2bb21e118c3dd056240411"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "terminfo",
+    "terminfo.src"
+  ],
+  "id": "terminfo",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.configs.TerminfoLexer",
+    "upstream_file": "pygments/lexers/configs.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "terminfo.parg",
+    "semantics": "terminfo.smls"
+  },
+  "title": "Terminfo"
+}

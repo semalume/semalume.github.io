@@ -1,0 +1,64 @@
+{
+  "aliases": [
+    "mql",
+    "mq4",
+    "mq5",
+    "mql4",
+    "mql5"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:139fc849c13e69395ed65c04995f0f3114790ed9d57153df064f34fa47de28ce",
+      "path": "mql.parg.json",
+      "source_file_hash": "sha256:795f5361e07899b23e5732394541c517135b5d2b1bb594ec201aeb103a356cf2",
+      "source_hash": "sha256:795f5361e07899b23e5732394541c517135b5d2b1bb594ec201aeb103a356cf2"
+    },
+    "semantics": {
+      "checksum": "sha256:3101f7d5d6b8ae37a0cf36722d04078c756a3a90413447d4241c68c398686a25",
+      "path": "mql.smls.json",
+      "source_file_hash": "sha256:20a55ff2ebfa30e9361c54fd4b7f65597998fcac8474f4e0ea611bb9c929d1fb"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.mq4",
+    "*.mq5",
+    "*.mqh"
+  ],
+  "id": "mql",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-mql"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "The lexer class MqlLexer is defined in pygments/lexers/c_like.py in Pygments 2.20.0 and inherits CppLexer -> CFamilyLexer from pygments/lexers/c_cpp.py; the port brief named c_cpp.py.",
+      "The function-definition/declaration regex spans (re-lexed by Pygments via using(this)) are tokenized by dedicated cloned token sets; `namespace` and `case` keyword state pushes inside those spans are tokenized as plain word roles, and a `{` inside a signature is reported as invalid rather than popping back to root.",
+      "The CppLexer root rules appended after default('statement') (__virtual_inheritance... and __offload...) are unreachable in Pygments and omitted.",
+      "When the preprocessor/_ws1 regex expands a block comment across multiple */ closers, the expanded span is emitted as a single comment token rather than re-lexed into separate comment/whitespace tokens."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.c_like.MqlLexer",
+    "upstream_file": "pygments/lexers/c_like.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "mql.parg",
+    "semantics": "mql.smls"
+  },
+  "title": "MQL"
+}

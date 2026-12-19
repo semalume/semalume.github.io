@@ -1,0 +1,61 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:aebbc588a04284c4780ed4c39afd22a94065e92be4b742cb2d8f8124537613d0",
+      "path": "dylan.parg.json",
+      "source_file_hash": "sha256:0afbf6423ad3d76a85c20dec5ad0d3706ae46dcf06932762ca982e554a19854b",
+      "source_hash": "sha256:0afbf6423ad3d76a85c20dec5ad0d3706ae46dcf06932762ca982e554a19854b"
+    },
+    "semantics": {
+      "checksum": "sha256:0cb6f81a407cd8c7e5b2bb34d97e756c83e4be63cc9f3b61176de0229b248322",
+      "path": "dylan.smls.json",
+      "source_file_hash": "sha256:995477e75b84da6c82cdffd4dfa6c6b270527c00e18d4cb2ca6e82c7193e9c1b"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.dylan"
+  ],
+  "id": "dylan",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [
+      "Rouge's main-state ':' Operator rule is unreachable because word_re matches ':' first (its [+-~] range covers 0x2B-0x7E) and classifies it as Name; the port preserves the effective classification (colon is entity.name).",
+      "Rouge's hash_word lookup inside the \\w+ callback is unreachable because \\w+ cannot contain '#'; hash words are classified solely by the explicit #(t|f|next|rest|key|all-keys|include)\\b rule.",
+      "Rouge's word_re second alternative [+-~] is a Ruby character range from '+' to '~'; the port reproduces it as the character range %x2B-7E."
+    ],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Dylan",
+    "upstream_file": "lib/rouge/lexers/dylan.rb",
+    "upstream_tag": "dylan",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "dylan.parg",
+    "semantics": "dylan.smls"
+  },
+  "title": "Dylan"
+}

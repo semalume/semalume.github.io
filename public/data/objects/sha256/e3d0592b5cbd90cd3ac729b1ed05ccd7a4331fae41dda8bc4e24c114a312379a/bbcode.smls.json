@@ -1,0 +1,101 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.attribute",
+      "selector": "bb_attr"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "bb_bracket_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "bb_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "bb_keyword_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "bb_keyword_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "bb_op1"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "bb_op2"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "bb_root_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "bb_string1"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "bb_string2"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "bb_tag_ws"
+    }
+  ],
+  "checksum": "sha256:e91caaddc27eb8cd9c6e2fa0d9e30943743f1e5aa78e9f40f0d7a47804a43cf3",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:962164cfd058faf42cd4c7c4a4d8988b8486e26fcaeaac9a3cbbae77ebc3a23d",
+    "entry": "main",
+    "file": "bbcode.parg",
+    "source_hash": "sha256:bddd74b78b8c3e693534e62690476ddfca155423bed9287d5c866f2fe9cc481d"
+  },
+  "kind": "semalume.semantics",
+  "language": "bbcode",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "bbcode.smls",
+    "hash": "sha256:4b60c489f9c431b09795272c5394ee357dca5fd751d22ab5c3ec3d874ce0c00b"
+  },
+  "vocabulary_version": "1.0.0"
+}

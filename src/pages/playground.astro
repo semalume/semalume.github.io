@@ -4,22 +4,85 @@ import { join } from 'node:path'
 import Base from '../layouts/Base.astro'
 
 const siteRoot = process.cwd()
-const languagesIndex = JSON.parse(
-  readFileSync(join(siteRoot, 'public/playground/languages/index.json'), 'utf8'),
-)
-const themesIndex = JSON.parse(
-  readFileSync(join(siteRoot, 'public/playground/themes/index.json'), 'utf8'),
-)
-const languages = languagesIndex.languages
-const themes = themesIndex.themes
-const defaultLanguage = 'json'
-const defaultTheme = themes.some((theme) => theme.id === 'github.dark')
-  ? 'github.dark'
-  : themes[0].id
-const defaultSample = languages.find((language) => language.id === defaultLanguage)?.sample ?? ''
-const defaultThemeName = themes.find((theme) => theme.id === defaultTheme)?.name ?? defaultTheme
 
-const issueUrl = (repo, title, body) =>
+function readJson(relativePath: string): any {
+  try {
+    return JSON.parse(readFileSync(join(siteRoot, relativePath), 'utf8'))
+  } catch {
+    return null
+  }
+}
+
+function compareVersions(left: string, right: string): number {
+  const parse = (value: string) => String(value || '0.0.0').split('.').map((part) => Number(part) || 0)
+  const a = parse(left)
+  const b = parse(right)
+  for (let index = 0; index < 3; index += 1) {
+    if ((a[index] || 0) !== (b[index] || 0)) return (a[index] || 0) < (b[index] || 0) ? -1 : 1
+  }
+  return 0
+}
+
+// Build-time snapshot of the published registry + generated playground metadata.
+// The client re-resolves all of this through /playground/register.json at boot,
+// so these server-rendered lists are both the no-JS default and the initial paint.
+const registry = readJson('public/data/index.json') || { artifacts: [] }
+const meta = readJson('public/playground/meta.json') || { languages: [], themes: [] }
+const samplesFile = readJson('public/playground/samples.json') || { samples: {} }
+const samples: Record<string, string> = samplesFile.samples || {}
+
+const metaLanguageById = new Map<string, any>((meta.languages || []).map((entry: any) => [entry.id, entry]))
+const metaThemeById = new Map<string, any>((meta.themes || []).map((entry: any) => [entry.id, entry]))
+
+function latestArtifacts(kind: string): any[] {
+  const byId = new Map<string, any>()
+  for (const artifact of registry.artifacts || []) {
+    if (!artifact || artifact.kind !== kind) continue
+    const previous = byId.get(artifact.id)
+    if (!previous || compareVersions(artifact.version, previous.version) > 0) byId.set(artifact.id, artifact)
+  }
+  return [...byId.values()].sort((left, right) => (left.id < right.id ? -1 : left.id > right.id ? 1 : 0))
+}
+
+const languages = latestArtifacts('language').map((artifact) => {
+  const entry = metaLanguageById.get(artifact.id)
+  const title = (entry && entry.title) || artifact.id
+  const description = (entry && entry.description) || ''
+  const aliases: string[] = (entry && entry.aliases) || []
+  const sample = samples[artifact.id] || `# ${title}\n`
+  const search = [artifact.id, title, ...aliases, description].join(' ').toLowerCase()
+  return { id: artifact.id, title, description, aliases, sample, search }
+})
+
+const themes = latestArtifacts('theme').map((artifact) => {
+  const entry = metaThemeById.get(artifact.id)
+  return {
+    id: artifact.id,
+    name: (entry && entry.name) || artifact.id,
+    dark: entry ? entry.dark !== false : true,
+    background: (entry && entry.background) || null,
+    swatches: (entry && Array.isArray(entry.swatches) && entry.swatches) || [],
+  }
+})
+
+const DEFAULT_LANGUAGE_ID = 'json'
+const DEFAULT_THEME_ID = 'github.dark'
+const defaultLanguage =
+  languages.find((language) => language.id === DEFAULT_LANGUAGE_ID) || languages[0] || {
+    id: 'json',
+    title: 'JSON',
+    description: '',
+    aliases: [],
+    sample: '',
+    search: 'json',
+  }
+const defaultThemeId = themes.some((theme) => theme.id === DEFAULT_THEME_ID)
+  ? DEFAULT_THEME_ID
+  : themes[0]?.id || DEFAULT_THEME_ID
+const defaultThemeName = themes.find((theme) => theme.id === defaultThemeId)?.name || defaultThemeId
+const languageLabel = (language: { title: string; id: string }) => `${language.title} · ${language.id}`
+
+const issueUrl = (repo: string, title: string, body: string) =>
   `https://github.com/semalume/${repo}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`
 const syntaxIssue = issueUrl(
   'grammars',
@@ -35,7 +98,7 @@ const themeIssue = issueUrl(
 
 <Base
   title="Playground"
-  description="Try Semalume in your browser: pick a syntax, edit or paste code, and change the theme to see the same semantic token stream re-rendered live by semalume-ts (WebAssembly)."
+  description="Try Semalume in your browser: pick any language from the registry, edit or paste code, and change the theme to see the same semantic token stream re-rendered live by semalume-ts (WebAssembly)."
 >
   <section class="playground">
     <header class="pg-hero">
@@ -45,23 +108,67 @@ const themeIssue = issueUrl(
         <span class="pg-gradient">Turn the light.</span>
       </h1>
       <p class="pg-lede">
-        Write or paste code, choose any bundled grammar, and switch themes to watch one semantic
-        token stream get re-rendered. Everything runs locally with <code>semalume-ts</code> —
-        nothing you type leaves this page.
+        Write or paste code, choose from all {languages.length.toLocaleString('en-US')} registry languages,
+        and switch themes to watch one semantic token stream get re-rendered. Every grammar and theme is
+        loaded on demand from the published registry and verified against its sha256. Everything runs
+        locally with <code>semalume-ts</code> — nothing you type leaves this page.
       </p>
     </header>
 
-    <section class="bench border border-white/10 bg-ink-900/80" id="pg-bench" aria-label="Live syntax highlighting playground" data-state="loading">
+    <section
+      class="bench border border-white/10 bg-ink-900/80"
+      id="pg-bench"
+      aria-label="Live syntax highlighting playground"
+      data-state="loading"
+      data-default-language={defaultLanguage.id}
+      data-default-theme={defaultThemeId}
+    >
       <div class="bench-top flex flex-wrap items-center justify-between gap-4 border-b border-white/10 px-4 py-3 sm:px-5">
-        <label class="pg-field" for="pg-language">
-          <span class="field-label">Syntax</span>
-          <select id="pg-language" name="language">
-            {languages.map((language) => (
-              <option value={language.id}>{language.title} · {language.id}</option>
-            ))}
-          </select>
-        </label>
-        <p class="bench-status" id="pg-status" aria-live="polite">Loading the wasm engine…</p>
+        <div class="pg-controls">
+          <div class="pg-field">
+            <label class="field-label" id="pg-language-label" for="pg-language-input">Syntax</label>
+            <div class="pg-combo" id="pg-combo">
+              <input
+                id="pg-language-input"
+                class="pg-combo-input"
+                type="text"
+                role="combobox"
+                aria-labelledby="pg-language-label"
+                aria-expanded="false"
+                aria-controls="pg-language-listbox"
+                aria-autocomplete="list"
+                aria-haspopup="listbox"
+                autocomplete="off"
+                autocapitalize="off"
+                autocorrect="off"
+                spellcheck="false"
+                placeholder="Search languages…"
+                value={languageLabel(defaultLanguage)}
+              />
+              <span class="pg-combo-caret" aria-hidden="true"></span>
+              <ul id="pg-language-listbox" class="pg-combo-list" role="listbox" aria-labelledby="pg-language-label" hidden>
+                {languages.map((language) => (
+                  <li
+                    role="option"
+                    id={`pg-lang-opt-${language.id}`}
+                    class="pg-combo-option"
+                    data-id={language.id}
+                    aria-selected={language.id === defaultLanguage.id ? 'true' : 'false'}
+                    hidden
+                  >
+                    <span class="pg-opt-title">{language.title}</span>
+                    <span class="pg-opt-id">{language.id}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <span class="pg-combo-meta" id="pg-language-meta" aria-live="polite">{languages.length.toLocaleString('en-US')} languages</span>
+          </div>
+          <a class="pg-catalog-link" href="/grammars/">
+            Browse all <span id="pg-catalog-count">{languages.length.toLocaleString('en-US')} languages</span> <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <p class="bench-status" id="pg-status" aria-live="polite">Loading the register…</p>
       </div>
 
       <div class="panes">
@@ -70,7 +177,7 @@ const themeIssue = issueUrl(
             <span class="pane-kicker">Source</span>
             <button type="button" class="pane-action" id="pg-reset" title="Restore the sample for this syntax">Reset sample</button>
           </div>
-          <textarea id="pg-input" class="pg-editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Source code to highlight">{defaultSample}</textarea>
+          <textarea id="pg-input" class="pg-editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Source code to highlight">{defaultLanguage.sample}</textarea>
         </div>
 
         <div class="seam" aria-hidden="true"></div>
@@ -88,6 +195,13 @@ const themeIssue = issueUrl(
       </div>
     </section>
 
+    <noscript>
+      <p class="pg-noscript">
+        Live highlighting needs JavaScript. The default sample above is still available, and every
+        language in the registry is listed on the <a href="/grammars/">grammar catalog</a>.
+      </p>
+    </noscript>
+
     <section class="rail" aria-label="Theme picker">
       <div class="rail-head">
         <span class="pg-eyebrow">Theme</span>
@@ -99,11 +213,11 @@ const themeIssue = issueUrl(
             type="button"
             class="theme-chip border border-white/10 bg-white/[0.03] text-mist-300"
             data-theme={theme.id}
-            aria-pressed={theme.id === defaultTheme ? 'true' : 'false'}
+            aria-pressed={theme.id === defaultThemeId ? 'true' : 'false'}
             title={theme.name}
           >
             <span class="swatches" aria-hidden="true">
-              {theme.swatches.map((color) => (
+              {theme.swatches.map((color: string) => (
                 <span class="swatch" style={`background:${color}`}></span>
               ))}
             </span>
@@ -220,6 +334,17 @@ const themeIssue = issueUrl(
       color: var(--color-beam-cyan);
     }
 
+    .pg-noscript {
+      margin: 1.25rem 0 0;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: var(--color-mist-300);
+    }
+
+    .pg-noscript a {
+      color: var(--color-beam-cyan);
+    }
+
     /* ---- Bench ---- */
 
     .bench {
@@ -241,10 +366,19 @@ const themeIssue = issueUrl(
       pointer-events: none;
     }
 
+    .pg-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.9rem;
+      min-width: 0;
+    }
+
     .pg-field {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.65rem;
       min-width: 0;
     }
 
@@ -257,28 +391,154 @@ const themeIssue = issueUrl(
       color: var(--color-mist-500);
     }
 
-    .pg-field select {
-      appearance: none;
-      -webkit-appearance: none;
+    .pg-combo {
+      position: relative;
+      flex: 0 1 auto;
+      width: min(22rem, calc(100vw - 3.5rem));
+      min-width: 11rem;
+    }
+
+    .pg-combo-input {
+      width: 100%;
+      box-sizing: border-box;
       border: 1px solid color-mix(in srgb, var(--color-mist-100) 16%, transparent);
       border-radius: 0.6rem;
       background-color: var(--color-ink-950);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%236f7d9c' stroke-width='1.5'%3E%3Cpath d='M1 1.5 6 6.5l5-5'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 0.65rem center;
-      background-size: 0.6rem;
       color: var(--color-mist-100);
       padding: 0.42rem 2rem 0.42rem 0.7rem;
       font-family: var(--font-mono);
       font-size: 0.8rem;
       line-height: 1.25;
-      cursor: pointer;
-      max-width: min(22rem, 60vw);
     }
 
-    .pg-field select:focus-visible {
+    .pg-combo-input::placeholder {
+      color: var(--color-mist-500);
+    }
+
+    .pg-combo-input:focus-visible {
       outline: 2px solid var(--color-beam-cyan);
       outline-offset: 2px;
+    }
+
+    .pg-combo-caret {
+      position: absolute;
+      top: 50%;
+      right: 0.65rem;
+      width: 0.6rem;
+      height: 0.6rem;
+      transform: translateY(-50%);
+      pointer-events: none;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%236f7d9c' stroke-width='1.5'%3E%3Cpath d='M1 1.5 6 6.5l5-5'/%3E%3C/svg%3E") no-repeat center / contain;
+      transition: transform 0.15s ease;
+    }
+
+    .pg-combo.is-open .pg-combo-caret {
+      transform: translateY(-50%) rotate(180deg);
+    }
+
+    .pg-combo-list {
+      position: absolute;
+      z-index: 40;
+      top: calc(100% + 0.4rem);
+      left: 0;
+      width: min(30rem, calc(100vw - 2.5rem));
+      max-height: 22rem;
+      overflow: auto;
+      margin: 0;
+      padding: 0.3rem;
+      list-style: none;
+      border: 1px solid color-mix(in srgb, var(--color-mist-100) 16%, transparent);
+      border-radius: 0.75rem;
+      background: var(--color-ink-900);
+      box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.85);
+    }
+
+    .pg-combo-list[hidden] {
+      display: none;
+    }
+
+    .pg-combo-option {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.4rem 0.6rem;
+      border-radius: 0.45rem;
+      cursor: pointer;
+      color: var(--color-mist-300);
+    }
+
+    .pg-combo-option[hidden] {
+      display: none;
+    }
+
+    .pg-combo-option.is-active,
+    .pg-combo-option:hover {
+      background-color: color-mix(in srgb, var(--color-beam-violet) 16%, transparent);
+      color: var(--color-mist-100);
+    }
+
+    .pg-combo-option[aria-selected="true"] {
+      color: var(--color-mist-100);
+    }
+
+    .pg-combo-option[aria-selected="true"] .pg-opt-title::before {
+      content: '● ';
+      color: var(--color-beam-cyan);
+      font-size: 0.55em;
+      vertical-align: middle;
+    }
+
+    .pg-opt-title {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .pg-opt-id {
+      flex: 0 0 auto;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--color-mist-500);
+    }
+
+    .pg-combo-empty {
+      padding: 0.55rem 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--color-mist-500);
+    }
+
+    .pg-combo-meta {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--color-mist-500);
+      white-space: nowrap;
+    }
+
+    .pg-catalog-link {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--color-beam-cyan);
+      text-decoration: none;
+      border-bottom: 1px dashed color-mix(in srgb, var(--color-beam-cyan) 45%, transparent);
+      padding-bottom: 1px;
+      white-space: nowrap;
+    }
+
+    .pg-catalog-link:hover {
+      color: var(--color-mist-100);
+      border-bottom-color: var(--color-mist-100);
+    }
+
+    .pg-catalog-link:focus-visible {
+      outline: 2px solid var(--color-beam-cyan);
+      outline-offset: 2px;
+      border-radius: 2px;
     }
 
     .bench-status {
@@ -685,6 +945,14 @@ const themeIssue = issueUrl(
       .bench-status {
         text-align: left;
       }
+
+      .pg-combo {
+        width: 100%;
+      }
+
+      .pg-combo-list {
+        width: 100%;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -698,119 +966,291 @@ const themeIssue = issueUrl(
 
       .pane-action,
       .theme-chip,
-      .cta-btn {
+      .cta-btn,
+      .pg-combo-caret {
         transition: none;
       }
     }
   </style>
 
   <script>
-    type LanguageMeta = {
+    import {
+      latestArtifacts,
+      languageFileRefs,
+      resolveBinding,
+      resolveDefaultSource,
+      selectArtifact,
+      themeFileRef,
+      validateRegister,
+      verifyDigest,
+      vocabularyRef,
+    } from '../lib/register-loader.mjs'
+
+    type RegistryArtifact = {
+      kind: string
       id: string
+      version: string
+      embedded?: string[]
+      files?: Record<string, string>
+      file_sha256?: Record<string, string>
+      urls?: Record<string, string>
+    }
+    type RegistryIndex = {
+      kind: string
+      schema_version?: string
+      registry_version?: string
+      vocabulary?: { version?: string; url?: string; sha256?: string }
+      artifacts: RegistryArtifact[]
+    }
+    type MetaLanguage = { id: string; title?: string; description?: string; aliases?: string[] }
+    type MetaTheme = { id: string; name?: string; dark?: boolean; background?: string | null; swatches?: string[] }
+    type LanguageEntry = {
+      id: string
+      version: string
       title: string
       description: string
       aliases: string[]
-      embedded: string[]
       sample: string
+      search: string
     }
-    type ThemeMeta = {
+    type ThemeEntry = {
       id: string
       name: string
-      swatches: string[]
       dark: boolean
       background: string | null
+      swatches: string[]
     }
-    type LoadedLanguage = {
-      meta: LanguageMeta
-      grammar: string
-      classification: string
-      embedded: Array<{ language: string; grammar_json: string; classification_json: string }>
-    }
-    type LoadedTheme = {
-      meta: ThemeMeta
-      text: string
-      css: string
-      prefix: string
-    }
+    type EmbeddedLanguage = { language: string; grammar_json: string; classification_json: string }
+    type LoadedLanguage = { grammar: string; classification: string; embedded: EmbeddedLanguage[] }
+    type LoadedTheme = { id: string; name: string; text: string; css: string; prefix: string }
     type TokenRecord = { offset: number; length: number; role: string; modifiers: string[]; language?: string | null }
 
-    const bench = document.getElementById('pg-bench') as HTMLElement
-    const languageSelect = document.getElementById('pg-language') as HTMLSelectElement
-    const statusEl = document.getElementById('pg-status') as HTMLElement
-    const input = document.getElementById('pg-input') as HTMLTextAreaElement
-    const resetButton = document.getElementById('pg-reset') as HTMLButtonElement
-    const output = document.getElementById('pg-output') as HTMLElement
-    const codeEl = document.getElementById('pg-code') as HTMLElement
-    const legendEl = document.getElementById('pg-legend') as HTMLElement
-    const themeLabel = document.getElementById('pg-theme-label') as HTMLElement
-    const themePicker = document.getElementById('pg-themes') as HTMLElement
+    const PLAYGROUND_ROOT = '/playground'
+    const REGISTER_URL = new URL(`${PLAYGROUND_ROOT}/register.json`, window.location.href).href
+    const RUNTIME_CACHE_LIMIT = 6
 
-    const languageList: LanguageMeta[] = []
-    const themeList: ThemeMeta[] = []
-    const languageCache = new Map<string, Promise<LoadedLanguage>>()
-    const themeCache = new Map<string, Promise<LoadedTheme>>()
+    const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
+    const bench = byId<HTMLElement>('pg-bench')
+    const statusEl = byId<HTMLElement>('pg-status')
+    const input = byId<HTMLTextAreaElement>('pg-input')
+    const resetButton = byId<HTMLButtonElement>('pg-reset')
+    const codeEl = byId<HTMLElement>('pg-code')
+    const legendEl = byId<HTMLElement>('pg-legend')
+    const themeLabel = byId<HTMLElement>('pg-theme-label')
+    const themePicker = byId<HTMLElement>('pg-themes')
+    const themeCountEl = byId<HTMLElement>('pg-theme-count')
+    const combo = byId<HTMLElement>('pg-combo')
+    const comboInput = byId<HTMLInputElement>('pg-language-input')
+    const listbox = byId<HTMLElement>('pg-language-listbox')
+    const languageMetaEl = byId<HTMLElement>('pg-language-meta')
+    const catalogCountEl = byId<HTMLElement>('pg-catalog-count')
+
+    const DEFAULT_LANGUAGE_ID = bench.dataset.defaultLanguage || 'json'
+    const DEFAULT_THEME_ID = bench.dataset.defaultTheme || 'github.dark'
+
+    let registerDoc: any = null
+    let registryIndex: RegistryIndex | null = null
+    let metaLanguages = new Map<string, MetaLanguage>()
+    let metaThemes = new Map<string, MetaTheme>()
+    let samplesMap: Record<string, string> = {}
     let vocabulary = ''
     let wasm: any = null
-    let runtime: any = null
-    let runtimeLanguage = ''
-    let activeLanguage: LanguageMeta | null = null
-    let activeTheme: LoadedTheme | null = null
-    let renderScheduled = false
 
-    const fetchText = async (url: string) => {
+    let languageList: LanguageEntry[] = []
+    let languageById = new Map<string, LanguageEntry>()
+    let themeList: ThemeEntry[] = []
+    let themeById = new Map<string, ThemeEntry>()
+
+    let activeLanguage: LanguageEntry | null = null
+    let activeTheme: LoadedTheme | null = null
+    let activeRuntime: any = null
+    let currentThemeId = ''
+    let renderScheduled = false
+    let languageRequestId = 0
+    let themeRequestId = 0
+
+    // Content-addressed artifact texts are immutable, so URL-keyed caching is safe.
+    const artifactTextCache = new Map<string, Promise<string>>()
+    const languageDataCache = new Map<string, Promise<LoadedLanguage>>()
+    const themeDataCache = new Map<string, Promise<LoadedTheme>>()
+    const runtimeCache = new Map<string, any>()
+
+    // -----------------------------------------------------------------------
+    // Fetching + integrity
+    // -----------------------------------------------------------------------
+
+    async function fetchJson<T>(url: string): Promise<T> {
+      const response = await fetch(url)
+      if (!response.ok) throw new Error(`${url} → HTTP ${response.status}`)
+      return (await response.json()) as T
+    }
+
+    async function fetchText(url: string): Promise<string> {
       const response = await fetch(url)
       if (!response.ok) throw new Error(`${url} → HTTP ${response.status}`)
       return response.text()
     }
 
-    const fetchJson = async <T,>(url: string): Promise<T> => JSON.parse(await fetchText(url))
-
-    async function loadLanguageIndex(): Promise<LanguageMeta[]> {
-      if (languageList.length) return languageList
-      const data = await fetchJson<{ languages: LanguageMeta[] }>('/playground/languages/index.json')
-      languageList.push(...data.languages)
-      return languageList
-    }
-
-    async function loadThemeIndex(meta: ThemeMeta[]): Promise<ThemeMeta[]> {
-      if (themeList.length) return themeList
-      const data = await fetchJson<{ themes: ThemeMeta[] }>('/playground/themes/index.json')
-      themeList.push(...(meta.length ? meta : data.themes))
-      return themeList
-    }
-
-    async function loadLanguage(id: string): Promise<LoadedLanguage> {
-      const cached = languageCache.get(id)
+    function fetchVerified(url: string, expectedSha256: string, label: string): Promise<string> {
+      const cached = artifactTextCache.get(url)
       if (cached) return cached
       const promise = (async () => {
-        const list = await loadLanguageIndex()
-        const meta = list.find((entry) => entry.id === id)
-        if (!meta) throw new Error(`unknown language: ${id}`)
+        const response = await fetch(url)
+        if (!response.ok) throw new Error(`${label}: HTTP ${response.status} (${url})`)
+        const buffer = await response.arrayBuffer()
+        await verifyDigest(new Uint8Array(buffer), expectedSha256, label)
+        return new TextDecoder().decode(buffer)
+      })()
+      artifactTextCache.set(url, promise)
+      promise.catch(() => artifactTextCache.delete(url))
+      return promise
+    }
+
+    async function loadVocabulary(index: RegistryIndex): Promise<string> {
+      const ref = vocabularyRef(index, window.location.origin)
+      if (ref) {
+        try {
+          return await fetchVerified(ref.url, ref.sha256, 'vocabulary')
+        } catch (error) {
+          console.warn('[playground] registry vocabulary unavailable; using local fallback', error)
+        }
+      }
+      return fetchText(`${PLAYGROUND_ROOT}/vocabulary.json`)
+    }
+
+    // -----------------------------------------------------------------------
+    // Registry resolution
+    // -----------------------------------------------------------------------
+
+    function findLanguageArtifact(key: string): RegistryArtifact {
+      const binding = resolveBinding(registerDoc, 'language', key)
+      return selectArtifact(registryIndex, 'language', binding.id, binding.version)
+    }
+
+    function findThemeArtifact(key: string): RegistryArtifact {
+      const binding = resolveBinding(registerDoc, 'theme', key)
+      return selectArtifact(registryIndex, 'theme', binding.id, binding.version)
+    }
+
+    function loadLanguageData(id: string): Promise<LoadedLanguage> {
+      const cached = languageDataCache.get(id)
+      if (cached) return cached
+      const promise = (async () => {
+        const entry = findLanguageArtifact(id)
+        const refs = languageFileRefs(entry, window.location.origin)
         const [grammar, classification] = await Promise.all([
-          fetchText(`/playground/languages/${id}/grammar.json`),
-          fetchText(`/playground/languages/${id}/semantics.json`),
+          fetchVerified(refs.grammar.url, refs.grammar.sha256, `language ${entry.id} grammar`),
+          fetchVerified(refs.semantics.url, refs.semantics.sha256, `language ${entry.id} semantics`),
         ])
+        // `embedded` is the registry's transitive embedded-language closure (sorted ids).
         const embedded = await Promise.all(
-          meta.embedded.map(async (nested) => {
-            const nestedMeta = list.find((entry) => entry.id === nested)
-            if (!nestedMeta) throw new Error(`unknown embedded language: ${nested}`)
+          refs.embedded.map(async (nestedId: string) => {
+            const nestedEntry = findLanguageArtifact(nestedId)
+            const nestedRefs = languageFileRefs(nestedEntry, window.location.origin)
             const [nestedGrammar, nestedClassification] = await Promise.all([
-              fetchText(`/playground/languages/${nested}/grammar.json`),
-              fetchText(`/playground/languages/${nested}/semantics.json`),
+              fetchVerified(nestedRefs.grammar.url, nestedRefs.grammar.sha256, `embedded language ${nestedId} grammar`),
+              fetchVerified(nestedRefs.semantics.url, nestedRefs.semantics.sha256, `embedded language ${nestedId} semantics`),
             ])
             return {
-              language: nested,
+              language: nestedId,
               grammar_json: nestedGrammar,
               classification_json: nestedClassification,
             }
           }),
         )
-        return { meta, grammar, classification, embedded }
+        return { grammar, classification, embedded }
       })()
-      languageCache.set(id, promise)
-      promise.catch(() => languageCache.delete(id))
+      languageDataCache.set(id, promise)
+      promise.catch(() => languageDataCache.delete(id))
       return promise
     }
+
+    function loadThemeData(id: string): Promise<LoadedTheme> {
+      const cached = themeDataCache.get(id)
+      if (cached) return cached
+      const promise = (async () => {
+        const entry = findThemeArtifact(id)
+        const ref = themeFileRef(entry, window.location.origin)
+        const text = await fetchVerified(ref.url, ref.sha256, `theme ${entry.id}`)
+        const parsed = JSON.parse(text)
+        const prefix: string = parsed?.media?.html?.class_prefix || 'sl-'
+        const rawCss: string = wasm.renderCss(text, vocabulary, undefined)
+        const meta = metaThemes.get(entry.id)
+        return {
+          id: entry.id,
+          name: (meta && meta.name) || entry.id,
+          text,
+          css: scopeCss(rawCss, prefix),
+          prefix,
+        }
+      })()
+      themeDataCache.set(id, promise)
+      promise.catch(() => themeDataCache.delete(id))
+      return promise
+    }
+
+    function getRuntime(id: string, loaded: LoadedLanguage): any {
+      const existing = runtimeCache.get(id)
+      if (existing) {
+        // Refresh LRU order.
+        runtimeCache.delete(id)
+        runtimeCache.set(id, existing)
+        return existing
+      }
+      const embeddedJson = loaded.embedded.length ? JSON.stringify(loaded.embedded) : undefined
+      const runtime = new wasm.Runtime(loaded.grammar, loaded.classification, undefined, embeddedJson)
+      runtimeCache.set(id, runtime)
+      while (runtimeCache.size > RUNTIME_CACHE_LIMIT) {
+        const victim = runtimeCache.keys().next().value as string | undefined
+        if (victim === undefined) break
+        const old = runtimeCache.get(victim)
+        runtimeCache.delete(victim)
+        if (victim !== id) {
+          try {
+            old?.free?.()
+          } catch {}
+        }
+      }
+      return runtime
+    }
+
+    function buildLanguageList(index: RegistryIndex): LanguageEntry[] {
+      return latestArtifacts(index, 'language').map((artifact: RegistryArtifact) => {
+        const meta = metaLanguages.get(artifact.id)
+        const title = (meta && meta.title) || artifact.id
+        const description = (meta && meta.description) || ''
+        const aliases = (meta && meta.aliases) || []
+        const sample = (samplesMap[artifact.id] && samplesMap[artifact.id].length
+          ? samplesMap[artifact.id]
+          : `# ${title}\n`) as string
+        return {
+          id: artifact.id,
+          version: artifact.version,
+          title,
+          description,
+          aliases,
+          sample,
+          search: [artifact.id, title, ...aliases, description].join(' ').toLowerCase(),
+        }
+      })
+    }
+
+    function buildThemeList(index: RegistryIndex): ThemeEntry[] {
+      return latestArtifacts(index, 'theme').map((artifact: RegistryArtifact) => {
+        const meta = metaThemes.get(artifact.id)
+        return {
+          id: artifact.id,
+          name: (meta && meta.name) || artifact.id,
+          dark: meta ? meta.dark !== false : true,
+          background: (meta && meta.background) || null,
+          swatches: meta && Array.isArray(meta.swatches) ? meta.swatches : [],
+        }
+      })
+    }
+
+    // -----------------------------------------------------------------------
+    // Rendering
+    // -----------------------------------------------------------------------
 
     function scopeCss(css: string, prefix: string): string {
       const rootSelector = `.${prefix}root`
@@ -831,24 +1271,6 @@ const themeIssue = issueUrl(
           return scoped.join(',') + rest
         })
         .join('\n')
-    }
-
-    async function loadTheme(id: string): Promise<LoadedTheme> {
-      const cached = themeCache.get(id)
-      if (cached) return cached
-      const promise = (async () => {
-        const list = await loadThemeIndex([])
-        const meta = list.find((entry) => entry.id === id)
-        if (!meta) throw new Error(`unknown theme: ${id}`)
-        const text = await fetchText(`/playground/themes/${id}.smlt.json`)
-        const parsed = JSON.parse(text)
-        const prefix: string = parsed?.media?.html?.class_prefix || 'sl-'
-        const rawCss: string = wasm.renderCss(text, vocabulary, undefined)
-        return { meta, text, css: scopeCss(rawCss, prefix), prefix }
-      })()
-      themeCache.set(id, promise)
-      promise.catch(() => themeCache.delete(id))
-      return promise
     }
 
     function ensureStyleElement(): HTMLStyleElement {
@@ -874,11 +1296,11 @@ const themeIssue = issueUrl(
     }
 
     function renderNow() {
-      if (!runtime || !activeTheme || !activeLanguage) return
+      if (!activeRuntime || !activeTheme || !activeLanguage) return
       const source = input.value
       try {
-        const html: string = runtime.renderHtml(source, activeTheme.text)
-        const stream = JSON.parse(runtime.tokenizeJson(source)) as { tokens: TokenRecord[]; diagnostics: unknown[] }
+        const html: string = activeRuntime.renderHtml(source, activeTheme.text)
+        const stream = JSON.parse(activeRuntime.tokenizeJson(source)) as { tokens: TokenRecord[]; diagnostics: unknown[] }
         codeEl.innerHTML = html
         const roles: string[] = []
         const seen = new Set<string>()
@@ -897,7 +1319,7 @@ const themeIssue = issueUrl(
             return chip
           }),
         )
-        const stats = `${stream.tokens.length} tokens · ${roles.length} roles · ${activeLanguage.id} × ${activeTheme.meta.id}`
+        const stats = `${stream.tokens.length} tokens · ${roles.length} roles · ${activeLanguage.id} × ${activeTheme.id}`
         setStatus(stats)
       } catch (error) {
         console.error(error)
@@ -917,43 +1339,48 @@ const themeIssue = issueUrl(
     function syncUrl() {
       const params = new URLSearchParams(window.location.search)
       params.set('lang', activeLanguage?.id ?? '')
-      params.set('theme', activeTheme?.meta.id ?? '')
+      params.set('theme', activeTheme?.id ?? '')
       const next = `${window.location.pathname}?${params.toString()}${window.location.hash}`
       window.history.replaceState(null, '', next)
       try {
         localStorage.setItem('semalume-playground-language', activeLanguage?.id ?? '')
-        localStorage.setItem('semalume-playground-theme', activeTheme?.meta.id ?? '')
+        localStorage.setItem('semalume-playground-theme', activeTheme?.id ?? '')
       } catch {}
     }
 
-    async function selectLanguage(id: string, options: { updateSample?: boolean; animate?: boolean } = {}) {
-      const loaded = await loadLanguage(id)
-      activeLanguage = loaded.meta
-      languageSelect.value = id
-      if (options.updateSample !== false) {
-        input.value = loaded.meta.sample
-      }
-      if (runtime && runtimeLanguage !== id) {
-        try {
-          runtime.free?.()
-        } catch {}
-        runtime = null
-      }
-      if (!runtime) {
-        const embeddedJson = loaded.embedded.length ? JSON.stringify(loaded.embedded) : undefined
-        runtime = new wasm.Runtime(loaded.grammar, loaded.classification, undefined, embeddedJson)
-        runtimeLanguage = id
-      }
+    // -----------------------------------------------------------------------
+    // Language + theme selection
+    // -----------------------------------------------------------------------
+
+    async function selectLanguage(
+      id: string,
+      options: { updateSample?: boolean; animate?: boolean; announce?: boolean } = {},
+    ) {
+      const entry = languageById.get(id)
+      if (!entry) throw new Error(`unknown language: ${JSON.stringify(id)}`)
+      const requestId = ++languageRequestId
+      if (options.announce !== false) setStatus(`Loading ${entry.title}…`)
+      const loaded = await loadLanguageData(id)
+      if (requestId !== languageRequestId) return
+      activeLanguage = entry
+      activeRuntime = getRuntime(id, loaded)
+      if (options.updateSample !== false) input.value = entry.sample
+      setComboboxValue(entry)
       renderNow()
       if (options.animate !== false) sweep()
       syncUrl()
     }
 
-    async function selectTheme(id: string, options: { animate?: boolean } = {}) {
-      const loaded = await loadTheme(id)
+    async function selectTheme(id: string, options: { animate?: boolean; announce?: boolean } = {}) {
+      const requestId = ++themeRequestId
+      const known = themeById.get(id)
+      if (options.announce !== false) setStatus(`Loading theme ${known ? known.name : id}…`)
+      const loaded = await loadThemeData(id)
+      if (requestId !== themeRequestId) return
       activeTheme = loaded
+      currentThemeId = loaded.id
       ensureStyleElement().textContent = loaded.css
-      themeLabel.textContent = loaded.meta.name
+      themeLabel.textContent = loaded.name
       for (const chip of Array.from(themePicker.querySelectorAll<HTMLButtonElement>('.theme-chip'))) {
         chip.setAttribute('aria-pressed', chip.dataset.theme === id ? 'true' : 'false')
       }
@@ -962,14 +1389,226 @@ const themeIssue = issueUrl(
       syncUrl()
     }
 
+    function renderThemeRail(list: ThemeEntry[]) {
+      themePicker.replaceChildren(
+        ...list.map((theme) => {
+          const button = document.createElement('button')
+          button.type = 'button'
+          button.className = 'theme-chip border border-white/10 bg-white/[0.03] text-mist-300'
+          button.dataset.theme = theme.id
+          button.setAttribute('aria-pressed', theme.id === currentThemeId ? 'true' : 'false')
+          button.title = theme.name
+          const swatches = document.createElement('span')
+          swatches.className = 'swatches'
+          swatches.setAttribute('aria-hidden', 'true')
+          for (const color of theme.swatches) {
+            const swatch = document.createElement('span')
+            swatch.className = 'swatch'
+            swatch.style.background = color
+            swatches.appendChild(swatch)
+          }
+          const label = document.createElement('span')
+          label.className = 'chip-label'
+          label.textContent = theme.id
+          button.append(swatches, label)
+          return button
+        }),
+      )
+      themeCountEl.textContent = `${list.length} themes from the registry · click to re-project`
+    }
+
+    // -----------------------------------------------------------------------
+    // Searchable language combobox (ARIA combobox + listbox pattern)
+    // -----------------------------------------------------------------------
+
+    let comboOpen = false
+    let comboActiveIndex = -1
+    let comboFiltered: LanguageEntry[] = []
+    let optionElements = new Map<string, HTMLLIElement>()
+    let emptyElement: HTMLLIElement | null = null
+
+    const labelFor = (entry: LanguageEntry) => `${entry.title} · ${entry.id}`
+    const formatCount = (value: number) => value.toLocaleString('en-US')
+
+    function updateLanguageCount(visible: number | null) {
+      const total = languageList.length
+      if (visible === null || visible === total) {
+        languageMetaEl.textContent = `${formatCount(total)} languages`
+      } else {
+        languageMetaEl.textContent = `${formatCount(visible)} of ${formatCount(total)} languages`
+      }
+    }
+
+    function renderLanguageOptions(list: LanguageEntry[]) {
+      optionElements = new Map()
+      listbox.replaceChildren()
+      for (const entry of list) {
+        const option = document.createElement('li')
+        option.id = `pg-lang-opt-${entry.id}`
+        option.setAttribute('role', 'option')
+        option.className = 'pg-combo-option'
+        option.dataset.id = entry.id
+        option.setAttribute('aria-selected', activeLanguage && activeLanguage.id === entry.id ? 'true' : 'false')
+        const title = document.createElement('span')
+        title.className = 'pg-opt-title'
+        title.textContent = entry.title
+        const idEl = document.createElement('span')
+        idEl.className = 'pg-opt-id'
+        idEl.textContent = entry.id
+        option.append(title, idEl)
+        option.hidden = true
+        listbox.appendChild(option)
+        optionElements.set(entry.id, option)
+      }
+      emptyElement = document.createElement('li')
+      emptyElement.className = 'pg-combo-empty'
+      emptyElement.setAttribute('role', 'presentation')
+      emptyElement.hidden = true
+      listbox.appendChild(emptyElement)
+      updateLanguageCount(null)
+    }
+
+    function syncActiveOption() {
+      const active = comboActiveIndex >= 0 ? comboFiltered[comboActiveIndex] : null
+      for (const [id, element] of optionElements) {
+        element.classList.toggle('is-active', !!active && active.id === id)
+      }
+      if (active) {
+        comboInput.setAttribute('aria-activedescendant', `pg-lang-opt-${active.id}`)
+        optionElements.get(active.id)?.scrollIntoView({ block: 'nearest' })
+      } else {
+        comboInput.removeAttribute('aria-activedescendant')
+      }
+    }
+
+    function applyFilter(rawQuery: string) {
+      const query = rawQuery.trim().toLowerCase()
+      const tokens = query.split(/\s+/).filter(Boolean)
+      const matches = tokens.length
+        ? languageList.filter((entry) => tokens.every((token) => entry.search.includes(token)))
+        : languageList.slice()
+      comboFiltered = matches
+      const matchedIds = new Set(matches.map((entry) => entry.id))
+      for (const [id, element] of optionElements) element.hidden = !matchedIds.has(id)
+      if (emptyElement) {
+        emptyElement.hidden = matches.length > 0
+        if (matches.length === 0) emptyElement.textContent = `No languages match “${rawQuery.trim()}”`
+      }
+      updateLanguageCount(tokens.length ? matches.length : null)
+      comboActiveIndex = tokens.length && matches.length ? 0 : -1
+      syncActiveOption()
+    }
+
+    function openCombo(clearQuery: boolean) {
+      comboOpen = true
+      combo.classList.add('is-open')
+      listbox.hidden = false
+      comboInput.setAttribute('aria-expanded', 'true')
+      if (clearQuery) {
+        comboInput.value = ''
+        comboInput.placeholder = `Search ${formatCount(languageList.length)} languages…`
+      }
+      applyFilter(comboInput.value)
+    }
+
+    function closeCombo(restoreLabel = true) {
+      if (!comboOpen) return
+      comboOpen = false
+      combo.classList.remove('is-open')
+      listbox.hidden = true
+      comboInput.setAttribute('aria-expanded', 'false')
+      comboInput.removeAttribute('aria-activedescendant')
+      comboActiveIndex = -1
+      if (restoreLabel && activeLanguage) comboInput.value = labelFor(activeLanguage)
+    }
+
+    function setComboboxValue(entry: LanguageEntry) {
+      if (!comboOpen) comboInput.value = labelFor(entry)
+      for (const [id, element] of optionElements) {
+        element.setAttribute('aria-selected', id === entry.id ? 'true' : 'false')
+      }
+    }
+
+    function chooseLanguage(entry: LanguageEntry) {
+      closeCombo(false)
+      comboInput.value = labelFor(entry)
+      selectLanguage(entry.id).catch((error) => {
+        console.error(error)
+        if (activeLanguage) comboInput.value = labelFor(activeLanguage)
+        setStatus(
+          `Could not load ${entry.title}: ${error instanceof Error ? error.message : String(error)}`,
+          true,
+        )
+      })
+    }
+
+    // -----------------------------------------------------------------------
+    // Boot
+    // -----------------------------------------------------------------------
+
+    async function loadStaticMetadata() {
+      const [metaData, samplesData] = await Promise.all([
+        fetchJson<{ languages?: MetaLanguage[]; themes?: MetaTheme[] }>(`${PLAYGROUND_ROOT}/meta.json`).catch(
+          (error) => {
+            console.warn('[playground] meta.json unavailable', error)
+            return null
+          },
+        ),
+        fetchJson<{ samples?: Record<string, string> }>(`${PLAYGROUND_ROOT}/samples.json`).catch((error) => {
+          console.warn('[playground] samples.json unavailable', error)
+          return null
+        }),
+      ])
+      metaLanguages = new Map()
+      for (const entry of (metaData && metaData.languages) || []) metaLanguages.set(entry.id, entry)
+      metaThemes = new Map()
+      for (const entry of (metaData && metaData.themes) || []) metaThemes.set(entry.id, entry)
+      samplesMap = (samplesData && samplesData.samples) || {}
+    }
+
     async function boot() {
       try {
+        setStatus('Loading the register…')
+        const rawRegister = await fetchJson<unknown>(REGISTER_URL)
+        validateRegister(rawRegister)
+        registerDoc = rawRegister
+
+        const defaultSource = resolveDefaultSource(registerDoc, REGISTER_URL)
+        if (defaultSource.kind !== 'registry') {
+          throw new Error(`the playground register must use a registry source (got "${defaultSource.kind}")`)
+        }
+        setStatus('Loading the registry index…')
+        const index = await fetchJson<RegistryIndex>(defaultSource.indexUrl)
+        if (!index || index.kind !== 'semalume.registry' || !Array.isArray(index.artifacts)) {
+          throw new Error(`expected a semalume.registry index at ${defaultSource.indexUrl}`)
+        }
+        registryIndex = index
+
+        setStatus('Loading playground metadata…')
+        await loadStaticMetadata()
+
+        setStatus('Loading the vocabulary…')
+        vocabulary = await loadVocabulary(index)
+
+        setStatus('Loading the wasm engine…')
+        // @ts-ignore -- the wasm glue is served from public/playground/wasm and has no TS module entry.
         const module = await import(/* @vite-ignore */ '/playground/wasm/semalume_ts.js')
         await module.default('/playground/wasm/semalume_ts_bg.wasm')
         wasm = module
-        vocabulary = await fetchText('/playground/vocabulary.json')
-        const languages = await loadLanguageIndex()
-        await loadThemeIndex([])
+
+        // Populate the picker and theme rail from the registry itself — every
+        // language/theme the registry publishes shows up with no code change.
+        languageList = buildLanguageList(index)
+        languageById = new Map(languageList.map((entry) => [entry.id, entry]))
+        themeList = buildThemeList(index)
+        themeById = new Map(themeList.map((entry) => [entry.id, entry]))
+        renderLanguageOptions(languageList)
+        renderThemeRail(themeList)
+        catalogCountEl.textContent = `${formatCount(languageList.length)} languages`
+        updateLanguageCount(null)
+
+        if (languageList.length === 0) throw new Error('the registry contains no language artifacts')
+        if (themeList.length === 0) throw new Error('the registry contains no theme artifacts')
 
         const params = new URLSearchParams(window.location.search)
         let storedLanguage = ''
@@ -978,47 +1617,124 @@ const themeIssue = issueUrl(
           storedLanguage = localStorage.getItem('semalume-playground-language') || ''
           storedTheme = localStorage.getItem('semalume-playground-theme') || ''
         } catch {}
-        const requestedLanguage = params.get('lang') || storedLanguage || languageSelect.value
-        let requestedTheme = params.get('theme') || storedTheme || themePicker.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.dataset.theme || ''
-        const languageId = languages.some((entry) => entry.id === requestedLanguage)
+        const requestedLanguage = params.get('lang') || storedLanguage || DEFAULT_LANGUAGE_ID
+        const requestedTheme = params.get('theme') || storedTheme || DEFAULT_THEME_ID
+        const languageId = languageById.has(requestedLanguage)
           ? requestedLanguage
-          : languages[0]?.id ?? 'json'
+          : languageById.has(DEFAULT_LANGUAGE_ID)
+            ? DEFAULT_LANGUAGE_ID
+            : languageList[0].id
+        const themeId = themeById.has(requestedTheme)
+          ? requestedTheme
+          : themeById.has(DEFAULT_THEME_ID)
+            ? DEFAULT_THEME_ID
+            : themeList[0].id
 
-        if (!themeList.some((entry) => entry.id === requestedTheme)) {
-          // fall back to the server-rendered default
-          const pressed = themePicker.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.dataset.theme
-          if (pressed) requestedTheme = pressed
+        await Promise.all([
+          selectLanguage(languageId, { animate: false, announce: false }),
+          selectTheme(themeId, { animate: false, announce: false }),
+        ])
+        // Keep the textarea in sync when the resolved language differs from the server-rendered default.
+        if (activeLanguage && input.value !== activeLanguage.sample) {
+          input.value = activeLanguage.sample
+          renderNow()
         }
-
-        languageSelect.value = languageId
-        await Promise.all([selectLanguage(languageId, { animate: false }), selectTheme(requestedTheme, { animate: false })])
-        // Keep the textarea in sync if the URL/storage language differs from the server-rendered default.
-        const loaded = await loadLanguage(languageId)
-        if (input.value !== loaded.meta.sample) input.value = loaded.meta.sample
-        renderNow()
-        setStatus(`${(JSON.parse(runtime.tokenizeJson(input.value)).tokens as TokenRecord[]).length} tokens · ${activeLanguage?.id} × ${activeTheme?.meta.id}`)
+        if (activeLanguage && activeTheme && activeRuntime) {
+          const stream = JSON.parse(activeRuntime.tokenizeJson(input.value)) as { tokens: TokenRecord[] }
+          setStatus(`${stream.tokens.length} tokens · ${activeLanguage.id} × ${activeTheme.id}`)
+        }
       } catch (error) {
         console.error(error)
-        setStatus("The wasm engine didn't start. Reload the page or try a different browser.", true)
-        codeEl.textContent = '// semalume-ts (WebAssembly) could not load on this page.\n// Reload to try again.'
+        const message = error instanceof Error ? error.message : String(error)
+        setStatus(`Could not start the registry-driven playground: ${message}`, true)
         bench.dataset.state = 'error'
+        codeEl.textContent =
+          '// The registry-driven playground could not start.\n// Check /playground/register.json and the registry, then reload.'
         codeEl.style.color = 'var(--color-mist-300)'
       }
     }
 
-    languageSelect.addEventListener('change', () => {
-      selectLanguage(languageSelect.value).catch((error) => {
-        console.error(error)
-        setStatus('Could not load that grammar.', true)
-      })
+    // -----------------------------------------------------------------------
+    // Events
+    // -----------------------------------------------------------------------
+
+    comboInput.addEventListener('focus', () => {
+      if (!comboOpen) openCombo(true)
+    })
+
+    comboInput.addEventListener('input', () => {
+      if (!comboOpen) openCombo(false)
+      applyFilter(comboInput.value)
+    })
+
+    comboInput.addEventListener('keydown', (event) => {
+      const key = event.key
+      if (key === 'ArrowDown') {
+        event.preventDefault()
+        if (!comboOpen) {
+          openCombo(true)
+          return
+        }
+        if (comboFiltered.length === 0) return
+        comboActiveIndex = comboActiveIndex < 0 ? 0 : (comboActiveIndex + 1) % comboFiltered.length
+        syncActiveOption()
+      } else if (key === 'ArrowUp') {
+        event.preventDefault()
+        if (!comboOpen) {
+          openCombo(true)
+          return
+        }
+        if (comboFiltered.length === 0) return
+        comboActiveIndex = comboActiveIndex <= 0 ? comboFiltered.length - 1 : comboActiveIndex - 1
+        syncActiveOption()
+      } else if (key === 'Enter') {
+        if (comboOpen && comboActiveIndex >= 0 && comboFiltered[comboActiveIndex]) {
+          event.preventDefault()
+          chooseLanguage(comboFiltered[comboActiveIndex])
+        }
+      } else if (key === 'Escape') {
+        if (comboOpen) {
+          event.preventDefault()
+          closeCombo(true)
+        } else if (activeLanguage && comboInput.value !== labelFor(activeLanguage)) {
+          event.preventDefault()
+          comboInput.value = labelFor(activeLanguage)
+        }
+      } else if (key === 'Tab') {
+        closeCombo(true)
+      }
+    })
+
+    comboInput.addEventListener('blur', () => {
+      closeCombo(true)
+    })
+
+    listbox.addEventListener('mousedown', (event) => {
+      // Keep focus on the input while choosing an option; let scrollbar drags through.
+      if ((event.target as HTMLElement).closest('.pg-combo-option')) event.preventDefault()
+    })
+
+    listbox.addEventListener('click', (event) => {
+      const target = (event.target as HTMLElement).closest<HTMLLIElement>('.pg-combo-option')
+      if (!target || !target.dataset.id) return
+      const entry = languageById.get(target.dataset.id)
+      if (entry) chooseLanguage(entry)
+    })
+
+    document.addEventListener('pointerdown', (event) => {
+      if (!combo.contains(event.target as Node)) closeCombo(true)
     })
 
     themePicker.addEventListener('click', (event) => {
       const target = (event.target as HTMLElement).closest<HTMLButtonElement>('.theme-chip')
       if (!target || !target.dataset.theme) return
-      selectTheme(target.dataset.theme).catch((error) => {
+      const id = target.dataset.theme
+      selectTheme(id).catch((error) => {
         console.error(error)
-        setStatus('Could not load that theme.', true)
+        setStatus(
+          `Could not load theme ${id}: ${error instanceof Error ? error.message : String(error)}`,
+          true,
+        )
       })
     })
 

@@ -1,0 +1,51 @@
+{
+  "aliases": [
+    "gcode"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:157647ea34f417f2c82511692ac0ef41eb17f80b99c9047b871b0bf9a9683bfe",
+      "path": "gcode.parg.json",
+      "source_file_hash": "sha256:b8d498541e12b9eaeae5f0d30f8e5c3eef2956df31301582e95054cfc137fe0f",
+      "source_hash": "sha256:b8d498541e12b9eaeae5f0d30f8e5c3eef2956df31301582e95054cfc137fe0f"
+    },
+    "semantics": {
+      "checksum": "sha256:1f54540a4e1458b00e29e216f4e67003f4e85b532eea70a15919e660e54e22fa",
+      "path": "gcode.smls.json",
+      "source_file_hash": "sha256:19b8175fc7477fd364d52e549bbb2a0161febf873b1d6b99edd2ea32857e5107"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.gcode"
+  ],
+  "id": "gcode",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.gcodelexer.GcodeLexer",
+    "upstream_file": "pygments/lexers/gcodelexer.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "gcode.parg",
+    "semantics": "gcode.smls"
+  },
+  "title": "g-code"
+}

@@ -1,0 +1,53 @@
+{
+  "aliases": [
+    "whiley"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:d091863f68a7068826c60768924b9290252654228900ae7b743ad450bd6ba171",
+      "path": "whiley.parg.json",
+      "source_file_hash": "sha256:d46f465b2a1e7c3220627b8859ccded2d25029bf375a2f5e63178c9a7cb37bf0",
+      "source_hash": "sha256:d46f465b2a1e7c3220627b8859ccded2d25029bf375a2f5e63178c9a7cb37bf0"
+    },
+    "semantics": {
+      "checksum": "sha256:675332d23c28a7318464990128713c0c59fb67162aa0395abe390f5940d0728b",
+      "path": "whiley.smls.json",
+      "source_file_hash": "sha256:373b30bbc4c5c664fcba220439c04e8b0836ff2772f1b08b87dbce7a67c30985"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.whiley"
+  ],
+  "id": "whiley",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-whiley"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.whiley.WhileyLexer",
+    "upstream_file": "pygments/lexers/whiley.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "whiley.parg",
+    "semantics": "whiley.smls"
+  },
+  "title": "Whiley"
+}

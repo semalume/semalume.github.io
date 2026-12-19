@@ -1,0 +1,59 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.delimiter",
+      "selector": "end_delim_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.escape",
+      "selector": "escape_text_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "plain_text_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.delimiter",
+      "selector": "start_delim_tok"
+    }
+  ],
+  "checksum": "sha256:940a9f987ca1605e7f84544b34051b03f667bcdbae2d4bebaeb1b953d9cd85b5",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:318642392c4953c6112edeab00ab0fa8ace18704366268b40a9537ec05aac7c5",
+    "entry": "main",
+    "file": "escape.parg",
+    "source_hash": "sha256:00c78974bc20b7b0aee173bf6012068230d0f42e6632a0da919c6eaba0a00422"
+  },
+  "kind": "semalume.semantics",
+  "language": "escape",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "escape.smls",
+    "hash": "sha256:9c786e61682ab802de6181270303fd0ab16dad982261a6fdf44f61e30aca6753"
+  },
+  "vocabulary_version": "1.0.0"
+}

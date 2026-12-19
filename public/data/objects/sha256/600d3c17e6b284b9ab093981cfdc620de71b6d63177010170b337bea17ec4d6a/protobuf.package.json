@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "proto"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:3ba1cc496d04d1e0141f610ef12f271b874747f0ca5e33f3f106acfb9e5e46f6",
+      "path": "protobuf.parg.json",
+      "source_file_hash": "sha256:31c9dc13d6a277bafcc4c5a0dee2372e6a1e9f6c859f98f870f7f3b302b13cec",
+      "source_hash": "sha256:31c9dc13d6a277bafcc4c5a0dee2372e6a1e9f6c859f98f870f7f3b302b13cec"
+    },
+    "semantics": {
+      "checksum": "sha256:370091470aa1bdc2eca1ee1a9148968c2c309ffcab886408bcd6d409ec3fb77d",
+      "path": "protobuf.smls.json",
+      "source_file_hash": "sha256:e96a61d695b4b994f535eb9732c31426c1c40e7c480bdc2e32644b7ec89eb979"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.proto"
+  ],
+  "id": "protobuf",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-proto"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Protobuf",
+    "upstream_file": "lib/rouge/lexers/protobuf.rb",
+    "upstream_tag": "protobuf",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "protobuf.parg",
+    "semantics": "protobuf.smls"
+  },
+  "title": "Protobuf"
+}

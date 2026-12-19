@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "dax"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:8f5444fef8d60adbd548351b5c6c9e90fc0c2d47a9342d9be29c820e3435ecd0",
+      "path": "dax.parg.json",
+      "source_file_hash": "sha256:74ccfe202627cf69d609c55d357d5d5f3b174066004530bfc718ba347fcca976",
+      "source_hash": "sha256:74ccfe202627cf69d609c55d357d5d5f3b174066004530bfc718ba347fcca976"
+    },
+    "semantics": {
+      "checksum": "sha256:6e35c50a456e03e96458732b8e82a0f8e2219faad8cadbba81a33b28c0b67c26",
+      "path": "dax.smls.json",
+      "source_file_hash": "sha256:e41f940690dfc1ddb0533e1c01184ca559f4915fad12cd28473ab7cc5c8be8af"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.dax"
+  ],
+  "id": "dax",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "Leading word-boundary lookbehind covers ASCII word characters only; Pygments uses Unicode word boundaries.",
+      "Case-insensitive keyword matching uses ASCII case folding; Pygments (?i) also case-folds a few non-ASCII characters (e.g. U+017F, U+212A)."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.dax.DaxLexer",
+    "upstream_file": "pygments/lexers/dax.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "dax.parg",
+    "semantics": "dax.smls"
+  },
+  "title": "Dax"
+}

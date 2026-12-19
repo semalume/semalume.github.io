@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "vclsnippets",
+    "vclsnippet"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:da169d6152be96d9571a06292004f792e9eac8a421f626ce384e7e0f9f921595",
+      "path": "vclsnippets.parg.json",
+      "source_file_hash": "sha256:46325753168b7a8914876c0928d9f802c60f2f71f1498109f8f983f9f52f8874",
+      "source_hash": "sha256:46325753168b7a8914876c0928d9f802c60f2f71f1498109f8f983f9f52f8874"
+    },
+    "semantics": {
+      "checksum": "sha256:f200a5a823fd828046494afa67f623ea8f2337c9b8e540ca55fc86fd8f0e2527",
+      "path": "vclsnippets.smls.json",
+      "source_file_hash": "sha256:5d1bf42c5e85547146c79913bd5368e7009baf1056c7f0fbc7a5db2dcc6441c2"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "vclsnippets",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-vclsnippet"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.varnish.VCLSnippetLexer",
+    "upstream_file": "pygments/lexers/varnish.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "vclsnippets.parg",
+    "semantics": "vclsnippets.smls"
+  },
+  "title": "VCLSnippets"
+}

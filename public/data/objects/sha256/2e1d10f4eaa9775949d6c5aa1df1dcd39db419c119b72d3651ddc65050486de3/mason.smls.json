@@ -1,0 +1,203 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "mason_comment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "mason_comp_name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "mason_invalid_call"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "mason_invalid_perl"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "mason_invalid_sub"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "mason_invalid_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "mason_preproc_call_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "mason_preproc_call_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "mason_preproc_comp_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "mason_preproc_comp_gt"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "mason_preproc_comp_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "mason_preproc_percent"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "mason_preproc_perl_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "mason_preproc_perl_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "mason_preproc_sub_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "mason_preproc_sub_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "mason_preproc_text_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "mason_preproc_text_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "mason_preproc_with_content_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "mason_preproc_with_content_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "mason_text_content"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "mason_whitespace"
+    }
+  ],
+  "checksum": "sha256:0b9892b43cb944238f74794fc8abd8916f46ed012cb8e40253da822be9561e13",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [
+    {
+      "entry": "main",
+      "language": "html",
+      "max_depth": 4,
+      "selector": "mason_html_region",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "perl",
+      "max_depth": 4,
+      "selector": "mason_perl_region_block",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "perl",
+      "max_depth": 4,
+      "selector": "mason_perl_region_call",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "perl",
+      "max_depth": 4,
+      "selector": "mason_perl_region_percent",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "perl",
+      "max_depth": 4,
+      "selector": "mason_perl_region_sub",
+      "selector_kind": "rule"
+    }
+  ],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:1e142d51a8142dd935ca1d7e57037db7547c9ad0e064ac8488738e0709df82e3",
+    "entry": "main",
+    "file": "mason.parg",
+    "source_hash": "sha256:66b2cb9525e36d4fbfcd1a27e6e87d3f24b563cd8a03da37d3ac285b2f553de4"
+  },
+  "kind": "semalume.semantics",
+  "language": "mason",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "mason.smls",
+    "hash": "sha256:4329042889eb727484e44109afc307195dcbb49cd9d03eab8fcdc9a8765bc2bf"
+  },
+  "vocabulary_version": "1.0.0"
+}
