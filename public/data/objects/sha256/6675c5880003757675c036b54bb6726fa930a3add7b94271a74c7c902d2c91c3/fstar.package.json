@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "fstar"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:d0a96ce982cd3f13f801d164056bcc50c5c741956388de2c9aa833ef702fa803",
+      "path": "fstar.parg.json",
+      "source_file_hash": "sha256:2e2dc8df628c4703fb76a3110cf9dee50aa4e4c3e4e692559c10dacaec002859",
+      "source_hash": "sha256:2e2dc8df628c4703fb76a3110cf9dee50aa4e4c3e4e692559c10dacaec002859"
+    },
+    "semantics": {
+      "checksum": "sha256:7f9274940ecc023fd64bcce313eae08911b0dfc8bc09353e8d37cdf487415ac6",
+      "path": "fstar.smls.json",
+      "source_file_hash": "sha256:c8b96aeac57f7c2bad310d742af49b4c04520bf02a33ff0f37a9f36ec7424dd2"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.fst",
+    "*.fsti"
+  ],
+  "id": "fstar",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-fstar"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.ml.FStarLexer",
+    "upstream_file": "pygments/lexers/ml.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "fstar.parg",
+    "semantics": "fstar.smls"
+  },
+  "title": "FStar",
+  "version": "1.0.0"
+}

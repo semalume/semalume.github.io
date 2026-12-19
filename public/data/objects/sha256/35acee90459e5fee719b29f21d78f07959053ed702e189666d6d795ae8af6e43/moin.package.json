@@ -1,0 +1,53 @@
+{
+  "aliases": [
+    "trac-wiki",
+    "moin"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:3453ea1409af515c4fe5349dbbba39e296fc7b673afb9207150eaa44cad2a385",
+      "path": "moin.parg.json",
+      "source_file_hash": "sha256:bf86385138d760be1d5efd5776f759275a3026d26fcc87125bfb94af3e507b53",
+      "source_hash": "sha256:bf86385138d760be1d5efd5776f759275a3026d26fcc87125bfb94af3e507b53"
+    },
+    "semantics": {
+      "checksum": "sha256:d97ec5c3f9838d6f6a0baac085c37497a41f4aa8d689dbe52e30909c3250c854",
+      "path": "moin.smls.json",
+      "source_file_hash": "sha256:1de0195376176790b728f6d248c55dbfeefa7a7c778a22c8cd1090aa963ae958"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "moin",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-trac-wiki"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.markup.MoinWikiLexer",
+    "upstream_file": "pygments/lexers/markup.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "moin.parg",
+    "semantics": "moin.smls"
+  },
+  "title": "MoinMoin/Trac Wiki markup",
+  "version": "1.0.0"
+}

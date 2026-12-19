@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "smls"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:2334cdac137c906c925687a8ae7aaf3906c2109ac5eb329d88f4f53c4302c9d7",
+      "path": "sema.parg.json",
+      "source_file_hash": "sha256:8355b71a2aec19cce3fe197a747c548ac89d5ddea5daac5e4138c38bb4bd2481",
+      "source_hash": "sha256:8355b71a2aec19cce3fe197a747c548ac89d5ddea5daac5e4138c38bb4bd2481"
+    },
+    "semantics": {
+      "checksum": "sha256:2b0823f10de14aebe0d72b7db6cc8778ac2128def04568a393a70ca7d8ec3660",
+      "path": "sema.smls.json",
+      "source_file_hash": "sha256:5e31d4d7c09f1e3beccc802ff66daf2a3242b6e9c9d47aee4aef9b538e0f7376"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.smls"
+  ],
+  "id": "sema",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-sema",
+    "text/x-smls"
+  ],
+  "provenance": {
+    "attribution": "Hand-written PARG grammar and semantics for the Semalume .smls DSL, modelled on the reference Semalume::Parser in semalume-ruby (BSD-2-Clause).",
+    "deviations": [
+      "Highlight-oriented tokenizer: statement shapes are recognized but semantic constraints (required grammar declaration, duplicate grammar, supported version, max_depth >= 1) are not diagnosed.",
+      "Dotted selectors and role names are tokenized as identifier segments separated by punctuation dots.",
+      "Statement keywords have distinct captures (kw_language, kw_grammar, and so on) that all bind to the keyword role.",
+      "Modifier clauses accept optional whitespace around comma separators for highlighting tolerance."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": false,
+    "upstream": "semalume-ruby",
+    "upstream_class": "Semalume::Parser",
+    "upstream_file": "lib/semalume/parser.rb",
+    "upstream_version": "0.1.4"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "sema.parg",
+    "semantics": "sema.smls"
+  },
+  "title": "Sema",
+  "version": "1.0.0"
+}

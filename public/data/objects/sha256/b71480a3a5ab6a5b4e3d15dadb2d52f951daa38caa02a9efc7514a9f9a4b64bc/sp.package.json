@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "sp"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:0e44550913341d5edbc4ad6b1ea5c9c91d286977ec14837a297128a2be2e1f6d",
+      "path": "sp.parg.json",
+      "source_file_hash": "sha256:d6898331cf0c44eb13495384a653a6522a3627304262a7f68d2bd3731b4d60e7",
+      "source_hash": "sha256:d6898331cf0c44eb13495384a653a6522a3627304262a7f68d2bd3731b4d60e7"
+    },
+    "semantics": {
+      "checksum": "sha256:3ee64fce8e6cf042631f05ad540ed919ab23168c2f583070cb0794061f5c3caa",
+      "path": "sp.smls.json",
+      "source_file_hash": "sha256:d3a0185699fe08a1d5537497cee4d5736bbd8ba60c52b74491ee16130ae283d0"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.sp"
+  ],
+  "id": "sp",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-sourcepawn"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.pawn.SourcePawnLexer",
+    "upstream_file": "pygments/lexers/pawn.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "sp.parg",
+    "semantics": "sp.smls"
+  },
+  "title": "SourcePawn",
+  "version": "1.0.0"
+}

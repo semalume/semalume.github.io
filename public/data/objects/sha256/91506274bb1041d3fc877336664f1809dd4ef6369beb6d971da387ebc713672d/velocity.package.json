@@ -1,0 +1,62 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:b53f04fe332db01acc0c751659bbb2639d1bb672b5033c388325c356de2c7477",
+      "path": "velocity.parg.json",
+      "source_file_hash": "sha256:1c7620a961b362062e265c2dffa650749a1a87d34c815d6223641d0d61a384d4",
+      "source_hash": "sha256:1c7620a961b362062e265c2dffa650749a1a87d34c815d6223641d0d61a384d4"
+    },
+    "semantics": {
+      "checksum": "sha256:8a4a3f4f82924548589c7a9cfa2a47125758af36202716122455284c3c913357",
+      "path": "velocity.smls.json",
+      "source_file_hash": "sha256:2ff1f7f43fbc110fbbce718e800f5e9270f5e54d6a1e6459ade7944aaafdb324"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.vm",
+    "*.velocity",
+    "*.fhtml"
+  ],
+  "id": "velocity",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/html+velocity"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Velocity",
+    "upstream_file": "lib/rouge/lexers/velocity.rb",
+    "upstream_tag": "velocity",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "velocity.parg",
+    "semantics": "velocity.smls"
+  },
+  "title": "Velocity",
+  "version": "1.0.0"
+}

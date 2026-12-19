@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "dtd"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:073f7c7c71c24667f4a838cc8fc65fdd960c7d916fa52321b5bf90ca0dae94b3",
+      "path": "dtd.parg.json",
+      "source_file_hash": "sha256:14d1d3494b9b69522d276b61cdc76d81bb5a8cf8954bbe073f2f4159d798e1f5",
+      "source_hash": "sha256:14d1d3494b9b69522d276b61cdc76d81bb5a8cf8954bbe073f2f4159d798e1f5"
+    },
+    "semantics": {
+      "checksum": "sha256:eb4be7d84efa345546448936f9cfb3998fe8375031e997a716ddb8ca81b9d73c",
+      "path": "dtd.smls.json",
+      "source_file_hash": "sha256:87da91b9e096e4357a8f7ab873a43a47d66bc7c8d1df392080c7a9aa4cba4a82"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.dtd"
+  ],
+  "id": "dtd",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "application/xml-dtd"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.html.DtdLexer",
+    "upstream_file": "pygments/lexers/html.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "dtd.parg",
+    "semantics": "dtd.smls"
+  },
+  "title": "DTD",
+  "version": "1.0.0"
+}

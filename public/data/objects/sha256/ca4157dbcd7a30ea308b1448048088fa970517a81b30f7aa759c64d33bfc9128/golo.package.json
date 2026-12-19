@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "golo"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:1c072280728829bd0fa4e017306b0eae417b5047c862999df0d5f55df3b0c9f0",
+      "path": "golo.parg.json",
+      "source_file_hash": "sha256:e7dded1aa2b13d12f5d560d0b09b2650c0789d134edefeb0900e32e29c249432",
+      "source_hash": "sha256:e7dded1aa2b13d12f5d560d0b09b2650c0789d134edefeb0900e32e29c249432"
+    },
+    "semantics": {
+      "checksum": "sha256:a6cf88a3c7f37541620aa920ae601bf8c2f71e74cb477a289321813e2875df01",
+      "path": "golo.smls.json",
+      "source_file_hash": "sha256:732c5fff43b4d4078951db03f863a1823df211f381c6c5f6c3adf0b5ac6a7385"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.golo"
+  ],
+  "id": "golo",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.jvm.GoloLexer",
+    "upstream_file": "pygments/lexers/jvm.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "golo.parg",
+    "semantics": "golo.smls"
+  },
+  "title": "Golo",
+  "version": "1.0.0"
+}

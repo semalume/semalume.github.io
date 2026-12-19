@@ -1,0 +1,53 @@
+{
+  "aliases": [
+    "qvto",
+    "qvt"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:5fe944eff3a60b447229983bd0b377063f1a51f9eeb1bf3446cf9727a317fd7b",
+      "path": "qvto.parg.json",
+      "source_file_hash": "sha256:4f3ccdb1e005fd38ba8285b66c4ec27c18f0e8f39e366c6f2f1a74252a01d914",
+      "source_hash": "sha256:4f3ccdb1e005fd38ba8285b66c4ec27c18f0e8f39e366c6f2f1a74252a01d914"
+    },
+    "semantics": {
+      "checksum": "sha256:220feb5b514e9aba1750f910c168eb10e0feacedb244790a2c8b035fe0680018",
+      "path": "qvto.smls.json",
+      "source_file_hash": "sha256:6ab783ed2487338e0e3c6d560925100cd22f93e8194b6c2dda237fba46f8103c"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.qvto"
+  ],
+  "id": "qvto",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.qvt.QVToLexer",
+    "upstream_file": "pygments/lexers/qvt.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "qvto.parg",
+    "semantics": "qvto.smls"
+  },
+  "title": "QVTO",
+  "version": "1.0.0"
+}

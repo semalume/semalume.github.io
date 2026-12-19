@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "inform6",
+    "i6"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:bdfa702cf4671360060ff990200bcc4266f3aa41785ff32ed8d8a9e2580d30a8",
+      "path": "inform6.parg.json",
+      "source_file_hash": "sha256:e9299c7f3976808583afa662bc1de4148b7368258ba6e752911e1c6399877b87",
+      "source_hash": "sha256:e9299c7f3976808583afa662bc1de4148b7368258ba6e752911e1c6399877b87"
+    },
+    "semantics": {
+      "checksum": "sha256:bfe10b5cbe4f2e7c9fc7de60d8ddbff087277bdc6ba59295cb7e9c64e66bdcbc",
+      "path": "inform6.smls.json",
+      "source_file_hash": "sha256:9e1e90b66d5c7d632810955f3c0cc23f0a487daf7168efde160d7c8587ac7aef"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.inf"
+  ],
+  "id": "inform6",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "objectloop `in` contextual keyword reclassification is approximated with a lookahead over simple value tokens"
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.int_fiction.Inform6Lexer",
+    "upstream_file": "pygments/lexers/int_fiction.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "inform6.parg",
+    "semantics": "inform6.smls"
+  },
+  "title": "Inform 6",
+  "version": "1.0.0"
+}

@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "prql"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:a3a80e6b3a090e1f88f55be658036b606796de9f45ce2741d0bf4199edef99ec",
+      "path": "prql.parg.json",
+      "source_file_hash": "sha256:30e81939e9fceeda94876749a7143244a67f5e4d71a57ab655a16cdc97e446a1",
+      "source_hash": "sha256:30e81939e9fceeda94876749a7143244a67f5e4d71a57ab655a16cdc97e446a1"
+    },
+    "semantics": {
+      "checksum": "sha256:a430425e8e638fe1db951e89e63cccf98c7116f87cdfee966790cb23e0f5f9e0",
+      "path": "prql.smls.json",
+      "source_file_hash": "sha256:89ea2b103a74a5dc40f0fbdb513ba141db32fbdfd2d2414f8d534c0dff0cd6bc"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.prql"
+  ],
+  "id": "prql",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "application/prql",
+    "application/x-prql"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.prql.PrqlLexer",
+    "upstream_file": "pygments/lexers/prql.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "prql.parg",
+    "semantics": "prql.smls"
+  },
+  "title": "PRQL",
+  "version": "1.0.0"
+}

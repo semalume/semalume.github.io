@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "parg",
+    "pg"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:d72c27b1a80f1e81eecc31d4f4bce1718ccfd320f461696fc52b0363f7bbaa57",
+      "path": "parg.parg.json",
+      "source_file_hash": "sha256:22827b5e5b5d0e6105f319e79c4bdf63cfe9e5a3ad9ab41afe388d0f06729eb4",
+      "source_hash": "sha256:22827b5e5b5d0e6105f319e79c4bdf63cfe9e5a3ad9ab41afe388d0f06729eb4"
+    },
+    "semantics": {
+      "checksum": "sha256:766d281210b50e953bc1c0bc8a4fb716bb10a88c3bc6d9b4546926f9be34ded8",
+      "path": "parg.smls.json",
+      "source_file_hash": "sha256:7db98e554ffe13969094c2ff88ec4421d173077e8584327c8bc4dc65ecad9eeb"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.parg",
+    "*.pg"
+  ],
+  "id": "parg",
+  "kind": "semalume.language-package",
+  "license": "MIT",
+  "mimetypes": [
+    "text/x-parg",
+    "application/x-parg"
+  ],
+  "provenance": {
+    "attribution": "Hand-authored PARG grammar following the PARG language definition in parsanol-ruby 1.8.17.1 (MIT) and the PG self-description grammar pubid/data/parg/parg.parg.",
+    "deviations": [
+      "Highlight-oriented tokenizer: lexical forms are captured individually; whitespace and line breaks are left to the runtime gap policy.",
+      "The grammar is total: a single-character invalid fallback token covers text outside the PARG lexical surface so malformed sources still tokenize.",
+      "The grammar name is classified as entity.name.class and capture names after `as` as entity.name.label; other parser-level semantic distinctions are not modeled."
+    ],
+    "license": "MIT",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": false,
+    "upstream": "parsanol-ruby",
+    "upstream_class": "Parsanol::PARG::Lexer",
+    "upstream_file": "lib/parsanol/parg/lexer.rb",
+    "upstream_version": "1.8.17.1"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "parg.parg",
+    "semantics": "parg.smls"
+  },
+  "title": "PARG",
+  "version": "1.0.0"
+}

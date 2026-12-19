@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "luau"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:fb0fe46b757465ac2e02d23e432dbd5799a47b91b3e189218addbb347f4a5e51",
+      "path": "luau.parg.json",
+      "source_file_hash": "sha256:4fcad416c6c8346199026443bc0900bb6e0b9f9db5a3cf8bf118afdf6ccfb447",
+      "source_hash": "sha256:4fcad416c6c8346199026443bc0900bb6e0b9f9db5a3cf8bf118afdf6ccfb447"
+    },
+    "semantics": {
+      "checksum": "sha256:383a3701a32e2a0e994035ab5e2faa9ed179d47ad391c3798e822e28f81e799e",
+      "path": "luau.smls.json",
+      "source_file_hash": "sha256:037b7bdd54dfb67ad2e78c9705b6537398181f0f0f4e7ccd74c93d56b66bfcc1"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.luau"
+  ],
+  "id": "luau",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.scripting.LuauLexer",
+    "upstream_file": "pygments/lexers/scripting.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "luau.parg",
+    "semantics": "luau.smls"
+  },
+  "title": "Luau",
+  "version": "1.0.0"
+}

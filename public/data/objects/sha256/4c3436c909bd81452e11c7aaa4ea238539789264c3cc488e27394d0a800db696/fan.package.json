@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "fan"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:95ef62a8183aa15ab9b900d09e302089b23880b78717e9e1e1b9ac5d0e2494bb",
+      "path": "fan.parg.json",
+      "source_file_hash": "sha256:48d8a0f8be7cb281c62cd90fec27eefcbb9cf4d24b1a3a71f424099e022efb1b",
+      "source_hash": "sha256:48d8a0f8be7cb281c62cd90fec27eefcbb9cf4d24b1a3a71f424099e022efb1b"
+    },
+    "semantics": {
+      "checksum": "sha256:0fe0f8fe65ec4cc9e2f43ea5c96fee9f97e24177414353faa4bd0332a5d16859",
+      "path": "fan.smls.json",
+      "source_file_hash": "sha256:57f2dd2e13f8c3178fe6c6a001fc415b4ac2a7a602de7792a4bf5246246cec7a"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.fan"
+  ],
+  "id": "fan",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "application/x-fantom"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.fantom.FantomLexer",
+    "upstream_file": "pygments/lexers/fantom.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "fan.parg",
+    "semantics": "fan.smls"
+  },
+  "title": "Fantom",
+  "version": "1.0.0"
+}

@@ -1,0 +1,56 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:512b95c2cc8f111927ae4feb97d65d0fc92e3da3c0d6b8b59bed2281b7421a14",
+      "path": "http.parg.json",
+      "source_file_hash": "sha256:ef2eb8fc361b26b6a970773dbfe06e07635c924d29d3040b8c6be0a624c5f984",
+      "source_hash": "sha256:ef2eb8fc361b26b6a970773dbfe06e07635c924d29d3040b8c6be0a624c5f984"
+    },
+    "semantics": {
+      "checksum": "sha256:e1108aa3bfaae3adeac9e19f3da4b5b348d89c4099ed21412fd8b88c148d7421",
+      "path": "http.smls.json",
+      "source_file_hash": "sha256:ed1cbffd9d103fa0cdfcf5a71a6ac122e8f586fff3d9106289287efc28cf1056"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "http",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::HTTP",
+    "upstream_file": "lib/rouge/lexers/http.rb",
+    "upstream_tag": "http",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "http.parg",
+    "semantics": "http.smls"
+  },
+  "title": "HTTP",
+  "version": "1.0.0"
+}

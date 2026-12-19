@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "kconfig",
+    "menuconfig",
+    "linux-config",
+    "kernel-config"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:9555aa0921eccf735ddd4e2fed97aaf05e6347d1c87c07acbc6f47dd0e62a6a7",
+      "path": "kconfig.parg.json",
+      "source_file_hash": "sha256:9ada5b48dd1f944f8a57f84233d84adab7b05a2a11a56c3b53c792c17edb6f8b",
+      "source_hash": "sha256:9ada5b48dd1f944f8a57f84233d84adab7b05a2a11a56c3b53c792c17edb6f8b"
+    },
+    "semantics": {
+      "checksum": "sha256:37d37ac48dc50ad045aaf6905e6b99c68cd829cccf9d0aa008bae50f46b8e871",
+      "path": "kconfig.smls.json",
+      "source_file_hash": "sha256:49f29504f5073a5addbe4c3abc8f04b24219b8c6f9b0da789fa5843ac62267f2"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "Kconfig*",
+    "*Config.in*",
+    "external.in*",
+    "standard-modules.in"
+  ],
+  "id": "kconfig",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-kconfig"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.configs.KconfigLexer",
+    "upstream_file": "pygments/lexers/configs.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "kconfig.parg",
+    "semantics": "kconfig.smls"
+  },
+  "title": "Kconfig",
+  "version": "1.0.0"
+}

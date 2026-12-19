@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "shexc",
+    "shex"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:d115cb534d61db933cd89ca2249a47f8085d43a91c72c1cb46bad73b2f058f75",
+      "path": "shexc.parg.json",
+      "source_file_hash": "sha256:b343bff6f43088cbf21d8aa5c62773e24aa897b8768f0e6772846758b53ffd66",
+      "source_hash": "sha256:b343bff6f43088cbf21d8aa5c62773e24aa897b8768f0e6772846758b53ffd66"
+    },
+    "semantics": {
+      "checksum": "sha256:ee294214a79a630c37db9fd0a58b738ca4c3ca8489d5de18a0b75ec7cae931ef",
+      "path": "shexc.smls.json",
+      "source_file_hash": "sha256:01d2c70e41811d4183d3d788ba0795207e57e38dc5cb06138ccd72199ced3452"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.shex"
+  ],
+  "id": "shexc",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/shex"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.rdf.ShExCLexer",
+    "upstream_file": "pygments/lexers/rdf.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "shexc.parg",
+    "semantics": "shexc.smls"
+  },
+  "title": "ShExC",
+  "version": "1.0.0"
+}

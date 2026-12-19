@@ -1,0 +1,56 @@
+{
+  "aliases": [
+    "qlik",
+    "qlikview",
+    "qliksense",
+    "qlikscript"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:4a01eb002c3bb116a2075b41b06300cb509f93a452ae9464aef699e05ba2425f",
+      "path": "qlik.parg.json",
+      "source_file_hash": "sha256:ce9a3d7ed3f0595142a78ad3ed4aa673e8ca5f384018628bef05afa441f4c6eb",
+      "source_hash": "sha256:ce9a3d7ed3f0595142a78ad3ed4aa673e8ca5f384018628bef05afa441f4c6eb"
+    },
+    "semantics": {
+      "checksum": "sha256:c3e10ce6f07c6434e05beb52c3c520c6dbef22e9b92388fa6fa5152cf3da7fc4",
+      "path": "qlik.smls.json",
+      "source_file_hash": "sha256:4202f23b0fcd01b3d227be8bf3941f46c7412bb611bb8cd9399b58756f9e8b68"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.qvs",
+    "*.qvw"
+  ],
+  "id": "qlik",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.qlik.QlikLexer",
+    "upstream_file": "pygments/lexers/qlik.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "qlik.parg",
+    "semantics": "qlik.smls"
+  },
+  "title": "Qlik",
+  "version": "1.0.0"
+}
