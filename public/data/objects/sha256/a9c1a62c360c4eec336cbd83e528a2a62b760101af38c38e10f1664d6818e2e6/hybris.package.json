@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "hybris"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:3eb205eaaa2481549b5e6220ca29d9c08d8945a090dea0fbbca08d859083f6f0",
+      "path": "hybris.parg.json",
+      "source_file_hash": "sha256:930a5ef9669a9acba9f3cb77a9a113621909d9efee2e09a282cc45b69bd2b44d",
+      "source_hash": "sha256:930a5ef9669a9acba9f3cb77a9a113621909d9efee2e09a282cc45b69bd2b44d"
+    },
+    "semantics": {
+      "checksum": "sha256:cf2cd59b35d314703a660dec47d801c33fb98200904861a7cce58354c7710726",
+      "path": "hybris.smls.json",
+      "source_file_hash": "sha256:0a4925216f490095f8ebe725361c4eb11551ca6e3153c51d18d4847c0536668f"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.hyb"
+  ],
+  "id": "hybris",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-hybris",
+    "application/x-hybris"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.scripting.HybrisLexer",
+    "upstream_file": "pygments/lexers/scripting.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "hybris.parg",
+    "semantics": "hybris.smls"
+  },
+  "title": "Hybris",
+  "version": "1.0.0"
+}

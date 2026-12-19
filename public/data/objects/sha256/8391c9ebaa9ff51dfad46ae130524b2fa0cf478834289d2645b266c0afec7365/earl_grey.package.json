@@ -1,0 +1,56 @@
+{
+  "aliases": [
+    "earl-grey",
+    "earlgrey",
+    "eg"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:dc188399204a80e5817c886b6624438627d854f91be70d93f6257e9ec652863e",
+      "path": "earl_grey.parg.json",
+      "source_file_hash": "sha256:eaf109fcf20c6be0554db6003d90615bffb1d0be72a3f3ed9b0bda4aa9560aa7",
+      "source_hash": "sha256:eaf109fcf20c6be0554db6003d90615bffb1d0be72a3f3ed9b0bda4aa9560aa7"
+    },
+    "semantics": {
+      "checksum": "sha256:fa2ae4b941d4910f89a0b1a76b2c1b014d076b3ac4264f73aea34b01da131e3a",
+      "path": "earl_grey.smls.json",
+      "source_file_hash": "sha256:445719111e8a58d53f1c3c39d0b1c33fe3c28ece0f09883042ceab471b72c958"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.eg"
+  ],
+  "id": "earl_grey",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-earl-grey"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.javascript.EarlGreyLexer",
+    "upstream_file": "pygments/lexers/javascript.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "earl_grey.parg",
+    "semantics": "earl_grey.smls"
+  },
+  "title": "Earl Grey",
+  "version": "1.0.0"
+}

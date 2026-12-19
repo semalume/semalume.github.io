@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "autoit"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:3bbfc0d2c7d184102d21998f5d952361fa40abb52278e7568db77092868f0859",
+      "path": "autoit.parg.json",
+      "source_file_hash": "sha256:2ad0cd6a6f7b4a59511b368b5b6d9fbbdef3fdd91acea25fb85d85c26c236baa",
+      "source_hash": "sha256:2ad0cd6a6f7b4a59511b368b5b6d9fbbdef3fdd91acea25fb85d85c26c236baa"
+    },
+    "semantics": {
+      "checksum": "sha256:34a424b90e4f61c697ae9b62ebe9eedd52ac637651d6af3d943bb93ebfa74521",
+      "path": "autoit.smls.json",
+      "source_file_hash": "sha256:474c55becd87d49c08f836186e32e9f26e5ca801edb0ddaf187911d82c5e5e62"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.au3"
+  ],
+  "id": "autoit",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-autoit"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.automation.AutoItLexer",
+    "upstream_file": "pygments/lexers/automation.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "autoit.parg",
+    "semantics": "autoit.smls"
+  },
+  "title": "AutoIt",
+  "version": "1.0.0"
+}

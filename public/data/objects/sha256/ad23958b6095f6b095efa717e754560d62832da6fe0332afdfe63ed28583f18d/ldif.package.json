@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "ldif"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:4f365cf26e00dadc1a2ad1f797391e02d594b757aed0fbc188d03b27b0ac8d38",
+      "path": "ldif.parg.json",
+      "source_file_hash": "sha256:68b15dea1eba50dd4a23fe06c2b024c8524bf949f6620043463c88370a068233",
+      "source_hash": "sha256:68b15dea1eba50dd4a23fe06c2b024c8524bf949f6620043463c88370a068233"
+    },
+    "semantics": {
+      "checksum": "sha256:30122651d156b4b3fa99fb6025a4a4220e6b58d840ed4701cbeb450981872860",
+      "path": "ldif.smls.json",
+      "source_file_hash": "sha256:d3734b24a42d38a70c0397550d91723cb3bede07fbcd06bd3519cd4810ea5268"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.ldif"
+  ],
+  "id": "ldif",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-ldif"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.ldap.LdifLexer",
+    "upstream_file": "pygments/lexers/ldap.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "ldif.parg",
+    "semantics": "ldif.smls"
+  },
+  "title": "LDIF",
+  "version": "1.0.0"
+}

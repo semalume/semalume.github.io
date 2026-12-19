@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "sgf"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:f50cd9cc5bbe2389e79bbb186562e9af6718b7f3ccaff2bec35eb23422258b79",
+      "path": "sgf.parg.json",
+      "source_file_hash": "sha256:ff364f09918e1a3659e0238a03babafd194b3ab2903f22e0833c73b41297211b",
+      "source_hash": "sha256:ff364f09918e1a3659e0238a03babafd194b3ab2903f22e0833c73b41297211b"
+    },
+    "semantics": {
+      "checksum": "sha256:774d385b97960882518bee58ea9465d304756783f2fb2dd9fc63d605a6bcfdd6",
+      "path": "sgf.smls.json",
+      "source_file_hash": "sha256:69216aa7403691709a2e7edef73465dfdacedb3b297a33cf4c54aaf41f4bf79e"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.sgf"
+  ],
+  "id": "sgf",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.sgf.SmartGameFormatLexer",
+    "upstream_file": "pygments/lexers/sgf.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "sgf.parg",
+    "semantics": "sgf.smls"
+  },
+  "title": "SmartGameFormat",
+  "version": "1.0.0"
+}

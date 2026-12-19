@@ -1,0 +1,50 @@
+{
+  "aliases": [
+    "ragel"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:358589ea2c02f4e11a2ed14804ac324ab91cc611ba8cda9f695fb9ae6f8cf08a",
+      "path": "ragel.parg.json",
+      "source_file_hash": "sha256:e3e147c15da29ae400d4542e92fbacd031cee9059793cb8c87d50fee81975399",
+      "source_hash": "sha256:e3e147c15da29ae400d4542e92fbacd031cee9059793cb8c87d50fee81975399"
+    },
+    "semantics": {
+      "checksum": "sha256:eed8412be264e2cf9c50e3a5955cdabce0415cedd33777345deb6aed1dbc4616",
+      "path": "ragel.smls.json",
+      "source_file_hash": "sha256:548f689674358ee88d56f136dc9495a7df2b21756382889100374aefca53e878"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "ragel",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.parsers.RagelLexer",
+    "upstream_file": "pygments/lexers/parsers.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "ragel.parg",
+    "semantics": "ragel.smls"
+  },
+  "title": "Ragel",
+  "version": "1.0.0"
+}

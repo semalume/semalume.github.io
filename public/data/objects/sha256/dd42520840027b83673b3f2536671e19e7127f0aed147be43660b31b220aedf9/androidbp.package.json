@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "androidbp",
+    "bp",
+    "soong"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:7c2619cbfaa169cb5782be21e61e3860cc52d2f7d41014d9476db0c1a7282d1f",
+      "path": "androidbp.parg.json",
+      "source_file_hash": "sha256:eaad63987f2f5454db2150f70fa01db8495452b0f33f4e2ab563e8a9bb7f5ae6",
+      "source_hash": "sha256:eaad63987f2f5454db2150f70fa01db8495452b0f33f4e2ab563e8a9bb7f5ae6"
+    },
+    "semantics": {
+      "checksum": "sha256:945fd3d976f93e3a33450f9f1dc300cef1a56f102858d8ac73274661a5e343bf",
+      "path": "androidbp.smls.json",
+      "source_file_hash": "sha256:bccd461293100d049665bab2b24dcba15442aac545555502a120560dae65024d"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "Android.bp"
+  ],
+  "id": "androidbp",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.soong.SoongLexer",
+    "upstream_file": "pygments/lexers/soong.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "androidbp.parg",
+    "semantics": "androidbp.smls"
+  },
+  "title": "Soong",
+  "version": "1.0.0"
+}

@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "pointless"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:ff0b1b9d5244c1e4ee4c540557f59c060f3661c6a43b0992c22f59d5d3b79372",
+      "path": "pointless.parg.json",
+      "source_file_hash": "sha256:e0629dad46e7fd3c988cb2d88196d528056124e0c4c5db5e26b2919554d2fd2c",
+      "source_hash": "sha256:e0629dad46e7fd3c988cb2d88196d528056124e0c4c5db5e26b2919554d2fd2c"
+    },
+    "semantics": {
+      "checksum": "sha256:3b9a52bb7424aca6456b012509d10c0e46b878ef6c137df43f39093d6ba8184f",
+      "path": "pointless.smls.json",
+      "source_file_hash": "sha256:43a21772d315362ec1ecbddf60a2d33bf19c93188cce299069536fc31cb08a58"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.ptls"
+  ],
+  "id": "pointless",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.pointless.PointlessLexer",
+    "upstream_file": "pygments/lexers/pointless.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "pointless.parg",
+    "semantics": "pointless.smls"
+  },
+  "title": "Pointless",
+  "version": "1.0.0"
+}

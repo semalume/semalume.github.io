@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "cryptol",
+    "cry"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:320203efd202b8adb2bbb90590a60094667d895ce0c94164c3c44d11ac099a58",
+      "path": "cryptol.parg.json",
+      "source_file_hash": "sha256:73dcee13853b9300794aafd5cfddce34145682c249782db3aa3d0cb262f2c475",
+      "source_hash": "sha256:73dcee13853b9300794aafd5cfddce34145682c249782db3aa3d0cb262f2c475"
+    },
+    "semantics": {
+      "checksum": "sha256:c4a406c03c7fb8b32c629003796c9457af671fb26b0fce0c67c880b517b01f79",
+      "path": "cryptol.smls.json",
+      "source_file_hash": "sha256:fdea17c4d52874243c5181a7e1f402e60e0ca6f3b9c957fa7bc1663d9b2c212f"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.cry"
+  ],
+  "id": "cryptol",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-cryptol"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.haskell.CryptolLexer",
+    "upstream_file": "pygments/lexers/haskell.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "cryptol.parg",
+    "semantics": "cryptol.smls"
+  },
+  "title": "Cryptol",
+  "version": "1.0.0"
+}

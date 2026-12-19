@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "comal",
+    "comal80"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:3eebe1392cfde0d74dcd6ad8c2fa53f5d241f2ea55fa68b7242d131172efc9bb",
+      "path": "comal.parg.json",
+      "source_file_hash": "sha256:3d60769bde9d4d1e95b375a4cc5cf2b5557a32893c27e3b22e829deff62ea114",
+      "source_hash": "sha256:3d60769bde9d4d1e95b375a4cc5cf2b5557a32893c27e3b22e829deff62ea114"
+    },
+    "semantics": {
+      "checksum": "sha256:0c1c796305578220e078b60c568f40757f86ff7ae2ef209ddfdbd7e73e7230b8",
+      "path": "comal.smls.json",
+      "source_file_hash": "sha256:6e9bc110457817399e39c19186503d84b138e1dbd7bb08fd80480b6d48de835c"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.cml",
+    "*.comal"
+  ],
+  "id": "comal",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.comal.Comal80Lexer",
+    "upstream_file": "pygments/lexers/comal.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "comal.parg",
+    "semantics": "comal.smls"
+  },
+  "title": "COMAL-80",
+  "version": "1.0.0"
+}

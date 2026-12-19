@@ -1,0 +1,69 @@
+{
+  "aliases": [
+    "hbs",
+    "mustache"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:497b18f4c6521f75637deb983f5ae31c0651edbbc129dde494049bbfc47c29b3",
+      "path": "handlebars.parg.json",
+      "source_file_hash": "sha256:550f80e4be54992c0014d0507ca607f836c04b1a1f9ff39e71c1ff4d982945fa",
+      "source_hash": "sha256:550f80e4be54992c0014d0507ca607f836c04b1a1f9ff39e71c1ff4d982945fa"
+    },
+    "semantics": {
+      "checksum": "sha256:067f8ea127aac6487e40afad5dbb98923cff63acade1122980804383c99bfc7a",
+      "path": "handlebars.smls.json",
+      "source_file_hash": "sha256:0bffa5038ef028f96974f6f10004fdc1b390c366c57238b8ba66c6f0b59ebd2e"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.handlebars",
+    "*.hbs",
+    "*.mustache"
+  ],
+  "id": "handlebars",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-handlebars",
+    "text/x-mustache"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [
+      "Text outside {{...}} / {{!--...--}} / escape sequences is delegated to Rouge's default HTML parent lexer; this port inlines the HTML grammar's declarative text/tag/attribute/entity/comment/doctype/CDATA/PI subset with template-interruption gates. HTML script/style content delegation and cross-chunk HTML state for malformed constructs are not modeled.",
+      "HTML state persistence across template boundaries for malformed constructs (for example an unquoted attribute value split by a template delimiter) is approximated by the declarative grammar rather than Rouge's chunked parent delegation."
+    ],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Handlebars",
+    "upstream_file": "lib/rouge/lexers/handlebars.rb",
+    "upstream_tag": "handlebars",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "handlebars.parg",
+    "semantics": "handlebars.smls"
+  },
+  "title": "Handlebars",
+  "version": "1.0.0"
+}

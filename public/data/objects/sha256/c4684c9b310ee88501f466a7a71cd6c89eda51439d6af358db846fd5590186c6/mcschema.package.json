@@ -1,0 +1,56 @@
+{
+  "aliases": [
+    "mcschema"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:9db49658d7eb798a8ac59d6d3581e995c9b7c4bc6c01ea70e27456945dd9eaac",
+      "path": "mcschema.parg.json",
+      "source_file_hash": "sha256:5e6cb7be77564ebb377a5a76f6d1b5181362ab89f91be7b169d8145de0cfe9a7",
+      "source_hash": "sha256:5e6cb7be77564ebb377a5a76f6d1b5181362ab89f91be7b169d8145de0cfe9a7"
+    },
+    "semantics": {
+      "checksum": "sha256:e4c462dc2dcf44b878c995906bacd0a4b7ed35930ead6e104e37fec8f0241689",
+      "path": "mcschema.smls.json",
+      "source_file_hash": "sha256:da381a2b1e5f58001e34afb508ca78fe45f676ff83af98dec63b23d6b899ce32"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.mcschema"
+  ],
+  "id": "mcschema",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/mcschema"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "Pygments MCSchemaLexer infinite-loops on input where a line begins with '<!--' (root zero-width ^(?=\\s|/|<!--) push/pop cycle); the port omits the '<!--' branch of that lookahead and tokenizes such lines instead of hanging."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.minecraft.MCSchemaLexer",
+    "upstream_file": "pygments/lexers/minecraft.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "mcschema.parg",
+    "semantics": "mcschema.smls"
+  },
+  "title": "MCSchema",
+  "version": "1.0.0"
+}

@@ -1,0 +1,59 @@
+{
+  "aliases": [
+    "jsonc",
+    "json-doc"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:64dd089e5c49d619a6c95732819b57e1fb55c1090b91bf741a376b47a17b032e",
+      "path": "json_doc.parg.json",
+      "source_file_hash": "sha256:fd0936fa008563bad86bfb3ec323ae2ec6b41582782a2c1bb9ad8b2a1df874f3",
+      "source_hash": "sha256:fd0936fa008563bad86bfb3ec323ae2ec6b41582782a2c1bb9ad8b2a1df874f3"
+    },
+    "semantics": {
+      "checksum": "sha256:8d739279e33ed55b7a59cdccb5f83c493759854207efc65a9c8355bc8d442b8f",
+      "path": "json_doc.smls.json",
+      "source_file_hash": "sha256:6a51b6f0336c9ef1d4e70e4bbc4e46cce9f90653006b315f37032c9464cd8021"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "json_doc",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::JSONDOC",
+    "upstream_file": "lib/rouge/lexers/json_doc.rb",
+    "upstream_tag": "json-doc",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "json_doc.parg",
+    "semantics": "json_doc.smls"
+  },
+  "title": "Json-doc",
+  "version": "1.0.0"
+}

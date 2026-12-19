@@ -1,0 +1,58 @@
+{
+  "aliases": [
+    "modula2",
+    "m2"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:2348cc0f144723291754fd7378fc124b223b907fc26236f7f6b071b83a8f6fb7",
+      "path": "modula2.parg.json",
+      "source_file_hash": "sha256:300b56d8c6cbf02181255725fdab2b0e794362c47480f60469abfd858cc486da",
+      "source_hash": "sha256:300b56d8c6cbf02181255725fdab2b0e794362c47480f60469abfd858cc486da"
+    },
+    "semantics": {
+      "checksum": "sha256:84690ecd53ce2f5a4e13d18df946f809f1bc5c944921c57cf89baa84598c0242",
+      "path": "modula2.smls.json",
+      "source_file_hash": "sha256:d928be04ceb1b7f1f17cf2ac6ec5a4eb92926ff4a8294528bb2946c57f614f68"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.def",
+    "*.mod"
+  ],
+  "id": "modula2",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-modula2"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "Dialect-tag state switching (Pygments mutates the lexer dialect on the first valid dialect tag such as (*!m2pim*)) is not modeled; tokens are always classified with the default unknown-dialect tables."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.modula2.Modula2Lexer",
+    "upstream_file": "pygments/lexers/modula2.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "modula2.parg",
+    "semantics": "modula2.smls"
+  },
+  "title": "Modula-2",
+  "version": "1.0.0"
+}

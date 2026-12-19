@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "ioke",
+    "ik"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:21f68adb22b2a7b30715f5d5210853826ec26d4ead7a66c4a4addbdd704d05dd",
+      "path": "ioke.parg.json",
+      "source_file_hash": "sha256:fcdc4184a5f6c88b0278021926b73c86cbda27b5f0affcbd90e0c7b0396c1a05",
+      "source_hash": "sha256:fcdc4184a5f6c88b0278021926b73c86cbda27b5f0affcbd90e0c7b0396c1a05"
+    },
+    "semantics": {
+      "checksum": "sha256:6ba03cc37cc66246c3855ae3ce8ec1ed9f7f635b2fdf65854b87cac3ac376a07",
+      "path": "ioke.smls.json",
+      "source_file_hash": "sha256:92af19c1a3667a65e97a2f04c89c93f989f61efcc1c72b004698b693a67af4de"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.ik"
+  ],
+  "id": "ioke",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-iokesrc"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.jvm.IokeLexer",
+    "upstream_file": "pygments/lexers/jvm.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "ioke.parg",
+    "semantics": "ioke.smls"
+  },
+  "title": "Ioke",
+  "version": "1.0.0"
+}

@@ -1,0 +1,63 @@
+{
+  "aliases": [
+    "cucumber",
+    "behat"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:2452bf4fa9bbe99cb1322b83401b74f25b48b481a35fd63d21c40a24a2e105c4",
+      "path": "gherkin.parg.json",
+      "source_file_hash": "sha256:3b6d2ec597879264995554ac53a126ba2d0e17531feca0548d9285207f14d2c6",
+      "source_hash": "sha256:3b6d2ec597879264995554ac53a126ba2d0e17531feca0548d9285207f14d2c6"
+    },
+    "semantics": {
+      "checksum": "sha256:d4e9bea1f8f582670c64b9d4115bffa38366392866127af37a4c3e26626d2751",
+      "path": "gherkin.smls.json",
+      "source_file_hash": "sha256:6ba5cf9c519abdbc4034caf8f77ba920cc221f408047b5f0a221bd05933a0711"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.feature"
+  ],
+  "id": "gherkin",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-gherkin"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Gherkin",
+    "upstream_file": "lib/rouge/lexers/gherkin.rb",
+    "upstream_tag": "gherkin",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "gherkin.parg",
+    "semantics": "gherkin.smls"
+  },
+  "title": "Gherkin",
+  "version": "1.0.0"
+}

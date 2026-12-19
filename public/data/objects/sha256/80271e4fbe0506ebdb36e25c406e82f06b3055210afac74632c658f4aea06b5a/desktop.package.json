@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "desktop"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:d396227fe9ef8c03f6b8064072d5e21f913f8a9252c55a364bf7d5e31a4404c1",
+      "path": "desktop.parg.json",
+      "source_file_hash": "sha256:e503d5457bd27a7c24fbcfcf82fa4931ac2292a0b8b76a1797fedea4eb0623ae",
+      "source_hash": "sha256:e503d5457bd27a7c24fbcfcf82fa4931ac2292a0b8b76a1797fedea4eb0623ae"
+    },
+    "semantics": {
+      "checksum": "sha256:11f80a5b9c38e096a01ae36a14c4b978c2293d4697d1da0971026cc589bc3b78",
+      "path": "desktop.smls.json",
+      "source_file_hash": "sha256:9337e3ec90a4c32eb48f3199ab365fa8fe787c7375dac9d8cfbe5a25a041ced6"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.desktop"
+  ],
+  "id": "desktop",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "application/x-desktop"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.configs.DesktopLexer",
+    "upstream_file": "pygments/lexers/configs.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "desktop.parg",
+    "semantics": "desktop.smls"
+  },
+  "title": "Desktop file",
+  "version": "1.0.0"
+}

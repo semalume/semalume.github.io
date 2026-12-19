@@ -1,0 +1,67 @@
+{
+  "aliases": [
+    "erl"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:0b66034856d4b44887f05721e05b750936bd2433ce0d0d8478a18cbae3778908",
+      "path": "erlang.parg.json",
+      "source_file_hash": "sha256:93fca82d22d0b3708f4e0d750bd20ecf6e03d896539db22ca9e9977556871e3a",
+      "source_hash": "sha256:93fca82d22d0b3708f4e0d750bd20ecf6e03d896539db22ca9e9977556871e3a"
+    },
+    "semantics": {
+      "checksum": "sha256:856e76ba8ac69be0ca7f219180af01e5e01cbab256494d2349f97aec1139beac",
+      "path": "erlang.smls.json",
+      "source_file_hash": "sha256:3d7f65bffc00f96df9e39e61fe445242bb2817b8dc9e3fe1b45ed75ffa800a41"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.erl",
+    "*.hrl"
+  ],
+  "id": "erlang",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-erlang",
+    "application/x-erlang"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [
+      "Rouge regex-order shadowing preserved: the << and >> Name::Label rules are unreachable because the earlier operators rule matches < and > first; the ?macro Name::Constant rule is unreachable because operators matches ? first; the optional [+-] sign prefixes on the number rules are unreachable because operators consumes + and - first; and a leading _ is consumed by the Punctuation rule before the variable rule. The grammar reproduces the effective tokenization of these constructs.",
+      "Rouge's Num::Float rule is unreachable because the preceding integer rule always matches the leading digits first; the float alternative is kept in source order and never fires, so 1.5 tokenizes as integer, punctuation, integer as in Rouge."
+    ],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Erlang",
+    "upstream_file": "lib/rouge/lexers/erlang.rb",
+    "upstream_tag": "erlang",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "erlang.parg",
+    "semantics": "erlang.smls"
+  },
+  "title": "Erlang",
+  "version": "1.0.0"
+}

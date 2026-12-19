@@ -1,0 +1,58 @@
+{
+  "aliases": [
+    "apl"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:a8dc8a546514f0e42789c51305654aa7bdfe25e1720b215fccdb2ab96975e242",
+      "path": "apl.parg.json",
+      "source_file_hash": "sha256:48450c1df4a915696503df39d69590f13584790e27a46e79456f259a30a7b2bb",
+      "source_hash": "sha256:48450c1df4a915696503df39d69590f13584790e27a46e79456f259a30a7b2bb"
+    },
+    "semantics": {
+      "checksum": "sha256:e878695c594b398156bbcbfb3df58c1934e7d84bfcc98417c27e578f26834867",
+      "path": "apl.smls.json",
+      "source_file_hash": "sha256:1210d8356fe82b78068fdd6216d7a3b98996a1d1c46d22ad051868d0f4ddb716"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.apl",
+    "*.aplf",
+    "*.aplo",
+    "*.apln",
+    "*.aplc",
+    "*.apli",
+    "*.dyalog"
+  ],
+  "id": "apl",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.apl.APLLexer",
+    "upstream_file": "pygments/lexers/apl.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "apl.parg",
+    "semantics": "apl.smls"
+  },
+  "title": "APL",
+  "version": "1.0.0"
+}

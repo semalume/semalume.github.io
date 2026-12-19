@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "rita"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:d4e6fdc8363202bdd6a34ed451d6989f50c2021bb359f08462a81b64c2ea645d",
+      "path": "rita.parg.json",
+      "source_file_hash": "sha256:5369f3dcbbd65e9394528436ff09571c39e0c2bbbd27053dddabea1254a56e86",
+      "source_hash": "sha256:5369f3dcbbd65e9394528436ff09571c39e0c2bbbd27053dddabea1254a56e86"
+    },
+    "semantics": {
+      "checksum": "sha256:ec6efbe446189a672f013b73f765cc04e603e1de76098d10dfc0ee75985f4518",
+      "path": "rita.smls.json",
+      "source_file_hash": "sha256:f31ce8b13e50c22daff239e66446e945e65a3218ad131851e6c910b98a8715be"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.rita"
+  ],
+  "id": "rita",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/rita"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.rita.RitaLexer",
+    "upstream_file": "pygments/lexers/rita.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "rita.parg",
+    "semantics": "rita.smls"
+  },
+  "title": "Rita",
+  "version": "1.0.0"
+}

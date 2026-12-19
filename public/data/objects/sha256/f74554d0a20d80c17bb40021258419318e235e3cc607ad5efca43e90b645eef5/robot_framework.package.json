@@ -1,0 +1,64 @@
+{
+  "aliases": [
+    "robot",
+    "robot-framework"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:b28269214fb5fe0e6f19ec73a77a161f74bf706d5fe9c9ef58b08929dfebf4c3",
+      "path": "robot_framework.parg.json",
+      "source_file_hash": "sha256:3dffb4cd8c89cae4f2cc723a5cc38c05b9f8341306ca670efd258dd7737fd7e9",
+      "source_hash": "sha256:3dffb4cd8c89cae4f2cc723a5cc38c05b9f8341306ca670efd258dd7737fd7e9"
+    },
+    "semantics": {
+      "checksum": "sha256:08949f2d07714ebd3d57b6a4e920c0df8eebb635a26d7fdd58cc714134a8c5da",
+      "path": "robot_framework.smls.json",
+      "source_file_hash": "sha256:51403d896b712e1827c4476b20ed7c49c16b5593bedbac43910267004c463ad9"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.robot",
+    "*.resource"
+  ],
+  "id": "robot_framework",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-robot"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::RobotFramework",
+    "upstream_file": "lib/rouge/lexers/robot_framework.rb",
+    "upstream_tag": "robot_framework",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "robot_framework.parg",
+    "semantics": "robot_framework.smls"
+  },
+  "title": "Robot Framework",
+  "version": "1.0.0"
+}

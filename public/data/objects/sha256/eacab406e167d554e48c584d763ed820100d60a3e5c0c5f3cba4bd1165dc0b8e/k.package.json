@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "k"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:8960634eac287514c389c611d5d27eb5a55cf56edaf4174f1a54873bfde3b23f",
+      "path": "k.parg.json",
+      "source_file_hash": "sha256:3760ae4da92de5f80186c7c8f44c0b5cc7e241c8ef5e9b8b3bf7328d9b28d06d",
+      "source_hash": "sha256:3760ae4da92de5f80186c7c8f44c0b5cc7e241c8ef5e9b8b3bf7328d9b28d06d"
+    },
+    "semantics": {
+      "checksum": "sha256:564f8f1eb84c46cf3ebe77ff15efff512c63ec52da545a42124172d583a570ef",
+      "path": "k.smls.json",
+      "source_file_hash": "sha256:5d77d50ef2dbb86696a66bd84e2e3a922b131a016cc98ff7a98552ce9fcace1a"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.k"
+  ],
+  "id": "k",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.q.KLexer",
+    "upstream_file": "pygments/lexers/q.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "k.parg",
+    "semantics": "k.smls"
+  },
+  "title": "K",
+  "version": "1.0.0"
+}
