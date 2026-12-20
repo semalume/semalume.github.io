@@ -4,15 +4,15 @@
   ],
   "artifacts": {
     "grammar": {
-      "checksum": "sha256:55d2b6fa5218953fdc972e0747501b76b71b894e906001a47248917cb4a063ad",
+      "checksum": "sha256:7f19924c0521150af8b74c236c5928e2836b334ceaa225328dda351c8be1e559",
       "path": "fluent.parg.json",
-      "source_file_hash": "sha256:d63ce691b87a519b93812cdf3e78b6bfa2ee6bd8dcfc8259dc7a36a23b078436",
-      "source_hash": "sha256:d63ce691b87a519b93812cdf3e78b6bfa2ee6bd8dcfc8259dc7a36a23b078436"
+      "source_file_hash": "sha256:950a4a32153ae882d3650eb890be2c940f89fa5848cb03a1c0be65c11a2901c1",
+      "source_hash": "sha256:950a4a32153ae882d3650eb890be2c940f89fa5848cb03a1c0be65c11a2901c1"
     },
     "semantics": {
-      "checksum": "sha256:3d1c72094156dd779aa42025f235ecf15f6d3b647fbb1cdf9783b5a2feadfb7d",
+      "checksum": "sha256:374687448c51795d6c15888d9ff8cdf3c1f2523cee3d9dee25b5a6cbffbf0182",
       "path": "fluent.smls.json",
-      "source_file_hash": "sha256:f49964b0f80d3742c389e855c333e7bfa300e1f252e9af36375b8aa653c70e46"
+      "source_file_hash": "sha256:25bc5e7abdad2bedd3fabd03253c95e61cf866ad66c0b6708fba84737dce4006"
     }
   },
   "corpus": "corpus/corpus.json",
@@ -36,7 +36,8 @@
   "provenance": {
     "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
     "deviations": [
-      "Select-expression variant syntax ([key] value forms) is not yet modeled; corpus covers messages, terms, attributes, placeables and strings."
+      "Grammar and bindings are derived from the parsanol/grammars fluent deep grammar via semalume-rs tailor (v0.1.12); tokens(lite) == project(parse(deep)) on the golden corpus.",
+      "Select-expression variants, multiline block text, call arguments and named arguments are modeled by the deep grammar projection; the golden corpus includes the parsanol grammar tests, deep corpus cases and recovery cases."
     ],
     "license": [
       "MIT",

@@ -3,50 +3,8 @@
     {
       "kind": "rule",
       "modifiers": [],
-      "role": "punctuation.delimiter",
-      "selector": "body_close"
-    },
-    {
-      "kind": "rule",
-      "modifiers": [],
-      "role": "punctuation.delimiter",
-      "selector": "body_open"
-    },
-    {
-      "kind": "rule",
-      "modifiers": [],
-      "role": "punctuation",
-      "selector": "brace_close"
-    },
-    {
-      "kind": "rule",
-      "modifiers": [],
-      "role": "punctuation",
-      "selector": "brace_open"
-    },
-    {
-      "kind": "rule",
-      "modifiers": [],
-      "role": "punctuation",
-      "selector": "colon"
-    },
-    {
-      "kind": "rule",
-      "modifiers": [],
-      "role": "keyword.declaration",
-      "selector": "decl_keyword"
-    },
-    {
-      "kind": "rule",
-      "modifiers": [],
       "role": "entity.name.variable",
       "selector": "decl_variable"
-    },
-    {
-      "kind": "rule",
-      "modifiers": [],
-      "role": "punctuation",
-      "selector": "equals"
     },
     {
       "kind": "rule",
@@ -63,6 +21,78 @@
     {
       "kind": "rule",
       "modifiers": [],
+      "role": "keyword.declaration",
+      "selector": "lit_2e696e707574_5"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.declaration",
+      "selector": "lit_2e6c6f63616c_9"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "lit_3a_3"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "lit_3a_7"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "lit_3d_1"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "lit_3d_10"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation.delimiter",
+      "selector": "lit_7b7b_11"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "lit_7b_2"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "lit_7b_6"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation.delimiter",
+      "selector": "lit_7d7d_12"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "lit_7d_4"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "lit_7d_8"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
       "role": "number.float",
       "selector": "number_float"
     },
@@ -75,14 +105,14 @@
     {
       "kind": "rule",
       "modifiers": [],
-      "role": "entity.name.attribute",
-      "selector": "option_name"
+      "role": "literal",
+      "selector": "option_ident"
     },
     {
       "kind": "rule",
       "modifiers": [],
-      "role": "literal",
-      "selector": "option_word"
+      "role": "entity.name.attribute",
+      "selector": "option_name"
     },
     {
       "kind": "rule",
@@ -106,7 +136,7 @@
       "kind": "rule",
       "modifiers": [],
       "role": "text",
-      "selector": "text_run"
+      "selector": "text"
     },
     {
       "kind": "rule",
@@ -115,7 +145,7 @@
       "selector": "variable"
     }
   ],
-  "checksum": "sha256:8c6b50144759b131a3af439993503109364d38b1e638ab73744e289714be1581",
+  "checksum": "sha256:e0b680e3d7415549fd2b6e67a1faa2a875e08643fa8b3987e70d8f4fc63d13d1",
   "compiler": {
     "name": "semalume-ruby",
     "version": "0.1.4"
@@ -133,17 +163,17 @@
     "checked_entries": [
       "main"
     ],
-    "checksum": "sha256:0cc02657e31cbea69cfb3e109612a78f51f54c1b666bccce81f51329de3bca50",
+    "checksum": "sha256:ac50d2e7b9c9afd4737bc48df1ddb1a4829bb82d560ed669ed0586ca012b7495",
     "entry": "main",
     "file": "mf2.parg",
-    "source_hash": "sha256:d95010724ae48ef6a5f69786f84fe9fe06234969e31cc9442364078d933bb5da"
+    "source_hash": "sha256:9f8cd64b2ab8909fb52d60dfa6799620a4068d020909b972c300fe86f8c0e9c8"
   },
   "kind": "semalume.semantics",
   "language": "mf2",
   "schema_version": "1.0.0",
   "source": {
     "file": "mf2.smls",
-    "hash": "sha256:2a5f2c2404bf6097ff96b86ba2d1ba4ba5b5fca2ea3766dec8ef046b67e5e580"
+    "hash": "sha256:8cb11b079ccdcd394edf5a8c434e670361db718256e569f6d95af9226caca026"
   },
   "vocabulary_version": "1.0.0"
 }
