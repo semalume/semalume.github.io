@@ -93,8 +93,9 @@ jobs:
           else
             git push origin "$BRANCH"
           fi
-          if gh pr view "$BRANCH" --json number >/dev/null 2>&1; then
-            echo "pull request already exists for $BRANCH"
+          OPEN_PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty' 2>/dev/null || true)
+          if [ -n "$OPEN_PR" ]; then
+            echo "pull request #$OPEN_PR already exists for $BRANCH"
           else
             cat > "$RUNNER_TEMP/pr-body.md" <<'EOF'
           Automated refresh of the site data snapshot from semalume/grammars registry run ${{ steps.run.outputs.run_id }}.
