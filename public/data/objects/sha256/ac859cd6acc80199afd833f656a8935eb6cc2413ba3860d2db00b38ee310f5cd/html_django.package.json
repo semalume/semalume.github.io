@@ -1,0 +1,64 @@
+{
+  "aliases": [
+    "html+django",
+    "html+jinja",
+    "htmldjango"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:1fa600ed342c7d27a77b693fb347ce2a9b5ab2052e6802b2714128e48956bfa5",
+      "path": "html_django.parg.json",
+      "source_file_hash": "sha256:44c41c250311258f1bd215fbd9646d15b73413747a8cdac31e9d8d5f9b8b4169",
+      "source_hash": "sha256:44c41c250311258f1bd215fbd9646d15b73413747a8cdac31e9d8d5f9b8b4169"
+    },
+    "semantics": {
+      "checksum": "sha256:2b5ffc243bf2a5c0e91eec14f8ab3ea2657a86cf082cfb8c811f613c2ac79d7b",
+      "path": "html_django.smls.json",
+      "source_file_hash": "sha256:0731f14012aa7f32694bdff4b98c0534115d4e428fee271095534ce25f5e0b33"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.html.j2",
+    "*.htm.j2",
+    "*.xhtml.j2",
+    "*.html.jinja2",
+    "*.htm.jinja2",
+    "*.xhtml.jinja2"
+  ],
+  "id": "html_django",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/html+django",
+    "text/html+jinja"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.HtmlDjangoLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "html_django.parg",
+    "semantics": "html_django.smls"
+  },
+  "title": "HTML+Django/Jinja",
+  "version": "1.0.0"
+}

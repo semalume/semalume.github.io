@@ -1,0 +1,88 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "other",
+      "selector": "aspx_dir_body"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "aspx_dir_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "aspx_dir_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "other",
+      "selector": "aspx_script_body"
+    }
+  ],
+  "checksum": "sha256:a3850d5b5f4f9f1c2308d994815314515c5b735a60b75c3396f4f20195f6c0d9",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [
+    {
+      "entry": "main",
+      "language": "xml_pygments",
+      "max_depth": 4,
+      "selector": "aspx_script_close",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "xml_pygments",
+      "max_depth": 4,
+      "selector": "aspx_script_open",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "xml_pygments",
+      "max_depth": 4,
+      "selector": "aspx_tail",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "xml_pygments",
+      "max_depth": 4,
+      "selector": "aspx_xml_run",
+      "selector_kind": "rule"
+    }
+  ],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:9bc77abca7c08d4cf99f944f14a3cfa536191815ab8c74cd28d25c7c657b7d6b",
+    "entry": "main",
+    "file": "generic_aspx_pygments.parg",
+    "source_hash": "sha256:3e6907984d57116f0ee49a972501490d9c4b6cfea9eeae5335f6e63570e13149"
+  },
+  "kind": "semalume.semantics",
+  "language": "generic_aspx_pygments",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "generic_aspx_pygments.smls",
+    "hash": "sha256:20918152076dad3829f8eee8810ba1cb20c176c80c7ad22c9d9be9899049e327"
+  },
+  "vocabulary_version": "1.0.0"
+}

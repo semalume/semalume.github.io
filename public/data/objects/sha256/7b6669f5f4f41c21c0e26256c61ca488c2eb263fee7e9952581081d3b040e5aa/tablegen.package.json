@@ -1,0 +1,53 @@
+{
+  "aliases": [
+    "tablegen",
+    "td"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:dde996833241161ec3a6270f4ae7eda330416a800d0e51b9e982b5160cd00082",
+      "path": "tablegen.parg.json",
+      "source_file_hash": "sha256:53952456e8b0cf4552ffb049051fb2f673c78b828cb7f90f36bd890a3e05295f",
+      "source_hash": "sha256:53952456e8b0cf4552ffb049051fb2f673c78b828cb7f90f36bd890a3e05295f"
+    },
+    "semantics": {
+      "checksum": "sha256:528f4cdbf56b749d4bc24f5adade73aba42ce807ae900b1d649554b46c8ebec0",
+      "path": "tablegen.smls.json",
+      "source_file_hash": "sha256:e08db12d21fae9a72ff49d067256ddaed17ead68b6f3b3c878eadcbe00a10636"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.td"
+  ],
+  "id": "tablegen",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.tablegen.TableGenLexer",
+    "upstream_file": "pygments/lexers/tablegen.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "tablegen.parg",
+    "semantics": "tablegen.smls"
+  },
+  "title": "TableGen",
+  "version": "1.0.0"
+}

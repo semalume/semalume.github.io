@@ -1,0 +1,54 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:7dca14b47b1524d0a89b3f08f1059f03463457366b9d5109d5b380020efd19ab",
+      "path": "css_pygments.parg.json",
+      "source_file_hash": "sha256:5d9579fdb417675ecaa5cff06477c7d0d445f7dbed53f763847c09cbafbc173e",
+      "source_hash": "sha256:5d9579fdb417675ecaa5cff06477c7d0d445f7dbed53f763847c09cbafbc173e"
+    },
+    "semantics": {
+      "checksum": "sha256:692f26dc5e82e027ffe22424d45c6f2170c730295668324ec5d54bb466864ae3",
+      "path": "css_pygments.smls.json",
+      "source_file_hash": "sha256:fb948174b55141e20b7beedad0488ce148e012f93b5710e7abe284cdd40c3eb9"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.css"
+  ],
+  "id": "css_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/css"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.css.CssLexer",
+    "upstream_file": "pygments/lexers/css.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "css_pygments.parg",
+    "semantics": "css_pygments.smls"
+  },
+  "title": "CSS (Pygments)",
+  "version": "1.0.0"
+}

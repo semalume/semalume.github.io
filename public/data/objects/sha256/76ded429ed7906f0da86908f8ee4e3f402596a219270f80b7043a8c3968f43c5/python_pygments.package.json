@@ -1,0 +1,71 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:063607a4664bbc24a320f17f4e7e7374e3b18b3d440fe9d5a41cc5188c7abd53",
+      "path": "python_pygments.parg.json",
+      "source_file_hash": "sha256:58949878a5960112851df7d3aa627a9baa0af579d80e8e01afc9e8fb07d0db4c",
+      "source_hash": "sha256:58949878a5960112851df7d3aa627a9baa0af579d80e8e01afc9e8fb07d0db4c"
+    },
+    "semantics": {
+      "checksum": "sha256:9428d6e05703e489e9886d2135e10a089786318ac14dafd045cbdf9af6e25866",
+      "path": "python_pygments.smls.json",
+      "source_file_hash": "sha256:d3ff8ab4041c841936aec55b8df08566c27450379384e5dcc0e616adba258d52"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.py",
+    "*.pyw",
+    "*.pyi",
+    "*.jy",
+    "*.sage",
+    "*.sc",
+    "SConstruct",
+    "SConscript",
+    "*.bzl",
+    "BUCK",
+    "BUILD",
+    "BUILD.bazel",
+    "WORKSPACE",
+    "*.tac",
+    "*.pye"
+  ],
+  "id": "python_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-python",
+    "application/x-python",
+    "text/x-python3",
+    "application/x-python3"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.python.PythonLexer",
+    "upstream_file": "pygments/lexers/python.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "python_pygments.parg",
+    "semantics": "python_pygments.smls"
+  },
+  "title": "Python (Pygments)",
+  "version": "1.0.0"
+}

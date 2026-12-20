@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:09b0b4be3f3e861931ef52b2dde95aef75f2aec9bb3450d37d2478af09c99e6e",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "django_pygments"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "sql_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:c265077bcf5b386bc48bba299ae5ba88b135e97ad64b9b85dbd781c4a1f5279a",
+    "entry": "main",
+    "file": "sql_jinja.parg",
+    "source_hash": "sha256:b923d6f7b269b9aa2a297cbd8fab585e5b9e493cf0ae6bb92525a8109b5c8866"
+  },
+  "kind": "semalume.semantics",
+  "language": "sql_jinja",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "sql_jinja.smls",
+    "hash": "sha256:aeb38ee6be1b02340a95c62f6338cc8d716bcb99c2feaa9205d00fdf917bbdb8"
+  },
+  "vocabulary_version": "1.0.0"
+}

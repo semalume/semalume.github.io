@@ -1,0 +1,56 @@
+{
+  "aliases": [
+    "antlr-actionscript",
+    "antlr-as"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:aa39cda531cccbc6c74af1f502ff9d5ef2da0a800c9d50ed481972807c852252",
+      "path": "antlr_actionscript.parg.json",
+      "source_file_hash": "sha256:9ba7d785874865a1db33b965aace260315f8c84240a4bc6d20539e8f2be6b343",
+      "source_hash": "sha256:9ba7d785874865a1db33b965aace260315f8c84240a4bc6d20539e8f2be6b343"
+    },
+    "semantics": {
+      "checksum": "sha256:0bc9291a870801c52cdfbcd3ed2064cd36ad0e6400e8a5626bf6539e366fe6a2",
+      "path": "antlr_actionscript.smls.json",
+      "source_file_hash": "sha256:df392ab173a499d8b0ea9818792facd82f8ff8115c5df8be95a7a70fbcecf987"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.G",
+    "*.g"
+  ],
+  "id": "antlr_actionscript",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.parsers.AntlrActionScriptLexer",
+    "upstream_file": "pygments/lexers/parsers.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "antlr_actionscript.parg",
+    "semantics": "antlr_actionscript.smls"
+  },
+  "title": "ANTLR With ActionScript Target",
+  "version": "1.0.0"
+}

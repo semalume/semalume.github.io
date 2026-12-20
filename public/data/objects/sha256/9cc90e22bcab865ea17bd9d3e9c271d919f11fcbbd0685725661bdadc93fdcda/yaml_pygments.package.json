@@ -1,0 +1,55 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:364e04b56f0fb8387fcf9eca49bb58114030549d1e18b9b5d72403065a9a8270",
+      "path": "yaml_pygments.parg.json",
+      "source_file_hash": "sha256:fe4a7c9241657e66e398d1c81f253479c397e2a53315bb4321adde5c6f8102e9",
+      "source_hash": "sha256:fe4a7c9241657e66e398d1c81f253479c397e2a53315bb4321adde5c6f8102e9"
+    },
+    "semantics": {
+      "checksum": "sha256:0d27c8760da6a0e2ab13ccfd2933bd3ff185bb68b25173fabf4b3c9889a4a678",
+      "path": "yaml_pygments.smls.json",
+      "source_file_hash": "sha256:060766c0ce97ef904a2092fc66247522d6ae9c7942303775ef250f12241152be"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.yaml",
+    "*.yml"
+  ],
+  "id": "yaml_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-yaml"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.data.YamlLexer",
+    "upstream_file": "pygments/lexers/data.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "yaml_pygments.parg",
+    "semantics": "yaml_pygments.smls"
+  },
+  "title": "YAML (Pygments)",
+  "version": "1.0.0"
+}

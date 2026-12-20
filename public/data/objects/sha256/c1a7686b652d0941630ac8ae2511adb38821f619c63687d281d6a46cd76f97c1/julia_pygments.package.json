@@ -1,0 +1,55 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:ec1d6dd871e48a2e10bdf5abaefb472c74ab39ac513f26c730d46a3c92ab1733",
+      "path": "julia_pygments.parg.json",
+      "source_file_hash": "sha256:8ec6a70a98204bae06c6ac6d5e4d15b852cb35e6d6c07636177a7e5d872879bc",
+      "source_hash": "sha256:8ec6a70a98204bae06c6ac6d5e4d15b852cb35e6d6c07636177a7e5d872879bc"
+    },
+    "semantics": {
+      "checksum": "sha256:8eee26f1b6298dc98bcd7cbb967827602c356c64b0e09f92d590703fb438d2eb",
+      "path": "julia_pygments.smls.json",
+      "source_file_hash": "sha256:523f0f8ab7e319f7825b4cdc04d398c778ca60437c540a37615c46aeaf634b51"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.jl"
+  ],
+  "id": "julia_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-julia",
+    "application/x-julia"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.julia.JuliaLexer",
+    "upstream_file": "pygments/lexers/julia.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "julia_pygments.parg",
+    "semantics": "julia_pygments.smls"
+  },
+  "title": "Julia (Pygments)",
+  "version": "1.0.0"
+}

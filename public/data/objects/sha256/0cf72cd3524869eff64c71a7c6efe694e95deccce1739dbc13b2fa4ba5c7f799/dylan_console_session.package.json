@@ -1,0 +1,50 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:57ba2aecfe8375e2e5d55fc375c5dbb0259a9140cab12f1fff2c6171792f7631",
+      "path": "dylan_console_session.parg.json",
+      "source_file_hash": "sha256:7cf0cf566e403f45712f4dcfb9802d65636888d760ce8fe52e1cd05a5d0fb1fd",
+      "source_hash": "sha256:7cf0cf566e403f45712f4dcfb9802d65636888d760ce8fe52e1cd05a5d0fb1fd"
+    },
+    "semantics": {
+      "checksum": "sha256:58906a001892306b655889b016200edd9522d644331917ee360c784f96188f64",
+      "path": "dylan_console_session.smls.json",
+      "source_file_hash": "sha256:170a04aea794656735caca43190d83fc64f59cc115be794a8ea581f0de551fca"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "dylan_console_session",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Auxiliary session helper for Pygments 2.20.0 console session composition (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.dylan.DylanConsoleLexer (session helper)",
+    "upstream_file": "pygments/lexers/dylan.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "dylan_console_session.parg",
+    "semantics": "dylan_console_session.smls"
+  },
+  "title": "Dylan session helper (Pygments)",
+  "version": "1.0.0"
+}

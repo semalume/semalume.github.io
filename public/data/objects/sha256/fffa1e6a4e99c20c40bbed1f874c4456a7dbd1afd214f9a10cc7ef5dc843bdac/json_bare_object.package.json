@@ -1,0 +1,52 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:71b95b5cf71be8798784b6281ba4dac5f06eb2a95482b9006d5e3573bbd82b2b",
+      "path": "json_bare_object.parg.json",
+      "source_file_hash": "sha256:afba66d966431c0e8db7b7d82132e493c95280dbca193e6f28055e42731cead8",
+      "source_hash": "sha256:afba66d966431c0e8db7b7d82132e493c95280dbca193e6f28055e42731cead8"
+    },
+    "semantics": {
+      "checksum": "sha256:47e8099e6d974bd2d8b69a86a4ecbb383fbaf4beed3c0db96ec3afc6f33944a5",
+      "path": "json_bare_object.smls.json",
+      "source_file_hash": "sha256:7a2b5014e0ff0e1ef42a9eae6f72cd62747106059395e2d73a921a7db6c9f5e3"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "json_bare_object",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "Pygments JsonBareObjectLexer is deprecated since 2.8.0 and behaves the same as JsonLexer; this port mirrors json_pygments."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.data.JsonBareObjectLexer",
+    "upstream_file": "pygments/lexers/data.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "json_bare_object.parg",
+    "semantics": "json_bare_object.smls"
+  },
+  "title": "JSONBareObject",
+  "version": "1.0.0"
+}

@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "ragel-java"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:670d4ac7a57ee37c030b26ced6b75d510ea980bbdefddee4284e2b4467f5d253",
+      "path": "ragel_java.parg.json",
+      "source_file_hash": "sha256:47efdc32c597429e36a69d4a564383641ed9cef5312fa0d2027ea058f173fbd6",
+      "source_hash": "sha256:47efdc32c597429e36a69d4a564383641ed9cef5312fa0d2027ea058f173fbd6"
+    },
+    "semantics": {
+      "checksum": "sha256:ff2c8c149cf9d4f7c4bcf7074f29d848c88e9916f1fc925b7fc0b87d971bde7d",
+      "path": "ragel_java.smls.json",
+      "source_file_hash": "sha256:fda3f5817ff1daa6f2d6191728c4a1caa0bf580d53e7b67b3a1b689fa10140bb"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.rl"
+  ],
+  "id": "ragel_java",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.parsers.RagelJavaLexer",
+    "upstream_file": "pygments/lexers/parsers.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "ragel_java.parg",
+    "semantics": "ragel_java.smls"
+  },
+  "title": "Ragel in Java Host",
+  "version": "1.0.0"
+}

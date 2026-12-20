@@ -1,0 +1,58 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:29b5f7d12f29ee727048aedb6c945db6a0307d9c2cf0c419a3848ed57c51e209",
+      "path": "perl_pygments.parg.json",
+      "source_file_hash": "sha256:8fbe736b279c2d96b0c12f6ce68acf339b9895a5e08022b370432f84636f2b70",
+      "source_hash": "sha256:8fbe736b279c2d96b0c12f6ce68acf339b9895a5e08022b370432f84636f2b70"
+    },
+    "semantics": {
+      "checksum": "sha256:821f86addd49dbfb14885baca3940c89c00b3d7d1611476b72156860d84d141a",
+      "path": "perl_pygments.smls.json",
+      "source_file_hash": "sha256:f33774d686022cbc5138d36d6e669e79c69454beca0f32433eb2e1ed693032bc"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.pl",
+    "*.pm",
+    "*.t",
+    "*.perl"
+  ],
+  "id": "perl_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-perl",
+    "application/x-perl"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.perl.PerlLexer",
+    "upstream_file": "pygments/lexers/perl.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "perl_pygments.parg",
+    "semantics": "perl_pygments.smls"
+  },
+  "title": "Perl (Pygments)",
+  "version": "1.0.0"
+}

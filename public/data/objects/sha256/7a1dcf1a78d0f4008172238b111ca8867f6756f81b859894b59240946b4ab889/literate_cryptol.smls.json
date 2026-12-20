@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:04f673fb93735a2be5681003c14e55f7ab41b0b16f62b83d59a653ad9de02e96",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "base": {
+      "entry": "main",
+      "language": "cryptol"
+    },
+    "kind": "literate",
+    "style": "auto",
+    "tex": {
+      "entry": "main",
+      "language": "tex_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:3587c948a3a83975e173a0dd10e3fec73734677eb7c3536f2a683d73f4b8fc4d",
+    "entry": "main",
+    "file": "literate_cryptol.parg",
+    "source_hash": "sha256:2303a9331aac45546f1b7837f253f80d999dbd0a5927ca06cf212e3bcaa3e740"
+  },
+  "kind": "semalume.semantics",
+  "language": "literate_cryptol",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "literate_cryptol.smls",
+    "hash": "sha256:27e39ed7089a3777de5bce77bdf392c0f833c514fc65967d532457189973fbbb"
+  },
+  "vocabulary_version": "1.0.0"
+}

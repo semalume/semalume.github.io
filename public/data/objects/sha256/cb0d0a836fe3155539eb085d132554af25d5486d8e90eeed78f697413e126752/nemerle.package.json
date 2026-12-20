@@ -1,0 +1,56 @@
+{
+  "aliases": [
+    "nemerle"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:f4e6d909da7792cb98f8b2dd9542503a05a152b933fadf9970cc79462940af06",
+      "path": "nemerle.parg.json",
+      "source_file_hash": "sha256:75bbee16b8be857de6a794a6c9c34879a390ae948c47a2c721a242717d440260",
+      "source_hash": "sha256:75bbee16b8be857de6a794a6c9c34879a390ae948c47a2c721a242717d440260"
+    },
+    "semantics": {
+      "checksum": "sha256:0cbc74cacf615a8671671f8df61efbdb241fc5b0a335288494482f4b30ca079c",
+      "path": "nemerle.smls.json",
+      "source_file_hash": "sha256:f10a006e177fa4cb71b972d6b7f35c86564c6d2b4092d1de4e340d1e1e779ade"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.n"
+  ],
+  "id": "nemerle",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-nemerle"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.dotnet.NemerleLexer",
+    "upstream_file": "pygments/lexers/dotnet.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "nemerle.parg",
+    "semantics": "nemerle.smls"
+  },
+  "title": "Nemerle (Pygments)",
+  "version": "1.0.0"
+}

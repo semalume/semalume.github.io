@@ -1,0 +1,50 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:350fb55b6cc77491e3df04e8eb89b7487affbb3e77a196d8d2fb0def734a9c44",
+      "path": "iex_session.parg.json",
+      "source_file_hash": "sha256:58e625b05b4b14b94c474dedaa0d3b1d97a9d2ab81f9ea2e1a25e6fd06be2e2a",
+      "source_hash": "sha256:58e625b05b4b14b94c474dedaa0d3b1d97a9d2ab81f9ea2e1a25e6fd06be2e2a"
+    },
+    "semantics": {
+      "checksum": "sha256:656cb274da04246cb23cda88f4d3ce9f82d93deeefa53decdf3f790500512479",
+      "path": "iex_session.smls.json",
+      "source_file_hash": "sha256:383c8a537c23ece8f63fa55c8898489d3aaaaec1fff2c03d44d188010d946f09"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "iex_session",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Auxiliary session helper for Pygments 2.20.0 console session composition (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.erlang.ElixirConsoleLexer (session helper)",
+    "upstream_file": "pygments/lexers/erlang.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "iex_session.parg",
+    "semantics": "iex_session.smls"
+  },
+  "title": "Elixir iex session helper (Pygments)",
+  "version": "1.0.0"
+}

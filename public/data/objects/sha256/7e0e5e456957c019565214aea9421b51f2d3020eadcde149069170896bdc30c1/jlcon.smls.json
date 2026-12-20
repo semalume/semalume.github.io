@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:e3e3e44c4e5f7039c0e762b8f30499261d30e323db81c076c9106a2e8812134e",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "jlcon_session"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "julia_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:2e20f10e94d3df1196174ffd79fbc90bd40bafcb1b2685904f107ccf2b38d677",
+    "entry": "main",
+    "file": "jlcon.parg",
+    "source_hash": "sha256:c75572c6efbc3560ca4c941c942cc1a180bee9eab684a7edbd78027d9324dbf7"
+  },
+  "kind": "semalume.semantics",
+  "language": "jlcon",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "jlcon.smls",
+    "hash": "sha256:57810ceb753b42c9a9654b82b338e52fcd9c62a0d89c618b315efefca768555f"
+  },
+  "vocabulary_version": "1.0.0"
+}

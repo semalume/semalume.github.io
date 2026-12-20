@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "cpp-objdump",
+    "c++-objdumb",
+    "cxx-objdump"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:37fca8370ffa83526aec34249f7bcab278817a795ce451df4208657df5d4d727",
+      "path": "cpp_objdump.parg.json",
+      "source_file_hash": "sha256:3fad46d0b3ed7faf0f388068f4352576092b784484c36b44f0773f07428d67bb",
+      "source_hash": "sha256:3fad46d0b3ed7faf0f388068f4352576092b784484c36b44f0773f07428d67bb"
+    },
+    "semantics": {
+      "checksum": "sha256:6c487bfbd8f3b0724ae3a80ca4d6031a88451b36f25f6093d6e8d67e1f6bd11b",
+      "path": "cpp_objdump.smls.json",
+      "source_file_hash": "sha256:29c994e2697c336bb72f336c6d6ca6197d0582c3441e6844f801e6dfd64e2be3"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.cpp-objdump",
+    "*.c++-objdump",
+    "*.cxx-objdump"
+  ],
+  "id": "cpp_objdump",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-cpp-objdump"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.asm.CppObjdumpLexer",
+    "upstream_file": "pygments/lexers/asm.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "cpp_objdump.parg",
+    "semantics": "cpp_objdump.smls"
+  },
+  "title": "cpp-objdump",
+  "version": "1.0.0"
+}

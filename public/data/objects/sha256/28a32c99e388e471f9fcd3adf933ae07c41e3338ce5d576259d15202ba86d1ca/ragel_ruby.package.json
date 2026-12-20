@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "ragel-ruby",
+    "ragel-rb"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:72e0f836aad3dbf697307686039a2c33f1c7264c8af48625e063476c35f2edce",
+      "path": "ragel_ruby.parg.json",
+      "source_file_hash": "sha256:338225deda719ba4aca7f663bf1d871d99c9e20a7d4af534de808cb260d1c88c",
+      "source_hash": "sha256:338225deda719ba4aca7f663bf1d871d99c9e20a7d4af534de808cb260d1c88c"
+    },
+    "semantics": {
+      "checksum": "sha256:0a4ed3f9ff764158fe6a5056096785eba7f53361d5955b93b148803c5f48af06",
+      "path": "ragel_ruby.smls.json",
+      "source_file_hash": "sha256:ea81184367f2ca16e4ddf9fd4c82adb73052aa6f432a10451f2248e8390d0962"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.rl"
+  ],
+  "id": "ragel_ruby",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.parsers.RagelRubyLexer",
+    "upstream_file": "pygments/lexers/parsers.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "ragel_ruby.parg",
+    "semantics": "ragel_ruby.smls"
+  },
+  "title": "Ragel in Ruby Host",
+  "version": "1.0.0"
+}

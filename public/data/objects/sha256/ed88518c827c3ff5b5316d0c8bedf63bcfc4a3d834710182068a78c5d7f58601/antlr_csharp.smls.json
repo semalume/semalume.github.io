@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:3cca7bdd24bd6aaaedcc605fe4e71ea19b81933f52d37cbc6d952097577b3c76",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "antlr"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "csharp_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:f8bd99d03344a370eebbba583ccec6fd9b1feff81469a9c844fa102c721fb7c9",
+    "entry": "main",
+    "file": "antlr_csharp.parg",
+    "source_hash": "sha256:0cd0facec94dc64c0c4f8eaff6ea3def1f4cc46057d93214ae36b307d18d2019"
+  },
+  "kind": "semalume.semantics",
+  "language": "antlr_csharp",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "antlr_csharp.smls",
+    "hash": "sha256:c67c90a02fe3493467e0d39e895d926e5145908f2209486818f5f4c210d01a7b"
+  },
+  "vocabulary_version": "1.0.0"
+}

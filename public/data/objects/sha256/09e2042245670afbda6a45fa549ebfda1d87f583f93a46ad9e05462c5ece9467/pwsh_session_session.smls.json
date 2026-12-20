@@ -1,0 +1,65 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "other",
+      "selector": "sh_code"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.output",
+      "selector": "sh_output"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.prompt",
+      "selector": "sh_prompt"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.prompt",
+      "selector": "sh_venv"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "sh_venv_ws"
+    }
+  ],
+  "checksum": "sha256:41a2b86be4e9ef1d84e10c11998278c69b9c9c1fc4da07e5def0ff411f44bb9a",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:9f33a5f762765228c31f4f8669328a6200c8a2b7a22789514df7c6a59c554090",
+    "entry": "main",
+    "file": "pwsh_session_session.parg",
+    "source_hash": "sha256:6014e7634bc6ac0ee658a53118eb2ec7abfefec86da72cfd080fc9cc980467fe"
+  },
+  "kind": "semalume.semantics",
+  "language": "pwsh_session_session",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "pwsh_session_session.smls",
+    "hash": "sha256:b705ab7ceee6eca35583d4a2a64c395ec204cdcbfce2ff9553454a23356d5c4e"
+  },
+  "vocabulary_version": "1.0.0"
+}

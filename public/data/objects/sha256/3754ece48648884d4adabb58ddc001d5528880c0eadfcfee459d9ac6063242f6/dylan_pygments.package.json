@@ -1,0 +1,56 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:07e81b5867e607f0960d71436d46c2ea4c4ae943a0ed62f14b2d2ff8827f1188",
+      "path": "dylan_pygments.parg.json",
+      "source_file_hash": "sha256:59ecaf57a3f1b904f36e31e06610b5ef664cce58962ac167db7f8e1fb4b05a7e",
+      "source_hash": "sha256:59ecaf57a3f1b904f36e31e06610b5ef664cce58962ac167db7f8e1fb4b05a7e"
+    },
+    "semantics": {
+      "checksum": "sha256:32b9a8d6016c1388035721085b4d3b7ebb399abd0d0815399eb067e30d694f2d",
+      "path": "dylan_pygments.smls.json",
+      "source_file_hash": "sha256:5b8425c110bfed2096324d26e143fb6919af103b08a9fb04f57835a2f9ff8834"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.dylan",
+    "*.dyl",
+    "*.intr"
+  ],
+  "id": "dylan_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-dylan"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.dylan.DylanLexer",
+    "upstream_file": "pygments/lexers/dylan.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "dylan_pygments.parg",
+    "semantics": "dylan_pygments.smls"
+  },
+  "title": "Dylan (Pygments)",
+  "version": "1.0.0"
+}

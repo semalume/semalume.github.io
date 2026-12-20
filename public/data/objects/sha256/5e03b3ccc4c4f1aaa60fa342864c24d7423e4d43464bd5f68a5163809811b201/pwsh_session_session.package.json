@@ -1,0 +1,50 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:9f33a5f762765228c31f4f8669328a6200c8a2b7a22789514df7c6a59c554090",
+      "path": "pwsh_session_session.parg.json",
+      "source_file_hash": "sha256:6014e7634bc6ac0ee658a53118eb2ec7abfefec86da72cfd080fc9cc980467fe",
+      "source_hash": "sha256:6014e7634bc6ac0ee658a53118eb2ec7abfefec86da72cfd080fc9cc980467fe"
+    },
+    "semantics": {
+      "checksum": "sha256:41a2b86be4e9ef1d84e10c11998278c69b9c9c1fc4da07e5def0ff411f44bb9a",
+      "path": "pwsh_session_session.smls.json",
+      "source_file_hash": "sha256:b705ab7ceee6eca35583d4a2a64c395ec204cdcbfce2ff9553454a23356d5c4e"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "pwsh_session_session",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.shell.PowerShellSessionLexer",
+    "upstream_file": "pygments/lexers/shell.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "pwsh_session_session.parg",
+    "semantics": "pwsh_session_session.smls"
+  },
+  "title": "PowerShell session helper",
+  "version": "1.0.0"
+}

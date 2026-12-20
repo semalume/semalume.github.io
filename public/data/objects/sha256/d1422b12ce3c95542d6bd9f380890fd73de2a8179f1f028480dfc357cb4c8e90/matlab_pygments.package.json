@@ -1,0 +1,54 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:be5515d380f8dab4f0ef44a1cdccdace6586b0ddbaa4e91ce9c726d7d49e7a32",
+      "path": "matlab_pygments.parg.json",
+      "source_file_hash": "sha256:31fe81351b8110a97375d1b277b95191a3c24d4c739c524d7d8975c0fbca4b32",
+      "source_hash": "sha256:31fe81351b8110a97375d1b277b95191a3c24d4c739c524d7d8975c0fbca4b32"
+    },
+    "semantics": {
+      "checksum": "sha256:2d5297d4f530b6df6b6ad55a5c023bbffe4b1bc0b2ce02f190515d51f97ca97c",
+      "path": "matlab_pygments.smls.json",
+      "source_file_hash": "sha256:73bd38bd6356137dc012ba624794d9e0842245e70761f7d4730e4fc9bc928f76"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.m"
+  ],
+  "id": "matlab_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/matlab"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.matlab.MatlabLexer",
+    "upstream_file": "pygments/lexers/matlab.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "matlab_pygments.parg",
+    "semantics": "matlab_pygments.smls"
+  },
+  "title": "MATLAB (Pygments)",
+  "version": "1.0.0"
+}

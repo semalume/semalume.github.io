@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:b0d760049c5a915dff9a8d2b218207a02a6d36ef402be1311e60e356f8d558b4",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "myghty"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "html_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:eee754963904946e11aa44282dcdbc7253f20db8df27392e0ea78b86bfaadb66",
+    "entry": "main",
+    "file": "html_myghty.parg",
+    "source_hash": "sha256:94f75a4efd37d89887f7c1676cdbed5bed0fb0baf0e24d9859fdff5196755afc"
+  },
+  "kind": "semalume.semantics",
+  "language": "html_myghty",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "html_myghty.smls",
+    "hash": "sha256:137a44944293731bb5fc2ebfd6b070afa5d615d7539651995205035376528e4c"
+  },
+  "vocabulary_version": "1.0.0"
+}

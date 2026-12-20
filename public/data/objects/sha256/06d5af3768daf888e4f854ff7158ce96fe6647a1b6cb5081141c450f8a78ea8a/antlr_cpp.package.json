@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "antlr-cpp"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:b2411d893dda43b351fe0a1db234933ca8e209e22e224e8a9f897396ad38e631",
+      "path": "antlr_cpp.parg.json",
+      "source_file_hash": "sha256:c8774d6e17702dd121d5a6d1d599032b2a6abed6d5423208b0a14e4363c8b2e3",
+      "source_hash": "sha256:c8774d6e17702dd121d5a6d1d599032b2a6abed6d5423208b0a14e4363c8b2e3"
+    },
+    "semantics": {
+      "checksum": "sha256:1401fd65faccc0e0e002d1cc848d3b2990ee609886625de62772071bebab95b3",
+      "path": "antlr_cpp.smls.json",
+      "source_file_hash": "sha256:f21c284710db069f2f1a354bf1f2904a48e4546e8109dc157db06d5d69f7dc45"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.G",
+    "*.g"
+  ],
+  "id": "antlr_cpp",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.parsers.AntlrCppLexer",
+    "upstream_file": "pygments/lexers/parsers.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "antlr_cpp.parg",
+    "semantics": "antlr_cpp.smls"
+  },
+  "title": "ANTLR With CPP Target",
+  "version": "1.0.0"
+}

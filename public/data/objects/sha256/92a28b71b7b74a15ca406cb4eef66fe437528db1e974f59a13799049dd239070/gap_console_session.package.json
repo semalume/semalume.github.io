@@ -1,0 +1,50 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:93d331865c3422a7d8e8c360feaf442ed1782734842deb3f3ce0df1a2835e385",
+      "path": "gap_console_session.parg.json",
+      "source_file_hash": "sha256:5e58fd7e538ec5bfc1bb9306afa1ad4aa539bf3fa12d37ea23875a04665c4f7e",
+      "source_hash": "sha256:5e58fd7e538ec5bfc1bb9306afa1ad4aa539bf3fa12d37ea23875a04665c4f7e"
+    },
+    "semantics": {
+      "checksum": "sha256:62f49a287573a8fb531f1d9c3cc075c955b98d7d6e3fb4d17008a791e63c6130",
+      "path": "gap_console_session.smls.json",
+      "source_file_hash": "sha256:a014bec1becdbd4c44b24f6b3dcaff505562dd34aac140290ebbf2b5d8b1c72c"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "gap_console_session",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Auxiliary session helper for Pygments 2.20.0 console session composition (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.algebra.GAPConsoleLexer (session helper)",
+    "upstream_file": "pygments/lexers/algebra.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "gap_console_session.parg",
+    "semantics": "gap_console_session.smls"
+  },
+  "title": "GAP session helper (Pygments)",
+  "version": "1.0.0"
+}

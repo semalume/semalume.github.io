@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:a9f1a798b0ca81af37c2333c44082a64cfe79c5e2c044860d844974a5cca3875",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "slash_language_pygments"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "html_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:7a43a30cb1aef450d559a4ec08246ca94858147860a2f2451ebb86f931d3dccf",
+    "entry": "main",
+    "file": "slash.parg",
+    "source_hash": "sha256:5f80a8374142cc7d954a4b9284d16bfa102cbaf0fcdb181d7da233e49986c2ca"
+  },
+  "kind": "semalume.semantics",
+  "language": "slash",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "slash.smls",
+    "hash": "sha256:acad8463081a659c698e3c93e08cb4222ffeb7141ebffc83c89fee256e3678b6"
+  },
+  "vocabulary_version": "1.0.0"
+}

@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "monte"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:35cd9d52f9f67eb755f20effecb80e997e082f95e8099781b6494851ab591f3b",
+      "path": "monte.parg.json",
+      "source_file_hash": "sha256:2206f94aaa3a01d57b1c360eb75c64c9a6d190f8dde4d3a2aaedcd31e1bdf7ea",
+      "source_hash": "sha256:2206f94aaa3a01d57b1c360eb75c64c9a6d190f8dde4d3a2aaedcd31e1bdf7ea"
+    },
+    "semantics": {
+      "checksum": "sha256:c2adb999cddd5f12d44dbf9a81ac04979ec9ca02d052c2a6e8050a09855927f0",
+      "path": "monte.smls.json",
+      "source_file_hash": "sha256:722a14f77f7a569fe4be30589327824636d2030a5ff7763fc7395e8853650c25"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.mt"
+  ],
+  "id": "monte",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.monte.MonteLexer",
+    "upstream_file": "pygments/lexers/monte.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "monte.parg",
+    "semantics": "monte.smls"
+  },
+  "title": "Monte",
+  "version": "1.0.0"
+}

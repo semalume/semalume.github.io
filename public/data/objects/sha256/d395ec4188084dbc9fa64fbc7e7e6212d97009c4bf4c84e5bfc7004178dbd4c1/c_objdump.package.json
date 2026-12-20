@@ -1,0 +1,56 @@
+{
+  "aliases": [
+    "c-objdump"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:06db8e7ec3ccd6d2560617d7baca80f3b22c14a832cad9077221f3d167a83b42",
+      "path": "c_objdump.parg.json",
+      "source_file_hash": "sha256:98b976c32e362eba0e14ee6dd83fa8b098096687dded8ecdda0e218a1f8e68d3",
+      "source_hash": "sha256:98b976c32e362eba0e14ee6dd83fa8b098096687dded8ecdda0e218a1f8e68d3"
+    },
+    "semantics": {
+      "checksum": "sha256:3c1a4851c87be47fa2747d847adc30acc3d695f5781295250de6915ebddabc77",
+      "path": "c_objdump.smls.json",
+      "source_file_hash": "sha256:9e9efa3e6e7c8ccc106f3f2ab80384e8971d3ad8135db9128156a4c94ed26ce2"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.c-objdump"
+  ],
+  "id": "c_objdump",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-c-objdump"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.asm.CObjdumpLexer",
+    "upstream_file": "pygments/lexers/asm.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "c_objdump.parg",
+    "semantics": "c_objdump.smls"
+  },
+  "title": "c-objdump",
+  "version": "1.0.0"
+}

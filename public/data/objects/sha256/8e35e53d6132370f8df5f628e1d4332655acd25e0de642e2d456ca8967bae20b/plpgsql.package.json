@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "plpgsql"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:26efea0bd472e8faaace65798296928cbaa76764666e8f6822634a1a44db9b71",
+      "path": "plpgsql.parg.json",
+      "source_file_hash": "sha256:15e6e361586cf53c8a38a82027d90658ef4fe5be4a0d74f1a5842d171079c6ec",
+      "source_hash": "sha256:15e6e361586cf53c8a38a82027d90658ef4fe5be4a0d74f1a5842d171079c6ec"
+    },
+    "semantics": {
+      "checksum": "sha256:1edab85ec1c70b4b0d2d34ec9a72dbf8db65cd224869ced690aa6f7e1e46e70e",
+      "path": "plpgsql.smls.json",
+      "source_file_hash": "sha256:a33fd837ec6887e428dcd66a8be47f06ab7739c0c0d02e73c2c1ed3e43467c67"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "plpgsql",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-plpgsql"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "Dollar-quoted bodies are emitted as String rather than delegated to the dynamically selected LANGUAGE lexer (matching the existing postgresql port); no embedded language dispatch is performed."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.sql.PlPgsqlLexer",
+    "upstream_file": "pygments/lexers/sql.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "plpgsql.parg",
+    "semantics": "plpgsql.smls"
+  },
+  "title": "PL/pgSQL",
+  "version": "1.0.0"
+}

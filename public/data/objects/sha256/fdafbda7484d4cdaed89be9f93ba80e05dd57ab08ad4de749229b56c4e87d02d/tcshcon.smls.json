@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:f65aba82525ee6a16f69aae4db3717a2052dee244c9d31d091adc96b4d42e880",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "tcshcon_session"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "tcsh"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:194b5e8ff261e9a2fda9368a33f197bd2cd78fa3107a04a09400e661349ae7c6",
+    "entry": "main",
+    "file": "tcshcon.parg",
+    "source_hash": "sha256:bb618ff378f12d8156e374c02cd904cf7f571eb16d2055c9d9e94571dc5f8ff3"
+  },
+  "kind": "semalume.semantics",
+  "language": "tcshcon",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "tcshcon.smls",
+    "hash": "sha256:42f19f67df1203d9f2266fb4bf2f354fd9196ba1f0be8468954dff9421c403a8"
+  },
+  "vocabulary_version": "1.0.0"
+}

@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "doscon"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:d6b7153eb8629a2a45a885364e637da102e158217b1e4c9f168216c8b52ca650",
+      "path": "doscon.parg.json",
+      "source_file_hash": "sha256:be6c5166f7cfdaca45627c199e062dcfccd39b8f6e147ffe8cffc9bb1117c92e",
+      "source_hash": "sha256:be6c5166f7cfdaca45627c199e062dcfccd39b8f6e147ffe8cffc9bb1117c92e"
+    },
+    "semantics": {
+      "checksum": "sha256:417b3abe0293d44115d0cbd6b7628aa9237df0dfa528312a956c3dda85ce7af8",
+      "path": "doscon.smls.json",
+      "source_file_hash": "sha256:c14b857ccf722e89a149323994e166c0f49bdc5c527f0b152138814605d6ce39"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "doscon",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.shell.MSDOSSessionLexer",
+    "upstream_file": "pygments/lexers/shell.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "doscon.parg",
+    "semantics": "doscon.smls"
+  },
+  "title": "MSDOS Session",
+  "version": "1.0.0"
+}

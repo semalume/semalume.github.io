@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "xml+ruby",
+    "xml+erb"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:935b506004895751a7041897114ae3d37677399bfdc42019a973a667c743d8ff",
+      "path": "xml_ruby.parg.json",
+      "source_file_hash": "sha256:61696100d15d86ce3f37678ba3947e393ca2f46146163898e94b204ac23b776d",
+      "source_hash": "sha256:61696100d15d86ce3f37678ba3947e393ca2f46146163898e94b204ac23b776d"
+    },
+    "semantics": {
+      "checksum": "sha256:720cb85bc474df20f7642748ef39215f103c129b4c06418610514c65f3221f3c",
+      "path": "xml_ruby.smls.json",
+      "source_file_hash": "sha256:21b66d57335ef2ee14546223c987c626fe05f1e459116272bc0ccefc9f20930e"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "xml_ruby",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "application/xml+ruby"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.XmlErbLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "xml_ruby.parg",
+    "semantics": "xml_ruby.smls"
+  },
+  "title": "XML+Ruby",
+  "version": "1.0.0"
+}

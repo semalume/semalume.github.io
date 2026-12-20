@@ -1,0 +1,52 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:5fa8646e389e2b2e151c02df23d022121a48450b82e2ae771b125d454c32a954",
+      "path": "php_startinline_pygments.parg.json",
+      "source_file_hash": "sha256:c57bdaf6a9aa0b53ba7fb57c271f6c38ef088ccae80c908c4c1066ee36a5765e",
+      "source_hash": "sha256:c57bdaf6a9aa0b53ba7fb57c271f6c38ef088ccae80c908c4c1066ee36a5765e"
+    },
+    "semantics": {
+      "checksum": "sha256:16ee706a955ccd9ed34d831df4659a8c769777a58d509de159f04f59a8e0403a",
+      "path": "php_startinline_pygments.smls.json",
+      "source_file_hash": "sha256:3314ced311a19233e932eb05edc26cc515b82cb633576f827eeb012f4ec94dc2"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "php_startinline_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "Ported with non-default option startinline=True; all other options match the default PhpLexer port."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.php.PhpLexer",
+    "upstream_file": "pygments/lexers/php.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "php_startinline_pygments.parg",
+    "semantics": "php_startinline_pygments.smls"
+  },
+  "title": "PHP inline (startinline, Pygments)",
+  "version": "1.0.0"
+}

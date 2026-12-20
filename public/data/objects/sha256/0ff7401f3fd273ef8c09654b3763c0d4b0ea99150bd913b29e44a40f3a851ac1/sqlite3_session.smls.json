@@ -1,0 +1,65 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "other",
+      "selector": "sq_code"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.output",
+      "selector": "sq_output"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.prompt",
+      "selector": "sq_prompt"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.traceback",
+      "selector": "sq_traceback"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "sq_ws"
+    }
+  ],
+  "checksum": "sha256:1492cb332ad2fc6e67342e0cd1812fddce4937d209a20c652f344a97ca06d45e",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:95e3c9ee0c70540a137e39b4d0709ee7d867fd73671870d719f7967caf116244",
+    "entry": "main",
+    "file": "sqlite3_session.parg",
+    "source_hash": "sha256:bd17357a07fa9778dd07412d58ec5c4d104a6ccda485007d24611c1198f098b0"
+  },
+  "kind": "semalume.semantics",
+  "language": "sqlite3_session",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "sqlite3_session.smls",
+    "hash": "sha256:874d26ed6c5fb54964e66e3c783f10b70402e0814b1bd0333739ec8ce9eb267a"
+  },
+  "vocabulary_version": "1.0.0"
+}

@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "swig"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:9f9f492dce5aae5e77cd510c8986891d9c20ee84d4e1d0528eebd3997c3f6cc1",
+      "path": "swig.parg.json",
+      "source_file_hash": "sha256:7d86b2132a11b4bab520056379d16d0a77be52dba48ac4dc669d54597c063a44",
+      "source_hash": "sha256:7d86b2132a11b4bab520056379d16d0a77be52dba48ac4dc669d54597c063a44"
+    },
+    "semantics": {
+      "checksum": "sha256:1743d5371c899ffc96c32f9c504cbd540cd80c0c636dc6c27c85baf7571d4881",
+      "path": "swig.smls.json",
+      "source_file_hash": "sha256:ce50d5b8667014504509d2a82991e796b36d80af9f4b2981d7522ad951a40888"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.swg",
+    "*.i"
+  ],
+  "id": "swig",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/swig"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "The lexer class SwigLexer is defined in pygments/lexers/c_like.py in Pygments 2.20.0 and inherits CppLexer -> CFamilyLexer from pygments/lexers/c_cpp.py; the port brief named c_cpp.py.",
+      "The function-definition/declaration regex spans (re-lexed by Pygments via using(this)) are tokenized by dedicated cloned token sets; `namespace` and `case` keyword state pushes inside those spans are tokenized as plain word roles, and a `{` inside a signature is reported as invalid rather than popping back to root.",
+      "The CppLexer root rules appended after default('statement') (__virtual_inheritance... and __offload...) are unreachable in Pygments and omitted.",
+      "When the preprocessor/_ws1 regex expands a block comment across multiple */ closers, the expanded span is emitted as a single comment token rather than re-lexed into separate comment/whitespace tokens."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.c_like.SwigLexer",
+    "upstream_file": "pygments/lexers/c_like.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "swig.parg",
+    "semantics": "swig.smls"
+  },
+  "title": "SWIG",
+  "version": "1.0.0"
+}

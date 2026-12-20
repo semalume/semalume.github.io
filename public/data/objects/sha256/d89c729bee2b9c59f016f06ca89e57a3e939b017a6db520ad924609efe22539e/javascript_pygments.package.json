@@ -1,0 +1,60 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:e0ae11654d03441df83f8e4b97bc300027123e24a16dbbfbaed10caf2def40d8",
+      "path": "javascript_pygments.parg.json",
+      "source_file_hash": "sha256:6e818a7e3c9f2d3d114ee9678f331b86f96de201c5ddcdaad218d7fe5574c8aa",
+      "source_hash": "sha256:6e818a7e3c9f2d3d114ee9678f331b86f96de201c5ddcdaad218d7fe5574c8aa"
+    },
+    "semantics": {
+      "checksum": "sha256:3261e2370d0e5d2f33c0ab67a1c7b1558762a720694c13e8e0552ddf59642abc",
+      "path": "javascript_pygments.smls.json",
+      "source_file_hash": "sha256:2918bb81b35c73cb7854e8918d69dd1f0aaad4cf7f01f3bb97e5857ce764fafc"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.js",
+    "*.jsm",
+    "*.mjs",
+    "*.cjs"
+  ],
+  "id": "javascript_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "application/javascript",
+    "application/x-javascript",
+    "text/x-javascript",
+    "text/javascript"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.javascript.JavascriptLexer",
+    "upstream_file": "pygments/lexers/javascript.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "javascript_pygments.parg",
+    "semantics": "javascript_pygments.smls"
+  },
+  "title": "JavaScript (Pygments)",
+  "version": "1.0.0"
+}

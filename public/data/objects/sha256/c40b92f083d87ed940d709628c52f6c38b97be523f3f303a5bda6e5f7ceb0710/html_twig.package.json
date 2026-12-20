@@ -1,0 +1,56 @@
+{
+  "aliases": [
+    "html+twig"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:e1615c815978605c63719f873946eb9b32b0cb086bbef96f7494d0edac3a8593",
+      "path": "html_twig.parg.json",
+      "source_file_hash": "sha256:e83e56ee9b45a1fa9b2a02b754d90efea017522887d72afa162aed945e37f168",
+      "source_hash": "sha256:e83e56ee9b45a1fa9b2a02b754d90efea017522887d72afa162aed945e37f168"
+    },
+    "semantics": {
+      "checksum": "sha256:3f44b451a179988181db010caa018d17a744fa3f310c87c00d9361ad29a22a8e",
+      "path": "html_twig.smls.json",
+      "source_file_hash": "sha256:69de98092d5c0117abee7e7d379287205b3f9e18ae7b90362ca650e309ef964f"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.twig"
+  ],
+  "id": "html_twig",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/html+twig"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.TwigHtmlLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "html_twig.parg",
+    "semantics": "html_twig.smls"
+  },
+  "title": "HTML+Twig",
+  "version": "1.0.0"
+}

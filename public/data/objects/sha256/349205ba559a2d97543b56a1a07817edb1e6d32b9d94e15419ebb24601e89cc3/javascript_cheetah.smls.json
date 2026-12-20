@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:5b28a4a2fc179e87ad75e6ee8aec5709351f015faa522ca45a79622623392229",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "cheetah"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "javascript_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:8c1ea1cc9d1ce9cb9bd52a0a539ffb78946b0bb074f9fcd9c8e356abf43cbe1a",
+    "entry": "main",
+    "file": "javascript_cheetah.parg",
+    "source_hash": "sha256:2cf010265f4c148219db0111f0e5e954a8122d9ec06fa1e4197e082943e774f3"
+  },
+  "kind": "semalume.semantics",
+  "language": "javascript_cheetah",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "javascript_cheetah.smls",
+    "hash": "sha256:692b629a3b5231d6419db13a00628c1be12dc85abdaafe019275fc5a515972a2"
+  },
+  "vocabulary_version": "1.0.0"
+}

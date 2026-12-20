@@ -1,0 +1,56 @@
+{
+  "aliases": [
+    "charmci"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:6a1e412fb687ed5421a30f6e02ce64caf3597346b370f7ffb4d0df5f0dc73407",
+      "path": "charmci.parg.json",
+      "source_file_hash": "sha256:ceaac008fdec7fce882fcd2cd065ede9c6445f9616867e63103c90b9db3a3a92",
+      "source_hash": "sha256:ceaac008fdec7fce882fcd2cd065ede9c6445f9616867e63103c90b9db3a3a92"
+    },
+    "semantics": {
+      "checksum": "sha256:62c90a192f4b0f4a8427d609fc3ea77ea230b92ed437972cfa5ae01b0bdc87e3",
+      "path": "charmci.smls.json",
+      "source_file_hash": "sha256:7c3946d01de53a7f8009679f1b5f7399699bd8e0a405aaea42412fd7fb837593"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.ci"
+  ],
+  "id": "charmci",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "The function-definition/declaration regex spans (re-lexed by Pygments via using(this)) are tokenized by dedicated cloned token sets; state-pushing keywords inside those spans are tokenized by their word roles without entering the pushed states.",
+      "The CppLexer root rules appended after default('statement') (__virtual_inheritance... and __offload...) are unreachable in Pygments and omitted.",
+      "When the preprocessor/_ws1 regex expands a block comment across multiple */ closers, the expanded span is emitted as a single comment token rather than re-lexed into separate comment/whitespace tokens."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.c_like.CharmciLexer",
+    "upstream_file": "pygments/lexers/c_like.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "charmci.parg",
+    "semantics": "charmci.smls"
+  },
+  "title": "Charmci",
+  "version": "1.0.0"
+}

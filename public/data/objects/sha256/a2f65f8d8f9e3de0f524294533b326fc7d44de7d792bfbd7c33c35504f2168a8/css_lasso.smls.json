@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:659f5b4a5db49f95f45dc960cd9afb91fea59bb706868617bfeebe1ee7a5682b",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "lasso_pygments"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "css_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:beed9ffa00ca5cee61cd037a12a49d0bbf8b576d502968ed3f83b54bb268830a",
+    "entry": "main",
+    "file": "css_lasso.parg",
+    "source_hash": "sha256:055435fda54ae9d94daf7c041448b0a59e9b6e330a7997be1167386d63a4ad64"
+  },
+  "kind": "semalume.semantics",
+  "language": "css_lasso",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "css_lasso.smls",
+    "hash": "sha256:e07ca008d00777b53215658df7a22f99f4aa8d2ac1460b3f4ae86ac1703f8ec0"
+  },
+  "vocabulary_version": "1.0.0"
+}

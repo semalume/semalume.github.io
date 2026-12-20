@@ -1,0 +1,65 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "other",
+      "selector": "sh_code"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.output",
+      "selector": "sh_output"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.prompt",
+      "selector": "sh_prompt"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.prompt",
+      "selector": "sh_venv"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "sh_venv_ws"
+    }
+  ],
+  "checksum": "sha256:abae1fdfa4a576ca461d3bb6dddf70062bdbfb71e2af98accc1e896f37a0a3dc",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:1ca08bef5edb9eccc92ccded59f58be22cdb45575313cb51c1fc75de060af4d5",
+    "entry": "main",
+    "file": "tcshcon_session.parg",
+    "source_hash": "sha256:460eef4479cbc61c970680dcce23c168fa8900af702f32d2459c22f07158c776"
+  },
+  "kind": "semalume.semantics",
+  "language": "tcshcon_session",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "tcshcon_session.smls",
+    "hash": "sha256:8a16bfe6eb117eb158a61f167ce07642f8cc4c6cedd58feef3b6553ac965f99e"
+  },
+  "vocabulary_version": "1.0.0"
+}

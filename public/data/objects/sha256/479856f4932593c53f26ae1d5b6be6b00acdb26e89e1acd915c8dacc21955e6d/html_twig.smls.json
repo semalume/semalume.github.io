@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:3f44b451a179988181db010caa018d17a744fa3f310c87c00d9361ad29a22a8e",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "twig_pygments"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "html_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:e1615c815978605c63719f873946eb9b32b0cb086bbef96f7494d0edac3a8593",
+    "entry": "main",
+    "file": "html_twig.parg",
+    "source_hash": "sha256:e83e56ee9b45a1fa9b2a02b754d90efea017522887d72afa162aed945e37f168"
+  },
+  "kind": "semalume.semantics",
+  "language": "html_twig",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "html_twig.smls",
+    "hash": "sha256:69de98092d5c0117abee7e7d379287205b3f9e18ae7b90362ca650e309ef964f"
+  },
+  "vocabulary_version": "1.0.0"
+}

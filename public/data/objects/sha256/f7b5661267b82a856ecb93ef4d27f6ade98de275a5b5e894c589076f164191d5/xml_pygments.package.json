@@ -1,0 +1,66 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:bba513554122479d44370b5a420160101360316d8517b2cb5f4a8118868ef9cf",
+      "path": "xml_pygments.parg.json",
+      "source_file_hash": "sha256:4d2dde359d2ab269702bde1a23e8508d2a88386ab439ac6928e7a983c992bcfa",
+      "source_hash": "sha256:4d2dde359d2ab269702bde1a23e8508d2a88386ab439ac6928e7a983c992bcfa"
+    },
+    "semantics": {
+      "checksum": "sha256:3f578213ccf871c9bf0adc425e2855a708723bd65311737c333a41d42a135eeb",
+      "path": "xml_pygments.smls.json",
+      "source_file_hash": "sha256:ed6d616b0ab20466c2e86358efcc7324b7580fc7cbc209aa598d7d689edd54e5"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.xml",
+    "*.xsl",
+    "*.rss",
+    "*.xslt",
+    "*.xsd",
+    "*.wsdl",
+    "*.wsf",
+    "*.xbrl",
+    "*.pom"
+  ],
+  "id": "xml_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/xml",
+    "application/xml",
+    "image/svg+xml",
+    "application/rss+xml",
+    "application/atom+xml"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.html.XmlLexer",
+    "upstream_file": "pygments/lexers/html.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "xml_pygments.parg",
+    "semantics": "xml_pygments.smls"
+  },
+  "title": "XML (Pygments)",
+  "version": "1.0.0"
+}

@@ -1,0 +1,50 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:4cff585c111427a4183c1636844bedf0dbb5a22a91624096124298bf261c84ee",
+      "path": "treetop_base_pygments.parg.json",
+      "source_file_hash": "sha256:1078f363b7f01d7a15b0a3ec3c866f3527332f328ed41bfa74f6891ce9d0af14",
+      "source_hash": "sha256:1078f363b7f01d7a15b0a3ec3c866f3527332f328ed41bfa74f6891ce9d0af14"
+    },
+    "semantics": {
+      "checksum": "sha256:85e053cd4ccf7097b26c6d696b891c056989315f8604d36784be42a0338a9ff0",
+      "path": "treetop_base_pygments.smls.json",
+      "source_file_hash": "sha256:45b90d5cac29cfc431dd605710db057193e713e37a5a38664542dad3420e0d39"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "treetop_base_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.parsers.TreetopBaseLexer",
+    "upstream_file": "pygments/lexers/parsers.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "treetop_base_pygments.parg",
+    "semantics": "treetop_base_pygments.smls"
+  },
+  "title": "Treetop Base (Pygments)",
+  "version": "1.0.0"
+}

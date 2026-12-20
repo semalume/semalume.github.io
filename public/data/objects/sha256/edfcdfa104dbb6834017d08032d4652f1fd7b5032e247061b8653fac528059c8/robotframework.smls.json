@@ -1,0 +1,161 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "rf_comment_cap"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "rf_error_cap"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.function",
+      "selector": "rf_fn_cap"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.emphasis",
+      "selector": "rf_gherkin_cap"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.heading",
+      "selector": "rf_heading_cap"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.namespace",
+      "selector": "rf_kw_ns_cap"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "rf_nl_comment_cap"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "rf_nl_punct_cap"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.namespace",
+      "selector": "rf_ns_cap"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "rf_punct_cap"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "rf_punct_l_cap"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "rf_punct_r_cap"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "rf_sep_comment_cap"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "rf_sep_punct_cap"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "rf_str_cap"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.subheading",
+      "selector": "rf_sub_cap"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "rf_v_close_cap"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "rf_v_lbrack_cap"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "rf_v_open_cap"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "rf_v_rbrack_cap"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.variable",
+      "selector": "rf_var_cap"
+    }
+  ],
+  "checksum": "sha256:0b0e4f06e2ed3da0cec2a078c9c8d2527ac522f10d448a52e2b96e7cbe432139",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:90c8221dc221f57bec25c1c6c0a1a1a77a054309b9a921205c802c7d33e28d8d",
+    "entry": "main",
+    "file": "robotframework.parg",
+    "source_hash": "sha256:4bdc69d715e0e150958a7de4afecb45ad3fecef7c857b9dff879706182c2bfdd"
+  },
+  "kind": "semalume.semantics",
+  "language": "robotframework",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "robotframework.smls",
+    "hash": "sha256:53d1179982a8a8416647ea503172699aad715c50f4a3b222b097bcac4c95bf34"
+  },
+  "vocabulary_version": "1.0.0"
+}

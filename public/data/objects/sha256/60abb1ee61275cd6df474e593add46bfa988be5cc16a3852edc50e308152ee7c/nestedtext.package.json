@@ -1,0 +1,53 @@
+{
+  "aliases": [
+    "nestedtext",
+    "nt"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:d7d6b7e50ce8900a44250ee63f8bf52c9a01ca9eae406bdcb15173740d4f9bfb",
+      "path": "nestedtext.parg.json",
+      "source_file_hash": "sha256:c613bcce962729eaa758fbf8c97c4073dfc3c3c3f68592733a944df182860318",
+      "source_hash": "sha256:c613bcce962729eaa758fbf8c97c4073dfc3c3c3f68592733a944df182860318"
+    },
+    "semantics": {
+      "checksum": "sha256:b7374ad110a2f5e60aa696533300d9d473faafda0f629f898b87391c243b2e76",
+      "path": "nestedtext.smls.json",
+      "source_file_hash": "sha256:7f129ba0ac885ecbcefb12377a237384d5bc3e1f00ca00865be220b5be6d83fe"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.nt"
+  ],
+  "id": "nestedtext",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.configs.NestedTextLexer",
+    "upstream_file": "pygments/lexers/configs.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "nestedtext.parg",
+    "semantics": "nestedtext.smls"
+  },
+  "title": "NestedText",
+  "version": "1.0.0"
+}

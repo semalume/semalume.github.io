@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "portugol"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:4bcbb64412a7e7ecd17c35140709a2e3c80bca63731908c693f0b7e0c430caac",
+      "path": "portugol.parg.json",
+      "source_file_hash": "sha256:31c5afb51d7691f315f5ebb651b53a9ce6aa9dd9b1a252517b8bdec8b12dc620",
+      "source_hash": "sha256:31c5afb51d7691f315f5ebb651b53a9ce6aa9dd9b1a252517b8bdec8b12dc620"
+    },
+    "semantics": {
+      "checksum": "sha256:eab20d7dab159d4b19b1c9367a207bc2438a2aa3386abdcee7abdafa6059ac33",
+      "path": "portugol.smls.json",
+      "source_file_hash": "sha256:a94524ff3c9b82e427aa0e6a1aae778092ffdf38b4614deb2b1a271ed851b63c"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.alg",
+    "*.portugol"
+  ],
+  "id": "portugol",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.pascal.PortugolLexer",
+    "upstream_file": "pygments/lexers/pascal.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "portugol.parg",
+    "semantics": "portugol.smls"
+  },
+  "title": "Portugol (Pygments)",
+  "version": "1.0.0"
+}

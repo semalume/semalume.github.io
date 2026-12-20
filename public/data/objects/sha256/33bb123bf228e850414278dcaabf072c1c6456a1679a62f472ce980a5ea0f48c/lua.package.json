@@ -1,0 +1,64 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:fcfac689cbcace4ae5726b356a7db4426058b0bd51b3ac2600bed2a8d23b406e",
+      "path": "lua.parg.json",
+      "source_file_hash": "sha256:324aaf127618e7f794237673d99b8ce1da6f51155bd4f671a259dad982bd71dc",
+      "source_hash": "sha256:324aaf127618e7f794237673d99b8ce1da6f51155bd4f671a259dad982bd71dc"
+    },
+    "semantics": {
+      "checksum": "sha256:25ece43b2028b5e5acd6816d7e4ee046cef1b4cefd20ebc2e532606adead293c",
+      "path": "lua.smls.json",
+      "source_file_hash": "sha256:54eec4b0c8706edd395821d94be14ff5daa5de5aedf389b32f73e6ded6dfc89f"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.lua",
+    "*.wlua"
+  ],
+  "id": "lua",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-lua",
+    "application/x-lua"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [
+      "Rouge lexer options function_highlighting and disabled_modules are not modeled; the grammar always applies default builtin tables."
+    ],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Lua",
+    "upstream_file": "lib/rouge/lexers/lua.rb",
+    "upstream_tag": "lua",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "lua.parg",
+    "semantics": "lua.smls"
+  },
+  "title": "Lua",
+  "version": "1.0.0"
+}

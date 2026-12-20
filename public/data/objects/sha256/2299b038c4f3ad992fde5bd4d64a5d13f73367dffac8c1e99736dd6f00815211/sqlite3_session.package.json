@@ -1,0 +1,50 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:95e3c9ee0c70540a137e39b4d0709ee7d867fd73671870d719f7967caf116244",
+      "path": "sqlite3_session.parg.json",
+      "source_file_hash": "sha256:bd17357a07fa9778dd07412d58ec5c4d104a6ccda485007d24611c1198f098b0",
+      "source_hash": "sha256:bd17357a07fa9778dd07412d58ec5c4d104a6ccda485007d24611c1198f098b0"
+    },
+    "semantics": {
+      "checksum": "sha256:1492cb332ad2fc6e67342e0cd1812fddce4937d209a20c652f344a97ca06d45e",
+      "path": "sqlite3_session.smls.json",
+      "source_file_hash": "sha256:874d26ed6c5fb54964e66e3c783f10b70402e0814b1bd0333739ec8ce9eb267a"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "sqlite3_session",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.sql.SqliteConsoleLexer",
+    "upstream_file": "pygments/lexers/sql.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "sqlite3_session.parg",
+    "semantics": "sqlite3_session.smls"
+  },
+  "title": "sqlite3 console session helper",
+  "version": "1.0.0"
+}

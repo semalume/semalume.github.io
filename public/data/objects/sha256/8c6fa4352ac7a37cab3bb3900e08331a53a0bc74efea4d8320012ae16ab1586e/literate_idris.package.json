@@ -1,0 +1,58 @@
+{
+  "aliases": [
+    "literate-idris",
+    "lidris",
+    "lidr"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:5eb8c3ede721e87c35f4094654ff1a34dc17221f0754aae7160b3bb47704cf58",
+      "path": "literate_idris.parg.json",
+      "source_file_hash": "sha256:7080037fac8ba1c17afc076bb0d3d724da3c248f2599cbb1cbbcbc433dc23742",
+      "source_hash": "sha256:7080037fac8ba1c17afc076bb0d3d724da3c248f2599cbb1cbbcbc433dc23742"
+    },
+    "semantics": {
+      "checksum": "sha256:a4297f41c12183fc5bf0c599285574489f07bbdc1f2d102d7f7dff2161581032",
+      "path": "literate_idris.smls.json",
+      "source_file_hash": "sha256:7cee24a86b54e484d81d8e7ed03382e8db7a9fc966df9f071db2be86cd51cb2d"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.lidr"
+  ],
+  "id": "literate_idris",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-literate-idris"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.haskell.LiterateIdrisLexer",
+    "upstream_file": "pygments/lexers/haskell.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "literate_idris.parg",
+    "semantics": "literate_idris.smls"
+  },
+  "title": "Literate Idris",
+  "version": "1.0.0"
+}

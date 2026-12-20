@@ -1,0 +1,59 @@
+{
+  "aliases": [
+    "xml+django",
+    "xml+jinja"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:1e464bc27c0ea40e08b7e98872337f11f6624360b3464d5bcf49cc68cbdefd3a",
+      "path": "xml_django.parg.json",
+      "source_file_hash": "sha256:8d6afcf683c495f096cacd3acf363dfb958c6b989db09410c6ef0310024599ac",
+      "source_hash": "sha256:8d6afcf683c495f096cacd3acf363dfb958c6b989db09410c6ef0310024599ac"
+    },
+    "semantics": {
+      "checksum": "sha256:813c84e1e13f7dda4b53f49e1e73171376fb03586a193985cf9f7c85b9bb9301",
+      "path": "xml_django.smls.json",
+      "source_file_hash": "sha256:2e73b382f491d70025b3af8971c48ff8533821881d648b95b019d71f2d2e9917"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.xml.j2",
+    "*.xml.jinja2"
+  ],
+  "id": "xml_django",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "application/xml+django",
+    "application/xml+jinja"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.XmlDjangoLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "xml_django.parg",
+    "semantics": "xml_django.smls"
+  },
+  "title": "XML+Django/Jinja",
+  "version": "1.0.0"
+}

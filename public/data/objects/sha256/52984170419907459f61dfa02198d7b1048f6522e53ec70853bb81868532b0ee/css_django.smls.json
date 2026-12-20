@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:c67643b6fddd3d4d113e26d2801ad67d0be0837b0271c19337b9ff08cddea6ce",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "django_pygments"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "css_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:99fe52c9bdfcd3c4653e2c42f859dbc033f21cc20f824e034d352532403cb86a",
+    "entry": "main",
+    "file": "css_django.parg",
+    "source_hash": "sha256:4f90fbf3239b81eacfe18992b51ca3cf90ee2f3d04adcaa4f81870d9dfacf4cf"
+  },
+  "kind": "semalume.semantics",
+  "language": "css_django",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "css_django.smls",
+    "hash": "sha256:bd8e88557754f81afa1afa3565d625226810e3ff5b8dffe7299b95b09f7acc29"
+  },
+  "vocabulary_version": "1.0.0"
+}

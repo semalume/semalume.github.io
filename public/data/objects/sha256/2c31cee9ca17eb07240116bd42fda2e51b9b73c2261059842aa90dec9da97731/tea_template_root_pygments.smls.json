@@ -1,0 +1,61 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "ttr_keyword_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "ttr_keyword_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "other",
+      "selector": "ttr_other"
+    }
+  ],
+  "checksum": "sha256:029b2aaf2d7c33fde47d0266721ec2f516f4187eb8f4b1c7ac07626ca293034c",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [
+    {
+      "entry": "main",
+      "language": "tealang_pygments",
+      "max_depth": 4,
+      "selector": "ttr_tealang_region",
+      "selector_kind": "rule"
+    }
+  ],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:0619bb2619f8a6e2cc5a0f0ba22ab7d22b801104d5ca3084098565a3e8393fa2",
+    "entry": "main",
+    "file": "tea_template_root_pygments.parg",
+    "source_hash": "sha256:606e9f0eed0e5a1930548da3d7d92723b3819d5c0a8214791873e3f0dd89d780"
+  },
+  "kind": "semalume.semantics",
+  "language": "tea_template_root_pygments",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "tea_template_root_pygments.smls",
+    "hash": "sha256:58f08c962629f55e478f6b2fac8ab2da4025112cb0b29fbf3816463e50bf2285"
+  },
+  "vocabulary_version": "1.0.0"
+}

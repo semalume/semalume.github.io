@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "genshi",
+    "kid",
+    "xml+genshi",
+    "xml+kid"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:713212bfa11a14d576072ad3470d271e835bbade1fa5267f9b2ec94d238230fc",
+      "path": "genshi.parg.json",
+      "source_file_hash": "sha256:5a17827dd0d1f8247bf7eedd342538e8261fc4e01e8cd2de0af26cd9cb4517f6",
+      "source_hash": "sha256:5a17827dd0d1f8247bf7eedd342538e8261fc4e01e8cd2de0af26cd9cb4517f6"
+    },
+    "semantics": {
+      "checksum": "sha256:beb77e24961617e9f8a223f249cdc105cc3504c959c0303eb4d9e973bf72ace2",
+      "path": "genshi.smls.json",
+      "source_file_hash": "sha256:606e67896935ad8ab1051b8cc4db50c4f1ad6b40e312a03face5da8ec24280fc"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.kid"
+  ],
+  "id": "genshi",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "application/x-genshi",
+    "application/x-kid"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.GenshiLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "genshi.parg",
+    "semantics": "genshi.smls"
+  },
+  "title": "Genshi",
+  "version": "1.0.0"
+}

@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:b0b667496c415be82b91c3bec90e5e01dbe3c82f5444e8702367b217555d1c44",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "mozpercentpreproc"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "css_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:a573a8d45be62f354ae882696a2385f77740a81e1f101b96615e990b9c5cc4fc",
+    "entry": "main",
+    "file": "css_mozpreproc.parg",
+    "source_hash": "sha256:bbc720ea134be71d726ffc201f77fff9666b2895aa2675068c568e550a89e308"
+  },
+  "kind": "semalume.semantics",
+  "language": "css_mozpreproc",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "css_mozpreproc.smls",
+    "hash": "sha256:d91469a31954fcc3c4cd94c72562feff29fbc0de74f5ac6717c4ff7439ab3d24"
+  },
+  "vocabulary_version": "1.0.0"
+}

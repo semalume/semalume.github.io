@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:cd9521c65c6282bc94e29804c3b30df08bb42dc0f83ff7688dbf0db9d3ae2fe1",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "smarty_pygments"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "css_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:e176fb118556ab3ee9dd8571146c476859c27182d4d03eddf4e9cb8552211af9",
+    "entry": "main",
+    "file": "css_smarty.parg",
+    "source_hash": "sha256:5d1b090a6a6db748ba22d855ed2b7871f6c45a0530b48cabcc82e52edb5fdbc9"
+  },
+  "kind": "semalume.semantics",
+  "language": "css_smarty",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "css_smarty.smls",
+    "hash": "sha256:654b1e5aa0ab06ff4d812604883f04197b4601453ce846d58b3b16377ae1d998"
+  },
+  "vocabulary_version": "1.0.0"
+}

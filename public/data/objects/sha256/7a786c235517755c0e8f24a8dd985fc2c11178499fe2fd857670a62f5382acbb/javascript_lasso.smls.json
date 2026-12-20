@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:6b684f5a27c9c16a2780f3e9d1e4c96fe00264a0d50f6639b11227e9037bf66b",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "lasso_pygments"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "javascript_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:bc7e28b9b55bb0ad9efb6eb026898bbc1b9bb6434128aa375533e30bee2a2d37",
+    "entry": "main",
+    "file": "javascript_lasso.parg",
+    "source_hash": "sha256:0425882bcd35e2fd6410ee2b42bc2ff40b0b9e0679831cb8f460ce90b11eab04"
+  },
+  "kind": "semalume.semantics",
+  "language": "javascript_lasso",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "javascript_lasso.smls",
+    "hash": "sha256:f909aabeede0d78dd703e01838bc15700711d4f85eb7f380900976a84b8a5391"
+  },
+  "vocabulary_version": "1.0.0"
+}

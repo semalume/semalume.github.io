@@ -1,0 +1,57 @@
+{
+  "aliases": [
+    "jsonld",
+    "json-ld"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:c9caaa62e6487dc792f806e2b89bddf254d456e4354d0039b7f8afffdcffc5f8",
+      "path": "jsonld.parg.json",
+      "source_file_hash": "sha256:e00123781755c21ce7bc2fcbfac279f1dba38a6b492b398adf79eb83de30cb1c",
+      "source_hash": "sha256:e00123781755c21ce7bc2fcbfac279f1dba38a6b492b398adf79eb83de30cb1c"
+    },
+    "semantics": {
+      "checksum": "sha256:46614f3b5fe6e11931c566ba9f9cd91a96fd20adf3e9edddba40fb0deafae1d3",
+      "path": "jsonld.smls.json",
+      "source_file_hash": "sha256:09d54ee369aa0440e9a13e50b80d5e3771ca67be66c573219b601441b6f85a36"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.jsonld"
+  ],
+  "id": "jsonld",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "application/ld+json"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.data.JsonLdLexer",
+    "upstream_file": "pygments/lexers/data.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "jsonld.parg",
+    "semantics": "jsonld.smls"
+  },
+  "title": "JSON-LD",
+  "version": "1.0.0"
+}

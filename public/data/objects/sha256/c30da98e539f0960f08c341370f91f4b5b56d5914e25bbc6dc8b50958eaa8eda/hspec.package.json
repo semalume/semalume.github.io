@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "hspec"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:45c8d128f1386cd39d1cf69791989a11e76bd1b0ed7bdfa9a1d93ceea24004a7",
+      "path": "hspec.parg.json",
+      "source_file_hash": "sha256:2f0c0d70d9adc020dbb16e6ac4934502c420a251aaf1d13106ff823622b29bb6",
+      "source_hash": "sha256:2f0c0d70d9adc020dbb16e6ac4934502c420a251aaf1d13106ff823622b29bb6"
+    },
+    "semantics": {
+      "checksum": "sha256:0913e700351a4203278b35f9a5a4ddeab6059f85aa0d63ec394ca8b75c8ee4cf",
+      "path": "hspec.smls.json",
+      "source_file_hash": "sha256:e7728f68ade69ce4d076338c3635b379e06881ddcc63a8ea81e14af4213af65a"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*Spec.hs"
+  ],
+  "id": "hspec",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.haskell.HspecLexer",
+    "upstream_file": "pygments/lexers/haskell.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "hspec.parg",
+    "semantics": "hspec.smls"
+  },
+  "title": "Hspec",
+  "version": "1.0.0"
+}

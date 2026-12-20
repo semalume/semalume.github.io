@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:e060f3488fd707299c511ae9ab9b1409cb3fae25af4b4a027d78767c63ba9c05",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "generic_aspx_pygments"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "csharp_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:1c062bb122d69fbd02c16f699a02d3e276d7d7e87edc956b0c3875666a6de489",
+    "entry": "main",
+    "file": "aspx_cs.parg",
+    "source_hash": "sha256:7012f998745d6b79242c91756fdd9d3302158935ef8d669af97b13eef35277da"
+  },
+  "kind": "semalume.semantics",
+  "language": "aspx_cs",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "aspx_cs.smls",
+    "hash": "sha256:05aac81ca8bf5bdf8539af574b7738e1671ae50817261691df2e9bd98c27b8f6"
+  },
+  "vocabulary_version": "1.0.0"
+}

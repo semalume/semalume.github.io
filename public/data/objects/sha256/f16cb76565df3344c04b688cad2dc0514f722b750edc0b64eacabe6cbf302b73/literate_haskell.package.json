@@ -1,0 +1,69 @@
+{
+  "aliases": [
+    "lithaskell",
+    "lhaskell",
+    "lhs"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:ae1bbf6bab54c0cbab089504559a7f116eac16fd7a55f43dc63d4495af6a46d8",
+      "path": "literate_haskell.parg.json",
+      "source_file_hash": "sha256:86589ffab894ec2f35c68b753445e7e1d8391222d4a3d97fcb76b7a74f5a3227",
+      "source_hash": "sha256:86589ffab894ec2f35c68b753445e7e1d8391222d4a3d97fcb76b7a74f5a3227"
+    },
+    "semantics": {
+      "checksum": "sha256:f77fea227cd2fd2d7498a206ac3a1ed767e2bf446a30bd902f54e59b8032cad4",
+      "path": "literate_haskell.smls.json",
+      "source_file_hash": "sha256:58eee04897ba06b0368842882984e1f6c0e2ab001c719d0f835f285767c05b4b"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.lhs"
+  ],
+  "id": "literate_haskell",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-literate-haskell"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [
+      "Literate Haskell bird-track code lines ('> ' prefix) are tokenized one line at a time by the inlined Haskell grammar: the outer '>' marker is emitted as entity.name.label and the remainder of the line (including its trailing newline) is delegated to the Haskell lexer.",
+      "Haskell lexer state is not carried across separate '>' code lines: multi-line constructs (nested block comments, preprocessor comments, string literals/gaps, quasi-quotations, and multi-line import/module/function lists) that Rouge's delegated Haskell lexer continues across consecutive code lines are tokenized per line (recovery-tagged corpus cases).",
+      "The TeX literate Haskell dialect is not supported (Rouge leaves it as a TODO).",
+      "Haskell line-start doc comments preceded by the literate '> ' marker are tokenized as line comments, matching the delegated-slice behavior where the marker and its following space place '--' off the line start."
+    ],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::LiterateHaskell",
+    "upstream_file": "lib/rouge/lexers/literate_haskell.rb",
+    "upstream_tag": "literate_haskell",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "literate_haskell.parg",
+    "semantics": "literate_haskell.smls"
+  },
+  "title": "Literate Haskell",
+  "version": "1.0.0"
+}

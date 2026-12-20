@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "html+genshi",
+    "html+kid"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:7c7cb03c8d6aa1335986a11665c7789f9d984ea888e417f9e5782765821ff207",
+      "path": "html_genshi.parg.json",
+      "source_file_hash": "sha256:d1751e2ffe3390c46620a374d57516abfa5573690e46b67fb64a895cb497394f",
+      "source_hash": "sha256:d1751e2ffe3390c46620a374d57516abfa5573690e46b67fb64a895cb497394f"
+    },
+    "semantics": {
+      "checksum": "sha256:99e9450088fe82a554c700020552b68473d033a11f63d073cdd7746f29dfdcc1",
+      "path": "html_genshi.smls.json",
+      "source_file_hash": "sha256:fd9b46039e8e58c7f1011eca6094cad4392bb0b4f5c9b975fb49709584adcb0a"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "html_genshi",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/html+genshi"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.HtmlGenshiLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "html_genshi.parg",
+    "semantics": "html_genshi.smls"
+  },
+  "title": "HTML+Genshi",
+  "version": "1.0.0"
+}

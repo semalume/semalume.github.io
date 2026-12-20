@@ -1,0 +1,50 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:ef4df8f49a165a6dd9b4c4896b3db2823e27874574e00ab3042f4f5fcb395916",
+      "path": "nodejsrepl_session.parg.json",
+      "source_file_hash": "sha256:1670fb2515d5ee37e4086fd6a50b788ff4ec784185128652939355c6b28c8a02",
+      "source_hash": "sha256:1670fb2515d5ee37e4086fd6a50b788ff4ec784185128652939355c6b28c8a02"
+    },
+    "semantics": {
+      "checksum": "sha256:df1c773a71241999c2843d9f8e1fc8d0d0f37886ed07ed34eb1d8bacf2b8834c",
+      "path": "nodejsrepl_session.smls.json",
+      "source_file_hash": "sha256:d2560a3670c7e980817b30f4adc2f0e78d6d7691ae74e70758751687cc2206db"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "nodejsrepl_session",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Auxiliary session helper for Pygments 2.20.0 console session composition (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.javascript.NodeConsoleLexer (session helper)",
+    "upstream_file": "pygments/lexers/javascript.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "nodejsrepl_session.parg",
+    "semantics": "nodejsrepl_session.smls"
+  },
+  "title": "Node.js REPL session helper (Pygments)",
+  "version": "1.0.0"
+}

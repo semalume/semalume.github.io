@@ -1,0 +1,62 @@
+{
+  "aliases": [
+    "javascript+cheetah",
+    "js+cheetah",
+    "javascript+spitfire",
+    "js+spitfire"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:8c1ea1cc9d1ce9cb9bd52a0a539ffb78946b0bb074f9fcd9c8e356abf43cbe1a",
+      "path": "javascript_cheetah.parg.json",
+      "source_file_hash": "sha256:2cf010265f4c148219db0111f0e5e954a8122d9ec06fa1e4197e082943e774f3",
+      "source_hash": "sha256:2cf010265f4c148219db0111f0e5e954a8122d9ec06fa1e4197e082943e774f3"
+    },
+    "semantics": {
+      "checksum": "sha256:5b28a4a2fc179e87ad75e6ee8aec5709351f015faa522ca45a79622623392229",
+      "path": "javascript_cheetah.smls.json",
+      "source_file_hash": "sha256:692b629a3b5231d6419db13a00628c1be12dc85abdaafe019275fc5a515972a2"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "javascript_cheetah",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "application/x-javascript+cheetah",
+    "text/x-javascript+cheetah",
+    "text/javascript+cheetah",
+    "application/x-javascript+spitfire",
+    "text/x-javascript+spitfire",
+    "text/javascript+spitfire"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.CheetahJavascriptLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "javascript_cheetah.parg",
+    "semantics": "javascript_cheetah.smls"
+  },
+  "title": "JavaScript+Cheetah",
+  "version": "1.0.0"
+}

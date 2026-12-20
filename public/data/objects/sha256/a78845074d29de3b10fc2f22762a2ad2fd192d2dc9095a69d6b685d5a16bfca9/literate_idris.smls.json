@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:a4297f41c12183fc5bf0c599285574489f07bbdc1f2d102d7f7dff2161581032",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "base": {
+      "entry": "main",
+      "language": "idris_pygments"
+    },
+    "kind": "literate",
+    "style": "auto",
+    "tex": {
+      "entry": "main",
+      "language": "tex_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:5eb8c3ede721e87c35f4094654ff1a34dc17221f0754aae7160b3bb47704cf58",
+    "entry": "main",
+    "file": "literate_idris.parg",
+    "source_hash": "sha256:7080037fac8ba1c17afc076bb0d3d724da3c248f2599cbb1cbbcbc433dc23742"
+  },
+  "kind": "semalume.semantics",
+  "language": "literate_idris",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "literate_idris.smls",
+    "hash": "sha256:7cee24a86b54e484d81d8e7ed03382e8db7a9fc966df9f071db2be86cd51cb2d"
+  },
+  "vocabulary_version": "1.0.0"
+}

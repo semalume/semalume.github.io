@@ -1,0 +1,54 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:d6e7b2643eafc110d66686b6ef2227666023f5ecac712b897bbc6eb2451d58be",
+      "path": "idris_pygments.parg.json",
+      "source_file_hash": "sha256:4d408199477ba876f41049fdb9e08c2181af570660956ea38221d04c4cf142f5",
+      "source_hash": "sha256:4d408199477ba876f41049fdb9e08c2181af570660956ea38221d04c4cf142f5"
+    },
+    "semantics": {
+      "checksum": "sha256:c3a2245c2f716f6683dd4b051aa03304c5475f4efd785e8b1853d5f283138480",
+      "path": "idris_pygments.smls.json",
+      "source_file_hash": "sha256:9bb505be643a9434c5bde56461b6ef910e5df5f084ca3970c8b3b53fb352a524"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.idr"
+  ],
+  "id": "idris_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-idris"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.haskell.IdrisLexer",
+    "upstream_file": "pygments/lexers/haskell.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "idris_pygments.parg",
+    "semantics": "idris_pygments.smls"
+  },
+  "title": "Idris (Pygments)",
+  "version": "1.0.0"
+}

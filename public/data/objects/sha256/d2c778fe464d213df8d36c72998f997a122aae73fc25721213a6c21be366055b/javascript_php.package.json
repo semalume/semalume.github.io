@@ -1,0 +1,57 @@
+{
+  "aliases": [
+    "javascript+php",
+    "js+php"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:26f54fe2f57ddb43efa93b56ec874591eeac3725330cc4b6440020ef1a5d1eb3",
+      "path": "javascript_php.parg.json",
+      "source_file_hash": "sha256:1d0b48d1d6dddb02881aab0bdbc8eb0931fdc2d6ccaa6a5ef2a237c4913868a8",
+      "source_hash": "sha256:1d0b48d1d6dddb02881aab0bdbc8eb0931fdc2d6ccaa6a5ef2a237c4913868a8"
+    },
+    "semantics": {
+      "checksum": "sha256:12f99860a5598c93a6c65752ab64fbdc822db67a2231d2221ca7fe3e735f3801",
+      "path": "javascript_php.smls.json",
+      "source_file_hash": "sha256:5c0c56e13536ed90ed419f809b3132b2b821701f0c265f66b2d1047de144fa3a"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "javascript_php",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "application/x-javascript+php",
+    "text/x-javascript+php",
+    "text/javascript+php"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.JavascriptPhpLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "javascript_php.parg",
+    "semantics": "javascript_php.smls"
+  },
+  "title": "JavaScript+PHP",
+  "version": "1.0.0"
+}

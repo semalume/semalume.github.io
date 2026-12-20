@@ -1,0 +1,54 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:2f11fa69d7d0329882fa1feca9803a3d611183e69913291f67b71d5a04266dec",
+      "path": "sql_pygments.parg.json",
+      "source_file_hash": "sha256:490889a217866346c61e2c8cce5029fcfa1d673b77832a0247b4adc8eebe40fe",
+      "source_hash": "sha256:490889a217866346c61e2c8cce5029fcfa1d673b77832a0247b4adc8eebe40fe"
+    },
+    "semantics": {
+      "checksum": "sha256:dcc5c2be2878643d4793745b2da5651e76bca6d2947c9dd28b8f321ff0294341",
+      "path": "sql_pygments.smls.json",
+      "source_file_hash": "sha256:976bf89a22e8e01c698c20c214d7ab5e0eed7fb552e35f3a951002ac8724ddee"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.sql"
+  ],
+  "id": "sql_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-sql"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.sql.SqlLexer",
+    "upstream_file": "pygments/lexers/sql.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "sql_pygments.parg",
+    "semantics": "sql_pygments.smls"
+  },
+  "title": "SQL (Pygments)",
+  "version": "1.0.0"
+}

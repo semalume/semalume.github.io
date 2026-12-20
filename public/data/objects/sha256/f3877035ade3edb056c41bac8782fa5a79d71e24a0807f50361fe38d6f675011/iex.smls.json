@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:f5529c5be0b42a6d071b2f51b95eba8dd627b1227f53978ef9885f25e5e1c0f2",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "iex_session"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "elixir_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:df2ef4c291af1c7c7916d168b0b5985140bd8104f90c90eaa67f2d88be03cf07",
+    "entry": "main",
+    "file": "iex.parg",
+    "source_hash": "sha256:b1254de2ed83ff4c6e05a55a21ceb30373d65d8df93a087b1e7df972ba7b1ee3"
+  },
+  "kind": "semalume.semantics",
+  "language": "iex",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "iex.smls",
+    "hash": "sha256:af49a1b73c4b601e0c5ece31f53a9fa47d2ed245887c532098ffdb10b390d5a8"
+  },
+  "vocabulary_version": "1.0.0"
+}

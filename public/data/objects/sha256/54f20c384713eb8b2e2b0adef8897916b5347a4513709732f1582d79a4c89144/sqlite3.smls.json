@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:bd2ff8b5cd73cd0cb306a99e7df4a854bf871a7cde3b307fb2d228de511efb1b",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "sqlite3_session"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "sql_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:844408779ff1befd8c3d11c0d93bd220d1f16b9635214e726b4e47f61d96ab02",
+    "entry": "main",
+    "file": "sqlite3.parg",
+    "source_hash": "sha256:29621e2f57150a743eba726f160cfc37cb45d7f9690700338ce3fe5fb2f2ce36"
+  },
+  "kind": "semalume.semantics",
+  "language": "sqlite3",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "sqlite3.smls",
+    "hash": "sha256:ebea2e59c9a20103ddf1007c5474cdcc50bff3d65abe8afec2d1984dba5bba72"
+  },
+  "vocabulary_version": "1.0.0"
+}

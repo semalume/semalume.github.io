@@ -1,0 +1,56 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:7d315bc15f6db66d649da6df910167e2fcaa46a88162bbfb40fce40e7d614e8c",
+      "path": "actionscript_pygments.parg.json",
+      "source_file_hash": "sha256:2014cf03f44e6e9d185e9912e001429ce5e577c867e6c9075664626830c0062f",
+      "source_hash": "sha256:2014cf03f44e6e9d185e9912e001429ce5e577c867e6c9075664626830c0062f"
+    },
+    "semantics": {
+      "checksum": "sha256:3ce7d83895410fe61552ce77f28d1b42c179dbce080254791f0c5b798ba33978",
+      "path": "actionscript_pygments.smls.json",
+      "source_file_hash": "sha256:7ecc054c66b5a61da493b6c86e7c116d0513d324809c78e29b4957e376da0978"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.as"
+  ],
+  "id": "actionscript_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "application/x-actionscript",
+    "text/x-actionscript",
+    "text/actionscript"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.actionscript.ActionScriptLexer",
+    "upstream_file": "pygments/lexers/actionscript.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "actionscript_pygments.parg",
+    "semantics": "actionscript_pygments.smls"
+  },
+  "title": "ActionScript (Pygments)",
+  "version": "1.0.0"
+}

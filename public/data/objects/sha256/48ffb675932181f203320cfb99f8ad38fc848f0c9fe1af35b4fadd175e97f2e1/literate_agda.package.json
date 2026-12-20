@@ -1,0 +1,57 @@
+{
+  "aliases": [
+    "literate-agda",
+    "lagda"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:8181043775aabb66f1a92144bbf2d00885f03d543ecd3d3ba8a589d635bec928",
+      "path": "literate_agda.parg.json",
+      "source_file_hash": "sha256:c5f5898fe1bd15b6a5c0978c620e6d57f842160ecc835da154985223d2d62c76",
+      "source_hash": "sha256:c5f5898fe1bd15b6a5c0978c620e6d57f842160ecc835da154985223d2d62c76"
+    },
+    "semantics": {
+      "checksum": "sha256:b3ff00fe0eeddac7e530f833e51742d592b5466fd603abaab9ceaa36cb2aabf0",
+      "path": "literate_agda.smls.json",
+      "source_file_hash": "sha256:b9b6fc8ef84a8fb86721ab1a79ad53a520a4887c6c180ba4780e4c698ec0021c"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.lagda"
+  ],
+  "id": "literate_agda",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-literate-agda"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.haskell.LiterateAgdaLexer",
+    "upstream_file": "pygments/lexers/haskell.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "literate_agda.parg",
+    "semantics": "literate_agda.smls"
+  },
+  "title": "Literate Agda",
+  "version": "1.0.0"
+}

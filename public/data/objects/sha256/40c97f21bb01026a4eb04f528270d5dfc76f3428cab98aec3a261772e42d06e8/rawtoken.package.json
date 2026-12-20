@@ -1,0 +1,57 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:41681da2fe41de1bdcb0e93c527d391b8caf69978f69c9a3cf4dc8d04c756b4b",
+      "path": "rawtoken.parg.json",
+      "source_file_hash": "sha256:0c41e737704be678193400b94dd738986e6c30ed114802c79127691a999cc66b",
+      "source_hash": "sha256:0c41e737704be678193400b94dd738986e6c30ed114802c79127691a999cc66b"
+    },
+    "semantics": {
+      "checksum": "sha256:50fe38545deeb5b2ce3a4f60649f04fddcb32e35d76150c79025430c8bf34ff9",
+      "path": "rawtoken.smls.json",
+      "source_file_hash": "sha256:5e5d1fff184c4bcc96522cac6405824a039df872dd4e310e0af648e14d3f18f3"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "rawtoken",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "application/x-pygments-tokens"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "Pygments RawTokenLexer.get_tokens() strips trailing newlines and appends one before lexing; this port applies get_tokens_unprocessed semantics (the parity oracle instantiates the class with stripnl=False, ensurenl=False and calls get_tokens_unprocessed directly, aligning each newline-terminated raw line with its emitted token's role).",
+      "Pygments yields decoded literal values with cumulative value-length indices; this port assigns the derived token role to the whole raw source line so tokens cover the input bytes contiguously.",
+      "A final line without a trailing newline is ignored by Pygments get_tokens_unprocessed but is emitted as an invalid token here so the input is fully covered.",
+      "Literal parsing covers the Python string literal forms emitted by RawTokenFormatter (single/double/triple quoted, u/r prefixes, standard escapes); other ast.literal_eval expression forms such as implicit concatenation and parentheses are not accepted."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.special.RawTokenLexer",
+    "upstream_file": "pygments/lexers/special.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "rawtoken.parg",
+    "semantics": "rawtoken.smls"
+  },
+  "title": "Raw token data",
+  "version": "1.0.0"
+}
