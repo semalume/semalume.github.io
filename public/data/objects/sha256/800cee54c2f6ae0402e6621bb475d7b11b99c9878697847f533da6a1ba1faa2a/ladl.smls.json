@@ -1,0 +1,215 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.line",
+      "selector": "comment_line"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.documentation",
+      "selector": "definition_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.integer",
+      "selector": "integer"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.attribute",
+      "selector": "key"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "lit_28_13"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "lit_29_14"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "lit_2c_18"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "lit_2c_19"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "lit_3a_12"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "lit_3b_8"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "lit_3c_2"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "lit_3d_10"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "lit_5b_17"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "lit_5d_20"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.declaration",
+      "selector": "lit_646566696e6974696f6e_9"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.declaration",
+      "selector": "lit_696e7374616e6365_1"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.declaration",
+      "selector": "lit_696e7374616e6365_3"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.declaration",
+      "selector": "lit_696e7374616e6365_4"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "lit_697361_7"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "lit_726566_11"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "lit_7b_15"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "lit_7b_21"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "lit_7b_5"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "lit_7d_16"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "lit_7d_22"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "lit_7d_6"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.label",
+      "selector": "name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "selector": "string"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.constant",
+      "selector": "symbol"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.type",
+      "selector": "type"
+    }
+  ],
+  "checksum": "sha256:601f2ccbfcbd145e64b12da4406c905aea4be62a851b5fabc1bb6ffc54ec9af4",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:8454a454fef6386ce00b33f82438dd79805fd05380791f29fb5e90abbc04bb2a",
+    "entry": "main",
+    "file": "ladl.parg",
+    "source_hash": "sha256:f37f401b98af4ece4d923635f2b6c4341248f2dd4dc835d70d46a1221ba633e9"
+  },
+  "kind": "semalume.semantics",
+  "language": "ladl",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "ladl.smls",
+    "hash": "sha256:25924aebc5478cdc9332fd232d6f5f8997512d0be13f807402ffd7344129af50"
+  },
+  "vocabulary_version": "1.0.0"
+}

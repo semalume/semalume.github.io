@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "wast",
+    "wat"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:6657cb037e996db660911857c9e80a6383aeb432e0e25f12f5cd6d8fb3ef1d80",
+      "path": "wast.parg.json",
+      "source_file_hash": "sha256:043ac41522183ac9e496af650e98eeaf5e91e55abb08b38718079bacaf4e3985",
+      "source_hash": "sha256:043ac41522183ac9e496af650e98eeaf5e91e55abb08b38718079bacaf4e3985"
+    },
+    "semantics": {
+      "checksum": "sha256:2983230b7e1af2fa2186b0515bc4375c078d6fcd6fb4d0049498b928e73ff291",
+      "path": "wast.smls.json",
+      "source_file_hash": "sha256:e80e45da944d67816c18bd98b8118a2e88550872cb8b08d1e90a9bb0d41b40b6"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.wat",
+    "*.wast"
+  ],
+  "id": "wast",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.webassembly.WatLexer",
+    "upstream_file": "pygments/lexers/webassembly.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "wast.parg",
+    "semantics": "wast.smls"
+  },
+  "title": "WebAssembly",
+  "version": "1.0.0"
+}

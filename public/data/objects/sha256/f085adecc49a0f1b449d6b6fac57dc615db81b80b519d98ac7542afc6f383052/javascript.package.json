@@ -1,0 +1,70 @@
+{
+  "aliases": [
+    "js"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:113d3ce41dc618e08cf4db565ab92d41404fc994c44665dda0fb610f9db9f3cf",
+      "path": "javascript.parg.json",
+      "source_file_hash": "sha256:2878c1fc25e0eca20fbe894e4b5c5883422fb90f5a6f169dc95020a6fa5fb7be",
+      "source_hash": "sha256:2878c1fc25e0eca20fbe894e4b5c5883422fb90f5a6f169dc95020a6fa5fb7be"
+    },
+    "semantics": {
+      "checksum": "sha256:992231fd9d723f6d2085eb7170c60c6b744e7944823d802f7969f8a9637112f8",
+      "path": "javascript.smls.json",
+      "source_file_hash": "sha256:f4145b81a354ce2bdbea1074558a67b15d5a289cb94c09392c4bd6630ca11c19"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.cjs",
+    "*.js",
+    "*.mjs"
+  ],
+  "id": "javascript",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "application/javascript",
+    "application/x-javascript",
+    "text/javascript",
+    "text/x-javascript"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [
+      "Rouge's :bad_regex state is defined but has no incoming transition in the upstream lexer and is not modeled.",
+      "Ruby's \\p{Word} and \\b word-character classes are modeled as Unicode categories L, Nl, Nd, M, Pc plus ZWNJ/ZWJ; other platform-specific word characters outside that union may differ."
+    ],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Javascript",
+    "upstream_file": "lib/rouge/lexers/javascript.rb",
+    "upstream_tag": "javascript",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "javascript.parg",
+    "semantics": "javascript.smls"
+  },
+  "title": "JavaScript",
+  "version": "1.0.0"
+}

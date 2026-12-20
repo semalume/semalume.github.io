@@ -1,0 +1,449 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.attribute",
+      "selector": "haml_attr_assign_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "haml_attr_error_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.attribute",
+      "selector": "haml_attr_name_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "haml_attr_value_dq_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "haml_attr_value_error_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.variable.global",
+      "selector": "haml_attr_value_gvar_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.variable.instance",
+      "selector": "haml_attr_value_ivar_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "haml_attr_value_sq_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.variable",
+      "selector": "haml_attr_value_var_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "haml_attr_value_ws_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "haml_attr_ws_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "haml_attrs_close_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "haml_attrs_open_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "haml_blank_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "haml_brace_close_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "haml_brace_open_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "haml_chomp_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "haml_comment_line_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "haml_comment_slash_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.special",
+      "selector": "haml_comment_special_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "haml_dash_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.namespace",
+      "selector": "haml_doctype_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "haml_eval_single_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "haml_eval_two_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "haml_filter_line_nl_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.decorator",
+      "selector": "haml_filter_start_css_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.decorator",
+      "selector": "haml_filter_start_erb_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.decorator",
+      "selector": "haml_filter_start_js_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.decorator",
+      "selector": "haml_filter_start_markdown_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.decorator",
+      "selector": "haml_filter_start_other_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.decorator",
+      "selector": "haml_filter_start_ruby_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.decorator",
+      "selector": "haml_filter_start_sass_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "haml_fother_error_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.decorator",
+      "selector": "haml_fother_text_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "haml_haml_block_nl_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "haml_haml_comment_body"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "haml_haml_comment_line_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "haml_html_block_nl_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "haml_html_comment_body"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "haml_html_comment_line_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "haml_indent_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.interpolation",
+      "selector": "haml_interp_close_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.interpolation",
+      "selector": "haml_interp_open_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "haml_plain_error_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "haml_plain_nl_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "haml_ruby_nl_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.escape",
+      "selector": "haml_ruby_pipe_escape"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "haml_ruby_trailing_err_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.class",
+      "selector": "haml_tag_class_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "haml_tag_hash_close_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "haml_tag_hash_open_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.function",
+      "selector": "haml_tag_id_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "haml_tag_nl_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.class",
+      "selector": "haml_top_class_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.function",
+      "selector": "haml_top_id_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "haml_top_tag_tok"
+    }
+  ],
+  "checksum": "sha256:76fdad5d72e5f3634fc2fb2a550468085f2fe2002f8ead240cf90aac0317f64d",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [
+    {
+      "entry": "main",
+      "language": "css",
+      "max_depth": 4,
+      "selector": "haml_fcss_chunk",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "erb",
+      "max_depth": 4,
+      "selector": "haml_ferb_chunk",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "javascript",
+      "max_depth": 4,
+      "selector": "haml_fjs_chunk",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "markdown",
+      "max_depth": 4,
+      "selector": "haml_fmarkdown_chunk",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "ruby",
+      "max_depth": 4,
+      "selector": "haml_fruby_chunk",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "sass",
+      "max_depth": 4,
+      "selector": "haml_fsass_chunk",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "html",
+      "max_depth": 4,
+      "selector": "haml_plain_html",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "ruby",
+      "max_depth": 4,
+      "selector": "haml_ruby_bracket",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "ruby",
+      "max_depth": 4,
+      "selector": "haml_ruby_comma_chunk",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "ruby",
+      "max_depth": 4,
+      "selector": "haml_ruby_inner_chunk",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "ruby",
+      "max_depth": 4,
+      "selector": "haml_ruby_line_chunk",
+      "selector_kind": "rule"
+    }
+  ],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:95017a9532e474185f31adc59e39683b3ed21d5d92eee4eb3018d8b6396b6c3d",
+    "entry": "main",
+    "file": "haml.parg",
+    "source_hash": "sha256:80280eac2e19a775666dcaafe7421a8131202c3c1bdfb71a31f094e159db995e"
+  },
+  "kind": "semalume.semantics",
+  "language": "haml",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "haml.smls",
+    "hash": "sha256:f5c3584b95e13f5441055f1cf39e03bbf1fd3996554565e6861f69e06312fd3b"
+  },
+  "vocabulary_version": "1.0.0"
+}

@@ -1,0 +1,57 @@
+{
+  "aliases": [
+    "modelica"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:ccf4477bef9e05d0c320114643a0b33a0a326e6bb3fc74b79b9d5c972e74b0df",
+      "path": "modelica.parg.json",
+      "source_file_hash": "sha256:73bcb692d71b47fb0cf01eab04862b6701b1537ae1a46ecf8bf31f71ff9e2353",
+      "source_hash": "sha256:73bcb692d71b47fb0cf01eab04862b6701b1537ae1a46ecf8bf31f71ff9e2353"
+    },
+    "semantics": {
+      "checksum": "sha256:eb1eddc50be05dd54db9fafe5b861033b2832d336638e4988b9ae83fcf308aa7",
+      "path": "modelica.smls.json",
+      "source_file_hash": "sha256:bf08ce804429afb5f0a38e4f8eac3f26a3431a7c0d674f6af25bd36d280b87e0"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.mo"
+  ],
+  "id": "modelica",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-modelica"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "script/style bodies inside Modelica string HTML fragments delegate to the Semalume JavaScript/CSS grammars rather than a full inline port of Pygments' JavascriptLexer/CssLexer; tokenization of non-empty script/style bodies may differ from Pygments.",
+      "outside those bodies the inline HTML port matches Pygments' HtmlLexer, but Modelica's outer string HTML-boundary scan stops on HTML token boundaries for unescaped double quotes and close-tag-like text inside HTML comments; exact Pygments regex-boundary behavior may differ on such malformed inputs."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.modeling.ModelicaLexer",
+    "upstream_file": "pygments/lexers/modeling.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "modelica.parg",
+    "semantics": "modelica.smls"
+  },
+  "title": "Modelica",
+  "version": "1.0.0"
+}

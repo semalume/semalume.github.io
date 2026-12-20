@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "llvm-mir"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:b12fcf17c6127d013af21c6c407ea4b8532868383aa5b4b912b23e77a07e6854",
+      "path": "llvm_mir.parg.json",
+      "source_file_hash": "sha256:f188857a75a9762b5203abb96fcd14452c456cc001e131494a8225d354e11b10",
+      "source_hash": "sha256:f188857a75a9762b5203abb96fcd14452c456cc001e131494a8225d354e11b10"
+    },
+    "semantics": {
+      "checksum": "sha256:b8634eccc4d4e05d1a9bb2cc270fe6de6995a9b4ea9494f76a177cc174cf7e79",
+      "path": "llvm_mir.smls.json",
+      "source_file_hash": "sha256:28414a509b38cb25bb54998c21d0be07738773039a610c55103f14f5c8b19b0b"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.mir"
+  ],
+  "id": "llvm_mir",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.asm.LlvmMirLexer",
+    "upstream_file": "pygments/lexers/asm.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "llvm_mir.parg",
+    "semantics": "llvm_mir.smls"
+  },
+  "title": "LLVM-MIR",
+  "version": "1.0.0"
+}

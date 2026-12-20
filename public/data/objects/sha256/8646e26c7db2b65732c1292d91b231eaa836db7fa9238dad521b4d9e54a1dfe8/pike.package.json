@@ -1,0 +1,59 @@
+{
+  "aliases": [
+    "pike"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:6b19ab073fde61beed84f610a91bf639f3b1833ab1dbf87d1dfb16ed4a80229c",
+      "path": "pike.parg.json",
+      "source_file_hash": "sha256:7b7905ad3c3a671e33a80cf9481f849992b468fab41bbc95683dd8d606b04afb",
+      "source_hash": "sha256:7b7905ad3c3a671e33a80cf9481f849992b468fab41bbc95683dd8d606b04afb"
+    },
+    "semantics": {
+      "checksum": "sha256:f152acb19acccbe4f9a0e6b3745cc6c31be580ce0472ebafb374e55e9c36234d",
+      "path": "pike.smls.json",
+      "source_file_hash": "sha256:a22a03c8303c1d0af118b4321d2566cad542e934c071e8d24637d757b8d91295"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.pike",
+    "*.pmod"
+  ],
+  "id": "pike",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-pike"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "Raw string literals with a non-empty delimiter use an upstream backreference; the delimiter backreference is not modeled, so only the empty-delimiter R\"(...)\" form matches the upstream raw-string rule.",
+      "Python's \\w word character class is approximated with the Unicode general categories %p{L}/%p{N} plus underscore; a few rare platform word characters are not recognized.",
+      "The C-family function-header regex backtracking is modeled with declarative ordered rules; pathological headers where greedy backtracking splits a keyword/identifier differently may diverge."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.c_like.PikeLexer",
+    "upstream_file": "pygments/lexers/c_like.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "pike.parg",
+    "semantics": "pike.smls"
+  },
+  "title": "Pike",
+  "version": "1.0.0"
+}

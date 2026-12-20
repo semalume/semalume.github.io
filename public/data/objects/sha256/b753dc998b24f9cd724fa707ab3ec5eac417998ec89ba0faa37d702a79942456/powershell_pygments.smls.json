@@ -1,0 +1,143 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.builtin",
+      "selector": "ps_tok_builtin"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "ps_tok_comment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "ps_tok_comment_doc_head"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "ps_tok_comment_doc_tail"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "ps_tok_comment_ml"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.constant",
+      "selector": "ps_tok_constant"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.documentation",
+      "selector": "ps_tok_doc_kw"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.heredoc",
+      "selector": "ps_tok_heredoc"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "ps_tok_invalid"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "ps_tok_keyword"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "ps_tok_name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "ps_tok_operator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "ps_tok_punct"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "selector": "ps_tok_string_dq"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.escape",
+      "selector": "ps_tok_string_escape"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.single",
+      "selector": "ps_tok_string_sq"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "ps_tok_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.variable",
+      "selector": "ps_tok_variable"
+    }
+  ],
+  "checksum": "sha256:941623508c2452facbbb5ba134b381c081cfde823d035fc699614a8bdca18f5d",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:e56824a483415c3fc1d30ee178d46c0a8059522336f9fbb457fb88286f53cb9d",
+    "entry": "main",
+    "file": "powershell_pygments.parg",
+    "source_hash": "sha256:040969e377b44e4d072f9cd390b7420e6a94798648d7034d5b95b7c757a1a9a9"
+  },
+  "kind": "semalume.semantics",
+  "language": "powershell_pygments",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "powershell_pygments.smls",
+    "hash": "sha256:5e4db25f4e4b2bb75c6b20902598093af16d5abc4be4eedddc7773fdc9eff4fd"
+  },
+  "vocabulary_version": "1.0.0"
+}

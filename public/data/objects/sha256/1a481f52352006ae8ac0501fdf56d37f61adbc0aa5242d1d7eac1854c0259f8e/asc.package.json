@@ -1,0 +1,65 @@
+{
+  "aliases": [
+    "asc",
+    "pem"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:89d60e8da59553123892a89e4a54f4d780598318c9b177e5272cb41f89448801",
+      "path": "asc.parg.json",
+      "source_file_hash": "sha256:c8123154eb82baeae5bc03c82a133cf58026cb93ee65011a719cf8f6de02c15f",
+      "source_hash": "sha256:c8123154eb82baeae5bc03c82a133cf58026cb93ee65011a719cf8f6de02c15f"
+    },
+    "semantics": {
+      "checksum": "sha256:a871336ac840b339fbc5a3eec1d2cfb1c79c32e82ab0366a0b5b6093456ad567",
+      "path": "asc.smls.json",
+      "source_file_hash": "sha256:d795d05a6b6a00f8989f0411b9a07fcbf7440ac7daed64048932e9895a39aa94"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.asc",
+    "*.pem",
+    "id_dsa",
+    "id_ecdsa",
+    "id_ecdsa_sk",
+    "id_ed25519",
+    "id_ed25519_sk",
+    "id_rsa"
+  ],
+  "id": "asc",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "application/pgp-keys",
+    "application/pgp-encrypted",
+    "application/pgp-signature",
+    "application/pem-certificate-chain"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.asc.AscLexer",
+    "upstream_file": "pygments/lexers/asc.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "asc.parg",
+    "semantics": "asc.smls"
+  },
+  "title": "ASCII armored",
+  "version": "1.0.0"
+}

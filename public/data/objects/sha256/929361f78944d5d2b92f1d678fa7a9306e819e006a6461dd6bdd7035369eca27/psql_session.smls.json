@@ -1,0 +1,85 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "other",
+      "selector": "ps_code"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.error",
+      "selector": "ps_msg_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.output",
+      "selector": "ps_msg_output"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.strong",
+      "selector": "ps_msg_strong"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.error",
+      "selector": "ps_out_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.output",
+      "selector": "ps_out_output"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.prompt",
+      "selector": "ps_prompt"
+    }
+  ],
+  "checksum": "sha256:a6b20b78f5576a42772bef6155236a991df03c9495fcd4d6f954cd4f1154ba93",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [
+    {
+      "entry": "main",
+      "language": "bash_pygments",
+      "max_depth": 4,
+      "selector": "ps_bash_region",
+      "selector_kind": "rule"
+    }
+  ],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:b434ff701a4da28eb6a7aa02f0507e2839157847f42ea8094b81fbe3061b16af",
+    "entry": "main",
+    "file": "psql_session.parg",
+    "source_hash": "sha256:a97520f947171969b7610e47382ac8f7092b7b3dcce1c9665305a282119290e2"
+  },
+  "kind": "semalume.semantics",
+  "language": "psql_session",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "psql_session.smls",
+    "hash": "sha256:2e60295778fa8a6b291b2e1e25ffc4093f0801c417088b4a49c3c4180572236b"
+  },
+  "vocabulary_version": "1.0.0"
+}

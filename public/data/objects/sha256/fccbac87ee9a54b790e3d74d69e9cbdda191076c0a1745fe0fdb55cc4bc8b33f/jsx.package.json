@@ -1,0 +1,67 @@
+{
+  "aliases": [
+    "react"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:fe394c5d299cfe9ee814feee65542df136312f7235bda4ece18568a0a9690a96",
+      "path": "jsx.parg.json",
+      "source_file_hash": "sha256:3a11ae7005a21b90cfa8bdefb544e6c74184e6770005dacae5dd5caf3c7ea998",
+      "source_hash": "sha256:3a11ae7005a21b90cfa8bdefb544e6c74184e6770005dacae5dd5caf3c7ea998"
+    },
+    "semantics": {
+      "checksum": "sha256:ea985c2a3a13983c40f6190541ca9066e994cf51e070fa4d103188fb43b06dfe",
+      "path": "jsx.smls.json",
+      "source_file_hash": "sha256:cb5ec9079ffc79c5d78d538fbe7a23384308c6794e071dbdd485df06e15708fe"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.jsx"
+  ],
+  "id": "jsx",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-jsx",
+    "application/x-jsx"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [
+      "Rouge's :bad_regex state is defined but has no incoming transition in the upstream lexer and is not modeled.",
+      "Ruby's \\p{Word} and \\b word-character classes are modeled as Unicode categories L, Nl, Nd, M, Pc plus ZWNJ/ZWJ; other platform-specific word characters outside that union may differ.",
+      "HTML delegation for `[^<{]+` chunks in :tag_opening is modeled for the HTML lexer's root-reachable text/entity/error rules; the chunks exclude `<` so other HTML states cannot be entered."
+    ],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::JSX",
+    "upstream_file": "lib/rouge/lexers/jsx.rb",
+    "upstream_tag": "jsx",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "jsx.parg",
+    "semantics": "jsx.smls"
+  },
+  "title": "JSX",
+  "version": "1.0.0"
+}

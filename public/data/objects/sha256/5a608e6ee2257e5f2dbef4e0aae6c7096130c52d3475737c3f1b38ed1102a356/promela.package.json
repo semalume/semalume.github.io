@@ -1,0 +1,59 @@
+{
+  "aliases": [
+    "promela"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:d0c9e99d19cd6eb244309452010c9523ddb3adf7c3f4ef8202ee1239740cd5be",
+      "path": "promela.parg.json",
+      "source_file_hash": "sha256:a3ef60f227216327f2d724a64c0082732721dc62bfd42f9aab97110104cd5431",
+      "source_hash": "sha256:a3ef60f227216327f2d724a64c0082732721dc62bfd42f9aab97110104cd5431"
+    },
+    "semantics": {
+      "checksum": "sha256:fac74a621ae2ed95037927d7712a4b442f0228584144008a6153cb813a3aca62",
+      "path": "promela.smls.json",
+      "source_file_hash": "sha256:28726dc7db24255839120a98aca4b755213f03a6260bbc0a6b6c84d9f68ed49f"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.pml",
+    "*.prom",
+    "*.prm",
+    "*.promela",
+    "*.pr",
+    "*.pm"
+  ],
+  "id": "promela",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-promela"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.c_like.PromelaLexer",
+    "upstream_file": "pygments/lexers/c_like.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "promela.parg",
+    "semantics": "promela.smls"
+  },
+  "title": "Promela",
+  "version": "1.0.0"
+}

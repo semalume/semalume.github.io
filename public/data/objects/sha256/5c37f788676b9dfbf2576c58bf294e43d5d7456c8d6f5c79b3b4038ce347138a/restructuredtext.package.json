@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "restructuredtext",
+    "rst",
+    "rest"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:741e86a0b644fa1af88574ef343e9ebe02b25bc4efdc3badde8533598c4da6fd",
+      "path": "restructuredtext.parg.json",
+      "source_file_hash": "sha256:7922db073561f8ff04e241b8993837e9b391cb861a9daa944645153ecb0a8cd7",
+      "source_hash": "sha256:7922db073561f8ff04e241b8993837e9b391cb861a9daa944645153ecb0a8cd7"
+    },
+    "semantics": {
+      "checksum": "sha256:6f5af9b4b0e92181fd767e04f05facc8741bb57c3e83325801c831d74cfce6f7",
+      "path": "restructuredtext.smls.json",
+      "source_file_hash": "sha256:cb93abb4b38c65eeac431e43226b57b3c83dc3015dbbba80604e640af804f9df"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.rst",
+    "*.rest"
+  ],
+  "id": "restructuredtext",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-rst",
+    "text/prs.fallenstein.rst"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "Sourcecode directive code-block bodies are emitted as a single String token rather than delegating to the dynamically selected Pygments lexer (matching the no-lexer fallback path); no embedded language dispatch is performed."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.markup.RstLexer",
+    "upstream_file": "pygments/lexers/markup.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "restructuredtext.parg",
+    "semantics": "restructuredtext.smls"
+  },
+  "title": "reStructuredText",
+  "version": "1.0.0"
+}

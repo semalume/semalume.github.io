@@ -1,0 +1,58 @@
+{
+  "aliases": [
+    "myghty"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:39eb2a6eed5796385a123eaf3d744324c0b27ed3df8b22c33e9483757db83351",
+      "path": "myghty.parg.json",
+      "source_file_hash": "sha256:8d293e8249a73a9838fe6c34b8986b895022ac72500023a47d794c142130b38b",
+      "source_hash": "sha256:8d293e8249a73a9838fe6c34b8986b895022ac72500023a47d794c142130b38b"
+    },
+    "semantics": {
+      "checksum": "sha256:8f568428892eea473e76555994bb10e3192af6d51b86da081f703f0a6500d8d7",
+      "path": "myghty.smls.json",
+      "source_file_hash": "sha256:650206bf39ed56123a4059c390dd429b8d15fec0349babfd72a3edc0784f2620"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.myt",
+    "autodelegate"
+  ],
+  "id": "myghty",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "application/x-myghty"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "Tag-opening word-prefix and def/method whitespace backtracking branches are modeled up to 24 characters; longer exceptions fall back to the greedy branch.",
+      "Myghty body recursion depth is limited to 5."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.MyghtyLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "myghty.parg",
+    "semantics": "myghty.smls"
+  },
+  "title": "Myghty",
+  "version": "1.0.0"
+}

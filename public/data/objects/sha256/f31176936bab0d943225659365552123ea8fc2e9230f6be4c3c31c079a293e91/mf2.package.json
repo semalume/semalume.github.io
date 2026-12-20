@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "messageformat2",
+    "messageformat"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:0cc02657e31cbea69cfb3e109612a78f51f54c1b666bccce81f51329de3bca50",
+      "path": "mf2.parg.json",
+      "source_file_hash": "sha256:d95010724ae48ef6a5f69786f84fe9fe06234969e31cc9442364078d933bb5da",
+      "source_hash": "sha256:d95010724ae48ef6a5f69786f84fe9fe06234969e31cc9442364078d933bb5da"
+    },
+    "semantics": {
+      "checksum": "sha256:8c6b50144759b131a3af439993503109364d38b1e638ab73744e289714be1581",
+      "path": "mf2.smls.json",
+      "source_file_hash": "sha256:2a5f2c2404bf6097ff96b86ba2d1ba4ba5b5fca2ea3766dec8ef046b67e5e580"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.mf2"
+  ],
+  "id": "mf2",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Authored from rhoella's MessageFormat 2 v1 core subset (rhoella/rhoella#269).",
+    "deviations": [
+      "The v1 core subset only: .match selection, plural arms, :currency/:date/:time and bidi isolation are out of scope."
+    ],
+    "license": [
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-20",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": false,
+    "upstream": "rhoella",
+    "upstream_class": "Rhoella::MF2",
+    "upstream_file": "reference/ruby/rhoella/mf2.rb",
+    "upstream_tag": "rhoella/rhoella#269",
+    "upstream_version": "0.3.61"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "mf2.parg",
+    "semantics": "mf2.smls"
+  },
+  "title": "MessageFormat 2",
+  "version": "1.0.0"
+}
