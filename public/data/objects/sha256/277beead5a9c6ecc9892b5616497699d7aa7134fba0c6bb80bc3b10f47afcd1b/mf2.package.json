@@ -5,15 +5,15 @@
   ],
   "artifacts": {
     "grammar": {
-      "checksum": "sha256:0cc02657e31cbea69cfb3e109612a78f51f54c1b666bccce81f51329de3bca50",
+      "checksum": "sha256:ac50d2e7b9c9afd4737bc48df1ddb1a4829bb82d560ed669ed0586ca012b7495",
       "path": "mf2.parg.json",
-      "source_file_hash": "sha256:d95010724ae48ef6a5f69786f84fe9fe06234969e31cc9442364078d933bb5da",
-      "source_hash": "sha256:d95010724ae48ef6a5f69786f84fe9fe06234969e31cc9442364078d933bb5da"
+      "source_file_hash": "sha256:9f8cd64b2ab8909fb52d60dfa6799620a4068d020909b972c300fe86f8c0e9c8",
+      "source_hash": "sha256:9f8cd64b2ab8909fb52d60dfa6799620a4068d020909b972c300fe86f8c0e9c8"
     },
     "semantics": {
-      "checksum": "sha256:8c6b50144759b131a3af439993503109364d38b1e638ab73744e289714be1581",
+      "checksum": "sha256:e0b680e3d7415549fd2b6e67a1faa2a875e08643fa8b3987e70d8f4fc63d13d1",
       "path": "mf2.smls.json",
-      "source_file_hash": "sha256:2a5f2c2404bf6097ff96b86ba2d1ba4ba5b5fca2ea3766dec8ef046b67e5e580"
+      "source_file_hash": "sha256:8cb11b079ccdcd394edf5a8c434e670361db718256e569f6d95af9226caca026"
     }
   },
   "corpus": "corpus/corpus.json",
@@ -36,7 +36,8 @@
   "provenance": {
     "attribution": "Authored from rhoella's MessageFormat 2 v1 core subset (rhoella/rhoella#269).",
     "deviations": [
-      "The v1 core subset only: .match selection, plural arms, :currency/:date/:time and bidi isolation are out of scope."
+      "The v1 core subset only: .match selection, plural arms, :currency/:date/:time and bidi isolation are out of scope.",
+      "Grammar and bindings are derived from the parsanol/grammars mf2 deep grammar via semalume-rs tailor (v0.1.12); tokens(lite) == project(parse(deep)) on the golden corpus, which includes the parsanol grammar tests and deep corpus recovery cases."
     ],
     "license": [
       "BSD-2-Clause"
