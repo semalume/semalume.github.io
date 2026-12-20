@@ -1,0 +1,119 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.constant",
+      "selector": "j_const_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "j_mcomment_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "j_mcomment_unclosed_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.float",
+      "selector": "j_num_float_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.integer",
+      "selector": "j_num_int_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "j_other_error_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "j_punct_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.line",
+      "selector": "j_scomment_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "j_slash_error_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "selector": "j_string_double_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.decorator",
+      "selector": "j_string_tag_kw_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "j_string_tag_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "j_string_unclosed_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "j_ws_tok"
+    }
+  ],
+  "checksum": "sha256:46614f3b5fe6e11931c566ba9f9cd91a96fd20adf3e9edddba40fb0deafae1d3",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:c9caaa62e6487dc792f806e2b89bddf254d456e4354d0039b7f8afffdcffc5f8",
+    "entry": "main",
+    "file": "jsonld.parg",
+    "source_hash": "sha256:e00123781755c21ce7bc2fcbfac279f1dba38a6b492b398adf79eb83de30cb1c"
+  },
+  "kind": "semalume.semantics",
+  "language": "jsonld",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "jsonld.smls",
+    "hash": "sha256:09d54ee369aa0440e9a13e50b80d5e3771ca67be66c573219b601441b6f85a36"
+  },
+  "vocabulary_version": "1.0.0"
+}

@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:60879d7d7ede580e2069fbbf9e00136ca88a9b03ab4a83f042c4c4ad8d33616d",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "handlebars_pygments"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "html_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:3bb52847f6a8f5e638226396f78aa7bdd1d0457279eb2bfdde2c0df6082e8528",
+    "entry": "main",
+    "file": "html_handlebars.parg",
+    "source_hash": "sha256:4dddf44261bd9ba7663113df311ff29813ee25048686a850a8c76c0d9b77d337"
+  },
+  "kind": "semalume.semantics",
+  "language": "html_handlebars",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "html_handlebars.smls",
+    "hash": "sha256:6b626b3614c71134cfac33f7d1254b27d94cf73a5a6f16f07919c280fa42851b"
+  },
+  "vocabulary_version": "1.0.0"
+}

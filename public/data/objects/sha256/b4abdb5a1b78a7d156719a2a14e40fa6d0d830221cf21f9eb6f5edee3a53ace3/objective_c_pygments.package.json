@@ -1,0 +1,55 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:edfecaf4ae90888bc74ff273abed5af8cd222ea8a8f81365b2ad5ac560285f32",
+      "path": "objective_c_pygments.parg.json",
+      "source_file_hash": "sha256:e3973ba1a1aa46037a58727eb6fbc4cbd37acb6f715467c2c131a8dd38f78c4f",
+      "source_hash": "sha256:e3973ba1a1aa46037a58727eb6fbc4cbd37acb6f715467c2c131a8dd38f78c4f"
+    },
+    "semantics": {
+      "checksum": "sha256:7b647f8d0bbf7d21e631adcdd6ac64596d195b9459ac118a0ddded18a6399038",
+      "path": "objective_c_pygments.smls.json",
+      "source_file_hash": "sha256:c5531b6018282c47ee083281db84417ad8b6906a62de64441c9f0c74ef02af55"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.m",
+    "*.h"
+  ],
+  "id": "objective_c_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-objective-c"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.objective.ObjectiveCLexer",
+    "upstream_file": "pygments/lexers/objective.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "objective_c_pygments.parg",
+    "semantics": "objective_c_pygments.smls"
+  },
+  "title": "Objective-C (Pygments)",
+  "version": "1.0.0"
+}

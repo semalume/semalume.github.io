@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "cobolfree"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:23ca8295ff981e59c05a043c14eab47660743812ff82b1887ff47af0014abf76",
+      "path": "cobolfree.parg.json",
+      "source_file_hash": "sha256:d65d3541758fb40a86ef167657941d96dbd3aff9de3638d782d044a3cac8706f",
+      "source_hash": "sha256:d65d3541758fb40a86ef167657941d96dbd3aff9de3638d782d044a3cac8706f"
+    },
+    "semantics": {
+      "checksum": "sha256:83d02b335ca796d8e7fb146ed8658a9d97296b0f8997fd53fa53601ddab92d9e",
+      "path": "cobolfree.smls.json",
+      "source_file_hash": "sha256:a6b75798a0ead56d3c1fa2eeb2220b431181b0016e28c1053dd4578a53dd5b8f"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.cbl",
+    "*.CBL"
+  ],
+  "id": "cobolfree",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "The two nums Number.Float rules are unreachable in Pygments (a leading sign is matched by the core operator rule, a leading dot by the core punctuation rule, and a leading digit by the Number.Integer rule whose first \\s* alternative always succeeds); they are omitted."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.business.CobolFreeformatLexer",
+    "upstream_file": "pygments/lexers/business.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "cobolfree.parg",
+    "semantics": "cobolfree.smls"
+  },
+  "title": "COBOLFree",
+  "version": "1.0.0"
+}

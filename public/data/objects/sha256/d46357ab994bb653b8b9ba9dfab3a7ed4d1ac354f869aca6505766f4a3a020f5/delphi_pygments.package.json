@@ -1,0 +1,55 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:ab4f558379f9d6c940c376bf44557fba2718a8b668b0106dc0bb1028dfc56203",
+      "path": "delphi_pygments.parg.json",
+      "source_file_hash": "sha256:48216b954e3719f06df507103863e7e1c68400915df9c4f8e92c3ac93c0e9ecf",
+      "source_hash": "sha256:48216b954e3719f06df507103863e7e1c68400915df9c4f8e92c3ac93c0e9ecf"
+    },
+    "semantics": {
+      "checksum": "sha256:832fbd00427b01da3985335194ffc430ee990bef240edfb7dfcae82072a9029c",
+      "path": "delphi_pygments.smls.json",
+      "source_file_hash": "sha256:18c42160f0f7910e6aa06bab0cd94763d6d37834ca014c4358c043088873c478"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.pas",
+    "*.dpr"
+  ],
+  "id": "delphi_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-pascal"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.pascal.DelphiLexer",
+    "upstream_file": "pygments/lexers/pascal.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "delphi_pygments.parg",
+    "semantics": "delphi_pygments.smls"
+  },
+  "title": "Delphi (Pygments)",
+  "version": "1.0.0"
+}

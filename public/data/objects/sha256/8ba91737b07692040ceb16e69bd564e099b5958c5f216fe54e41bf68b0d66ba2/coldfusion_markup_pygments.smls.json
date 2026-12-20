@@ -1,0 +1,97 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "cm_block"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "cm_block_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "cm_block_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.builtin",
+      "selector": "cm_builtin_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.builtin",
+      "selector": "cm_builtin_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "cm_comment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "cm_hash_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "cm_hash_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "other",
+      "selector": "cm_other"
+    }
+  ],
+  "checksum": "sha256:bb55cbdfc8fe46133a1781e8336d1a47fe3e9e8efd92086e9593bec840655fbd",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [
+    {
+      "entry": "main",
+      "language": "cfs",
+      "max_depth": 4,
+      "selector": "cm_cf_code",
+      "selector_kind": "rule"
+    }
+  ],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:2d444984f5f6596221a20e0ed2ecaed678c8cb045d0ea6310fa8c5a97df50b6e",
+    "entry": "main",
+    "file": "coldfusion_markup_pygments.parg",
+    "source_hash": "sha256:54ca57794205374d7447d0fdc5ba1436f3b1abd4e5b123f6a4d87e3b207576ef"
+  },
+  "kind": "semalume.semantics",
+  "language": "coldfusion_markup_pygments",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "coldfusion_markup_pygments.smls",
+    "hash": "sha256:69716374ab1b2e726d91a11420f7955c35f0c1320d5234d82485dbaf7b3c0287"
+  },
+  "vocabulary_version": "1.0.0"
+}

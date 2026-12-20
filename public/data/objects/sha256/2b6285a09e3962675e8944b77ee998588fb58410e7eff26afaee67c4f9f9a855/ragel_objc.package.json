@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "ragel-objc"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:eb3f135ca901223cec7849d0808ab5077a1fbc58b08c3c016a570f294840d6fd",
+      "path": "ragel_objc.parg.json",
+      "source_file_hash": "sha256:e4f9df462e83281059ad51e5affb4b5883fa1eff80241ca3cdd252c52db8b638",
+      "source_hash": "sha256:e4f9df462e83281059ad51e5affb4b5883fa1eff80241ca3cdd252c52db8b638"
+    },
+    "semantics": {
+      "checksum": "sha256:9df6bd1e10bfc774419c5da53fe2832313e1a39992eb6fbfc450d9ef32804803",
+      "path": "ragel_objc.smls.json",
+      "source_file_hash": "sha256:1911c2abcd00ac91e4ea869f9d7be49664dc9abb1b065ae51b7ae60f061a5d8a"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.rl"
+  ],
+  "id": "ragel_objc",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.parsers.RagelObjectiveCLexer",
+    "upstream_file": "pygments/lexers/parsers.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "ragel_objc.parg",
+    "semantics": "ragel_objc.smls"
+  },
+  "title": "Ragel in Objective C Host",
+  "version": "1.0.0"
+}

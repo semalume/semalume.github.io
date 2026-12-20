@@ -1,0 +1,59 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "other",
+      "selector": "code"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.output",
+      "selector": "output"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.prompt",
+      "selector": "prompt"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.traceback",
+      "selector": "traceback"
+    }
+  ],
+  "checksum": "sha256:9c32740d7f44e1b9ff3ba8cb223ac8a3ecd928b73defd92bec5ba7d9f96837e0",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:b44c88ccf7e394661b4f3d38bffd5ae0d3101439828b4d21e11d59ff2c71eb4b",
+    "entry": "main",
+    "file": "matlabsession_session.parg",
+    "source_hash": "sha256:9c72a531a2245d03b06880e5c02c6ad72ef44564ada97f0ff230d7c4a7634627"
+  },
+  "kind": "semalume.semantics",
+  "language": "matlabsession_session",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "matlabsession_session.smls",
+    "hash": "sha256:fc00d59a7484a9024579ee9eeb48e29bacb987b7b111d3fc949b83bc7ffe3b9e"
+  },
+  "vocabulary_version": "1.0.0"
+}

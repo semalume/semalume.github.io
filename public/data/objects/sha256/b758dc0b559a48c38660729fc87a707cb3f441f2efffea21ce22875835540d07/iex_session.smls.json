@@ -1,0 +1,59 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "other",
+      "selector": "code"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.error",
+      "selector": "error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.output",
+      "selector": "output"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.prompt",
+      "selector": "prompt"
+    }
+  ],
+  "checksum": "sha256:656cb274da04246cb23cda88f4d3ce9f82d93deeefa53decdf3f790500512479",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:350fb55b6cc77491e3df04e8eb89b7487affbb3e77a196d8d2fb0def734a9c44",
+    "entry": "main",
+    "file": "iex_session.parg",
+    "source_hash": "sha256:58e625b05b4b14b94c474dedaa0d3b1d97a9d2ab81f9ea2e1a25e6fd06be2e2a"
+  },
+  "kind": "semalume.semantics",
+  "language": "iex_session",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "iex_session.smls",
+    "hash": "sha256:383c8a537c23ece8f63fa55c8898489d3aaaaec1fff2c03d44d188010d946f09"
+  },
+  "vocabulary_version": "1.0.0"
+}

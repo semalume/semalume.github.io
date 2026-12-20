@@ -1,0 +1,53 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:e6ba4e6e4b9dfda183d74773afa382c2533f8e9aab4946cbfa932781a5a6bf02",
+      "path": "django_pygments.parg.json",
+      "source_file_hash": "sha256:b2fe421352d7eb9d1116cb8ff5765812685c5f74f1a9a6b68e2bb29a0d8ed9b1",
+      "source_hash": "sha256:b2fe421352d7eb9d1116cb8ff5765812685c5f74f1a9a6b68e2bb29a0d8ed9b1"
+    },
+    "semantics": {
+      "checksum": "sha256:c815de03cf6d8238698607e6b022675d2eb048a9688bf5feacc803b9ac2d22b4",
+      "path": "django_pygments.smls.json",
+      "source_file_hash": "sha256:e72fe162a450e356bbe8728ddb0712230dbfa44412ed60447b5d55e131cb007a"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "django_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "application/x-django-templating",
+    "application/x-jinja"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.DjangoLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "django_pygments.parg",
+    "semantics": "django_pygments.smls"
+  },
+  "title": "Django/Jinja (Pygments)",
+  "version": "1.0.0"
+}

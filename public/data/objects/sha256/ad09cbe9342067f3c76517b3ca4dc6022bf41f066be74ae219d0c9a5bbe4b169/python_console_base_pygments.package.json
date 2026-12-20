@@ -1,0 +1,50 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:48040ce85105036fa81aa1dcd447af47345cce1d016589c9906ad30b09f250c4",
+      "path": "python_console_base_pygments.parg.json",
+      "source_file_hash": "sha256:5dcb6c261d9a7f5c3f8071ffa9c81ab679b67c60796da01d6e432f3c0bedc720",
+      "source_hash": "sha256:5dcb6c261d9a7f5c3f8071ffa9c81ab679b67c60796da01d6e432f3c0bedc720"
+    },
+    "semantics": {
+      "checksum": "sha256:ffbb1fbb07cb2208b2b732f25e4353afd91e8aab59de62613f47c88cf29b1a20",
+      "path": "python_console_base_pygments.smls.json",
+      "source_file_hash": "sha256:1936a5d043a4d47ab45e065d0950a33c368f4e42d5ace1fcc26191d604cb3065"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "python_console_base_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.python._PythonConsoleLexerBase",
+    "upstream_file": "pygments/lexers/python.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "python_console_base_pygments.parg",
+    "semantics": "python_console_base_pygments.smls"
+  },
+  "title": "Python Console Session Base (Pygments)",
+  "version": "1.0.0"
+}

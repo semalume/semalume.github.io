@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:9df6bd1e10bfc774419c5da53fe2832313e1a39992eb6fbfc450d9ef32804803",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "ragel_em"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "objective_c_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:eb3f135ca901223cec7849d0808ab5077a1fbc58b08c3c016a570f294840d6fd",
+    "entry": "main",
+    "file": "ragel_objc.parg",
+    "source_hash": "sha256:e4f9df462e83281059ad51e5affb4b5883fa1eff80241ca3cdd252c52db8b638"
+  },
+  "kind": "semalume.semantics",
+  "language": "ragel_objc",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "ragel_objc.smls",
+    "hash": "sha256:1911c2abcd00ac91e4ea869f9d7be49664dc9abb1b065ae51b7ae60f061a5d8a"
+  },
+  "vocabulary_version": "1.0.0"
+}

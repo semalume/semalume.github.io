@@ -1,0 +1,56 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:d3e938433756c6a5dab8d3be0f326ffa6a798dfe3e2d3989381778701eaadac6",
+      "path": "php_pygments.parg.json",
+      "source_file_hash": "sha256:c664a7a1a71e976253cedb29cce9f4b602b37f9536711df4f169d98fa19651ed",
+      "source_hash": "sha256:c664a7a1a71e976253cedb29cce9f4b602b37f9536711df4f169d98fa19651ed"
+    },
+    "semantics": {
+      "checksum": "sha256:1ba694aada60ac2e1fb84895c8536f64e7cc1ac4d8961814b10f326858b23e2b",
+      "path": "php_pygments.smls.json",
+      "source_file_hash": "sha256:d8e113b8530d80bee51065d7c81c902d9fd4f74c4d51621ba9e95f0599718ccc"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.php",
+    "*.php[345]",
+    "*.inc"
+  ],
+  "id": "php_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-php"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.php.PhpLexer",
+    "upstream_file": "pygments/lexers/php.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "php_pygments.parg",
+    "semantics": "php_pygments.smls"
+  },
+  "title": "PHP (Pygments)",
+  "version": "1.0.0"
+}

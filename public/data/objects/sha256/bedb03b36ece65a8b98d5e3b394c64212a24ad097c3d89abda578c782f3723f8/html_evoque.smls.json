@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:44d8cfa5e88bde0387463b7e50da035326ea875d497627619725a8aef3926d5f",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "evoque"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "html_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:f6d84b9efa5d70b8ff48c35a355049a18af126bb8049fe9eb19138ba42f4a9f7",
+    "entry": "main",
+    "file": "html_evoque.parg",
+    "source_hash": "sha256:3b699d42b16d6f46940cadd9391e8ad49c7f589322b2931ffebd699ebc8edbcf"
+  },
+  "kind": "semalume.semantics",
+  "language": "html_evoque",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "html_evoque.smls",
+    "hash": "sha256:e878e2b88df2c4dcf5985f6b1ca05151a2d98e472263067a2e5da38857619b6a"
+  },
+  "vocabulary_version": "1.0.0"
+}

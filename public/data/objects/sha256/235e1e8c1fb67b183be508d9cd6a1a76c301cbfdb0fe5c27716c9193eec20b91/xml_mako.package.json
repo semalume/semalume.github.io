@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "xml+mako"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:29470b9470c94b58af511d53fac7eb993c573c6604ae976379ab94dff7cbb27f",
+      "path": "xml_mako.parg.json",
+      "source_file_hash": "sha256:04336caf1b94a70391330afb1de531fea1e553c0cfc69cdd87a42645e69f5619",
+      "source_hash": "sha256:04336caf1b94a70391330afb1de531fea1e553c0cfc69cdd87a42645e69f5619"
+    },
+    "semantics": {
+      "checksum": "sha256:c08b097aade5b3c7bb8b13423cf857157d75a63b25e8a58569f6545f73d27cf2",
+      "path": "xml_mako.smls.json",
+      "source_file_hash": "sha256:da43b680cc99895a0cee86855d0d3e6178b625cbf8abd6add50325d7d9a9cf98"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "xml_mako",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "application/xml+mako"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.MakoXmlLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "xml_mako.parg",
+    "semantics": "xml_mako.smls"
+  },
+  "title": "XML+Mako",
+  "version": "1.0.0"
+}

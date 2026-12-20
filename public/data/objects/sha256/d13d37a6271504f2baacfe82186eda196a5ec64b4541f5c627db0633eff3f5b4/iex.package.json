@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "iex"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:df2ef4c291af1c7c7916d168b0b5985140bd8104f90c90eaa67f2d88be03cf07",
+      "path": "iex.parg.json",
+      "source_file_hash": "sha256:b1254de2ed83ff4c6e05a55a21ceb30373d65d8df93a087b1e7df972ba7b1ee3",
+      "source_hash": "sha256:b1254de2ed83ff4c6e05a55a21ceb30373d65d8df93a087b1e7df972ba7b1ee3"
+    },
+    "semantics": {
+      "checksum": "sha256:f5529c5be0b42a6d071b2f51b95eba8dd627b1227f53978ef9885f25e5e1c0f2",
+      "path": "iex.smls.json",
+      "source_file_hash": "sha256:af49a1b73c4b601e0c5ece31f53a9fa47d2ed245887c532098ffdb10b390d5a8"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "iex",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-elixir-shellsession"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.erlang.ElixirConsoleLexer",
+    "upstream_file": "pygments/lexers/erlang.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "iex.parg",
+    "semantics": "iex.smls"
+  },
+  "title": "Elixir iex session (Pygments)",
+  "version": "1.0.0"
+}

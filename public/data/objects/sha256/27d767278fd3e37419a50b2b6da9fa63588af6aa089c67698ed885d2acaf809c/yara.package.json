@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "yara",
+    "yar"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:1ce79a88bd83ced3d3afa8944ac19df3ebb7645cb664c77240ab2511d626b5b5",
+      "path": "yara.parg.json",
+      "source_file_hash": "sha256:4e47493b1b399c8365bf188a250e801aee296cadaa4d01244acf51d7102b9804",
+      "source_hash": "sha256:4e47493b1b399c8365bf188a250e801aee296cadaa4d01244acf51d7102b9804"
+    },
+    "semantics": {
+      "checksum": "sha256:af27eaff84c5f03364e26b8d72e1dc6a0bb57720cb3b380980265d9576cbfacc",
+      "path": "yara.smls.json",
+      "source_file_hash": "sha256:1676fbb8637275de8e739f02e8ec234fae3e1f73203a85d5efccdcb6ed6c03f9"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.yar"
+  ],
+  "id": "yara",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-yara"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.yara.YaraLexer",
+    "upstream_file": "pygments/lexers/yara.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "yara.parg",
+    "semantics": "yara.smls"
+  },
+  "title": "YARA",
+  "version": "1.0.0"
+}

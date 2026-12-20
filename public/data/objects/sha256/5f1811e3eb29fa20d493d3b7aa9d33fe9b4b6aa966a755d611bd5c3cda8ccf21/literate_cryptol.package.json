@@ -1,0 +1,58 @@
+{
+  "aliases": [
+    "literate-cryptol",
+    "lcryptol",
+    "lcry"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:3587c948a3a83975e173a0dd10e3fec73734677eb7c3536f2a683d73f4b8fc4d",
+      "path": "literate_cryptol.parg.json",
+      "source_file_hash": "sha256:2303a9331aac45546f1b7837f253f80d999dbd0a5927ca06cf212e3bcaa3e740",
+      "source_hash": "sha256:2303a9331aac45546f1b7837f253f80d999dbd0a5927ca06cf212e3bcaa3e740"
+    },
+    "semantics": {
+      "checksum": "sha256:04f673fb93735a2be5681003c14e55f7ab41b0b16f62b83d59a653ad9de02e96",
+      "path": "literate_cryptol.smls.json",
+      "source_file_hash": "sha256:27e39ed7089a3777de5bce77bdf392c0f833c514fc65967d532457189973fbbb"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.lcry"
+  ],
+  "id": "literate_cryptol",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-literate-cryptol"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.haskell.LiterateCryptolLexer",
+    "upstream_file": "pygments/lexers/haskell.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "literate_cryptol.parg",
+    "semantics": "literate_cryptol.smls"
+  },
+  "title": "Literate Cryptol",
+  "version": "1.0.0"
+}

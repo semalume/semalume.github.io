@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:b3ff00fe0eeddac7e530f833e51742d592b5466fd603abaab9ceaa36cb2aabf0",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "base": {
+      "entry": "main",
+      "language": "agda"
+    },
+    "kind": "literate",
+    "style": "latex",
+    "tex": {
+      "entry": "main",
+      "language": "tex_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:8181043775aabb66f1a92144bbf2d00885f03d543ecd3d3ba8a589d635bec928",
+    "entry": "main",
+    "file": "literate_agda.parg",
+    "source_hash": "sha256:c5f5898fe1bd15b6a5c0978c620e6d57f842160ecc835da154985223d2d62c76"
+  },
+  "kind": "semalume.semantics",
+  "language": "literate_agda",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "literate_agda.smls",
+    "hash": "sha256:b9b6fc8ef84a8fb86721ab1a79ad53a520a4887c6c180ba4780e4c698ec0021c"
+  },
+  "vocabulary_version": "1.0.0"
+}

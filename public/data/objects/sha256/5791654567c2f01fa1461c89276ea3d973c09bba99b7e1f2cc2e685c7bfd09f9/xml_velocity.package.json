@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "xml+velocity"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:08c035c001899291e0b6b6ebf424cf03c2c4acbc4828d078a9ea6d9bf37d68d4",
+      "path": "xml_velocity.parg.json",
+      "source_file_hash": "sha256:b5a61473b47bb0100585ed085693deda35dc325071739f2c195f01c16b0d9fe5",
+      "source_hash": "sha256:b5a61473b47bb0100585ed085693deda35dc325071739f2c195f01c16b0d9fe5"
+    },
+    "semantics": {
+      "checksum": "sha256:4d5faf3fc54c7902d5c9dcb19f12a30bedad76ced9078377b5362ed0d9e0d375",
+      "path": "xml_velocity.smls.json",
+      "source_file_hash": "sha256:4b8b3d13bba4498db005782ed57e302fb4d48fbe5c59fbc5a9d2766e670f9c12"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "xml_velocity",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "application/xml+velocity"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.VelocityXmlLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "xml_velocity.parg",
+    "semantics": "xml_velocity.smls"
+  },
+  "title": "XML+Velocity",
+  "version": "1.0.0"
+}

@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "slash"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:7a43a30cb1aef450d559a4ec08246ca94858147860a2f2451ebb86f931d3dccf",
+      "path": "slash.parg.json",
+      "source_file_hash": "sha256:5f80a8374142cc7d954a4b9284d16bfa102cbaf0fcdb181d7da233e49986c2ca",
+      "source_hash": "sha256:5f80a8374142cc7d954a4b9284d16bfa102cbaf0fcdb181d7da233e49986c2ca"
+    },
+    "semantics": {
+      "checksum": "sha256:a9f1a798b0ca81af37c2333c44082a64cfe79c5e2c044860d844974a5cca3875",
+      "path": "slash.smls.json",
+      "source_file_hash": "sha256:acad8463081a659c698e3c93e08cb4222ffeb7141ebffc83c89fee256e3678b6"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.sla"
+  ],
+  "id": "slash",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.slash.SlashLexer",
+    "upstream_file": "pygments/lexers/slash.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "slash.parg",
+    "semantics": "slash.smls"
+  },
+  "title": "Slash",
+  "version": "1.0.0"
+}

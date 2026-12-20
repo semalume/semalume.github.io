@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:99e9450088fe82a554c700020552b68473d033a11f63d073cdd7746f29dfdcc1",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "genshi_markup_pygments"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "html_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:7c7cb03c8d6aa1335986a11665c7789f9d984ea888e417f9e5782765821ff207",
+    "entry": "main",
+    "file": "html_genshi.parg",
+    "source_hash": "sha256:d1751e2ffe3390c46620a374d57516abfa5573690e46b67fb64a895cb497394f"
+  },
+  "kind": "semalume.semantics",
+  "language": "html_genshi",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "html_genshi.smls",
+    "hash": "sha256:fd9b46039e8e58c7f1011eca6094cad4392bb0b4f5c9b975fb49709584adcb0a"
+  },
+  "vocabulary_version": "1.0.0"
+}

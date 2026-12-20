@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "ragel-cpp"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:57bfa0900756bc735753fa87bc3894e89a940ba30ce2375acacc4279b4207452",
+      "path": "ragel_cpp.parg.json",
+      "source_file_hash": "sha256:3ad2ec40d728fea0561ac7f16d3b56434127764ffd0309645cd4542d683f3b9f",
+      "source_hash": "sha256:3ad2ec40d728fea0561ac7f16d3b56434127764ffd0309645cd4542d683f3b9f"
+    },
+    "semantics": {
+      "checksum": "sha256:3ccb8cb59e30b8b20b703893248b2c4edd35fdba302d5621768215b3837df1d6",
+      "path": "ragel_cpp.smls.json",
+      "source_file_hash": "sha256:ea9a1f7ba81add4e1de32b096aec0da713a78640bd53b8cedab21eeae19d4bf6"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.rl"
+  ],
+  "id": "ragel_cpp",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.parsers.RagelCppLexer",
+    "upstream_file": "pygments/lexers/parsers.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "ragel_cpp.parg",
+    "semantics": "ragel_cpp.smls"
+  },
+  "title": "Ragel in CPP Host",
+  "version": "1.0.0"
+}

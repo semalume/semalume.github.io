@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:417b3abe0293d44115d0cbd6b7628aa9237df0dfa528312a956c3dda85ce7af8",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "doscon_session"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "batch_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:d6b7153eb8629a2a45a885364e637da102e158217b1e4c9f168216c8b52ca650",
+    "entry": "main",
+    "file": "doscon.parg",
+    "source_hash": "sha256:be6c5166f7cfdaca45627c199e062dcfccd39b8f6e147ffe8cffc9bb1117c92e"
+  },
+  "kind": "semalume.semantics",
+  "language": "doscon",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "doscon.smls",
+    "hash": "sha256:c14b857ccf722e89a149323994e166c0f49bdc5c527f0b152138814605d6ce39"
+  },
+  "vocabulary_version": "1.0.0"
+}

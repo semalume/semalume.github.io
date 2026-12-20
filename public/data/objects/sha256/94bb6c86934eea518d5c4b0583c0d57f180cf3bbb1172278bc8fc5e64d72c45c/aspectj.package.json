@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "aspectj"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:aef8c165cc435e6538e3a6506ec3dcc3ab221d6aeaf7d55c9b0d10267f14bb20",
+      "path": "aspectj.parg.json",
+      "source_file_hash": "sha256:c4de860e041321680ff3c679a0d616a24e580d2e64477cb244c08329931d11b5",
+      "source_hash": "sha256:c4de860e041321680ff3c679a0d616a24e580d2e64477cb244c08329931d11b5"
+    },
+    "semantics": {
+      "checksum": "sha256:765f30141cb7aa964db73c0578bbdd614e3e4d30c6bc363e7c2fd544e4d861e3",
+      "path": "aspectj.smls.json",
+      "source_file_hash": "sha256:c0227829f408ad7de61d225009ecc5216762f1012672bb4592d963c711762b56"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.aj"
+  ],
+  "id": "aspectj",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-aspectj"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.jvm.AspectJLexer",
+    "upstream_file": "pygments/lexers/jvm.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "aspectj.parg",
+    "semantics": "aspectj.smls"
+  },
+  "title": "AspectJ",
+  "version": "1.0.0"
+}

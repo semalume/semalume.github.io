@@ -1,0 +1,53 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:413323c5845483658ed45ce17f71a5b4e986c33b59d00089cb4744590abaf058",
+      "path": "velocity_pygments.parg.json",
+      "source_file_hash": "sha256:652fd24aca02a275f6f92a9804fe1b6d75dc9539d68993dcb3f8a9cf3a6af34a",
+      "source_hash": "sha256:652fd24aca02a275f6f92a9804fe1b6d75dc9539d68993dcb3f8a9cf3a6af34a"
+    },
+    "semantics": {
+      "checksum": "sha256:40b193a06a207d0c8b1cadc993ff93702d9a6dc71a70cd2d8352970e6e492be1",
+      "path": "velocity_pygments.smls.json",
+      "source_file_hash": "sha256:c035b7bd3c7af8822da7f7033d76d2c916a3c734b5b1ceec6c0e290e4c0238a8"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.vm",
+    "*.fhtml"
+  ],
+  "id": "velocity_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.VelocityLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "velocity_pygments.parg",
+    "semantics": "velocity_pygments.smls"
+  },
+  "title": "Velocity (Pygments)",
+  "version": "1.0.0"
+}

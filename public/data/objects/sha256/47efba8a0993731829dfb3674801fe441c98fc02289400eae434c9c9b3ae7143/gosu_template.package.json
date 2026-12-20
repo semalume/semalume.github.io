@@ -1,0 +1,58 @@
+{
+  "aliases": [
+    "gst"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:aef32369d98ef26a14ce25f6718be362cacc39615e28e12ef76d271bbebe11d1",
+      "path": "gosu_template.parg.json",
+      "source_file_hash": "sha256:e5f068dc7332bfc363417a5b3a92662725ca03e3990a9df0167196a5f8369d96",
+      "source_hash": "sha256:e5f068dc7332bfc363417a5b3a92662725ca03e3990a9df0167196a5f8369d96"
+    },
+    "semantics": {
+      "checksum": "sha256:74fd04ef2d3093b9c05fe318c42cf21d0521939a87cc9533fa1117e8a3aa62fe",
+      "path": "gosu_template.smls.json",
+      "source_file_hash": "sha256:83149afcb43ccd3aa92915bd6d27e230464e15891261711ab8676887b27d98f6"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.gst"
+  ],
+  "id": "gosu_template",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-gosu-template"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "Starts in GosuLexer templateText state; embedded Gosu expression states reuse the gosu port grammar."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.jvm.GosuTemplateLexer",
+    "upstream_file": "pygments/lexers/jvm.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "gosu_template.parg",
+    "semantics": "gosu_template.smls"
+  },
+  "title": "Gosu Template",
+  "version": "1.0.0"
+}

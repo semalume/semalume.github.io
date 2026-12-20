@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "html+myghty"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:eee754963904946e11aa44282dcdbc7253f20db8df27392e0ea78b86bfaadb66",
+      "path": "html_myghty.parg.json",
+      "source_file_hash": "sha256:94f75a4efd37d89887f7c1676cdbed5bed0fb0baf0e24d9859fdff5196755afc",
+      "source_hash": "sha256:94f75a4efd37d89887f7c1676cdbed5bed0fb0baf0e24d9859fdff5196755afc"
+    },
+    "semantics": {
+      "checksum": "sha256:b0d760049c5a915dff9a8d2b218207a02a6d36ef402be1311e60e356f8d558b4",
+      "path": "html_myghty.smls.json",
+      "source_file_hash": "sha256:137a44944293731bb5fc2ebfd6b070afa5d615d7539651995205035376528e4c"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "html_myghty",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/html+myghty"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.MyghtyHtmlLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "html_myghty.parg",
+    "semantics": "html_myghty.smls"
+  },
+  "title": "HTML+Myghty",
+  "version": "1.0.0"
+}

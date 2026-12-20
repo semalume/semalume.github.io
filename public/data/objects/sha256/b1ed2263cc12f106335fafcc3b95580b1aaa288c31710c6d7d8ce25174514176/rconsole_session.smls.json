@@ -1,0 +1,53 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "other",
+      "selector": "rc_code"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.output",
+      "selector": "rc_output"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.prompt",
+      "selector": "rc_prompt"
+    }
+  ],
+  "checksum": "sha256:e599e4a82078bf3f7e95119fb1de31830e82f3b6388024d96b67939ebe9830dd",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:6866c69ec23fdd2f93ab58106782e0b82544a8589c0245cf4c4126d64e7e3863",
+    "entry": "main",
+    "file": "rconsole_session.parg",
+    "source_hash": "sha256:3bd9295997509e2d01555ed193bb5baab70933eb2908149d63e65d579bb49680"
+  },
+  "kind": "semalume.semantics",
+  "language": "rconsole_session",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "rconsole_session.smls",
+    "hash": "sha256:834ff1e09207ec6f1bcabcc39e8214dedfdd56d6ab8f9734091b220effa631cd"
+  },
+  "vocabulary_version": "1.0.0"
+}

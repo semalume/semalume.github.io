@@ -1,0 +1,56 @@
+{
+  "aliases": [
+    "py2tb"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:79e9f001d3f28e8fc85b3dbedb8c8dd67ac3869779cc97af5317076a73e5dbe7",
+      "path": "py2tb.parg.json",
+      "source_file_hash": "sha256:c05f0e5b7a3f2e7879cc9e922e32170f4b1bb4138ed25ee42ef61d72a2ea3f85",
+      "source_hash": "sha256:c05f0e5b7a3f2e7879cc9e922e32170f4b1bb4138ed25ee42ef61d72a2ea3f85"
+    },
+    "semantics": {
+      "checksum": "sha256:63ad66f1bffa593746a94b711c4cea0f02a0609459dd1cd27509b97a3794b838",
+      "path": "py2tb.smls.json",
+      "source_file_hash": "sha256:0548972ba16f5cc3dc534f3c8bcb3d2554fb64e2bdb6a328819322691ca1c759"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.py2tb"
+  ],
+  "id": "py2tb",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-python2-traceback"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "Python 2 code lines use the inlined Python2Lexer port."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.python.Python2TracebackLexer",
+    "upstream_file": "pygments/lexers/python.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "py2tb.parg",
+    "semantics": "py2tb.smls"
+  },
+  "title": "Python 2.x Traceback",
+  "version": "1.0.0"
+}

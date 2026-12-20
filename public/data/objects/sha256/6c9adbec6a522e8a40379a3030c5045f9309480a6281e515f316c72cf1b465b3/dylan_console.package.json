@@ -1,0 +1,57 @@
+{
+  "aliases": [
+    "dylan-console",
+    "dylan-repl"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:2f8a86bb217998361e4dda4b425b673e4c98ab47257ea767a2e84c19e8c373ae",
+      "path": "dylan_console.parg.json",
+      "source_file_hash": "sha256:8a6ca2e9fe18b70fe0934fcbc73b1c441c9507b449dcd0c9c0cb24224cbc2e4b",
+      "source_hash": "sha256:8a6ca2e9fe18b70fe0934fcbc73b1c441c9507b449dcd0c9c0cb24224cbc2e4b"
+    },
+    "semantics": {
+      "checksum": "sha256:103a9c1854e13a4d60d45d66db190e73c7b191e7087a71471c0edf66a5ae7db0",
+      "path": "dylan_console.smls.json",
+      "source_file_hash": "sha256:703233261e78144ccc7437f07ea3633b9b30072b5ba422dd891869aa967844ac"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.dylan-console"
+  ],
+  "id": "dylan_console",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-dylan-console"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.dylan.DylanConsoleLexer",
+    "upstream_file": "pygments/lexers/dylan.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "dylan_console.parg",
+    "semantics": "dylan_console.smls"
+  },
+  "title": "Dylan session (Pygments)",
+  "version": "1.0.0"
+}

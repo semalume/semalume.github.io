@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "snowball"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:b63e165dc396d33c9cebfd394ae2c28deb00a4b4000a48bb5025198b2da8ecbf",
+      "path": "snowball.parg.json",
+      "source_file_hash": "sha256:81f238b7bc719a3ba2263a91f96bcb5ac02e213f28485c9aa9da3a4760f0a809",
+      "source_hash": "sha256:81f238b7bc719a3ba2263a91f96bcb5ac02e213f28485c9aa9da3a4760f0a809"
+    },
+    "semantics": {
+      "checksum": "sha256:b7e95522b2c42fd3f961b6b969499566915c172d9152a1e64a3931a28f69f0ec",
+      "path": "snowball.smls.json",
+      "source_file_hash": "sha256:7b889d1e2ed5d2cd61e0326e2efca00398fb0978eb046c9b4dd7f270641aab79"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.sbl"
+  ],
+  "id": "snowball",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.dsls.SnowballLexer",
+    "upstream_file": "pygments/lexers/dsls.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "snowball.parg",
+    "semantics": "snowball.smls"
+  },
+  "title": "Snowball",
+  "version": "1.0.0"
+}

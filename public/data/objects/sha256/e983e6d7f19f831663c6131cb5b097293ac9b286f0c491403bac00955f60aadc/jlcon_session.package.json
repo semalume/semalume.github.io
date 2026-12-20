@@ -1,0 +1,50 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:4be0deb7b344f0c40820f9b852af61bd52df8225f019dc35299d65d293e0ef4c",
+      "path": "jlcon_session.parg.json",
+      "source_file_hash": "sha256:1553e52747a05ba2cea9999d1a34f6de3f85f1b668b11f74dc7d4659f86531af",
+      "source_hash": "sha256:1553e52747a05ba2cea9999d1a34f6de3f85f1b668b11f74dc7d4659f86531af"
+    },
+    "semantics": {
+      "checksum": "sha256:282479a2be29d841cc82a62b709c90d2405cfeab477b5fcd2650d68b84f049f4",
+      "path": "jlcon_session.smls.json",
+      "source_file_hash": "sha256:1d6793c36d7738b282f0a14aa2e5028ef786cac2a2901d8b022917d702dc4ac7"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "jlcon_session",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Auxiliary session helper for Pygments 2.20.0 console session composition (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.julia.JuliaConsoleLexer (session helper)",
+    "upstream_file": "pygments/lexers/julia.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "jlcon_session.parg",
+    "semantics": "jlcon_session.smls"
+  },
+  "title": "Julia console session helper (Pygments)",
+  "version": "1.0.0"
+}

@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "css+mako"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:d9c8fcca0af67403b436161f86c26c298f58201a4b662230d3656a8b7ab956c7",
+      "path": "css_mako.parg.json",
+      "source_file_hash": "sha256:a02fc13982843605670c9086a81f2defd195acd0d25ac9e72b1d5261d1dc93d5",
+      "source_hash": "sha256:a02fc13982843605670c9086a81f2defd195acd0d25ac9e72b1d5261d1dc93d5"
+    },
+    "semantics": {
+      "checksum": "sha256:f87fd1447b70299da6448aa13b350e1f1a0d149f44e0b4546ab2048fdb4f2794",
+      "path": "css_mako.smls.json",
+      "source_file_hash": "sha256:053b9390b60d77eb3c8b88943aa9aea5095eb84dda9fa3cf1d873594b326c051"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "css_mako",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/css+mako"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.MakoCssLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "css_mako.parg",
+    "semantics": "css_mako.smls"
+  },
+  "title": "CSS+Mako",
+  "version": "1.0.0"
+}

@@ -1,0 +1,55 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:c2e7eaf92d3b08382f98c2218c7b138356815e1e9b0e17b542a18cbfbc3eb4af",
+      "path": "d_pygments.parg.json",
+      "source_file_hash": "sha256:36d9ffc7e89931f34f307ee1f0ce89ded6f849a7950b54c4526dacd257e594e7",
+      "source_hash": "sha256:36d9ffc7e89931f34f307ee1f0ce89ded6f849a7950b54c4526dacd257e594e7"
+    },
+    "semantics": {
+      "checksum": "sha256:e1021972b59cf3cddeabceb2f0c8b6940329d98bee9a206251baeee4f3aba8da",
+      "path": "d_pygments.smls.json",
+      "source_file_hash": "sha256:8cda55f8fed870420475bd61662501010a1ebb7ce6b13e3c2883b589d1c55d54"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.d",
+    "*.di"
+  ],
+  "id": "d_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-dsrc"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.d.DLexer",
+    "upstream_file": "pygments/lexers/d.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "d_pygments.parg",
+    "semantics": "d_pygments.smls"
+  },
+  "title": "D (Pygments)",
+  "version": "1.0.0"
+}

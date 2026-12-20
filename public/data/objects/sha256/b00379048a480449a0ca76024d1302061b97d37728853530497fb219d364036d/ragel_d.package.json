@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "ragel-d"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:6554fb8ec1345a75327e9b5895e15bde668a6cf24c7ff6336696930e1f4c5b7e",
+      "path": "ragel_d.parg.json",
+      "source_file_hash": "sha256:d6a223a8c5e4e9c61678d05b7d14571b451b5f8fff13a6c5725731fc2e2d8f6c",
+      "source_hash": "sha256:d6a223a8c5e4e9c61678d05b7d14571b451b5f8fff13a6c5725731fc2e2d8f6c"
+    },
+    "semantics": {
+      "checksum": "sha256:e034fff8f5e4ce6e162b8f0246643ea9fc84b83c35f4be0f92d5e2f147f51791",
+      "path": "ragel_d.smls.json",
+      "source_file_hash": "sha256:4ad91e84c41cd78be9133d4c1196e8b98c09e64445df24e05ba74a09a649c90c"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.rl"
+  ],
+  "id": "ragel_d",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.parsers.RagelDLexer",
+    "upstream_file": "pygments/lexers/parsers.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "ragel_d.parg",
+    "semantics": "ragel_d.smls"
+  },
+  "title": "Ragel in D Host",
+  "version": "1.0.0"
+}

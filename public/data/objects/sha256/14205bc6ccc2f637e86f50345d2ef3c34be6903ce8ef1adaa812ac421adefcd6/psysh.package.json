@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "psysh"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:584817d6fc7f5b6406d59b0e73f2dabd0ef17986f547e58ec048135b297a6782",
+      "path": "psysh.parg.json",
+      "source_file_hash": "sha256:fc8d7325759c7b520610e1a90daf5561894e8744dea448aaa200a0ac799818df",
+      "source_hash": "sha256:fc8d7325759c7b520610e1a90daf5561894e8744dea448aaa200a0ac799818df"
+    },
+    "semantics": {
+      "checksum": "sha256:5e63976bdb27b43aa8bd0a9a3bdf17b1c26bbd295ac017b55ec18510fb4436d7",
+      "path": "psysh.smls.json",
+      "source_file_hash": "sha256:e0b5a55b6cfbbfabf1151c5ea828289ca24f5dc923a7fcc170447c4b4b0c2b59"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "psysh",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.php.PsyshConsoleLexer",
+    "upstream_file": "pygments/lexers/php.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "psysh.parg",
+    "semantics": "psysh.smls"
+  },
+  "title": "PsySH console session for PHP",
+  "version": "1.0.0"
+}

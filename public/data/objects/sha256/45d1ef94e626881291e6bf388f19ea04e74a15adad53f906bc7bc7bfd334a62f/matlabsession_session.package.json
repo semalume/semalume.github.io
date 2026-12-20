@@ -1,0 +1,50 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:b44c88ccf7e394661b4f3d38bffd5ae0d3101439828b4d21e11d59ff2c71eb4b",
+      "path": "matlabsession_session.parg.json",
+      "source_file_hash": "sha256:9c72a531a2245d03b06880e5c02c6ad72ef44564ada97f0ff230d7c4a7634627",
+      "source_hash": "sha256:9c72a531a2245d03b06880e5c02c6ad72ef44564ada97f0ff230d7c4a7634627"
+    },
+    "semantics": {
+      "checksum": "sha256:9c32740d7f44e1b9ff3ba8cb223ac8a3ecd928b73defd92bec5ba7d9f96837e0",
+      "path": "matlabsession_session.smls.json",
+      "source_file_hash": "sha256:fc00d59a7484a9024579ee9eeb48e29bacb987b7b111d3fc949b83bc7ffe3b9e"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "matlabsession_session",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Auxiliary session helper for Pygments 2.20.0 console session composition (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.matlab.MatlabSessionLexer (session helper)",
+    "upstream_file": "pygments/lexers/matlab.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "matlabsession_session.parg",
+    "semantics": "matlabsession_session.smls"
+  },
+  "title": "Matlab session helper (Pygments)",
+  "version": "1.0.0"
+}

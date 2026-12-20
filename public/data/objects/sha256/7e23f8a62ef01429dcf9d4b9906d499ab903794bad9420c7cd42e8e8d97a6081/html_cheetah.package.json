@@ -1,0 +1,57 @@
+{
+  "aliases": [
+    "html+cheetah",
+    "html+spitfire",
+    "htmlcheetah"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:38a518bb50d5c21e609de2bab3834b4862b5bfd6a7d68b2510be8fc0041b28c3",
+      "path": "html_cheetah.parg.json",
+      "source_file_hash": "sha256:e0ceeed2c38818624aabad923bae8bd2dc06ad0a7b0884a0e9ed05d956382d1d",
+      "source_hash": "sha256:e0ceeed2c38818624aabad923bae8bd2dc06ad0a7b0884a0e9ed05d956382d1d"
+    },
+    "semantics": {
+      "checksum": "sha256:26962eacef88c477b0464c3632ea3f3d2003e03a561778944109a65b013ccc62",
+      "path": "html_cheetah.smls.json",
+      "source_file_hash": "sha256:dfda897abcc84800bd0e6b4afad813374526367bb8fb837c6509a17872926d82"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "html_cheetah",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/html+cheetah",
+    "text/html+spitfire"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.CheetahHtmlLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "html_cheetah.parg",
+    "semantics": "html_cheetah.smls"
+  },
+  "title": "HTML+Cheetah",
+  "version": "1.0.0"
+}

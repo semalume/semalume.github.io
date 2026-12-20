@@ -1,0 +1,63 @@
+{
+  "aliases": [
+    "yaml+jinja",
+    "salt",
+    "sls"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:f5f44f8c3ad5deed38ce3a0bb2596054ea276b7ce587bee11978e632a1ce41f3",
+      "path": "yaml_jinja.parg.json",
+      "source_file_hash": "sha256:0b21ec82ef20fe1edec062ec529737bd37c9a78ddfb9d93e18511ef3e95e5705",
+      "source_hash": "sha256:0b21ec82ef20fe1edec062ec529737bd37c9a78ddfb9d93e18511ef3e95e5705"
+    },
+    "semantics": {
+      "checksum": "sha256:a45448f044e02a1b1230245ae185e994f7014fc84c3ec48b9934028903e518ed",
+      "path": "yaml_jinja.smls.json",
+      "source_file_hash": "sha256:e4db5971fedfc1506c2f9df1849a2c335a259d850267a23e189f549d791205c9"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.sls",
+    "*.yaml.j2",
+    "*.yml.j2",
+    "*.yaml.jinja2",
+    "*.yml.jinja2"
+  ],
+  "id": "yaml_jinja",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-yaml+jinja",
+    "text/x-sls"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.YamlJinjaLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "yaml_jinja.parg",
+    "semantics": "yaml_jinja.smls"
+  },
+  "title": "YAML+Jinja",
+  "version": "1.0.0"
+}

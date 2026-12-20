@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "func",
+    "fc"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:ba893bc134564811cd475617c1c8fda01e35dde869d124a302a0f1166fd27dda",
+      "path": "func.parg.json",
+      "source_file_hash": "sha256:2f58d28ffe1110db46239a154d7d929c9e13058142db4a1c283e2e59aa8e9f3f",
+      "source_hash": "sha256:2f58d28ffe1110db46239a154d7d929c9e13058142db4a1c283e2e59aa8e9f3f"
+    },
+    "semantics": {
+      "checksum": "sha256:aae8978fc3b7f0925136bf0b5c028519addf6c6a7c54561bf5429c49d83e2477",
+      "path": "func.smls.json",
+      "source_file_hash": "sha256:20cf75fbf117dd1d1388eb5cdc50e27af052e268547dafb84f39c02c52532f28"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.fc",
+    "*.func"
+  ],
+  "id": "func",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.func.FuncLexer",
+    "upstream_file": "pygments/lexers/func.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "func.parg",
+    "semantics": "func.smls"
+  },
+  "title": "FunC",
+  "version": "1.0.0"
+}

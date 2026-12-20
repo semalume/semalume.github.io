@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "css+genshitext",
+    "css+genshi"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:6cc7b65b124c87389b916b4b1e666219cf059e7be0cb62e6670cc46eedf0b45d",
+      "path": "css_genshitext.parg.json",
+      "source_file_hash": "sha256:a4d4cb19a084e4a8479129c95df92ee1ab912d2e0663ac00e70552fbd1f52ef4",
+      "source_hash": "sha256:a4d4cb19a084e4a8479129c95df92ee1ab912d2e0663ac00e70552fbd1f52ef4"
+    },
+    "semantics": {
+      "checksum": "sha256:c31f4c758497cc746a42b762094e15dbc3838d2dcc53cc3a65bca6501276dc92",
+      "path": "css_genshitext.smls.json",
+      "source_file_hash": "sha256:f471c8e88e330af87518572d7069bfaa8d242cdfe77fb9c2b6a7730cab2abf09"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "css_genshitext",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/css+genshi"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.CssGenshiLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "css_genshitext.parg",
+    "semantics": "css_genshitext.smls"
+  },
+  "title": "CSS+Genshi Text",
+  "version": "1.0.0"
+}

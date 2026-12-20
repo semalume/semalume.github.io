@@ -1,0 +1,50 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:2d444984f5f6596221a20e0ed2ecaed678c8cb045d0ea6310fa8c5a97df50b6e",
+      "path": "coldfusion_markup_pygments.parg.json",
+      "source_file_hash": "sha256:54ca57794205374d7447d0fdc5ba1436f3b1abd4e5b123f6a4d87e3b207576ef",
+      "source_hash": "sha256:54ca57794205374d7447d0fdc5ba1436f3b1abd4e5b123f6a4d87e3b207576ef"
+    },
+    "semantics": {
+      "checksum": "sha256:bb55cbdfc8fe46133a1781e8336d1a47fe3e9e8efd92086e9593bec840655fbd",
+      "path": "coldfusion_markup_pygments.smls.json",
+      "source_file_hash": "sha256:69716374ab1b2e726d91a11420f7955c35f0c1320d5234d82485dbaf7b3c0287"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "coldfusion_markup_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.ColdfusionMarkupLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "coldfusion_markup_pygments.parg",
+    "semantics": "coldfusion_markup_pygments.smls"
+  },
+  "title": "Coldfusion Markup (Pygments)",
+  "version": "1.0.0"
+}

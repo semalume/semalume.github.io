@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:dcb194b66344625a097edef065aee60ef1831014320a2acda52a1ba569f70a51",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "matlabsession_session"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "matlab_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:74447fb947c921b2dd3fb43375ee6f9bd40e3700d11483cc8f9d615a411800b3",
+    "entry": "main",
+    "file": "matlabsession.parg",
+    "source_hash": "sha256:907c3a2055bea8e602e5e76ae3cacce547d8b696f77aaac20378d1cdd3615109"
+  },
+  "kind": "semalume.semantics",
+  "language": "matlabsession",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "matlabsession.smls",
+    "hash": "sha256:fbc9ff4c1074238f531ca463f8fba7e54d457fb50275428d13003682d445fdec"
+  },
+  "vocabulary_version": "1.0.0"
+}

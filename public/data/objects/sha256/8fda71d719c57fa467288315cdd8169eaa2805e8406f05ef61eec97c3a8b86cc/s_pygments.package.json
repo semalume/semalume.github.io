@@ -1,0 +1,64 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:877b5fbac00012744b9affd469c86b25fabf9b87b0450b208c10fe6d00bd7a39",
+      "path": "s_pygments.parg.json",
+      "source_file_hash": "sha256:2dd972743122775171144ed4f662dc6781a23845875bd05e9702badbba873a63",
+      "source_hash": "sha256:2dd972743122775171144ed4f662dc6781a23845875bd05e9702badbba873a63"
+    },
+    "semantics": {
+      "checksum": "sha256:b24f68b3feb3b9fe31faf0e5bcea49ada18871fe30618c46bb070d5d7fa5ffc1",
+      "path": "s_pygments.smls.json",
+      "source_file_hash": "sha256:12c3762947bb60274d2ee6ab702291e1dfc48b74063b5d7943153133e4dd8f06"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.S",
+    "*.R",
+    ".Rhistory",
+    ".Rprofile",
+    ".Renviron"
+  ],
+  "id": "s_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/S-plus",
+    "text/S",
+    "text/x-r-source",
+    "text/x-r",
+    "text/x-R",
+    "text/x-r-history",
+    "text/x-r-profile"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.r.SLexer",
+    "upstream_file": "pygments/lexers/r.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "s_pygments.parg",
+    "semantics": "s_pygments.smls"
+  },
+  "title": "S (Pygments)",
+  "version": "1.0.0"
+}

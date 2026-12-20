@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:ff2c8c149cf9d4f7c4bcf7074f29d848c88e9916f1fc925b7fc0b87d971bde7d",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "ragel_em"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "java_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:670d4ac7a57ee37c030b26ced6b75d510ea980bbdefddee4284e2b4467f5d253",
+    "entry": "main",
+    "file": "ragel_java.parg",
+    "source_hash": "sha256:47efdc32c597429e36a69d4a564383641ed9cef5312fa0d2027ea058f173fbd6"
+  },
+  "kind": "semalume.semantics",
+  "language": "ragel_java",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "ragel_java.smls",
+    "hash": "sha256:fda3f5817ff1daa6f2d6191728c4a1caa0bf580d53e7b67b3a1b689fa10140bb"
+  },
+  "vocabulary_version": "1.0.0"
+}

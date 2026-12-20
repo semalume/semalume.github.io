@@ -1,0 +1,56 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:4b5e6d50549a9a52487c4bda7f84daac1fc289d9ccba04d73f285c96a1c2b0b6",
+      "path": "irb_output.parg.json",
+      "source_file_hash": "sha256:7796f8a6739af8827f3f7c3c4618005ae1b20ce38372acb2e801bf6c651dce84",
+      "source_hash": "sha256:7796f8a6739af8827f3f7c3c4618005ae1b20ce38372acb2e801bf6c651dce84"
+    },
+    "semantics": {
+      "checksum": "sha256:63631f32dbe28f195b8e979f3150db501a3591897eed1dba89c5794acb7be1b7",
+      "path": "irb_output.smls.json",
+      "source_file_hash": "sha256:518d848f51adcbd136d9c13e4161f998e5791d1891779cee7b5d67e1cd39d7c9"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "irb_output",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::IRBOutputLexer",
+    "upstream_file": "lib/rouge/lexers/irb.rb",
+    "upstream_tag": "irb_output",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "irb_output.parg",
+    "semantics": "irb_output.smls"
+  },
+  "title": "IRB Output",
+  "version": "1.0.0"
+}

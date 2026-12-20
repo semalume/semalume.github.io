@@ -1,0 +1,59 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "other",
+      "selector": "code"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.error",
+      "selector": "error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.output",
+      "selector": "output"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.prompt",
+      "selector": "prompt"
+    }
+  ],
+  "checksum": "sha256:62f49a287573a8fb531f1d9c3cc075c955b98d7d6e3fb4d17008a791e63c6130",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:93d331865c3422a7d8e8c360feaf442ed1782734842deb3f3ce0df1a2835e385",
+    "entry": "main",
+    "file": "gap_console_session.parg",
+    "source_hash": "sha256:5e58fd7e538ec5bfc1bb9306afa1ad4aa539bf3fa12d37ea23875a04665c4f7e"
+  },
+  "kind": "semalume.semantics",
+  "language": "gap_console_session",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "gap_console_session.smls",
+    "hash": "sha256:a014bec1becdbd4c44b24f6b3dcaff505562dd34aac140290ebbf2b5d8b1c72c"
+  },
+  "vocabulary_version": "1.0.0"
+}

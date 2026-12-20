@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:5e63976bdb27b43aa8bd0a9a3bdf17b1c26bbd295ac017b55ec18510fb4436d7",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "psysh_session"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "php_startinline_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:584817d6fc7f5b6406d59b0e73f2dabd0ef17986f547e58ec048135b297a6782",
+    "entry": "main",
+    "file": "psysh.parg",
+    "source_hash": "sha256:fc8d7325759c7b520610e1a90daf5561894e8744dea448aaa200a0ac799818df"
+  },
+  "kind": "semalume.semantics",
+  "language": "psysh",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "psysh.smls",
+    "hash": "sha256:e0b5a55b6cfbbfabf1151c5ea828289ca24f5dc923a7fcc170447c4b4b0c2b59"
+  },
+  "vocabulary_version": "1.0.0"
+}

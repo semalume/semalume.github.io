@@ -1,0 +1,56 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:6528c3fe1b10b46678153b3ed7239a978af2be48e705cd405e5b259d3d0fd661",
+      "path": "vb_pygments.parg.json",
+      "source_file_hash": "sha256:e896db23a3227f70eeec57c104545226b84df71e35a3d3e206cde521befc54a4",
+      "source_hash": "sha256:e896db23a3227f70eeec57c104545226b84df71e35a3d3e206cde521befc54a4"
+    },
+    "semantics": {
+      "checksum": "sha256:afb950530ece4b03ef425ed14bbc1840900267dcf6d892630869c77c0a7c0777",
+      "path": "vb_pygments.smls.json",
+      "source_file_hash": "sha256:4337ec478c8bfdb7d03ebc3a94ffc0b155052fc2e3b1ba426c98dcd8322616fd"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.vb",
+    "*.bas"
+  ],
+  "id": "vb_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-vbnet",
+    "text/x-vba"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.dotnet.VbNetLexer",
+    "upstream_file": "pygments/lexers/dotnet.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "vb_pygments.parg",
+    "semantics": "vb_pygments.smls"
+  },
+  "title": "VB.NET (Pygments)",
+  "version": "1.0.0"
+}

@@ -1,0 +1,50 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:50bb7b720418d3c2c01367cd9912b7b43e5be9a4b7d5a6e3726880f128ab0e33",
+      "path": "jsp_root_pygments.parg.json",
+      "source_file_hash": "sha256:0dcb5c25e5a4e988dd4d0f4c28d99e303f639de3e9aa685e5b2803b03757e61e",
+      "source_hash": "sha256:0dcb5c25e5a4e988dd4d0f4c28d99e303f639de3e9aa685e5b2803b03757e61e"
+    },
+    "semantics": {
+      "checksum": "sha256:329fc2109d47b825418dbf7143bad199d8c1bab4073be6ce49883a10177c7bc5",
+      "path": "jsp_root_pygments.smls.json",
+      "source_file_hash": "sha256:1ace4721fd5f1c2dda662ec6baf7930c3055e70dcfdd02184a6614105be71785"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "jsp_root_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.JspRootLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "jsp_root_pygments.parg",
+    "semantics": "jsp_root_pygments.smls"
+  },
+  "title": "JSP root (Pygments)",
+  "version": "1.0.0"
+}

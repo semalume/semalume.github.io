@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:7c743ee577bf70acd12e40300cd9aee275bcc89991be90fcb3a4162730d293b7",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "nodejsrepl_session"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "javascript_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:543142f9fd833ae4f1b16f95121b2590beb90548b998be27e0a80f6830b8db54",
+    "entry": "main",
+    "file": "nodejsrepl.parg",
+    "source_hash": "sha256:d7edf142c62cf3eb804301e67e224015918b5c40f764c5dd639377a2cc7b29b6"
+  },
+  "kind": "semalume.semantics",
+  "language": "nodejsrepl",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "nodejsrepl.smls",
+    "hash": "sha256:5e57f34e2b7d6ab2e3503f7bf794912c8e74745502859cccbeace9963c14a688"
+  },
+  "vocabulary_version": "1.0.0"
+}

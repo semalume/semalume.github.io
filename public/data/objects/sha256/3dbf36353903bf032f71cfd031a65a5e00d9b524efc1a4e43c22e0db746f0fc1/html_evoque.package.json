@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "html+evoque"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:f6d84b9efa5d70b8ff48c35a355049a18af126bb8049fe9eb19138ba42f4a9f7",
+      "path": "html_evoque.parg.json",
+      "source_file_hash": "sha256:3b699d42b16d6f46940cadd9391e8ad49c7f589322b2931ffebd699ebc8edbcf",
+      "source_hash": "sha256:3b699d42b16d6f46940cadd9391e8ad49c7f589322b2931ffebd699ebc8edbcf"
+    },
+    "semantics": {
+      "checksum": "sha256:44d8cfa5e88bde0387463b7e50da035326ea875d497627619725a8aef3926d5f",
+      "path": "html_evoque.smls.json",
+      "source_file_hash": "sha256:e878e2b88df2c4dcf5985f6b1ca05151a2d98e472263067a2e5da38857619b6a"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "html_evoque",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/html+evoque"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.EvoqueHtmlLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "html_evoque.parg",
+    "semantics": "html_evoque.smls"
+  },
+  "title": "HTML+Evoque",
+  "version": "1.0.0"
+}

@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "antlr-java"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:cef7bb645c1ea0d9cb3cdd065f5df83f92458a86bc96d4816dee1e171ef760fa",
+      "path": "antlr_java.parg.json",
+      "source_file_hash": "sha256:4184377fc0cc462ee28bd1ad52716ea764b5bb789b4321eff683e2a4fd06ae69",
+      "source_hash": "sha256:4184377fc0cc462ee28bd1ad52716ea764b5bb789b4321eff683e2a4fd06ae69"
+    },
+    "semantics": {
+      "checksum": "sha256:8838104b9b6918a483b4d612416fae86467eb4e703e384afe8f8fb7500f264df",
+      "path": "antlr_java.smls.json",
+      "source_file_hash": "sha256:0d3f016fbe6a42a41f5594192f9fc639655a4666a74d1aaefcec30b7669b8eac"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.G",
+    "*.g"
+  ],
+  "id": "antlr_java",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.parsers.AntlrJavaLexer",
+    "upstream_file": "pygments/lexers/parsers.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "antlr_java.parg",
+    "semantics": "antlr_java.smls"
+  },
+  "title": "ANTLR With Java Target",
+  "version": "1.0.0"
+}

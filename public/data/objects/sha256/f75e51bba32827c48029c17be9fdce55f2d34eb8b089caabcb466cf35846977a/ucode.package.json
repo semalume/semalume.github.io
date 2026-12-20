@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "ucode"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:6a20e1170e55a20723221af30f3ac81503db499d58a36c9fd68ee7a162514d66",
+      "path": "ucode.parg.json",
+      "source_file_hash": "sha256:ec0f49d404823cf0d01d24e4446db942a23e5d1728722cda03a825186054bfb1",
+      "source_hash": "sha256:ec0f49d404823cf0d01d24e4446db942a23e5d1728722cda03a825186054bfb1"
+    },
+    "semantics": {
+      "checksum": "sha256:9b82eb33a6ddef93de74ad6e194650a02c8cd46a016db15b0f2fce68d38a8d50",
+      "path": "ucode.smls.json",
+      "source_file_hash": "sha256:f391e98470294d60c546b912f224bd17172f8aafd0d2c8e391c328bb08d2051c"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.u",
+    "*.u1",
+    "*.u2"
+  ],
+  "id": "ucode",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.unicon.UcodeLexer",
+    "upstream_file": "pygments/lexers/unicon.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "ucode.parg",
+    "semantics": "ucode.smls"
+  },
+  "title": "ucode",
+  "version": "1.0.0"
+}

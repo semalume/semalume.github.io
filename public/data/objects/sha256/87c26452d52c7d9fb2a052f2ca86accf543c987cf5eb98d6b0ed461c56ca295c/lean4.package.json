@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "lean4"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:d533d5f43d595882ebc2ff769cd8f76e067671028561a406f4ae02f9f8dc5a7d",
+      "path": "lean4.parg.json",
+      "source_file_hash": "sha256:b6e55c2365e6a868bd1c08b4894382b4aa55459c53ee965c8f539d59674c86f7",
+      "source_hash": "sha256:b6e55c2365e6a868bd1c08b4894382b4aa55459c53ee965c8f539d59674c86f7"
+    },
+    "semantics": {
+      "checksum": "sha256:f84583049a90b6626df2880dbc15822a275fe4ebe3edbb494046c98c063b3e7f",
+      "path": "lean4.smls.json",
+      "source_file_hash": "sha256:3eb2b2689ee4896349d414a73acf421825b346bb1a553549e5c5f66bf7d9dcab"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.lean"
+  ],
+  "id": "lean4",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-lean4"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.lean.Lean4Lexer",
+    "upstream_file": "pygments/lexers/lean.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "lean4.parg",
+    "semantics": "lean4.smls"
+  },
+  "title": "Lean4",
+  "version": "1.0.0"
+}

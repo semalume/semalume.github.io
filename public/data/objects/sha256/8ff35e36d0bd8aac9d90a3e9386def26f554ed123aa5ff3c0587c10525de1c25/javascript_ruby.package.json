@@ -1,0 +1,59 @@
+{
+  "aliases": [
+    "javascript+ruby",
+    "js+ruby",
+    "javascript+erb",
+    "js+erb"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:1ea348d0e7419631a720d162fa90568fe52f81735e64d327a0c46a597d12a0df",
+      "path": "javascript_ruby.parg.json",
+      "source_file_hash": "sha256:a80e84b198df09a23849bccfd311e34aa12647e9817d32da52c5fc149ecdc575",
+      "source_hash": "sha256:a80e84b198df09a23849bccfd311e34aa12647e9817d32da52c5fc149ecdc575"
+    },
+    "semantics": {
+      "checksum": "sha256:f414c35d21967f23771eb5fca176f634cabd3570b5be445f284be47b2dfdef45",
+      "path": "javascript_ruby.smls.json",
+      "source_file_hash": "sha256:ee1d23211db0b86dd72f4402e8a4f0e3405b36323884add2b1c1482d3f2209da"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "javascript_ruby",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "application/x-javascript+ruby",
+    "text/x-javascript+ruby",
+    "text/javascript+ruby"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.JavascriptErbLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "javascript_ruby.parg",
+    "semantics": "javascript_ruby.smls"
+  },
+  "title": "JavaScript+Ruby",
+  "version": "1.0.0"
+}

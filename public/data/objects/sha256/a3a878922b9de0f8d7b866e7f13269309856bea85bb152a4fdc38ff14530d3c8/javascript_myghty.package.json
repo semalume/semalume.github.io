@@ -1,0 +1,57 @@
+{
+  "aliases": [
+    "javascript+myghty",
+    "js+myghty"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:bf317f4ca944194f074a2da72eedd15ded9712ed4303d04a6c5b587bc543d403",
+      "path": "javascript_myghty.parg.json",
+      "source_file_hash": "sha256:1476528b4e3fc57bdb387c7d183b59b1c9f995bb684b822e332fa29c987a69be",
+      "source_hash": "sha256:1476528b4e3fc57bdb387c7d183b59b1c9f995bb684b822e332fa29c987a69be"
+    },
+    "semantics": {
+      "checksum": "sha256:2100d80538a20fe78b38c590fa23dedbe7de9702288abdab61a7b1d3b06c4eb4",
+      "path": "javascript_myghty.smls.json",
+      "source_file_hash": "sha256:d4030b0f16b870b4b71f87f439ff6da0cc16b4e7aa13513011fa655102ae58b3"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "javascript_myghty",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "application/x-javascript+myghty",
+    "text/x-javascript+myghty",
+    "text/javascript+mygthy"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.MyghtyJavascriptLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "javascript_myghty.parg",
+    "semantics": "javascript_myghty.smls"
+  },
+  "title": "JavaScript+Myghty",
+  "version": "1.0.0"
+}

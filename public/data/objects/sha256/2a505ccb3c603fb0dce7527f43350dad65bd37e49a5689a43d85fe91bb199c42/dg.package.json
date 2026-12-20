@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "dg"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:cabb1b0d6c46ed09b33827acf1b71b71fdfee46af9dc639e8bde416db24bb929",
+      "path": "dg.parg.json",
+      "source_file_hash": "sha256:9f5f99081b3a62e204003afe39ff5f4658d5e8dfccb7675a9c5e1ae15a9d53f1",
+      "source_hash": "sha256:9f5f99081b3a62e204003afe39ff5f4658d5e8dfccb7675a9c5e1ae15a9d53f1"
+    },
+    "semantics": {
+      "checksum": "sha256:87f75795eb024f22227757d88dbeeb67683972bedee24075141a4d6c974e00d1",
+      "path": "dg.smls.json",
+      "source_file_hash": "sha256:c265b8a0df9450db423f4841fa07c38d267a5d6126088395db83392cafadffc3"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.dg"
+  ],
+  "id": "dg",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-dg"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.python.DgLexer",
+    "upstream_file": "pygments/lexers/python.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "dg.parg",
+    "semantics": "dg.smls"
+  },
+  "title": "dg",
+  "version": "1.0.0"
+}

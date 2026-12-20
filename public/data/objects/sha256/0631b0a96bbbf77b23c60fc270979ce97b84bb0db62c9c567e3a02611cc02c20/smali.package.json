@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "smali"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:73d807c3fa3088bf787c0aed531c1861a892570e1194d7916bcdbace4b7da022",
+      "path": "smali.parg.json",
+      "source_file_hash": "sha256:4aad3089862578cbeeda19c922f05c133e62539bf91db17c85db2235f253a49e",
+      "source_hash": "sha256:4aad3089862578cbeeda19c922f05c133e62539bf91db17c85db2235f253a49e"
+    },
+    "semantics": {
+      "checksum": "sha256:4eb0686f5e31572476c663a660c6b638c2c6d5a901be2d89a5868a5e5990781a",
+      "path": "smali.smls.json",
+      "source_file_hash": "sha256:785f541adcf7fb2053420c4225804e03769bbc5ba37a87184f0aebae1cc85709"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.smali"
+  ],
+  "id": "smali",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/smali"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.dalvik.SmaliLexer",
+    "upstream_file": "pygments/lexers/dalvik.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "smali.parg",
+    "semantics": "smali.smls"
+  },
+  "title": "Smali",
+  "version": "1.0.0"
+}

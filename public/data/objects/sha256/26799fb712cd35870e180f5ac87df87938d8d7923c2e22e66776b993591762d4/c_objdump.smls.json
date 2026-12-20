@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:3c1a4851c87be47fa2747d847adc30acc3d695f5781295250de6915ebddabc77",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "objdump"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "c_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:06db8e7ec3ccd6d2560617d7baca80f3b22c14a832cad9077221f3d167a83b42",
+    "entry": "main",
+    "file": "c_objdump.parg",
+    "source_hash": "sha256:98b976c32e362eba0e14ee6dd83fa8b098096687dded8ecdda0e218a1f8e68d3"
+  },
+  "kind": "semalume.semantics",
+  "language": "c_objdump",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "c_objdump.smls",
+    "hash": "sha256:9e9efa3e6e7c8ccc106f3f2ab80384e8971d3ad8135db9128156a4c94ed26ce2"
+  },
+  "vocabulary_version": "1.0.0"
+}

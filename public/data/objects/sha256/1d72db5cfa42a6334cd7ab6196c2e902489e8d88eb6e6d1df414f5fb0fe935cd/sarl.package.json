@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "sarl"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:0925e39b05c06c7759dfdafa755441406ad03c5710193d5dfebac34c10c222fb",
+      "path": "sarl.parg.json",
+      "source_file_hash": "sha256:7c58c1f136b93f98d58d7b429a85b6e22fa87286562b21a1bfd6f8963b197361",
+      "source_hash": "sha256:7c58c1f136b93f98d58d7b429a85b6e22fa87286562b21a1bfd6f8963b197361"
+    },
+    "semantics": {
+      "checksum": "sha256:2c067a2c29a6f6cd687ed6cb7847ef7355c66ade90b0adf8cc0d3c796106b679",
+      "path": "sarl.smls.json",
+      "source_file_hash": "sha256:41d9e7911271a060b60ebe0ed81ff13b3915669d73bfd21de2cf57b1b8e729a0"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.sarl"
+  ],
+  "id": "sarl",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-sarl"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.jvm.SarlLexer",
+    "upstream_file": "pygments/lexers/jvm.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "sarl.parg",
+    "semantics": "sarl.smls"
+  },
+  "title": "SARL",
+  "version": "1.0.0"
+}

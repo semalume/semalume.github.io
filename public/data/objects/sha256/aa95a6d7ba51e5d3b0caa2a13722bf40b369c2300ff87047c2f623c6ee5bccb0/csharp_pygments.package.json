@@ -1,0 +1,54 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:b9fc14f080f4aa26ad5c7288ed3ada6cd11e80c5f8e1414b8b31d240379c2d44",
+      "path": "csharp_pygments.parg.json",
+      "source_file_hash": "sha256:f284c875eced972ce93a0e911866bc10d54e248f8c02237f12d82fb2084ce9bc",
+      "source_hash": "sha256:f284c875eced972ce93a0e911866bc10d54e248f8c02237f12d82fb2084ce9bc"
+    },
+    "semantics": {
+      "checksum": "sha256:4b3fa2fb44f370a96b59f8f66679338640762529b6fef6bb0c64d773eeeb35a2",
+      "path": "csharp_pygments.smls.json",
+      "source_file_hash": "sha256:866adbca7b868994d2ad4501e495d12eee95642e27cbe6b99a84c6b9611ef58a"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.cs"
+  ],
+  "id": "csharp_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-csharp"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.dotnet.CSharpLexer",
+    "upstream_file": "pygments/lexers/dotnet.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "csharp_pygments.parg",
+    "semantics": "csharp_pygments.smls"
+  },
+  "title": "C# (Pygments)",
+  "version": "1.0.0"
+}

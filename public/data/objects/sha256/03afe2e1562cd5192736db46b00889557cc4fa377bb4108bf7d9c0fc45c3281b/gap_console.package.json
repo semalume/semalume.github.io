@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "gap-console",
+    "gap-repl"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:bb9253b7a0da1a7d89cdbab474d51ecb22b570935009faa97a9ce0d15f25a91b",
+      "path": "gap_console.parg.json",
+      "source_file_hash": "sha256:0803394309f3e669981beeb9854a13335f3c2cbd96e590dff208fe0da7c23996",
+      "source_hash": "sha256:0803394309f3e669981beeb9854a13335f3c2cbd96e590dff208fe0da7c23996"
+    },
+    "semantics": {
+      "checksum": "sha256:3225aefbb6c9a95466d41edf559bec2211371af20de0c43ed9951b88d92eadab",
+      "path": "gap_console.smls.json",
+      "source_file_hash": "sha256:250f6f2e8ee6ef737dba54c49ae6cf99ecd63e9dd1af9bd3cc12c5d65f5844da"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.tst"
+  ],
+  "id": "gap_console",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.algebra.GAPConsoleLexer",
+    "upstream_file": "pygments/lexers/algebra.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "gap_console.parg",
+    "semantics": "gap_console.smls"
+  },
+  "title": "GAP session (Pygments)",
+  "version": "1.0.0"
+}

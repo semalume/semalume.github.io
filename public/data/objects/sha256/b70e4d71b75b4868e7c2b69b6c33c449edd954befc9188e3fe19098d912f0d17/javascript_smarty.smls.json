@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:81b139a563e8a0ce0a80e2001d834f5ae8d2d56a313b197fc5e71a5a259ab1ee",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "smarty_pygments"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "javascript_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:c3d95dcab95d1123ad46447e38347dba1d8952bff8e949558fcc494677a8e28e",
+    "entry": "main",
+    "file": "javascript_smarty.parg",
+    "source_hash": "sha256:d26680cdb74d346ed3cbb81b68c021fb10bf9915c80b05634a93d9638ee22791"
+  },
+  "kind": "semalume.semantics",
+  "language": "javascript_smarty",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "javascript_smarty.smls",
+    "hash": "sha256:f3efd4755c2a6414d857c82c5472c3e8a186667b83c9ecbb77bd8b132ef2ce71"
+  },
+  "vocabulary_version": "1.0.0"
+}

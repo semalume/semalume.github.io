@@ -1,0 +1,60 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:c2b3b7b7fcb7a266ea38d04b1f24ca9145c42ad0128193a15f53aede794cb243",
+      "path": "c_pygments.parg.json",
+      "source_file_hash": "sha256:ca26236c8e553ee869ad0a1ee17109a9ad647fe1a1b6342c6bb7625b0dfd2802",
+      "source_hash": "sha256:ca26236c8e553ee869ad0a1ee17109a9ad647fe1a1b6342c6bb7625b0dfd2802"
+    },
+    "semantics": {
+      "checksum": "sha256:2b357a21ebc2f0e09e1e3c4fd5f4bb22a7f9d1c9d74425c7d9f68db14e2e60f8",
+      "path": "c_pygments.smls.json",
+      "source_file_hash": "sha256:7edc4867756dbc3d87b86cc48b4d54ffc830e78379bccbd01c0dfb5d2f9ef89f"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.c",
+    "*.h",
+    "*.idc",
+    "*.x[bp]m"
+  ],
+  "id": "c_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-chdr",
+    "text/x-csrc",
+    "image/x-xbitmap",
+    "image/x-xpixmap"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.c_cpp.CLexer",
+    "upstream_file": "pygments/lexers/c_cpp.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "c_pygments.parg",
+    "semantics": "c_pygments.smls"
+  },
+  "title": "C (Pygments)",
+  "version": "1.0.0"
+}

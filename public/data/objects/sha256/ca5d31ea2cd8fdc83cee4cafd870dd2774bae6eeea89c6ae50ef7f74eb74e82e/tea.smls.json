@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:b40143ce0f8c9ec3e22e898676d8fdf14eb79c2fbb515efe236212a34b0b79f3",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "tea_template_root_pygments"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "xml_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:eba58b5c4a5ab040961ac668637713bae683456c6bef1e2111a916bc6f4abcc4",
+    "entry": "main",
+    "file": "tea.parg",
+    "source_hash": "sha256:1b918076ef673e2fa9edb8a76dd1ac599a1cf7c088a651ca049ef50e1b99c455"
+  },
+  "kind": "semalume.semantics",
+  "language": "tea",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "tea.smls",
+    "hash": "sha256:ecae3143a5eeffd15ffc6f746b8a78f201937000c82163fef797d95c67f40971"
+  },
+  "vocabulary_version": "1.0.0"
+}

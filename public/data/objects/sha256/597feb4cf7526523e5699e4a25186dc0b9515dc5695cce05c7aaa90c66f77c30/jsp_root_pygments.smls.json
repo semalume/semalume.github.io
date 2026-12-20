@@ -1,0 +1,67 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "jsp_keyword_close"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "jsp_keyword_open"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "jsp_keyword_tag"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "other",
+      "selector": "jsp_other"
+    }
+  ],
+  "checksum": "sha256:329fc2109d47b825418dbf7143bad199d8c1bab4073be6ce49883a10177c7bc5",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [
+    {
+      "entry": "main",
+      "language": "java_pygments",
+      "max_depth": 4,
+      "selector": "jsp_java_region",
+      "selector_kind": "rule"
+    }
+  ],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:50bb7b720418d3c2c01367cd9912b7b43e5be9a4b7d5a6e3726880f128ab0e33",
+    "entry": "main",
+    "file": "jsp_root_pygments.parg",
+    "source_hash": "sha256:0dcb5c25e5a4e988dd4d0f4c28d99e303f639de3e9aa685e5b2803b03757e61e"
+  },
+  "kind": "semalume.semantics",
+  "language": "jsp_root_pygments",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "jsp_root_pygments.smls",
+    "hash": "sha256:1ace4721fd5f1c2dda662ec6baf7930c3055e70dcfdd02184a6614105be71785"
+  },
+  "vocabulary_version": "1.0.0"
+}

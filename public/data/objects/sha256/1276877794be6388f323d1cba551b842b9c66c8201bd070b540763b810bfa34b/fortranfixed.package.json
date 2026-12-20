@@ -1,0 +1,53 @@
+{
+  "aliases": [
+    "fortranfixed"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:47d5d851827dc58f2689a506554c8fc676beef67cbd5c9e771cf96a8781c9db4",
+      "path": "fortranfixed.parg.json",
+      "source_file_hash": "sha256:d6e94188d82b47f589295a008fb77f193fccd16fbad31ea8091c4434416f6ee1",
+      "source_hash": "sha256:d6e94188d82b47f589295a008fb77f193fccd16fbad31ea8091c4434416f6ee1"
+    },
+    "semantics": {
+      "checksum": "sha256:8cdbcd39a774b3e0f4cb58f1d8a409d5e2621a88405bdfde039e57efce37c69a",
+      "path": "fortranfixed.smls.json",
+      "source_file_hash": "sha256:b99b60af5006124cbedeb4bf0eaea6fdcfdc50dc302c810e9caa5955820312c4"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.f",
+    "*.F"
+  ],
+  "id": "fortranfixed",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.fortran.FortranFixedLexer",
+    "upstream_file": "pygments/lexers/fortran.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "fortranfixed.parg",
+    "semantics": "fortranfixed.smls"
+  },
+  "title": "FortranFixed",
+  "version": "1.0.0"
+}

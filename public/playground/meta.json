@@ -4,7 +4,7 @@
   "registry_version": "1.0.0",
   "vocabulary_version": "1.0.0",
   "counts": {
-    "languages": 565,
+    "languages": 729,
     "themes": 78
   },
   "languages": [
@@ -30,6 +30,12 @@
         "as",
         "as3"
       ]
+    },
+    {
+      "id": "actionscript_pygments",
+      "title": "ActionScript (Pygments)",
+      "description": "ActionScript 2 grammar for Semalume, ported from Pygments 2.20.0 ActionScriptLexer.",
+      "aliases": []
     },
     {
       "id": "ada",
@@ -135,6 +141,73 @@
       ]
     },
     {
+      "id": "antlr_actionscript",
+      "title": "ANTLR With ActionScript Target",
+      "description": "ANTLR grammar with ActionScript target actions (Pygments DelegatingLexer wrapper).",
+      "aliases": [
+        "antlr-actionscript",
+        "antlr-as"
+      ]
+    },
+    {
+      "id": "antlr_cpp",
+      "title": "ANTLR With CPP Target",
+      "description": "ANTLR grammar with C++ target actions (Pygments DelegatingLexer wrapper).",
+      "aliases": [
+        "antlr-cpp"
+      ]
+    },
+    {
+      "id": "antlr_csharp",
+      "title": "ANTLR With C# Target",
+      "description": "ANTLR grammar with C# target actions (Pygments DelegatingLexer wrapper).",
+      "aliases": [
+        "antlr-csharp",
+        "antlr-c#"
+      ]
+    },
+    {
+      "id": "antlr_java",
+      "title": "ANTLR With Java Target",
+      "description": "ANTLR grammar with Java target actions (Pygments DelegatingLexer wrapper).",
+      "aliases": [
+        "antlr-java"
+      ]
+    },
+    {
+      "id": "antlr_objc",
+      "title": "ANTLR With ObjectiveC Target",
+      "description": "ANTLR grammar with Objective-C target actions (Pygments DelegatingLexer wrapper).",
+      "aliases": [
+        "antlr-objc"
+      ]
+    },
+    {
+      "id": "antlr_perl",
+      "title": "ANTLR With Perl Target",
+      "description": "ANTLR grammar with Perl target actions (Pygments DelegatingLexer wrapper).",
+      "aliases": [
+        "antlr-perl"
+      ]
+    },
+    {
+      "id": "antlr_python",
+      "title": "ANTLR With Python Target",
+      "description": "ANTLR grammar with Python target actions (Pygments DelegatingLexer wrapper).",
+      "aliases": [
+        "antlr-python"
+      ]
+    },
+    {
+      "id": "antlr_ruby",
+      "title": "ANTLR With Ruby Target",
+      "description": "ANTLR grammar with Ruby target actions (Pygments DelegatingLexer wrapper).",
+      "aliases": [
+        "antlr-ruby",
+        "antlr-rb"
+      ]
+    },
+    {
       "id": "apache",
       "title": "Apache",
       "description": "Apache HTTP server configuration grammar for Semalume.",
@@ -237,6 +310,22 @@
       ]
     },
     {
+      "id": "aspx_cs",
+      "title": "aspx-cs",
+      "description": "ASP.NET markup with C# code blocks (Pygments DelegatingLexer wrapper).",
+      "aliases": [
+        "aspx-cs"
+      ]
+    },
+    {
+      "id": "aspx_vb",
+      "title": "aspx-vb",
+      "description": "ASP.NET markup with Visual Basic.NET code blocks (Pygments DelegatingLexer wrapper).",
+      "aliases": [
+        "aspx-vb"
+      ]
+    },
+    {
       "id": "asymptote",
       "title": "Asymptote",
       "description": "Asymptote vector graphics language.",
@@ -291,6 +380,18 @@
       "aliases": [
         "basemake"
       ]
+    },
+    {
+      "id": "bash_pygments",
+      "title": "Bash (Pygments)",
+      "description": "Auxiliary BashLexer parity helper for the PostgreSQL console session shell-prompt path, ported from Pygments BashLexer.",
+      "aliases": []
+    },
+    {
+      "id": "batch_pygments",
+      "title": "Batchfile (Pygments)",
+      "description": "DOS/Windows Batch file grammar ported from Pygments 2.20.0 for Semalume.",
+      "aliases": []
     },
     {
       "id": "batchfile",
@@ -492,6 +593,20 @@
       "aliases": []
     },
     {
+      "id": "c_objdump",
+      "title": "c-objdump",
+      "description": "objdump -Sr output for C source (Pygments DelegatingLexer wrapper).",
+      "aliases": [
+        "c-objdump"
+      ]
+    },
+    {
+      "id": "c_pygments",
+      "title": "C (Pygments)",
+      "description": "C source code grammar for Semalume (Pygments parity).",
+      "aliases": []
+    },
+    {
       "id": "ca65",
       "title": "ca65 assembler",
       "description": "ca65 assembler language for the cc65 toolchain.",
@@ -569,6 +684,14 @@
       "aliases": [
         "cfengine3",
         "cf3"
+      ]
+    },
+    {
+      "id": "cfm",
+      "title": "Coldfusion HTML",
+      "description": "Coldfusion HTML template wrapper language for Semalume.",
+      "aliases": [
+        "cfm"
       ]
     },
     {
@@ -710,6 +833,12 @@
       ]
     },
     {
+      "id": "coldfusion_markup_pygments",
+      "title": "Coldfusion Markup (Pygments)",
+      "description": "Coldfusion markup grammar for Semalume, ported from Pygments ColdfusionMarkupLexer.",
+      "aliases": []
+    },
+    {
       "id": "comal",
       "title": "COMAL-80",
       "description": "COMAL-80 source code.",
@@ -775,6 +904,22 @@
       ]
     },
     {
+      "id": "cpp_objdump",
+      "title": "cpp-objdump",
+      "description": "objdump -Sr output for C++ source (Pygments DelegatingLexer wrapper).",
+      "aliases": [
+        "cpp-objdump",
+        "c++-objdumb",
+        "cxx-objdump"
+      ]
+    },
+    {
+      "id": "cpp_pygments",
+      "title": "C++ (Pygments)",
+      "description": "C++ source code grammar for Semalume (Pygments parity).",
+      "aliases": []
+    },
+    {
       "id": "cpsa",
       "title": "CPSA",
       "description": "CPSA protocol analysis language.",
@@ -826,6 +971,12 @@
       ]
     },
     {
+      "id": "csharp_pygments",
+      "title": "C# (Pygments)",
+      "description": "C# grammar ported from Pygments 2.20.0 CSharpLexer.",
+      "aliases": []
+    },
+    {
       "id": "csound",
       "title": "Csound Orchestra",
       "description": "Csound orchestra language.",
@@ -857,6 +1008,95 @@
       "title": "CSS",
       "description": "Cascading Style Sheets, used to style web pages",
       "aliases": []
+    },
+    {
+      "id": "css_django",
+      "title": "CSS+Django/Jinja",
+      "description": "CSS+Django/Jinja template wrapper language for Semalume.",
+      "aliases": [
+        "css+django",
+        "css+jinja"
+      ]
+    },
+    {
+      "id": "css_genshitext",
+      "title": "CSS+Genshi Text",
+      "description": "CSS+Genshi Text template wrapper language for Semalume.",
+      "aliases": [
+        "css+genshitext",
+        "css+genshi"
+      ]
+    },
+    {
+      "id": "css_lasso",
+      "title": "CSS+Lasso",
+      "description": "CSS+Lasso template wrapper language for Semalume.",
+      "aliases": [
+        "css+lasso"
+      ]
+    },
+    {
+      "id": "css_mako",
+      "title": "CSS+Mako",
+      "description": "CSS+Mako template wrapper language for Semalume.",
+      "aliases": [
+        "css+mako"
+      ]
+    },
+    {
+      "id": "css_mozpreproc",
+      "title": "CSS+mozpreproc",
+      "description": "Mozilla preprocessor directives embedded in CSS (Pygments DelegatingLexer wrapper).",
+      "aliases": [
+        "css+mozpreproc"
+      ]
+    },
+    {
+      "id": "css_myghty",
+      "title": "CSS+Myghty",
+      "description": "CSS+Myghty template wrapper language for Semalume.",
+      "aliases": [
+        "css+myghty"
+      ]
+    },
+    {
+      "id": "css_php",
+      "title": "CSS+PHP",
+      "description": "CSS+PHP template wrapper language for Semalume.",
+      "aliases": [
+        "css+php"
+      ]
+    },
+    {
+      "id": "css_pygments",
+      "title": "CSS (Pygments)",
+      "description": "CSS grammar ported from Pygments 2.20.0 CssLexer for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "css_ruby",
+      "title": "CSS+Ruby",
+      "description": "CSS+Ruby template wrapper language for Semalume.",
+      "aliases": [
+        "css+ruby",
+        "css+erb"
+      ]
+    },
+    {
+      "id": "css_smarty",
+      "title": "CSS+Smarty",
+      "description": "CSS+Smarty template wrapper language for Semalume.",
+      "aliases": [
+        "css+smarty"
+      ]
+    },
+    {
+      "id": "css_ul4",
+      "title": "CSS+UL4",
+      "description": "CSS with embedded UL4 template tags (Pygments DelegatingLexer wrapper).",
+      "aliases": [
+        "css+ul4"
+      ]
     },
     {
       "id": "csvs",
@@ -892,6 +1132,20 @@
       "aliases": [
         "dlang"
       ]
+    },
+    {
+      "id": "d_objdump",
+      "title": "d-objdump",
+      "description": "objdump -Sr output for D source (Pygments DelegatingLexer wrapper).",
+      "aliases": [
+        "d-objdump"
+      ]
+    },
+    {
+      "id": "d_pygments",
+      "title": "D (Pygments)",
+      "description": "D programming language grammar for Semalume (Pygments DLexer port).",
+      "aliases": []
     },
     {
       "id": "dafny",
@@ -945,6 +1199,12 @@
       ]
     },
     {
+      "id": "delphi_pygments",
+      "title": "Delphi (Pygments)",
+      "description": "Delphi (Borland Object Pascal) grammar ported from Pygments 2.20.0.",
+      "aliases": []
+    },
+    {
       "id": "desktop",
       "title": "Desktop file",
       "description": "Desktop entry files.",
@@ -985,6 +1245,12 @@
       "aliases": []
     },
     {
+      "id": "django_pygments",
+      "title": "Django/Jinja (Pygments)",
+      "description": "Django/Jinja template language grammar for Semalume, ported from Pygments DjangoLexer.",
+      "aliases": []
+    },
+    {
       "id": "docker",
       "title": "Docker",
       "description": "Dockerfile syntax grammar for Semalume.",
@@ -994,6 +1260,20 @@
         "containerfile",
         "Containerfile"
       ]
+    },
+    {
+      "id": "doscon",
+      "title": "MSDOS Session",
+      "description": "MSDOS session wrapper language for Semalume, ported from Pygments MSDOSSessionLexer.",
+      "aliases": [
+        "doscon"
+      ]
+    },
+    {
+      "id": "doscon_session",
+      "title": "MSDOS session helper",
+      "description": "Session prompt/output helper for the MSDOS session port, ported from Pygments MSDOSSessionLexer.",
+      "aliases": []
     },
     {
       "id": "dot",
@@ -1036,6 +1316,21 @@
       "aliases": []
     },
     {
+      "id": "dylan_console",
+      "title": "Dylan session (Pygments)",
+      "description": "Dylan interactive console session grammar for Semalume, ported from Pygments DylanConsoleLexer.",
+      "aliases": [
+        "dylan-console",
+        "dylan-repl"
+      ]
+    },
+    {
+      "id": "dylan_console_session",
+      "title": "Dylan session helper (Pygments)",
+      "description": "Session line state machine helper for the Dylan console wrapper: emits prompts, output lines, and `other` code spans for delegation.",
+      "aliases": []
+    },
+    {
       "id": "dylan_lid",
       "title": "DylanLID",
       "description": "Dylan LID (Library Interchange Definition) files.",
@@ -1043,6 +1338,12 @@
         "dylan-lid",
         "lid"
       ]
+    },
+    {
+      "id": "dylan_pygments",
+      "title": "Dylan (Pygments)",
+      "description": "Dylan language grammar ported from Pygments 2.20.0.",
+      "aliases": []
     },
     {
       "id": "earl_grey",
@@ -1108,6 +1409,12 @@
       ]
     },
     {
+      "id": "elixir_pygments",
+      "title": "Elixir (Pygments)",
+      "description": "Elixir programming language grammar for Semalume (Pygments port).",
+      "aliases": []
+    },
+    {
       "id": "elm",
       "title": "Elm",
       "description": "Elm programming language grammar for Semalume.",
@@ -1144,6 +1451,12 @@
         "eruby",
         "rhtml"
       ]
+    },
+    {
+      "id": "erb_pygments",
+      "title": "ERB (Pygments)",
+      "description": "ERB template language grammar for Semalume, ported from Pygments ErbLexer with an inlined Pygments RubyLexer subset.",
+      "aliases": []
     },
     {
       "id": "erlang",
@@ -1367,6 +1680,21 @@
       ]
     },
     {
+      "id": "gap_console",
+      "title": "GAP session (Pygments)",
+      "description": "GAP console session grammar for Semalume, ported from Pygments GAPConsoleLexer.",
+      "aliases": [
+        "gap-console",
+        "gap-repl"
+      ]
+    },
+    {
+      "id": "gap_console_session",
+      "title": "GAP session helper (Pygments)",
+      "description": "Session line state machine helper for the GAP console wrapper: emits prompts, output/error lines, and `other` code spans for delegation.",
+      "aliases": []
+    },
+    {
       "id": "gas",
       "title": "GAS",
       "description": "For Gas (AT&T) assembly code.",
@@ -1391,6 +1719,29 @@
         "gd",
         "godot"
       ]
+    },
+    {
+      "id": "generic_aspx_pygments",
+      "title": "ASP.NET (Pygments)",
+      "description": "Lexer for ASP.NET pages, ported from Pygments 2.20.0 GenericAspxLexer.",
+      "aliases": []
+    },
+    {
+      "id": "genshi",
+      "title": "Genshi",
+      "description": "Genshi template wrapper language for Semalume.",
+      "aliases": [
+        "genshi",
+        "kid",
+        "xml+genshi",
+        "xml+kid"
+      ]
+    },
+    {
+      "id": "genshi_markup_pygments",
+      "title": "Genshi Markup (Pygments)",
+      "description": "Genshi markup template grammar for Semalume, ported from Pygments GenshiMarkupLexer.",
+      "aliases": []
     },
     {
       "id": "genshitext",
@@ -1505,6 +1856,14 @@
       ]
     },
     {
+      "id": "gosu_template",
+      "title": "Gosu Template",
+      "description": "Gosu template language grammar (Pygments port) for Semalume.",
+      "aliases": [
+        "gst"
+      ]
+    },
+    {
       "id": "gradle",
       "title": "Gradle",
       "description": "A powerful build system for the JVM",
@@ -1573,6 +1932,12 @@
         "hbs",
         "mustache"
       ]
+    },
+    {
+      "id": "handlebars_pygments",
+      "title": "Handlebars (Pygments)",
+      "description": "Handlebars template language grammar for Semalume, ported from Pygments HandlebarsLexer.",
+      "aliases": []
     },
     {
       "id": "hare",
@@ -1654,6 +2019,129 @@
       "aliases": []
     },
     {
+      "id": "html_cheetah",
+      "title": "HTML+Cheetah",
+      "description": "HTML+Cheetah template wrapper language for Semalume.",
+      "aliases": [
+        "html+cheetah",
+        "html+spitfire",
+        "htmlcheetah"
+      ]
+    },
+    {
+      "id": "html_django",
+      "title": "HTML+Django/Jinja",
+      "description": "HTML+Django/Jinja template wrapper language for Semalume.",
+      "aliases": [
+        "html+django",
+        "html+jinja",
+        "htmldjango"
+      ]
+    },
+    {
+      "id": "html_evoque",
+      "title": "HTML+Evoque",
+      "description": "HTML+Evoque template wrapper language for Semalume.",
+      "aliases": [
+        "html+evoque"
+      ]
+    },
+    {
+      "id": "html_genshi",
+      "title": "HTML+Genshi",
+      "description": "HTML+Genshi template wrapper language for Semalume.",
+      "aliases": [
+        "html+genshi",
+        "html+kid"
+      ]
+    },
+    {
+      "id": "html_handlebars",
+      "title": "HTML+Handlebars",
+      "description": "HTML+Handlebars template wrapper language for Semalume.",
+      "aliases": [
+        "html+handlebars"
+      ]
+    },
+    {
+      "id": "html_lasso",
+      "title": "HTML+Lasso",
+      "description": "HTML+Lasso template wrapper language for Semalume.",
+      "aliases": [
+        "html+lasso"
+      ]
+    },
+    {
+      "id": "html_mako",
+      "title": "HTML+Mako",
+      "description": "HTML+Mako template wrapper language for Semalume.",
+      "aliases": [
+        "html+mako"
+      ]
+    },
+    {
+      "id": "html_myghty",
+      "title": "HTML+Myghty",
+      "description": "HTML+Myghty template wrapper language for Semalume.",
+      "aliases": [
+        "html+myghty"
+      ]
+    },
+    {
+      "id": "html_ng2",
+      "title": "HTML + Angular2",
+      "description": "HTML + Angular2 template wrapper language for Semalume.",
+      "aliases": [
+        "html+ng2"
+      ]
+    },
+    {
+      "id": "html_php",
+      "title": "HTML+PHP",
+      "description": "HTML+PHP template wrapper language for Semalume.",
+      "aliases": [
+        "html+php"
+      ]
+    },
+    {
+      "id": "html_pygments",
+      "title": "HTML (Pygments)",
+      "description": "HTML 4/XHTML markup grammar for Semalume, ported from Pygments HtmlLexer with embedded JavaScript and CSS highlighting.",
+      "aliases": []
+    },
+    {
+      "id": "html_smarty",
+      "title": "HTML+Smarty",
+      "description": "HTML+Smarty template wrapper language for Semalume.",
+      "aliases": [
+        "html+smarty"
+      ]
+    },
+    {
+      "id": "html_twig",
+      "title": "HTML+Twig",
+      "description": "HTML+Twig template wrapper language for Semalume.",
+      "aliases": [
+        "html+twig"
+      ]
+    },
+    {
+      "id": "html_ul4",
+      "title": "HTML+UL4",
+      "description": "HTML with embedded UL4 template tags (Pygments DelegatingLexer wrapper).",
+      "aliases": [
+        "html+ul4"
+      ]
+    },
+    {
+      "id": "html_velocity",
+      "title": "HTML+Velocity",
+      "description": "HTML+Velocity template wrapper language for Semalume.",
+      "aliases": [
+        "html+velocity"
+      ]
+    },
+    {
       "id": "http",
       "title": "HTTP",
       "description": "HTTP message-head grammar for Semalume.",
@@ -1682,6 +2170,14 @@
       "description": "The HyLang programming language (hylang.org)",
       "aliases": [
         "hy"
+      ]
+    },
+    {
+      "id": "i6t",
+      "title": "Inform 6 template (Pygments)",
+      "description": "Inform 6 template language grammar for Semalume.",
+      "aliases": [
+        "i6t"
       ]
     },
     {
@@ -1715,9 +2211,29 @@
       ]
     },
     {
+      "id": "idris_pygments",
+      "title": "Idris (Pygments)",
+      "description": "Idris programming language grammar for Semalume (Pygments port).",
+      "aliases": []
+    },
+    {
       "id": "iecst",
       "title": "IEC 61131-3 Structured Text",
       "description": "Structured text is a programming language for PLCs (programmable logic controllers).",
+      "aliases": []
+    },
+    {
+      "id": "iex",
+      "title": "Elixir iex session (Pygments)",
+      "description": "Elixir iex console session grammar for Semalume, ported from Pygments ElixirConsoleLexer.",
+      "aliases": [
+        "iex"
+      ]
+    },
+    {
+      "id": "iex_session",
+      "title": "Elixir iex session helper (Pygments)",
+      "description": "Session line state machine helper for the iex wrapper: emits prompts, output/error lines, and `other` code spans for delegation.",
       "aliases": []
     },
     {
@@ -1733,6 +2249,15 @@
       "aliases": [
         "inform6",
         "i6"
+      ]
+    },
+    {
+      "id": "inform7",
+      "title": "Inform 7 (Pygments)",
+      "description": "Inform 7 interactive fiction language grammar for Semalume.",
+      "aliases": [
+        "inform7",
+        "i7"
       ]
     },
     {
@@ -1831,11 +2356,109 @@
       "aliases": []
     },
     {
+      "id": "java_pygments",
+      "title": "Java (Pygments)",
+      "description": "Java source code grammar for Semalume (Pygments parity).",
+      "aliases": []
+    },
+    {
       "id": "javascript",
       "title": "JavaScript",
       "description": "JavaScript programming language grammar for Semalume.",
       "aliases": [
         "js"
+      ]
+    },
+    {
+      "id": "javascript_cheetah",
+      "title": "JavaScript+Cheetah",
+      "description": "JavaScript+Cheetah template wrapper language for Semalume.",
+      "aliases": [
+        "javascript+cheetah",
+        "js+cheetah",
+        "javascript+spitfire",
+        "js+spitfire"
+      ]
+    },
+    {
+      "id": "javascript_django",
+      "title": "JavaScript+Django/Jinja",
+      "description": "JavaScript+Django/Jinja template wrapper language for Semalume.",
+      "aliases": [
+        "javascript+django",
+        "js+django",
+        "javascript+jinja",
+        "js+jinja"
+      ]
+    },
+    {
+      "id": "javascript_lasso",
+      "title": "JavaScript+Lasso",
+      "description": "JavaScript+Lasso template wrapper language for Semalume.",
+      "aliases": [
+        "javascript+lasso",
+        "js+lasso"
+      ]
+    },
+    {
+      "id": "javascript_mako",
+      "title": "JavaScript+Mako",
+      "description": "JavaScript+Mako template wrapper language for Semalume.",
+      "aliases": [
+        "javascript+mako",
+        "js+mako"
+      ]
+    },
+    {
+      "id": "javascript_mozpreproc",
+      "title": "Javascript+mozpreproc",
+      "description": "Mozilla preprocessor directives embedded in JavaScript (Pygments DelegatingLexer wrapper).",
+      "aliases": [
+        "javascript+mozpreproc"
+      ]
+    },
+    {
+      "id": "javascript_myghty",
+      "title": "JavaScript+Myghty",
+      "description": "JavaScript+Myghty template wrapper language for Semalume.",
+      "aliases": [
+        "javascript+myghty",
+        "js+myghty"
+      ]
+    },
+    {
+      "id": "javascript_php",
+      "title": "JavaScript+PHP",
+      "description": "JavaScript+PHP template wrapper language for Semalume.",
+      "aliases": [
+        "javascript+php",
+        "js+php"
+      ]
+    },
+    {
+      "id": "javascript_pygments",
+      "title": "JavaScript (Pygments)",
+      "description": "JavaScript programming language grammar for Semalume, ported from Pygments JavascriptLexer.",
+      "aliases": []
+    },
+    {
+      "id": "javascript_ruby",
+      "title": "JavaScript+Ruby",
+      "description": "JavaScript+Ruby template wrapper language for Semalume.",
+      "aliases": [
+        "javascript+ruby",
+        "js+ruby",
+        "javascript+erb",
+        "js+erb"
+      ]
+    },
+    {
+      "id": "javascript_smarty",
+      "title": "JavaScript+Smarty",
+      "description": "JavaScript+Smarty template wrapper language for Semalume.",
+      "aliases": [
+        "javascript+smarty",
+        "js+smarty"
       ]
     },
     {
@@ -1855,12 +2478,46 @@
       ]
     },
     {
+      "id": "jlcon",
+      "title": "Julia console (Pygments)",
+      "description": "Julia console session grammar for Semalume, ported from Pygments JuliaConsoleLexer.",
+      "aliases": [
+        "jlcon",
+        "julia-repl"
+      ]
+    },
+    {
+      "id": "jlcon_session",
+      "title": "Julia console session helper (Pygments)",
+      "description": "Session line state machine helper for the Julia console wrapper: emits prompts, output/error lines, help text, and `other` code spans for delegation.",
+      "aliases": []
+    },
+    {
       "id": "jmespath",
       "title": "JMESPath",
       "description": "JMESPath queries.",
       "aliases": [
         "jmespath",
         "jp"
+      ]
+    },
+    {
+      "id": "js_genshitext",
+      "title": "JavaScript+Genshi Text",
+      "description": "JavaScript+Genshi Text template wrapper language for Semalume.",
+      "aliases": [
+        "js+genshitext",
+        "js+genshi",
+        "javascript+genshitext",
+        "javascript+genshi"
+      ]
+    },
+    {
+      "id": "js_ul4",
+      "title": "Javascript+UL4",
+      "description": "JavaScript with embedded UL4 template tags (Pygments DelegatingLexer wrapper).",
+      "aliases": [
+        "js+ul4"
       ]
     },
     {
@@ -1898,12 +2555,33 @@
       "aliases": []
     },
     {
+      "id": "json_bare_object",
+      "title": "JSONBareObject",
+      "description": "JSON data structures with missing object curly braces (Pygments port) for Semalume.",
+      "aliases": []
+    },
+    {
       "id": "json_doc",
       "title": "Json-doc",
       "description": "JSON with documentation extensions (comments, ellipsis, unquoted keys).",
       "aliases": [
         "jsonc",
         "json-doc"
+      ]
+    },
+    {
+      "id": "json_pygments",
+      "title": "JSON (Pygments)",
+      "description": "JSON data structure grammar (Pygments port) for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "jsonld",
+      "title": "JSON-LD",
+      "description": "JSON-LD linked data grammar (Pygments port) for Semalume.",
+      "aliases": [
+        "jsonld",
+        "json-ld"
       ]
     },
     {
@@ -1916,6 +2594,12 @@
       "id": "jsp",
       "title": "JSP",
       "description": "JavaServer Pages",
+      "aliases": []
+    },
+    {
+      "id": "jsp_root_pygments",
+      "title": "JSP root (Pygments)",
+      "description": "Base Pygments JSP root grammar for Semalume; highlights text outside JSP tags and delegates scriptlet chunks to the Java grammar.",
       "aliases": []
     },
     {
@@ -1933,6 +2617,12 @@
       "aliases": [
         "jl"
       ]
+    },
+    {
+      "id": "julia_pygments",
+      "title": "Julia (Pygments)",
+      "description": "Julia programming language grammar for Semalume, ported from Pygments 2.20.0 JuliaLexer.",
+      "aliases": []
     },
     {
       "id": "juttle",
@@ -2026,6 +2716,12 @@
       ]
     },
     {
+      "id": "lasso_pygments",
+      "title": "Lasso (Pygments)",
+      "description": "Lasso template and programming language grammar for Semalume (Pygments parity).",
+      "aliases": []
+    },
+    {
       "id": "ldapconf",
       "title": "LDAP configuration file",
       "description": "OpenLDAP configuration files.",
@@ -2096,11 +2792,30 @@
       "aliases": []
     },
     {
+      "id": "literate_agda",
+      "title": "Literate Agda",
+      "description": "Literate Agda (LaTeX style) with Agda code blocks (Pygments LiterateLexer wrapper).",
+      "aliases": [
+        "literate-agda",
+        "lagda"
+      ]
+    },
+    {
       "id": "literate_coffeescript",
       "title": "Literate CoffeeScript",
       "description": "Literate CoffeeScript, a Markdown document with indented CoffeeScript code blocks, grammar for Semalume.",
       "aliases": [
         "litcoffee"
+      ]
+    },
+    {
+      "id": "literate_cryptol",
+      "title": "Literate Cryptol",
+      "description": "Literate Cryptol (bird and LaTeX styles) with Cryptol code blocks (Pygments LiterateLexer wrapper).",
+      "aliases": [
+        "literate-cryptol",
+        "lcryptol",
+        "lcry"
       ]
     },
     {
@@ -2111,6 +2826,16 @@
         "lithaskell",
         "lhaskell",
         "lhs"
+      ]
+    },
+    {
+      "id": "literate_idris",
+      "title": "Literate Idris",
+      "description": "Literate Idris (bird and LaTeX styles) with Idris code blocks (Pygments LiterateLexer wrapper).",
+      "aliases": [
+        "literate-idris",
+        "lidris",
+        "lidr"
       ]
     },
     {
@@ -2296,6 +3021,26 @@
       "aliases": [
         "m"
       ]
+    },
+    {
+      "id": "matlab_pygments",
+      "title": "MATLAB (Pygments)",
+      "description": "MATLAB programming language grammar for Semalume, ported from Pygments 2.20.0 MatlabLexer.",
+      "aliases": []
+    },
+    {
+      "id": "matlabsession",
+      "title": "Matlab session (Pygments)",
+      "description": "Matlab console session grammar for Semalume, ported from Pygments MatlabSessionLexer.",
+      "aliases": [
+        "matlabsession"
+      ]
+    },
+    {
+      "id": "matlabsession_session",
+      "title": "Matlab session helper (Pygments)",
+      "description": "Session line state machine helper for the Matlab session wrapper: emits prompts, tracebacks, output lines, and `other` code spans for delegation.",
+      "aliases": []
     },
     {
       "id": "maxima",
@@ -2527,6 +3272,14 @@
       ]
     },
     {
+      "id": "nemerle",
+      "title": "Nemerle (Pygments)",
+      "description": "Nemerle source grammar for Semalume.",
+      "aliases": [
+        "nemerle"
+      ]
+    },
+    {
       "id": "nesasm",
       "title": "NesAsm",
       "description": "Nesasm3 (6502) assembly grammar for Semalume.",
@@ -2612,6 +3365,20 @@
       ]
     },
     {
+      "id": "nodejsrepl",
+      "title": "Node.js REPL console session (Pygments)",
+      "description": "Node.js REPL console session grammar for Semalume, ported from Pygments NodeConsoleLexer.",
+      "aliases": [
+        "nodejsrepl"
+      ]
+    },
+    {
+      "id": "nodejsrepl_session",
+      "title": "Node.js REPL session helper (Pygments)",
+      "description": "Session line state machine helper for the Node.js REPL wrapper: emits prompts and `other` code/output spans for delegation.",
+      "aliases": []
+    },
+    {
       "id": "notmuch",
       "title": "Notmuch",
       "description": "Notmuch email text format.",
@@ -2681,6 +3448,12 @@
         "objectivec",
         "objective-c"
       ]
+    },
+    {
+      "id": "objective_c_pygments",
+      "title": "Objective-C (Pygments)",
+      "description": "Objective-C source code with preprocessor directives (Pygments 2.20.0 lexicon parity).",
+      "aliases": []
     },
     {
       "id": "objective_cpp",
@@ -2903,6 +3676,12 @@
       ]
     },
     {
+      "id": "perl_pygments",
+      "title": "Perl (Pygments)",
+      "description": "Perl programming language grammar for Semalume, ported from Pygments PerlLexer.",
+      "aliases": []
+    },
+    {
       "id": "phix",
       "title": "Phix",
       "description": "Phix programming language.",
@@ -2919,6 +3698,18 @@
         "php4",
         "php5"
       ]
+    },
+    {
+      "id": "php_pygments",
+      "title": "PHP (Pygments)",
+      "description": "PHP programming language grammar for Semalume, ported from Pygments.",
+      "aliases": []
+    },
+    {
+      "id": "php_startinline_pygments",
+      "title": "PHP inline (startinline, Pygments)",
+      "description": "PHP inline grammar for Semalume, ported from Pygments PhpLexer with startinline=True.",
+      "aliases": []
     },
     {
       "id": "pig",
@@ -2987,6 +3778,14 @@
       "aliases": []
     },
     {
+      "id": "portugol",
+      "title": "Portugol (Pygments)",
+      "description": "Portugol (Pascal dialect with Portuguese keywords) grammar ported from Pygments 2.20.0.",
+      "aliases": [
+        "portugol"
+      ]
+    },
+    {
       "id": "postgres_explain",
       "title": "PostgreSQL EXPLAIN dialect",
       "description": "PostgreSQL EXPLAIN output lexer.",
@@ -3031,6 +3830,12 @@
         "msshell",
         "pwsh"
       ]
+    },
+    {
+      "id": "powershell_pygments",
+      "title": "PowerShell (Pygments)",
+      "description": "Windows PowerShell grammar ported from Pygments 2.20.0 for Semalume.",
+      "aliases": []
     },
     {
       "id": "praat",
@@ -3097,6 +3902,42 @@
       ]
     },
     {
+      "id": "psql",
+      "title": "PostgreSQL console (psql)",
+      "description": "PostgreSQL console session wrapper language for Semalume, ported from Pygments PostgresConsoleLexer.",
+      "aliases": [
+        "psql",
+        "postgresql-console",
+        "postgres-console"
+      ]
+    },
+    {
+      "id": "psql_regex_pygments",
+      "title": "PostgreSQL console (psql, regexp lexer)",
+      "description": "PostgreSQL console psql command and SQL dialect lexer, ported from Pygments 2.20.0 PsqlRegexLexer.",
+      "aliases": []
+    },
+    {
+      "id": "psql_session",
+      "title": "PostgreSQL console session helper",
+      "description": "Session prompt/output helper for the PostgreSQL console port, ported from Pygments PostgresConsoleLexer.",
+      "aliases": []
+    },
+    {
+      "id": "psysh",
+      "title": "PsySH console session for PHP",
+      "description": "PsySH console session wrapper language for Semalume, ported from Pygments PsyshConsoleLexer.",
+      "aliases": [
+        "psysh"
+      ]
+    },
+    {
+      "id": "psysh_session",
+      "title": "PsySH console session helper",
+      "description": "Session prompt/output helper for the PsySH console port, ported from Pygments PsyshConsoleLexer.",
+      "aliases": []
+    },
+    {
       "id": "ptx",
       "title": "PTX",
       "description": "NVIDIA Parallel Thread Execution (PTX) assembly source.",
@@ -3130,11 +3971,43 @@
       ]
     },
     {
+      "id": "pwsh_session",
+      "title": "PowerShell Session",
+      "description": "PowerShell session wrapper language for Semalume, ported from Pygments PowerShellSessionLexer.",
+      "aliases": [
+        "pwsh-session",
+        "ps1con"
+      ]
+    },
+    {
+      "id": "pwsh_session_session",
+      "title": "PowerShell session helper",
+      "description": "Session prompt/output helper for the PowerShell session port, ported from Pygments PowerShellSessionLexer.",
+      "aliases": []
+    },
+    {
       "id": "py2tb",
       "title": "Python 2.x Traceback",
       "description": "Python 2.x traceback grammar for Semalume.",
       "aliases": [
         "py2tb"
+      ]
+    },
+    {
+      "id": "py_ul4",
+      "title": "Python+UL4",
+      "description": "Python with embedded UL4 template tags (Pygments DelegatingLexer wrapper).",
+      "aliases": [
+        "py+ul4"
+      ]
+    },
+    {
+      "id": "pycon",
+      "title": "Python console session",
+      "description": "Python console session with nested code and traceback delegation (Pygments DelegatingLexer wrapper).",
+      "aliases": [
+        "pycon",
+        "python-console"
       ]
     },
     {
@@ -3171,6 +4044,24 @@
         "python2",
         "py2"
       ]
+    },
+    {
+      "id": "python_console_base_pygments",
+      "title": "Python Console Session Base (Pygments)",
+      "description": "Auxiliary Python console session lexer base, ported from Pygments _PythonConsoleLexerBase for exact parity.",
+      "aliases": []
+    },
+    {
+      "id": "python_console_inner",
+      "title": "Python Console Inner (Pygments)",
+      "description": "Intermediate Python console code delegation layer (Pygments PythonConsoleLexer._ReplaceInnerCode).",
+      "aliases": []
+    },
+    {
+      "id": "python_pygments",
+      "title": "Python (Pygments)",
+      "description": "Python source code (version 3.x), ported from Pygments PythonLexer for exact parity.",
+      "aliases": []
     },
     {
       "id": "q",
@@ -3240,12 +4131,82 @@
       ]
     },
     {
+      "id": "ragel_c",
+      "title": "Ragel in C Host",
+      "description": "Ragel state machines in a C host file (Pygments DelegatingLexer wrapper).",
+      "aliases": [
+        "ragel-c"
+      ]
+    },
+    {
+      "id": "ragel_cpp",
+      "title": "Ragel in CPP Host",
+      "description": "Ragel state machines in a C++ host file (Pygments DelegatingLexer wrapper).",
+      "aliases": [
+        "ragel-cpp"
+      ]
+    },
+    {
+      "id": "ragel_d",
+      "title": "Ragel in D Host",
+      "description": "Ragel state machines in a D host file (Pygments DelegatingLexer wrapper).",
+      "aliases": [
+        "ragel-d"
+      ]
+    },
+    {
       "id": "ragel_em",
       "title": "Embedded Ragel",
       "description": "Ragel embedded state machine language.",
       "aliases": [
         "ragel-em"
       ]
+    },
+    {
+      "id": "ragel_java",
+      "title": "Ragel in Java Host",
+      "description": "Ragel state machines in a Java host file (Pygments DelegatingLexer wrapper).",
+      "aliases": [
+        "ragel-java"
+      ]
+    },
+    {
+      "id": "ragel_objc",
+      "title": "Ragel in Objective C Host",
+      "description": "Ragel state machines in an Objective-C host file (Pygments DelegatingLexer wrapper).",
+      "aliases": [
+        "ragel-objc"
+      ]
+    },
+    {
+      "id": "ragel_ruby",
+      "title": "Ragel in Ruby Host",
+      "description": "Ragel state machines in a Ruby host file (Pygments DelegatingLexer wrapper).",
+      "aliases": [
+        "ragel-ruby",
+        "ragel-rb"
+      ]
+    },
+    {
+      "id": "rawtoken",
+      "title": "Raw token data",
+      "description": "Pygments raw token data grammar (Token.Type<TAB>literal lines) for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "rconsole",
+      "title": "RConsole",
+      "description": "R console session wrapper language for Semalume, ported from Pygments RConsoleLexer.",
+      "aliases": [
+        "rconsole",
+        "rout"
+      ]
+    },
+    {
+      "id": "rconsole_session",
+      "title": "RConsole session helper",
+      "description": "Session prompt/output helper for the R console port, ported from Pygments RConsoleLexer.",
+      "aliases": []
     },
     {
       "id": "rd",
@@ -3399,6 +4360,14 @@
       ]
     },
     {
+      "id": "robotframework",
+      "title": "Robot Framework (Pygments)",
+      "description": "Robot Framework test data grammar ported from Pygments 2.20.0.",
+      "aliases": [
+        "robotframework"
+      ]
+    },
+    {
       "id": "rocq",
       "title": "Rocq",
       "description": "The Rocq Prover (rocq-prover.org)",
@@ -3431,6 +4400,12 @@
       ]
     },
     {
+      "id": "ruby_pygments",
+      "title": "Ruby (Pygments)",
+      "description": "Ruby source code grammar ported from Pygments 2.20.0 RubyLexer for Semalume.",
+      "aliases": []
+    },
+    {
       "id": "rust",
       "title": "Rust",
       "description": "The Rust programming language (rust-lang.org)",
@@ -3443,6 +4418,12 @@
         "rust,should_panic",
         "rs,should_panic"
       ]
+    },
+    {
+      "id": "s_pygments",
+      "title": "S (Pygments)",
+      "description": "S, S-plus, and R source code grammar (Pygments port) for Semalume.",
+      "aliases": []
     },
     {
       "id": "sarl",
@@ -3588,6 +4569,20 @@
       ]
     },
     {
+      "id": "slash",
+      "title": "Slash",
+      "description": "Slash programming language embedded in HTML (Pygments DelegatingLexer wrapper).",
+      "aliases": [
+        "slash"
+      ]
+    },
+    {
+      "id": "slash_language_pygments",
+      "title": "Slash Language (Pygments)",
+      "description": "Slash templating language lexer, ported from Pygments SlashLanguageLexer for exact parity.",
+      "aliases": []
+    },
+    {
       "id": "slice",
       "title": "Slice",
       "description": "Specification Language for Ice (doc.zeroc.com)",
@@ -3629,6 +4624,12 @@
       "id": "smarty",
       "title": "Smarty",
       "description": "Smarty template engine grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "smarty_pygments",
+      "title": "Smarty (Pygments)",
+      "description": "Smarty template language grammar for Semalume (Pygments parity).",
       "aliases": []
     },
     {
@@ -3741,6 +4742,34 @@
       "aliases": []
     },
     {
+      "id": "sql_jinja",
+      "title": "SQL+Jinja",
+      "description": "SQL+Jinja template wrapper language for Semalume.",
+      "aliases": [
+        "sql+jinja"
+      ]
+    },
+    {
+      "id": "sql_pygments",
+      "title": "SQL (Pygments)",
+      "description": "Lexer for Structured Query Language (ANSI SQL), ported from Pygments SqlLexer.",
+      "aliases": []
+    },
+    {
+      "id": "sqlite3",
+      "title": "sqlite3con",
+      "description": "sqlite3 console session wrapper language for Semalume, ported from Pygments SqliteConsoleLexer.",
+      "aliases": [
+        "sqlite3"
+      ]
+    },
+    {
+      "id": "sqlite3_session",
+      "title": "sqlite3 console session helper",
+      "description": "Session prompt/output helper for the sqlite3 console port, ported from Pygments SqliteConsoleLexer.",
+      "aliases": []
+    },
+    {
       "id": "squidconf",
       "title": "SquidConf",
       "description": "Squid configuration files.",
@@ -3763,6 +4792,14 @@
       "title": "SSH Config File",
       "description": "SSH configuration grammar for Semalume.",
       "aliases": []
+    },
+    {
+      "id": "ssp",
+      "title": "Scalate Server Page",
+      "description": "Scalate Server Page template wrapper language for Semalume.",
+      "aliases": [
+        "ssp"
+      ]
     },
     {
       "id": "stan",
@@ -3895,12 +4932,46 @@
       ]
     },
     {
+      "id": "tcshcon",
+      "title": "Tcsh Session",
+      "description": "Tcsh session wrapper language for Semalume, ported from Pygments TcshSessionLexer.",
+      "aliases": [
+        "tcshcon"
+      ]
+    },
+    {
+      "id": "tcshcon_session",
+      "title": "Tcsh session helper",
+      "description": "Session prompt/output helper for the Tcsh session port, ported from Pygments TcshSessionLexer.",
+      "aliases": []
+    },
+    {
+      "id": "tea",
+      "title": "Tea",
+      "description": "Tea template wrapper language for Semalume.",
+      "aliases": [
+        "tea"
+      ]
+    },
+    {
+      "id": "tea_template_root_pygments",
+      "title": "Tea template root (Pygments)",
+      "description": "Base Pygments Tea template root grammar for Semalume; highlights text outside tea code blocks and delegates chunks to the TeaLang grammar.",
+      "aliases": []
+    },
+    {
       "id": "teal",
       "title": "teal",
       "description": "Algorand Transaction Execution Approval Language (TEAL).",
       "aliases": [
         "teal"
       ]
+    },
+    {
+      "id": "tealang_pygments",
+      "title": "TeaLang (Pygments)",
+      "description": "Tea source code grammar for Semalume (Pygments parity); used within Tea templates.",
+      "aliases": []
     },
     {
       "id": "teratermmacro",
@@ -3947,6 +5018,12 @@
       ]
     },
     {
+      "id": "tex_pygments",
+      "title": "TeX (Pygments)",
+      "description": "TeX and LaTeX typesetting language grammar (Pygments port) for Semalume.",
+      "aliases": []
+    },
+    {
       "id": "thrift",
       "title": "Thrift",
       "description": "Apache Thrift interface definition language grammar for Semalume.",
@@ -3988,6 +5065,14 @@
       ]
     },
     {
+      "id": "tnt",
+      "title": "TNT (Pygments)",
+      "description": "Typographic Number Theory (Gödel, Escher, Bach) grammar ported from Pygments 2.20.0.",
+      "aliases": [
+        "tnt"
+      ]
+    },
+    {
       "id": "todotxt",
       "title": "Todotxt",
       "description": "Todo.txt todo list format.",
@@ -4009,6 +5094,20 @@
         "trafficscript",
         "rts"
       ]
+    },
+    {
+      "id": "treetop",
+      "title": "Treetop",
+      "description": "Treetop grammar with embedded Ruby (Pygments DelegatingLexer wrapper).",
+      "aliases": [
+        "treetop"
+      ]
+    },
+    {
+      "id": "treetop_base_pygments",
+      "title": "Treetop Base (Pygments)",
+      "description": "Base lexer for Treetop grammars, ported from Pygments TreetopBaseLexer for exact parity.",
+      "aliases": []
     },
     {
       "id": "tsql",
@@ -4047,6 +5146,12 @@
       "id": "twig",
       "title": "Twig",
       "description": "Twig template engine grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "twig_pygments",
+      "title": "Twig (Pygments)",
+      "description": "Twig template language grammar for Semalume (Pygments parity).",
       "aliases": []
     },
     {
@@ -4162,6 +5267,12 @@
       ]
     },
     {
+      "id": "vb_pygments",
+      "title": "VB.NET (Pygments)",
+      "description": "Visual Basic.NET grammar ported from Pygments 2.20.0 VbNetLexer.",
+      "aliases": []
+    },
+    {
       "id": "vbscript",
       "title": "VBScript",
       "description": "VBScript scripting language.",
@@ -4199,6 +5310,12 @@
       "id": "velocity",
       "title": "Velocity",
       "description": "Velocity template language grammar for Semalume.",
+      "aliases": []
+    },
+    {
+      "id": "velocity_pygments",
+      "title": "Velocity (Pygments)",
+      "description": "Velocity template language grammar for Semalume, ported from Pygments.",
       "aliases": []
     },
     {
@@ -4365,6 +5482,103 @@
       "aliases": []
     },
     {
+      "id": "xml_cheetah",
+      "title": "XML+Cheetah",
+      "description": "XML+Cheetah template wrapper language for Semalume.",
+      "aliases": [
+        "xml+cheetah",
+        "xml+spitfire"
+      ]
+    },
+    {
+      "id": "xml_django",
+      "title": "XML+Django/Jinja",
+      "description": "XML+Django/Jinja template wrapper language for Semalume.",
+      "aliases": [
+        "xml+django",
+        "xml+jinja"
+      ]
+    },
+    {
+      "id": "xml_evoque",
+      "title": "XML+Evoque",
+      "description": "XML+Evoque template wrapper language for Semalume.",
+      "aliases": [
+        "xml+evoque"
+      ]
+    },
+    {
+      "id": "xml_lasso",
+      "title": "XML+Lasso",
+      "description": "XML+Lasso template wrapper language for Semalume.",
+      "aliases": [
+        "xml+lasso"
+      ]
+    },
+    {
+      "id": "xml_mako",
+      "title": "XML+Mako",
+      "description": "XML+Mako template wrapper language for Semalume.",
+      "aliases": [
+        "xml+mako"
+      ]
+    },
+    {
+      "id": "xml_myghty",
+      "title": "XML+Myghty",
+      "description": "XML+Myghty template wrapper language for Semalume.",
+      "aliases": [
+        "xml+myghty"
+      ]
+    },
+    {
+      "id": "xml_php",
+      "title": "XML+PHP",
+      "description": "XML+PHP template wrapper language for Semalume.",
+      "aliases": [
+        "xml+php"
+      ]
+    },
+    {
+      "id": "xml_pygments",
+      "title": "XML (Pygments)",
+      "description": "XML grammar for Semalume, ported from Pygments 2.20.0 XmlLexer.",
+      "aliases": []
+    },
+    {
+      "id": "xml_ruby",
+      "title": "XML+Ruby",
+      "description": "XML+Ruby template wrapper language for Semalume.",
+      "aliases": [
+        "xml+ruby",
+        "xml+erb"
+      ]
+    },
+    {
+      "id": "xml_smarty",
+      "title": "XML+Smarty",
+      "description": "XML+Smarty template wrapper language for Semalume.",
+      "aliases": [
+        "xml+smarty"
+      ]
+    },
+    {
+      "id": "xml_ul4",
+      "title": "XML+UL4",
+      "description": "XML with embedded UL4 template tags (Pygments DelegatingLexer wrapper).",
+      "aliases": [
+        "xml+ul4"
+      ]
+    },
+    {
+      "id": "xml_velocity",
+      "title": "XML+Velocity",
+      "description": "XML+Velocity template wrapper language for Semalume.",
+      "aliases": [
+        "xml+velocity"
+      ]
+    },
+    {
       "id": "xojo",
       "title": "Xojo",
       "description": "Xojo (RealBasic) grammar for Semalume.",
@@ -4418,12 +5632,36 @@
       ]
     },
     {
+      "id": "xul_mozpreproc",
+      "title": "XUL+mozpreproc",
+      "description": "Mozilla preprocessor directives embedded in XUL (Pygments DelegatingLexer wrapper).",
+      "aliases": [
+        "xul+mozpreproc"
+      ]
+    },
+    {
       "id": "yaml",
       "title": "YAML",
       "description": "YAML data-serialization grammar for Semalume.",
       "aliases": [
         "yml"
       ]
+    },
+    {
+      "id": "yaml_jinja",
+      "title": "YAML+Jinja",
+      "description": "YAML+Jinja template wrapper language for Semalume.",
+      "aliases": [
+        "yaml+jinja",
+        "salt",
+        "sls"
+      ]
+    },
+    {
+      "id": "yaml_pygments",
+      "title": "YAML (Pygments)",
+      "description": "YAML data-serialization grammar for Semalume, ported from Pygments 2.20.0 YamlLexer.",
+      "aliases": []
     },
     {
       "id": "yang",

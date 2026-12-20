@@ -1,0 +1,56 @@
+{
+  "aliases": [
+    "sql+jinja"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:c265077bcf5b386bc48bba299ae5ba88b135e97ad64b9b85dbd781c4a1f5279a",
+      "path": "sql_jinja.parg.json",
+      "source_file_hash": "sha256:b923d6f7b269b9aa2a297cbd8fab585e5b9e493cf0ae6bb92525a8109b5c8866",
+      "source_hash": "sha256:b923d6f7b269b9aa2a297cbd8fab585e5b9e493cf0ae6bb92525a8109b5c8866"
+    },
+    "semantics": {
+      "checksum": "sha256:09b0b4be3f3e861931ef52b2dde95aef75f2aec9bb3450d37d2478af09c99e6e",
+      "path": "sql_jinja.smls.json",
+      "source_file_hash": "sha256:aeb38ee6be1b02340a95c62f6338cc8d716bcb99c2feaa9205d00fdf917bbdb8"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.sql",
+    "*.sql.j2",
+    "*.sql.jinja2"
+  ],
+  "id": "sql_jinja",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.SqlJinjaLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "sql_jinja.parg",
+    "semantics": "sql_jinja.smls"
+  },
+  "title": "SQL+Jinja",
+  "version": "1.0.0"
+}

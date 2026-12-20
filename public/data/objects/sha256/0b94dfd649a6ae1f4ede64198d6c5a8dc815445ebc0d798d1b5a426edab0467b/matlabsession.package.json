@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "matlabsession"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:74447fb947c921b2dd3fb43375ee6f9bd40e3700d11483cc8f9d615a411800b3",
+      "path": "matlabsession.parg.json",
+      "source_file_hash": "sha256:907c3a2055bea8e602e5e76ae3cacce547d8b696f77aaac20378d1cdd3615109",
+      "source_hash": "sha256:907c3a2055bea8e602e5e76ae3cacce547d8b696f77aaac20378d1cdd3615109"
+    },
+    "semantics": {
+      "checksum": "sha256:dcb194b66344625a097edef065aee60ef1831014320a2acda52a1ba569f70a51",
+      "path": "matlabsession.smls.json",
+      "source_file_hash": "sha256:fbc9ff4c1074238f531ca463f8fba7e54d457fb50275428d13003682d445fdec"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "matlabsession",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.matlab.MatlabSessionLexer",
+    "upstream_file": "pygments/lexers/matlab.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "matlabsession.parg",
+    "semantics": "matlabsession.smls"
+  },
+  "title": "Matlab session (Pygments)",
+  "version": "1.0.0"
+}

@@ -1,0 +1,50 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:d48fcbcc3039229455d00520687d9668c84c13cfd99c01d30e74c3304f083390",
+      "path": "tealang_pygments.parg.json",
+      "source_file_hash": "sha256:0ba543075d37bbe9b40f8345727f6588e30cabbc3b2ad6eaa0bf6809b3a1db86",
+      "source_hash": "sha256:0ba543075d37bbe9b40f8345727f6588e30cabbc3b2ad6eaa0bf6809b3a1db86"
+    },
+    "semantics": {
+      "checksum": "sha256:84e2e114e2a3d3afa044a3dd796983f62e4fb5f8230fe3ae14ebe318b8f0633e",
+      "path": "tealang_pygments.smls.json",
+      "source_file_hash": "sha256:cd6d778a848f91748104216039856cc3c8d1b04963252767a86955edf5ba4aea"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "tealang_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.TeaLangLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "tealang_pygments.parg",
+    "semantics": "tealang_pygments.smls"
+  },
+  "title": "TeaLang (Pygments)",
+  "version": "1.0.0"
+}

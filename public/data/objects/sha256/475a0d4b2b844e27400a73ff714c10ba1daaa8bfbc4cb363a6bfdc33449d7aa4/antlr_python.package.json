@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "antlr-python"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:4e07d37efcba97f4e51c6be3dff17b41253be6a90cc9fad0bd7d97f4b5a276af",
+      "path": "antlr_python.parg.json",
+      "source_file_hash": "sha256:8f6a85d6bb485316dc91da946fa19286a9236d4b2a0b9e20b738952aa7621a13",
+      "source_hash": "sha256:8f6a85d6bb485316dc91da946fa19286a9236d4b2a0b9e20b738952aa7621a13"
+    },
+    "semantics": {
+      "checksum": "sha256:5c3f96b3ed101ee4e66a8251a7d677574ec1a865a2679a5ba0299f8099176f83",
+      "path": "antlr_python.smls.json",
+      "source_file_hash": "sha256:803d738b431fd343234faa36ed0c4cc420eed7944d40490f071efc42016d1ba3"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.G",
+    "*.g"
+  ],
+  "id": "antlr_python",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.parsers.AntlrPythonLexer",
+    "upstream_file": "pygments/lexers/parsers.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "antlr_python.parg",
+    "semantics": "antlr_python.smls"
+  },
+  "title": "ANTLR With Python Target",
+  "version": "1.0.0"
+}

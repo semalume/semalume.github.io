@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "py+ul4"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:9cf3be57bd0e4078c6473765f9ee4ba12ff6aeae75b8be89f273a12caaafb6fa",
+      "path": "py_ul4.parg.json",
+      "source_file_hash": "sha256:160e53e6cfbf988dc322f16ab962e75d82559de146a7c07ea8352a269c5d1f16",
+      "source_hash": "sha256:160e53e6cfbf988dc322f16ab962e75d82559de146a7c07ea8352a269c5d1f16"
+    },
+    "semantics": {
+      "checksum": "sha256:d13bfe382ec916f5182eb9ba05db85b0579ecbf5687db7fcdc58bc1c20be66eb",
+      "path": "py_ul4.smls.json",
+      "source_file_hash": "sha256:74489c7c91ce1fac3d26df67c3f6430e41209542d5202cf64ead36ddaf018a88"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.pyul4"
+  ],
+  "id": "py_ul4",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.ul4.PythonUL4Lexer",
+    "upstream_file": "pygments/lexers/ul4.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "py_ul4.parg",
+    "semantics": "py_ul4.smls"
+  },
+  "title": "Python+UL4",
+  "version": "1.0.0"
+}

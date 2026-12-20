@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:d00ebf230ee88bcc8b6b1959a0ed7e2ffc12c76b16221921545174ca5d472857",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "rconsole_session"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "s_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:8d5f1aaa609b913419515c5623d08983566cfc0c644dfda4157386a49e0e4aae",
+    "entry": "main",
+    "file": "rconsole.parg",
+    "source_hash": "sha256:dd74c1270b6c25deec78083a493c50c098fb55daa52fd0cf10c192d9488d9cee"
+  },
+  "kind": "semalume.semantics",
+  "language": "rconsole",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "rconsole.smls",
+    "hash": "sha256:a4a45be8f014b256a4c7ce8e3b36756e6544ada065254506b950476bb511bee4"
+  },
+  "vocabulary_version": "1.0.0"
+}

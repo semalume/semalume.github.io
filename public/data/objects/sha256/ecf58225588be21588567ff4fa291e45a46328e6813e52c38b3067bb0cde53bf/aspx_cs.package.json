@@ -1,0 +1,59 @@
+{
+  "aliases": [
+    "aspx-cs"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:1c062bb122d69fbd02c16f699a02d3e276d7d7e87edc956b0c3875666a6de489",
+      "path": "aspx_cs.parg.json",
+      "source_file_hash": "sha256:7012f998745d6b79242c91756fdd9d3302158935ef8d669af97b13eef35277da",
+      "source_hash": "sha256:7012f998745d6b79242c91756fdd9d3302158935ef8d669af97b13eef35277da"
+    },
+    "semantics": {
+      "checksum": "sha256:e060f3488fd707299c511ae9ab9b1409cb3fae25af4b4a027d78767c63ba9c05",
+      "path": "aspx_cs.smls.json",
+      "source_file_hash": "sha256:05aac81ca8bf5bdf8539af574b7738e1671ae50817261691df2e9bd98c27b8f6"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.aspx",
+    "*.asax",
+    "*.ascx",
+    "*.ashx",
+    "*.asmx",
+    "*.axd"
+  ],
+  "id": "aspx_cs",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.dotnet.CSharpAspxLexer",
+    "upstream_file": "pygments/lexers/dotnet.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "aspx_cs.parg",
+    "semantics": "aspx_cs.smls"
+  },
+  "title": "aspx-cs",
+  "version": "1.0.0"
+}

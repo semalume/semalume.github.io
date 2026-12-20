@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "css+mozpreproc"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:a573a8d45be62f354ae882696a2385f77740a81e1f101b96615e990b9c5cc4fc",
+      "path": "css_mozpreproc.parg.json",
+      "source_file_hash": "sha256:bbc720ea134be71d726ffc201f77fff9666b2895aa2675068c568e550a89e308",
+      "source_hash": "sha256:bbc720ea134be71d726ffc201f77fff9666b2895aa2675068c568e550a89e308"
+    },
+    "semantics": {
+      "checksum": "sha256:b0b667496c415be82b91c3bec90e5e01dbe3c82f5444e8702367b217555d1c44",
+      "path": "css_mozpreproc.smls.json",
+      "source_file_hash": "sha256:d91469a31954fcc3c4cd94c72562feff29fbc0de74f5ac6717c4ff7439ab3d24"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.css.in"
+  ],
+  "id": "css_mozpreproc",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.markup.MozPreprocCssLexer",
+    "upstream_file": "pygments/lexers/markup.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "css_mozpreproc.parg",
+    "semantics": "css_mozpreproc.smls"
+  },
+  "title": "CSS+mozpreproc",
+  "version": "1.0.0"
+}

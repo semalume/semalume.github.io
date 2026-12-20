@@ -1,0 +1,53 @@
+{
+  "aliases": [
+    "slurm",
+    "sbatch"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:ac7fe4a7c162d03b10901790bce408296431d7fe61355a5e0430369cba71aca8",
+      "path": "slurm.parg.json",
+      "source_file_hash": "sha256:11e697574f1bf0fccb1887dc1bbd0c5d000c3c4fe775d37c715019dd9eac95f7",
+      "source_hash": "sha256:11e697574f1bf0fccb1887dc1bbd0c5d000c3c4fe775d37c715019dd9eac95f7"
+    },
+    "semantics": {
+      "checksum": "sha256:8395dae50eb0679494de216e1347112ace4c7cf67664f5a697b84298b84b33ca",
+      "path": "slurm.smls.json",
+      "source_file_hash": "sha256:3bcaa78fe736515bf1e77a6fa70857fcc6c8bd55e66653cd920454d652bb19ff"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.sl"
+  ],
+  "id": "slurm",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.shell.SlurmBashLexer",
+    "upstream_file": "pygments/lexers/shell.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "slurm.parg",
+    "semantics": "slurm.smls"
+  },
+  "title": "Slurm",
+  "version": "1.0.0"
+}

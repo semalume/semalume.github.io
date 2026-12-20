@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:103a9c1854e13a4d60d45d66db190e73c7b191e7087a71471c0edf66a5ae7db0",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "dylan_console_session"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "dylan_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:2f8a86bb217998361e4dda4b425b673e4c98ab47257ea767a2e84c19e8c373ae",
+    "entry": "main",
+    "file": "dylan_console.parg",
+    "source_hash": "sha256:8a6ca2e9fe18b70fe0934fcbc73b1c441c9507b449dcd0c9c0cb24224cbc2e4b"
+  },
+  "kind": "semalume.semantics",
+  "language": "dylan_console",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "dylan_console.smls",
+    "hash": "sha256:703233261e78144ccc7437f07ea3633b9b30072b5ba422dd891869aa967844ac"
+  },
+  "vocabulary_version": "1.0.0"
+}

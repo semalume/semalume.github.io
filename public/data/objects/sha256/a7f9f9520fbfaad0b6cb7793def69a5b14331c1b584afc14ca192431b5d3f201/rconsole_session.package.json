@@ -1,0 +1,50 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:6866c69ec23fdd2f93ab58106782e0b82544a8589c0245cf4c4126d64e7e3863",
+      "path": "rconsole_session.parg.json",
+      "source_file_hash": "sha256:3bd9295997509e2d01555ed193bb5baab70933eb2908149d63e65d579bb49680",
+      "source_hash": "sha256:3bd9295997509e2d01555ed193bb5baab70933eb2908149d63e65d579bb49680"
+    },
+    "semantics": {
+      "checksum": "sha256:e599e4a82078bf3f7e95119fb1de31830e82f3b6388024d96b67939ebe9830dd",
+      "path": "rconsole_session.smls.json",
+      "source_file_hash": "sha256:834ff1e09207ec6f1bcabcc39e8214dedfdd56d6ab8f9734091b220effa631cd"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "rconsole_session",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.r.RConsoleLexer",
+    "upstream_file": "pygments/lexers/r.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "rconsole_session.parg",
+    "semantics": "rconsole_session.smls"
+  },
+  "title": "RConsole session helper",
+  "version": "1.0.0"
+}

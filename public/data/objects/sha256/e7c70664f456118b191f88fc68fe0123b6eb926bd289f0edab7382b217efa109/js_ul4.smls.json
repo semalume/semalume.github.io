@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:18712b40b18cfafbdd4e509aa318f62b40c3ec48926870fc26110da845a4507d",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "ul4"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "javascript_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:0c5176b8ede955148650343a1339ac5859fdea96c00f02d5b08bc11cba0599a4",
+    "entry": "main",
+    "file": "js_ul4.parg",
+    "source_hash": "sha256:95549bd18e0caffc41f7091c8311330cb62cdde84306ebf6ac4c3b3e6b6bad7c"
+  },
+  "kind": "semalume.semantics",
+  "language": "js_ul4",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "js_ul4.smls",
+    "hash": "sha256:c0126d25701cb7efa0ef46a13a2637621982ff4e5135746279865e659b06df58"
+  },
+  "vocabulary_version": "1.0.0"
+}

@@ -1,0 +1,59 @@
+{
+  "aliases": [
+    "js+genshitext",
+    "js+genshi",
+    "javascript+genshitext",
+    "javascript+genshi"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:0874b3e207dbf551affdc0dcc3a33fffd9169dec77f3e803224ac3b350a52026",
+      "path": "js_genshitext.parg.json",
+      "source_file_hash": "sha256:ffc837338a65319f0e1f36ab505d47c34704d9fbabd9e58c8ae058767aadfb39",
+      "source_hash": "sha256:ffc837338a65319f0e1f36ab505d47c34704d9fbabd9e58c8ae058767aadfb39"
+    },
+    "semantics": {
+      "checksum": "sha256:f7ca1fd09f13f399b2e5ca94c579fd039e86ed7a9c366b473e075ff5a67811bb",
+      "path": "js_genshitext.smls.json",
+      "source_file_hash": "sha256:ed6227f621c72de144dbd339b742fe63a29b9990acdc507d826b38ac60de5222"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "js_genshitext",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "application/x-javascript+genshi",
+    "text/x-javascript+genshi",
+    "text/javascript+genshi"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.JavascriptGenshiLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "js_genshitext.parg",
+    "semantics": "js_genshitext.smls"
+  },
+  "title": "JavaScript+Genshi Text",
+  "version": "1.0.0"
+}

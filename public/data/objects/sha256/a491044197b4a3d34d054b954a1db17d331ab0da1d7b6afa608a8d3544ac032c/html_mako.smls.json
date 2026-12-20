@@ -1,0 +1,46 @@
+{
+  "bindings": [],
+  "checksum": "sha256:d0d1d34b95ab5bb15f18eee2c552e7910fea58904b2ecf2276c9d95e2eb66f4f",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "delegate": {
+    "kind": "delegating",
+    "language": {
+      "entry": "main",
+      "language": "mako"
+    },
+    "needle": "other",
+    "root": {
+      "entry": "main",
+      "language": "html_pygments"
+    }
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:d70e500fc11fb4c54668284a87b4fe96d6c64b564b8ead7ecdf1e14ad4dd9d73",
+    "entry": "main",
+    "file": "html_mako.parg",
+    "source_hash": "sha256:e631602cc4ca3d6a41cbe106571f6adc18b6f4011c5806da56c5445d58fbd0f6"
+  },
+  "kind": "semalume.semantics",
+  "language": "html_mako",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "html_mako.smls",
+    "hash": "sha256:7a8434655feda32e548506809bb126f3a9682ef6eda0728f2e8e218501d3e664"
+  },
+  "vocabulary_version": "1.0.0"
+}

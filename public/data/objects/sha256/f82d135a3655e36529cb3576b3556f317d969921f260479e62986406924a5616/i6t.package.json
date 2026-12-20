@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "i6t"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:689ddfbf0aafe80270ef2982237e316b8aeffc02ccccf93425b6145a4af269d0",
+      "path": "i6t.parg.json",
+      "source_file_hash": "sha256:b9c62a9ce89f5a425099611b2d4e5d8bb19b0e7f6bc9acfc5e0c94e505980a5d",
+      "source_hash": "sha256:b9c62a9ce89f5a425099611b2d4e5d8bb19b0e7f6bc9acfc5e0c94e505980a5d"
+    },
+    "semantics": {
+      "checksum": "sha256:93ce1a5d6a791ed8fff5e79984e265802e30e9c9a52ee0300e616045e8376ccf",
+      "path": "i6t.smls.json",
+      "source_file_hash": "sha256:ce731a3f5f44c336b91e8451e4a2fdd8c9d440142e402fca9e8073789f6ea722"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.i6t"
+  ],
+  "id": "i6t",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.int_fiction.Inform6TemplateLexer",
+    "upstream_file": "pygments/lexers/int_fiction.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "i6t.parg",
+    "semantics": "i6t.smls"
+  },
+  "title": "Inform 6 template (Pygments)",
+  "version": "1.0.0"
+}

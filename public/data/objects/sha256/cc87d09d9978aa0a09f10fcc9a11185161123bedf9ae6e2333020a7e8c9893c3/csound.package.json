@@ -1,0 +1,57 @@
+{
+  "aliases": [
+    "csound",
+    "csound-orc"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:3cd95f2dc5b9f50f87f103a27fa07f22779124ecb019ba777de6d3dc694cc6d9",
+      "path": "csound.parg.json",
+      "source_file_hash": "sha256:1b3aeb5351085e548b2d248927394850ddad797791f5448b842d909c98b0da7e",
+      "source_hash": "sha256:1b3aeb5351085e548b2d248927394850ddad797791f5448b842d909c98b0da7e"
+    },
+    "semantics": {
+      "checksum": "sha256:f9df08ebd5978a413af799cfe23cb28e680b171609cfe0c7ca9f4d16b4cea39e",
+      "path": "csound.smls.json",
+      "source_file_hash": "sha256:895236bab68d4e2c6a21c09730e23677bdd01cea496c78c1eded7e78bfc539f3"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.orc",
+    "*.udo"
+  ],
+  "id": "csound",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "user-defined opcode names are tracked for the three most recently defined opcodes; Pygments accumulates an unbounded class-level set that also persists across separate inputs",
+      "leading word-boundary guards use ASCII lookbehind ranges, approximating Python's Unicode \\b when an identifier is preceded by a non-ASCII word character"
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.csound.CsoundOrchestraLexer",
+    "upstream_file": "pygments/lexers/csound.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "csound.parg",
+    "semantics": "csound.smls"
+  },
+  "title": "Csound Orchestra",
+  "version": "1.0.0"
+}

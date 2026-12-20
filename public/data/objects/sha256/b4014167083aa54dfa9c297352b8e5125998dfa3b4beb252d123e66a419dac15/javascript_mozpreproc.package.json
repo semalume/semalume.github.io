@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "javascript+mozpreproc"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:b17dc49989e4695eeb344446e8165c2632e39c5a28caeab52b57c1b5870af95c",
+      "path": "javascript_mozpreproc.parg.json",
+      "source_file_hash": "sha256:3731ac89c8fa1e811442224cc0fd755207aaaedc7c115705204d0031a47da987",
+      "source_hash": "sha256:3731ac89c8fa1e811442224cc0fd755207aaaedc7c115705204d0031a47da987"
+    },
+    "semantics": {
+      "checksum": "sha256:83c3abe7142d75ed662bfac51ce41e0c7f300f652ae30a49f3bacd234b78d24e",
+      "path": "javascript_mozpreproc.smls.json",
+      "source_file_hash": "sha256:66d9c87a652808696a954cad6e8026da23dfc29e8656b34fceb599feb0ce04bd"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.js.in"
+  ],
+  "id": "javascript_mozpreproc",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.markup.MozPreprocJavascriptLexer",
+    "upstream_file": "pygments/lexers/markup.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "javascript_mozpreproc.parg",
+    "semantics": "javascript_mozpreproc.smls"
+  },
+  "title": "Javascript+mozpreproc",
+  "version": "1.0.0"
+}

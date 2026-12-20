@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "sophia"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:7d47109ecd7037f80f0ed9b4c425b907b77da29d29139ef75f288915bd39bf34",
+      "path": "sophia.parg.json",
+      "source_file_hash": "sha256:94966b2f608bac2ae8fcb61345b6c08ec08c35aac51837573e535af64d5a93e0",
+      "source_hash": "sha256:94966b2f608bac2ae8fcb61345b6c08ec08c35aac51837573e535af64d5a93e0"
+    },
+    "semantics": {
+      "checksum": "sha256:39a138b6b6d3700a515c87ed97d37a1856c7f1c2ed8694339a0eaf6104d70414",
+      "path": "sophia.smls.json",
+      "source_file_hash": "sha256:dc818c0f051bdf570ec84825e5b1421ba0248735a1b208f9401092fd4e243f79"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.aes"
+  ],
+  "id": "sophia",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.sophia.SophiaLexer",
+    "upstream_file": "pygments/lexers/sophia.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "sophia.parg",
+    "semantics": "sophia.smls"
+  },
+  "title": "Sophia",
+  "version": "1.0.0"
+}

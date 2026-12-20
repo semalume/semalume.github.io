@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "antlr-objc"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:791b1a9b0a088447fc8ee59f75d23777bad28b22b97ae8fd72ea39c6f7ff8346",
+      "path": "antlr_objc.parg.json",
+      "source_file_hash": "sha256:1c3dc4bc1960aa0600ce75df0b7fcf45938b0de02eb2783dd7d4083c7b89ef7e",
+      "source_hash": "sha256:1c3dc4bc1960aa0600ce75df0b7fcf45938b0de02eb2783dd7d4083c7b89ef7e"
+    },
+    "semantics": {
+      "checksum": "sha256:2e84a54f8782e52c70442acc26e998f8cd08874fbaf8997d212b0d306e3089e9",
+      "path": "antlr_objc.smls.json",
+      "source_file_hash": "sha256:9562a71729f161ff01798f9046fd8a82398d7696378f8ba4a8698ec4f88fbe8b"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.G",
+    "*.g"
+  ],
+  "id": "antlr_objc",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.parsers.AntlrObjectiveCLexer",
+    "upstream_file": "pygments/lexers/parsers.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "antlr_objc.parg",
+    "semantics": "antlr_objc.smls"
+  },
+  "title": "ANTLR With ObjectiveC Target",
+  "version": "1.0.0"
+}

@@ -1,0 +1,113 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.constant",
+      "selector": "j_const_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "j_mcomment_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "j_mcomment_unclosed_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.float",
+      "selector": "j_num_float_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.integer",
+      "selector": "j_num_int_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "j_other_error_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "j_punct_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.line",
+      "selector": "j_scomment_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "j_slash_error_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "selector": "j_string_double_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "j_string_tag_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "j_string_unclosed_tok"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "j_ws_tok"
+    }
+  ],
+  "checksum": "sha256:ad8fbac3904738e1694f970160066faacfa9558247561bc20cc0a0861f26c94a",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:fac4b3fe1ce605a7dcdf851d406706f6e0af921969d32546a111112ca9595717",
+    "entry": "main",
+    "file": "json_pygments.parg",
+    "source_hash": "sha256:a5fc3ae77c41d05c7b5a698f5bff0daf0ba60d6107f206b3560a956f9b14c416"
+  },
+  "kind": "semalume.semantics",
+  "language": "json_pygments",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "json_pygments.smls",
+    "hash": "sha256:055e8f107ab5d911cf30f481832f925c3f688b6f0aa90eda9ba4d3cac71208c0"
+  },
+  "vocabulary_version": "1.0.0"
+}

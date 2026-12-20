@@ -1,0 +1,57 @@
+{
+  "aliases": [
+    "javascript+mako",
+    "js+mako"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:221091214384126154759b77aee3c9324633f1c77d06722ce856671882665d48",
+      "path": "javascript_mako.parg.json",
+      "source_file_hash": "sha256:c43866079721fbdc009507fc52a30e6a1c169f0ac0f03c27de6d8841828eb918",
+      "source_hash": "sha256:c43866079721fbdc009507fc52a30e6a1c169f0ac0f03c27de6d8841828eb918"
+    },
+    "semantics": {
+      "checksum": "sha256:21ee1738887b8eb564509829fd96e51d66f8790f537178e3109ce6a0198139d7",
+      "path": "javascript_mako.smls.json",
+      "source_file_hash": "sha256:770b34efe4aac65d8e730300a272de13320ecdd41c229050ea94ec58dda845d4"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "javascript_mako",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "application/x-javascript+mako",
+    "text/x-javascript+mako",
+    "text/javascript+mako"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.MakoJavascriptLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "javascript_mako.parg",
+    "semantics": "javascript_mako.smls"
+  },
+  "title": "JavaScript+Mako",
+  "version": "1.0.0"
+}

@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "zeek",
+    "bro"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:3b6d166a332193def743a8dd94f1ed077b5bfcdda06e72d5a20582e44b375ffa",
+      "path": "zeek.parg.json",
+      "source_file_hash": "sha256:91ffe082e1455d8b9140ff8bc10d618a3c04443330fe46ce2dd2b49a39c5dc10",
+      "source_hash": "sha256:91ffe082e1455d8b9140ff8bc10d618a3c04443330fe46ce2dd2b49a39c5dc10"
+    },
+    "semantics": {
+      "checksum": "sha256:99064a7cf794a5f32ed77c62a915ccab652844abca64bdc546bd7d13e686c72a",
+      "path": "zeek.smls.json",
+      "source_file_hash": "sha256:6136ddf2766b88e452a921d24583eb55b5554e121fcfdfe5b801030efa47cad0"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.zeek",
+    "*.bro"
+  ],
+  "id": "zeek",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.dsls.ZeekLexer",
+    "upstream_file": "pygments/lexers/dsls.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "zeek.parg",
+    "semantics": "zeek.smls"
+  },
+  "title": "Zeek",
+  "version": "1.0.0"
+}

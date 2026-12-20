@@ -1,0 +1,56 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:43f40f2c913e288805e79b792844b417e23aa25d52cafd1bbb5b2a2cd0333f3c",
+      "path": "erb_pygments.parg.json",
+      "source_file_hash": "sha256:33ae11f5f59a5c196d0d5b409060591606dac956c99e4d81ac3c547001d3bdc6",
+      "source_hash": "sha256:33ae11f5f59a5c196d0d5b409060591606dac956c99e4d81ac3c547001d3bdc6"
+    },
+    "semantics": {
+      "checksum": "sha256:7c1556e8a3acdaf12663448a9d445ddb00b766b3eaa3148900e4351c60b2c6d5",
+      "path": "erb_pygments.smls.json",
+      "source_file_hash": "sha256:452eedf1e05d0b00a72da1887a86b9765c7b414bd5aa9f78cf0354898907f8d9"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "erb_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "application/x-ruby-templating"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [
+      "RubyLexer heredoc callbacks (<<[-~]?NAME, including the heredoc queue and tolerant-terminator logic) are not modeled; heredoc openers tokenize through the ordinary operator/constant/name rules.",
+      "RubyLexer's multiline-regex lookbehind start rules and multiline-regex state are not modeled; a slash that would start a regex literal in those contexts tokenizes as the ordinary operator.",
+      "RubyLexer's arbitrary-delimiter percent-literal callbacks (for example %q!...!, %Q|...| and space-delimited literal forms) are not modeled; the four bracket-pair forms (%q{...}, %Q[...], %r<...>, %(...), and their nesting) are supported."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.ErbLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "erb_pygments.parg",
+    "semantics": "erb_pygments.smls"
+  },
+  "title": "ERB (Pygments)",
+  "version": "1.0.0"
+}

@@ -1,0 +1,56 @@
+{
+  "aliases": [
+    "ssp"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:c2c8f59021fa3e76e733ee555bf28a87fcdb2cb354780165697d8d008777894d",
+      "path": "ssp.parg.json",
+      "source_file_hash": "sha256:0d75f70c7c4579bc30d7845a375eee280d6a60fd5bbe074bf8448178aabfae46",
+      "source_hash": "sha256:0d75f70c7c4579bc30d7845a375eee280d6a60fd5bbe074bf8448178aabfae46"
+    },
+    "semantics": {
+      "checksum": "sha256:66c75c92c89204d001a8fa42fa06f0f3eb10d1beb4b914e06d756fa138e451fc",
+      "path": "ssp.smls.json",
+      "source_file_hash": "sha256:5705a2a7a3113d56c8c0ce02ff683b70175f35a05b89b303d3087f2963c2459b"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.ssp"
+  ],
+  "id": "ssp",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "application/x-ssp"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.SspLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "ssp.parg",
+    "semantics": "ssp.smls"
+  },
+  "title": "Scalate Server Page",
+  "version": "1.0.0"
+}
