@@ -121,8 +121,10 @@ function snapshotMatches(snapshotMetadata, sourceIndex) {
   return !snapshotVocab || !sourceVocab || snapshotVocab === sourceVocab
 }
 
-function runBuild(args) {
-  execFileSync(process.execPath, [BUILD_SCRIPT, ...args], { stdio: 'inherit' })
+function runBuild(args, { quiet = false } = {}) {
+  execFileSync(process.execPath, [BUILD_SCRIPT, ...args], {
+    stdio: quiet ? ['ignore', 'ignore', 'inherit'] : 'inherit',
+  })
 }
 
 function main(argv) {
@@ -150,9 +152,13 @@ function main(argv) {
     return 0
   }
 
-  runBuild(['--source', sourceDir, '--out', options.out, '--metadata', options.metadata])
-  runBuild(['--verify', '--out', options.out, '--metadata', options.metadata])
-  runBuild(['--check', '--source', sourceDir, '--out', options.out, '--metadata', options.metadata])
+  const buildOptions = { quiet: !!options.summaryJson }
+  runBuild(['--source', sourceDir, '--out', options.out, '--metadata', options.metadata], buildOptions)
+  runBuild(['--verify', '--out', options.out, '--metadata', options.metadata], buildOptions)
+  runBuild(
+    ['--check', '--source', sourceDir, '--out', options.out, '--metadata', options.metadata],
+    buildOptions
+  )
 
   const updated = readJson(options.metadata, 'refreshed metadata')
   if (!snapshotMatches(updated, sourceIndex)) {
