@@ -87,7 +87,12 @@ jobs:
           git checkout -B "$BRANCH"
           git add public/data src/data/data-distribution.json
           git commit -m "chore(data): refresh snapshot from registry run ${{ steps.run.outputs.run_id }}" -m "$MESSAGE"
-          git push --force-with-lease origin "$BRANCH"
+          REMOTE_SHA=$(git ls-remote --heads origin "$BRANCH" | awk '{print $1}')
+          if [ -n "$REMOTE_SHA" ]; then
+            git push --force-with-lease="refs/heads/$BRANCH:$REMOTE_SHA" origin "$BRANCH"
+          else
+            git push origin "$BRANCH"
+          fi
           if gh pr view "$BRANCH" --json number >/dev/null 2>&1; then
             echo "pull request already exists for $BRANCH"
           else
