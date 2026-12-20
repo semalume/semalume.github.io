@@ -1,0 +1,55 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:e56824a483415c3fc1d30ee178d46c0a8059522336f9fbb457fb88286f53cb9d",
+      "path": "powershell_pygments.parg.json",
+      "source_file_hash": "sha256:040969e377b44e4d072f9cd390b7420e6a94798648d7034d5b95b7c757a1a9a9",
+      "source_hash": "sha256:040969e377b44e4d072f9cd390b7420e6a94798648d7034d5b95b7c757a1a9a9"
+    },
+    "semantics": {
+      "checksum": "sha256:941623508c2452facbbb5ba134b381c081cfde823d035fc699614a8bdca18f5d",
+      "path": "powershell_pygments.smls.json",
+      "source_file_hash": "sha256:5e4db25f4e4b2bb75c6b20902598093af16d5abc4be4eedddc7773fdc9eff4fd"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.ps1",
+    "*.psm1"
+  ],
+  "id": "powershell_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-powershell"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.shell.PowerShellLexer",
+    "upstream_file": "pygments/lexers/shell.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "powershell_pygments.parg",
+    "semantics": "powershell_pygments.smls"
+  },
+  "title": "PowerShell (Pygments)",
+  "version": "1.0.0"
+}

@@ -1,0 +1,131 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.builtin",
+      "selector": "bst_builtin"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.line",
+      "selector": "bst_comment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.function",
+      "selector": "bst_fn"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "bst_group_end_err"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "bst_group_err"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "bst_kw_entry"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "bst_kw_exec"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "bst_kw_func"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "bst_kw_read"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "bst_lbrace"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number",
+      "selector": "bst_number"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "bst_rbrace"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "bst_root_err"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "bst_string"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.variable",
+      "selector": "bst_variable"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "bst_ws"
+    }
+  ],
+  "checksum": "sha256:5c701fbbb81788269d285adee8983e804b1f06af4c83a0485e9b8f9e9f477db8",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:4e72ddb30a621ff3a8ca7c40cc1b419e7a57a8ca8f14d650f026d529e9e683e9",
+    "entry": "main",
+    "file": "bst.parg",
+    "source_hash": "sha256:f97bd8cdf395dc3b559d9a83c875150c1ee6ab4722b8f8b52bd8dd5f5a4dd7d7"
+  },
+  "kind": "semalume.semantics",
+  "language": "bst",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "bst.smls",
+    "hash": "sha256:09aa8bf4d73a318770496ada56ea5d534601446e135fec0772e64572f8fbad59"
+  },
+  "vocabulary_version": "1.0.0"
+}

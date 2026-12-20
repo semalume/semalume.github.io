@@ -1,0 +1,69 @@
+{
+  "aliases": [
+    "nextflow",
+    "nf"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:a3044a597f00a3cef163733482e43ee336abb1b921a1cc055062e37ae00680ce",
+      "path": "groovy.parg.json",
+      "source_file_hash": "sha256:fa8315751fb701a78143f33374fd0faf032285cb498fa3bb1b6dc2450a96e135",
+      "source_hash": "sha256:fa8315751fb701a78143f33374fd0faf032285cb498fa3bb1b6dc2450a96e135"
+    },
+    "semantics": {
+      "checksum": "sha256:be2b8d836c00791faa6997698924e486fd75869f310f0e8492b4025ce2ccf2f6",
+      "path": "groovy.smls.json",
+      "source_file_hash": "sha256:5e91acb70c4d135f688c89f615d386bbedf17f4505dcea5e3c16f65cf34989a1"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.groovy",
+    "Jenkinsfile",
+    "*.Jenkinsfile",
+    "*.nf"
+  ],
+  "id": "groovy",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-groovy"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [
+      "Method-signature return-argument prefixes are tokenized declaratively on the base grammar; Rouge's shallow-clone delegation leaks :class/:import state from keywords in that prefix into subsequent tokens (recorded as an intentional difference).",
+      "Rouge's detect? shebang heuristics are not encoded as grammar rules; explicit selection is required."
+    ],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Groovy",
+    "upstream_file": "lib/rouge/lexers/groovy.rb",
+    "upstream_tag": "groovy",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "groovy.parg",
+    "semantics": "groovy.smls"
+  },
+  "title": "Groovy",
+  "version": "1.0.0"
+}

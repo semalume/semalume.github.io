@@ -1,0 +1,70 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:2a8606f8c568388a96c046912a72131ddf40398bcf520a065c9ac5f1949f0932",
+      "path": "cpp_pygments.parg.json",
+      "source_file_hash": "sha256:338d7cc70a2c60dd244758aa05a3f004a645474e2258bd345e19df0e2dc95abd",
+      "source_hash": "sha256:338d7cc70a2c60dd244758aa05a3f004a645474e2258bd345e19df0e2dc95abd"
+    },
+    "semantics": {
+      "checksum": "sha256:ebe4735799b7f554acb2719149f97ebb57ccb1e714f9113c33682b1865de32e7",
+      "path": "cpp_pygments.smls.json",
+      "source_file_hash": "sha256:e77e2b6e997a113adf686353cae67b1ce39070cdc65ff17f44e7acba0d3f8e3a"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.cpp",
+    "*.hpp",
+    "*.c++",
+    "*.h++",
+    "*.cc",
+    "*.hh",
+    "*.cxx",
+    "*.hxx",
+    "*.C",
+    "*.H",
+    "*.cp",
+    "*.CPP",
+    "*.tpp",
+    "*.cppm",
+    "*.ixx",
+    "*.mxx"
+  ],
+  "id": "cpp_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-c++hdr",
+    "text/x-c++src"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.c_cpp.CppLexer",
+    "upstream_file": "pygments/lexers/c_cpp.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "cpp_pygments.parg",
+    "semantics": "cpp_pygments.smls"
+  },
+  "title": "C++ (Pygments)",
+  "version": "1.0.0"
+}

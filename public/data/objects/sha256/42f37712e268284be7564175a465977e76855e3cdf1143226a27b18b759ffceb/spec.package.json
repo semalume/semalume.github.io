@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "spec"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:2441b50be8abd9aff1a7c5f5ea147e622ff56e3d26369a29b5203858e791fc54",
+      "path": "spec.parg.json",
+      "source_file_hash": "sha256:30547df55ff2cee843012f8dd27d7196dde3812de5f9220fd53c49ee2a21a92d",
+      "source_hash": "sha256:30547df55ff2cee843012f8dd27d7196dde3812de5f9220fd53c49ee2a21a92d"
+    },
+    "semantics": {
+      "checksum": "sha256:9c0f943f4bf33415f71f3cfb0a551a23bb86c7303a226a335c5f6940d1466810",
+      "path": "spec.smls.json",
+      "source_file_hash": "sha256:a68ef3864517c658d9ba85e26de650bc3775070ac40eaa8fc09fa04c8a27041a"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.spec"
+  ],
+  "id": "spec",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-rpm-spec"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.installers.RPMSpecLexer",
+    "upstream_file": "pygments/lexers/installers.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "spec.parg",
+    "semantics": "spec.smls"
+  },
+  "title": "RPMSpec",
+  "version": "1.0.0"
+}

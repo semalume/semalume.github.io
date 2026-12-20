@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "cplint"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:ff8079f1e60fb750bbf661e6a0805b9b088ea46add66a4d0b3a60cba3bc70fef",
+      "path": "cplint.parg.json",
+      "source_file_hash": "sha256:9db06241ef56219f700d565a9c7748c71abe709fa868563f0c37f340935a9626",
+      "source_hash": "sha256:9db06241ef56219f700d565a9c7748c71abe709fa868563f0c37f340935a9626"
+    },
+    "semantics": {
+      "checksum": "sha256:7bb4518b56067ae6c8c57197a8e4f19338a33870c3b5b49ac057f11891bf630a",
+      "path": "cplint.smls.json",
+      "source_file_hash": "sha256:3c0da783470544bcdc564c3ce6f2168c4e7b851812ca36a01368e4447f8b2a97"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.ecl",
+    "*.prolog",
+    "*.pro",
+    "*.pl",
+    "*.P",
+    "*.lpad",
+    "*.cpl"
+  ],
+  "id": "cplint",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-cplint"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.cplint.CplintLexer",
+    "upstream_file": "pygments/lexers/cplint.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "cplint.parg",
+    "semantics": "cplint.smls"
+  },
+  "title": "cplint",
+  "version": "1.0.0"
+}

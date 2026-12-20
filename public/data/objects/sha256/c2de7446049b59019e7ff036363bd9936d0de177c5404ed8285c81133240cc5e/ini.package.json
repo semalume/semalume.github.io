@@ -1,0 +1,67 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:2c6c503c52e7da73b1421fc4c372b34c4e28d80192a9a597e0d62472fa03097f",
+      "path": "ini.parg.json",
+      "source_file_hash": "sha256:b238f3151f7145d4293bd20e8024a78523858c8ebb8b32712741db8556badcb4",
+      "source_hash": "sha256:b238f3151f7145d4293bd20e8024a78523858c8ebb8b32712741db8556badcb4"
+    },
+    "semantics": {
+      "checksum": "sha256:b751b8362a5993a313dcddab59ecc5f645241dcdb75da9431d414987e84aa214",
+      "path": "ini.smls.json",
+      "source_file_hash": "sha256:e5777c3b26b0c5af616b422f3d9d8289ea857363d2cc9d4aca9dd14cdd46198f"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.ini",
+    "*.INI",
+    "*.gitconfig",
+    "*.cfg",
+    ".editorconfig",
+    "*.inf"
+  ],
+  "id": "ini",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-ini",
+    "text/inf"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [
+      "Whitespace and line breaks are trivia tokens from the runtime gap policy."
+    ],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::INI",
+    "upstream_file": "lib/rouge/lexers/ini.rb",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "ini.parg",
+    "semantics": "ini.smls"
+  },
+  "title": "INI",
+  "version": "1.0.0"
+}

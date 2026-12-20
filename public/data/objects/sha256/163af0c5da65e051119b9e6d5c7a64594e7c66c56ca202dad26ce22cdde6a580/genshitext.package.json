@@ -1,0 +1,53 @@
+{
+  "aliases": [
+    "genshitext"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:89e2f37c3783a28a6e3a018065d3507173de11dd9797129992800d49899d1a4d",
+      "path": "genshitext.parg.json",
+      "source_file_hash": "sha256:f303e9170ab5e88bd962eece8bdb4c10143bdeae78ee6ddf86b6dd66ed9a16f9",
+      "source_hash": "sha256:f303e9170ab5e88bd962eece8bdb4c10143bdeae78ee6ddf86b6dd66ed9a16f9"
+    },
+    "semantics": {
+      "checksum": "sha256:63a4cd0ddaddd9ef66ffc1b3c33ee762d16bb2606441ff2a6283708056dae7a0",
+      "path": "genshitext.smls.json",
+      "source_file_hash": "sha256:be6d2a0a603f0fbe7b3a939bf8cb68952116c5237f3b238944162b55d7369d2c"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [],
+  "id": "genshitext",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "application/x-genshi-text",
+    "text/x-genshi"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.GenshiTextLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "genshitext.parg",
+    "semantics": "genshitext.smls"
+  },
+  "title": "Genshi Text",
+  "version": "1.0.0"
+}

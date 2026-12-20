@@ -1,0 +1,197 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "dp_comment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "dp_comment_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "literal.date",
+      "selector": "dp_date"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.deleted",
+      "selector": "dp_deleted_bracket"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.deleted",
+      "selector": "dp_deleted_minus"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.deleted",
+      "selector": "dp_deleted_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "dp_error_char"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.heading",
+      "selector": "dp_heading"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.inserted",
+      "selector": "dp_inserted_bracket"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.inserted",
+      "selector": "dp_inserted_plus"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "markup.inserted",
+      "selector": "dp_inserted_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "dp_keyword_tag"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "dp_keyword_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "dp_keyword_word"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "dp_keyword_ws"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "dp_name_first"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "dp_name_second5"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "dp_name_second6"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "dp_operator_double"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "dp_operator_lbracket"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "dp_operator_rbracket"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "dp_operator_single"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "dp_operator_special"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "dp_text_line"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "dp_whitespace"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "dp_whitespace_opt"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "whitespace",
+      "selector": "dp_whitespace_special"
+    }
+  ],
+  "checksum": "sha256:f86f48f9089b4267c737ed030a9a6c99858cddd8572b7c46ca93798ccb4b9e95",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:19e458669c53544e28cc4a7a9df6cb9342c33f1563df3f31320ea51cce15d13e",
+    "entry": "main",
+    "file": "dpatch.parg",
+    "source_hash": "sha256:3a076c3a75622c1c5d38dd9fdc4d8e53ea6128ca4f6693dc987eab08d3e26a9a"
+  },
+  "kind": "semalume.semantics",
+  "language": "dpatch",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "dpatch.smls",
+    "hash": "sha256:391163a00d4de5a66ae08931919c09ba7b5c4648722e072cebf8ff56a6ce44ec"
+  },
+  "vocabulary_version": "1.0.0"
+}

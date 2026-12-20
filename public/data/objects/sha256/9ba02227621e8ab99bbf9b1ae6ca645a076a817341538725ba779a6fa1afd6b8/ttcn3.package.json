@@ -1,0 +1,62 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:66b9e7d5581c38afab19f85372c365789c5201eee08007e4907fa13c7f15d2b2",
+      "path": "ttcn3.parg.json",
+      "source_file_hash": "sha256:e1ca81e31f164a9cff134b707a41d5b422d758773fa62a893a69cfc6b7ea69b6",
+      "source_hash": "sha256:e1ca81e31f164a9cff134b707a41d5b422d758773fa62a893a69cfc6b7ea69b6"
+    },
+    "semantics": {
+      "checksum": "sha256:57da2d3aea139c8f2d3bfd62b7519f6b487e07ac20800841c7ff979a07958a51",
+      "path": "ttcn3.smls.json",
+      "source_file_hash": "sha256:966b0dc7cb9ff4c9b63c39109002df7299a96a650c2aeaa21b41e344a89ddf22"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.ttcn",
+    "*.ttcn3"
+  ],
+  "id": "ttcn3",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-ttcn3",
+    "text/x-ttcn"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::TTCN3",
+    "upstream_file": "lib/rouge/lexers/ttcn3.rb",
+    "upstream_tag": "ttcn3",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "ttcn3.parg",
+    "semantics": "ttcn3.smls"
+  },
+  "title": "TTCN3",
+  "version": "1.0.0"
+}

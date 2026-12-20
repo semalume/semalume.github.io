@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "cadl"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:178bb5784fdbcfde201c8ba59d4f20e7656bf2397e1b9340a61939e93bb95eb3",
+      "path": "cadl.parg.json",
+      "source_file_hash": "sha256:1ef53e6bb208016a9639584b1c05134242b06199a56c97eb20bc8858594c5e56",
+      "source_hash": "sha256:1ef53e6bb208016a9639584b1c05134242b06199a56c97eb20bc8858594c5e56"
+    },
+    "semantics": {
+      "checksum": "sha256:df446c492f5f79cdb2193c5617ffd9da28749e0b9deb4291b443315b3963af6f",
+      "path": "cadl.smls.json",
+      "source_file_hash": "sha256:039db1671a233a4363c8a507d7129531d92bc7098ef6397819f393ac88858db0"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.cadl"
+  ],
+  "id": "cadl",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.archetype.CadlLexer",
+    "upstream_file": "pygments/lexers/archetype.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "cadl.parg",
+    "semantics": "cadl.smls"
+  },
+  "title": "cADL",
+  "version": "1.0.0"
+}

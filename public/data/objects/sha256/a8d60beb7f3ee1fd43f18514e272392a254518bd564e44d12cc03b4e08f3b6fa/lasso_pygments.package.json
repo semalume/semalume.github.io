@@ -1,0 +1,55 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:3b54a3a33bb06e121015bec7e482efbee92a2fd4aa58bf35d62f9aa8af88a149",
+      "path": "lasso_pygments.parg.json",
+      "source_file_hash": "sha256:27e78f19c409b3df8b349bc4cf7d7c4e0938d58c6374736a34b773012566a02d",
+      "source_hash": "sha256:27e78f19c409b3df8b349bc4cf7d7c4e0938d58c6374736a34b773012566a02d"
+    },
+    "semantics": {
+      "checksum": "sha256:3c57d6074d94ac91ebd62aeb457a21c31b8b5ef49d808e992b57977f4c8e4d5e",
+      "path": "lasso_pygments.smls.json",
+      "source_file_hash": "sha256:62962c1a915e26e996c6c24a48a0fb5f7e79676d38a6c3e5f00c0fcc0930f973"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.lasso",
+    "*.lasso[89]"
+  ],
+  "id": "lasso_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-lasso"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.javascript.LassoLexer",
+    "upstream_file": "pygments/lexers/javascript.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "lasso_pygments.parg",
+    "semantics": "lasso_pygments.smls"
+  },
+  "title": "Lasso (Pygments)",
+  "version": "1.0.0"
+}

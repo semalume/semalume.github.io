@@ -1,0 +1,54 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:73465fdbe1cb64d5b6f31be518cb4fd960ed0b7c34d78b5878a1a87c7e46b919",
+      "path": "smarty_pygments.parg.json",
+      "source_file_hash": "sha256:9dbc7c3ccd25633c5ebd21bdcf4eee72f0a3a9b6b4f983dcb04379acdb8ec05d",
+      "source_hash": "sha256:9dbc7c3ccd25633c5ebd21bdcf4eee72f0a3a9b6b4f983dcb04379acdb8ec05d"
+    },
+    "semantics": {
+      "checksum": "sha256:0f5511b6006f50da627328ee0be007f7c94ed7b41434e5acd5accb58f0960645",
+      "path": "smarty_pygments.smls.json",
+      "source_file_hash": "sha256:d7940728bab4ff6a86feee904a13f307364b1680f7b32374a9da20bccebdeba2"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.tpl"
+  ],
+  "id": "smarty_pygments",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "application/x-smarty"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.templates.SmartyLexer",
+    "upstream_file": "pygments/lexers/templates.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "smarty_pygments.parg",
+    "semantics": "smarty_pygments.smls"
+  },
+  "title": "Smarty (Pygments)",
+  "version": "1.0.0"
+}

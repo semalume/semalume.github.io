@@ -1,0 +1,101 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment",
+      "selector": "tex_comment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "invalid",
+      "selector": "tex_error"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "tex_keyword"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.attribute",
+      "selector": "tex_name_attribute"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.builtin",
+      "selector": "tex_name_builtin"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.variable",
+      "selector": "tex_name_variable"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number",
+      "selector": "tex_number"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "tex_operator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "tex_string"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.backtick",
+      "selector": "tex_string_backtick"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "tex_text"
+    }
+  ],
+  "checksum": "sha256:c6cee67cb0cb435f53d163bc04f1706cd1f9637d49d145fc30a7063fb8bf4631",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:77d654944dceb57d6ac8acb8e8a67976270a44c26a812040eceb18f9453841a2",
+    "entry": "main",
+    "file": "tex_pygments.parg",
+    "source_hash": "sha256:ba4a9dae8d9fc40c90600f2ce97e5012adcf78c9a0297367a976965e5fca3cc2"
+  },
+  "kind": "semalume.semantics",
+  "language": "tex_pygments",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "tex_pygments.smls",
+    "hash": "sha256:67bd9717fd0cc224d343926eab48603ded43927a15f2b3486b212ac6cb8939a0"
+  },
+  "vocabulary_version": "1.0.0"
+}
