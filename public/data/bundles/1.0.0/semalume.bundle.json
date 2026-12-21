@@ -1,6 +1,6 @@
 {
   "bundle_version": "1.0.0",
-  "checksum": "sha256:b5d5dfccfb26f066915852b9e03427b8943dc11ebac0608bb5bbc9b38125a9bd",
+  "checksum": "sha256:a5706fc0a9ee7ff6c881c09e1f0f86855378af3dda59bd636f30c95ce95e4a88",
   "entries": [
     {
       "checksum": "sha256:81208ef410e69b995e4d417557557608fd72ce328ab70eea4a586c8a32840037",
@@ -20083,6 +20083,51 @@
         "grammar": "https://www.semalume.org/data/objects/sha256/e27283e8b96f7961977b5412bc46d7f26a27443dee7cec8dff67b98b8f4b2c28/perl_pygments.parg.json",
         "package": "https://www.semalume.org/data/objects/sha256/d12f553ab9c442c22ea0ca6497ded7e8d64b9ec7d9ce66f435f307e8db846b37/perl_pygments.package.json",
         "semantics": "https://www.semalume.org/data/objects/sha256/c45dfd63da705800f5729d15f9125b8af18b8493e8e7703422cb133b5ac63dcc/perl_pygments.smls.json"
+      },
+      "version": "1.0.0"
+    },
+    {
+      "checksum": "sha256:7dc0d7c238e5eb5487f7118923ceabc33208c58a3c576334fc800675d2b788c1",
+      "embedded": [],
+      "file_sha256": {
+        "grammar": "sha256:0f681d837a0081c74872cd570d174fd4bc7b64d88e07a80cb36fdd1a503d75ff",
+        "package": "sha256:3e124a52accdbff4b7d5f8966fd1986b2e52d4bbfa95739a4ee1d344034b3c96",
+        "semantics": "sha256:5f2fef00e5b89e92590c9b3bc510f8378a384a973f048ecf9234f719f8f29902"
+      },
+      "files": {
+        "grammar": "languages/pfs/pfs.parg.json",
+        "package": "languages/pfs/pfs.package.json",
+        "semantics": "languages/pfs/pfs.smls.json"
+      },
+      "grammar_checksum": "sha256:4d92b1d8fd3e1cda11b128cd562a39bc01d579ca3eaa48d428d6ea1f568cf165",
+      "id": "pfs",
+      "kind": "language",
+      "license": [
+        "BSD-2-Clause"
+      ],
+      "provenance": {
+        "attribution": "Authored from the PFS v1 language reference in pubid/pubid-grammar.",
+        "deviations": [
+          "The PFS v1 plain-YAML surface only: comments, two-space block mappings and sequences (up to four levels), single-line flow collections, quoted/plain scalars, integers/booleans and folded block scalars; anchors, aliases, tags, merge keys and multi-line flow collections are outside the PFS loader's surface."
+        ],
+        "license": [
+          "BSD-2-Clause"
+        ],
+        "ported_at": "2026-12-21",
+        "ported_by": "Ronald Tse",
+        "pygments_notice": false,
+        "upstream": "pubid-grammar",
+        "upstream_class": "Pubid::Grammar::Pfs::Compiler",
+        "upstream_file": "lib/pubid/grammar/pfs/compiler.rb",
+        "upstream_tag": "PFS v1 (definitions/README.md)",
+        "upstream_version": "2.0.0"
+      },
+      "schema_version": "1.0.0",
+      "source_hash": "sha256:0f604a2686775cc05e547762b32d58c413b89dc4461be692d0a788c74b537b85",
+      "urls": {
+        "grammar": "https://www.semalume.org/data/objects/sha256/0f681d837a0081c74872cd570d174fd4bc7b64d88e07a80cb36fdd1a503d75ff/pfs.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/3e124a52accdbff4b7d5f8966fd1986b2e52d4bbfa95739a4ee1d344034b3c96/pfs.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/5f2fef00e5b89e92590c9b3bc510f8378a384a973f048ecf9234f719f8f29902/pfs.smls.json"
       },
       "version": "1.0.0"
     },
