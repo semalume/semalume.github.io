@@ -17,7 +17,7 @@
 //   public/playground/samples.json   { samples: { <id>: "<source text>" } }
 //
 // Rerun after refreshing public/data/ (registry snapshot refresh) and after
-// adding new languages to the grammars registry (parg/sema/pubid/lml/... will
+// adding new languages to the grammars registry (parg/smls/pubid/lml/... will
 // appear automatically once they are in the registry):
 //
 //   npm run build:playground-meta
