@@ -9,9 +9,9 @@ name: Refresh data snapshot
 # event_type `semalume-data-updated` (optional client_payload.run_id, sent by
 # the grammars registry workflow when SITE_DISPATCH_TOKEN is configured).
 #
-# Token: SEMALUME_DATA_TOKEN should be able to read actions artifacts of
-# semalume/grammars and write contents/pull-requests here. When grammars is
-# public the default GITHUB_TOKEN is used as a fallback.
+# Token: SEMALUME_CI_API_TOKEN is the semalume-ci user's token; it must be
+# able to read actions artifacts of semalume/grammars and write contents,
+# branches and pull requests here (used for checkout, git push and gh pr).
 
 on:
   repository_dispatch:
@@ -36,13 +36,22 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     env:
-      GH_TOKEN: ${{ secrets.SEMALUME_DATA_TOKEN || github.token }}
+      GH_TOKEN: ${{ secrets.SEMALUME_CI_API_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.SEMALUME_CI_API_TOKEN }}
 
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+
+      - name: Require semalume-ci token
+        run: |
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "::error::SEMALUME_CI_API_TOKEN is not configured"
+            exit 1
+          fi
 
       - name: Resolve registry run
         id: run
@@ -81,8 +90,8 @@ jobs:
             exit 0
           fi
           MESSAGE=$(node -e 'const fs=require("fs");const s=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));process.stdout.write(s.status + " registry " + s.registry_version + " (" + s.counts.total + " artifacts)")' "$RUNNER_TEMP/refresh.json")
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "Semalume CI"
+          git config user.email "369825098+semalume-ci@users.noreply.github.com"
           BRANCH="automated/data-snapshot-refresh"
           git checkout -B "$BRANCH"
           git add public/data src/data/data-distribution.json
