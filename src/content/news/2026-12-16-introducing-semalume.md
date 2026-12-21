@@ -1,6 +1,6 @@
 ---
 title: "Introducing Semalume: semantic syntax highlighting, open and portable"
-description: "Semalume turns source code into semantic token streams using PARG grammars and the Sema classification language, then renders them through themes for HTML, PDF, terminals, and editors — one sealed artifact model and one engine behind every runtime."
+description: "Semalume turns source code into semantic token streams using PARG grammars and the SMLS classification language, then renders them through themes for HTML, PDF, terminals, and editors — one sealed artifact model and one engine behind every runtime."
 author: "Semalume"
 date: 2026-12-16
 subjects:
@@ -10,7 +10,7 @@ subjects:
 
 Semalume turns source code into semantic token streams. It reads a
 language's grammar as a portable PARG artifact, binds the grammar's
-captures to semantic roles through the Sema classification language,
+captures to semantic roles through the SMLS classification language,
 and renders the result through themes for HTML, PDF, terminals, and
 editors — one artifact model and one engine behind every runtime. The
 name is formed from the themes' seam of light: highlighting as an
@@ -86,7 +86,7 @@ state machine, the Semalume grammar states portable declarative rules,
 and the corpus of Rouge's output serves as the golden test that the
 new grammar behaves the same.
 
-## Semantics: the Sema classification
+## Semantics: the SMLS classification
 
 The semantic layer is written in the Semalume semantics DSL. A
 semantics source — the `.smls` file — is declared with the language it
@@ -205,7 +205,7 @@ records how Rouge's taxonomy corresponds to Semalume's roles.
 Semalume is early, and the project states so plainly. The public site
 publishes the product's definition, the docs, the grammar and theme
 catalogs. The first complete language pair is JSON: its PARG grammar,
-its Sema classification, sealed artifacts, and a conformance corpus
+its SMLS classification, sealed artifacts, and a conformance corpus
 exist in the grammars repository, exercising the whole pipeline from
 source text through tokens to a theme. The theme catalog holds the
 twenty-five extracted artifacts. The libraries exist in initial form —

@@ -101,7 +101,7 @@ repositories; the build's `prebuild` step also reruns the metadata generator so
 the catalog stays in sync with the snapshot. Rerun
 `npm run build:playground-meta` after refreshing
 `public/data/` with `npm run refresh:data` and whenever new languages are added
-to the registry (for example `parg`, `sema`, `pubid`, `lml`) — they appear on
+to the registry (for example `parg`, `smls`, `pubid`, `lml`) — they appear on
 the site with no code changes. Without the sibling grammars corpus the script
 keeps the existing `samples.json` unchanged; languages without a sample fall
 back to a short placeholder comment at runtime.
