@@ -1,0 +1,60 @@
+{
+  "aliases": [
+    "pubid-format-schema"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:4d92b1d8fd3e1cda11b128cd562a39bc01d579ca3eaa48d428d6ea1f568cf165",
+      "path": "pfs.parg.json",
+      "source_file_hash": "sha256:0f604a2686775cc05e547762b32d58c413b89dc4461be692d0a788c74b537b85",
+      "source_hash": "sha256:0f604a2686775cc05e547762b32d58c413b89dc4461be692d0a788c74b537b85"
+    },
+    "semantics": {
+      "checksum": "sha256:7dc0d7c238e5eb5487f7118923ceabc33208c58a3c576334fc800675d2b788c1",
+      "path": "pfs.smls.json",
+      "source_file_hash": "sha256:6f0017195fa425fd780ae10c944e6c71b377b2c5eda2bfc02ce2d6fe16df215f"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.pfs",
+    "*.pfsmod"
+  ],
+  "id": "pfs",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Authored from the PFS v1 language reference in pubid/pubid-grammar.",
+    "deviations": [
+      "The PFS v1 plain-YAML surface only: comments, two-space block mappings and sequences (up to four levels), single-line flow collections, quoted/plain scalars, integers/booleans and folded block scalars; anchors, aliases, tags, merge keys and multi-line flow collections are outside the PFS loader's surface."
+    ],
+    "license": [
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-21",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": false,
+    "upstream": "pubid-grammar",
+    "upstream_class": "Pubid::Grammar::Pfs::Compiler",
+    "upstream_file": "lib/pubid/grammar/pfs/compiler.rb",
+    "upstream_tag": "PFS v1 (definitions/README.md)",
+    "upstream_version": "2.0.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "pfs.parg",
+    "semantics": "pfs.smls"
+  },
+  "title": "PFS",
+  "version": "1.0.0"
+}
