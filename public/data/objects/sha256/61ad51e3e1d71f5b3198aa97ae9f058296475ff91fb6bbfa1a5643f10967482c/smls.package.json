@@ -1,0 +1,57 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:95716e045d17c3f8ad955c8e81f6550d2ef95a51f71739852fd2770828594d59",
+      "path": "smls.parg.json",
+      "source_file_hash": "sha256:d72b5a9092466ad58a8c565ac0e251bfc26e8056a34a7c1c3982c0c111561c6f",
+      "source_hash": "sha256:d72b5a9092466ad58a8c565ac0e251bfc26e8056a34a7c1c3982c0c111561c6f"
+    },
+    "semantics": {
+      "checksum": "sha256:81e4427b22bd72d31fff6a2cedf49ede1db0d43f69120cb0dd0b9010f3c9323d",
+      "path": "smls.smls.json",
+      "source_file_hash": "sha256:db909490df3594b142e80a33d415c499381d271c38a2414b2ac214beb075ec90"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.smls"
+  ],
+  "id": "smls",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-smls"
+  ],
+  "provenance": {
+    "attribution": "Hand-written PARG grammar and semantics for the Semalume .smls DSL, modelled on the reference Semalume::Parser in semalume-ruby (BSD-2-Clause).",
+    "deviations": [
+      "Highlight-oriented tokenizer: statement shapes are recognized but semantic constraints (required grammar declaration, duplicate grammar, supported version, max_depth >= 1) are not diagnosed.",
+      "Dotted selectors and role names are tokenized as identifier segments separated by punctuation dots.",
+      "Statement keywords have distinct captures (kw_language, kw_grammar, and so on) that all bind to the keyword role.",
+      "Modifier clauses accept optional whitespace around comma separators for highlighting tolerance."
+    ],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": false,
+    "upstream": "semalume-ruby",
+    "upstream_class": "Semalume::Parser",
+    "upstream_file": "lib/semalume/parser.rb",
+    "upstream_version": "0.1.4"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "smls.parg",
+    "semantics": "smls.smls"
+  },
+  "title": "SMLS",
+  "version": "1.0.0"
+}

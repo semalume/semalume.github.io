@@ -1,0 +1,62 @@
+{
+  "aliases": [
+    "ladl"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:e35f3aaa66bc88321069abb09dc7a53ed52ea1333a6de4e57546d5eacd78e638",
+      "path": "ladl.parg.json",
+      "source_file_hash": "sha256:fa5ce2c73c7932cbc26550200a174abe3c58efa6a72c257f15013c1659f7ebb4",
+      "source_hash": "sha256:fa5ce2c73c7932cbc26550200a174abe3c58efa6a72c257f15013c1659f7ebb4"
+    },
+    "semantics": {
+      "checksum": "sha256:5237c186010ddec092b765b229a84cb41f66d51851ab77fde4b9c52604614289",
+      "path": "ladl.smls.json",
+      "source_file_hash": "sha256:ce88b0584cd0db0d473e66bd192fea93a717d7675c80f344c0293daeb59a3132"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.lml",
+    "*.ladl"
+  ],
+  "id": "ladl",
+  "kind": "semalume.language-package",
+  "license": "MIT",
+  "mimetypes": [
+    "text/x-ladl"
+  ],
+  "provenance": {
+    "attribution": "Hand-written PARG grammar and semantics for the MN 112 (LADL) label-style profile realization (LML), modelled on the kaleidl reference parser (Kaleidl::Lml::Parser, MIT) and the MN 112 specification.",
+    "deviations": [
+      "Highlight-oriented tokenizer: the LML profile syntax is tokenized into lexical roles; MN 112 §5.11.6 validation (duplicate instance names, unresolved references) is provided by the ladl.smll semantic-lint profile.",
+      "Contextual captures classify instance names, types, attribute keys and bare symbol references; the parser's instance-level semantics are modeled by the semantic-lint selectors.",
+      "Definition prose blocks are captured as one string.documentation token between the surrounding braces.",
+      "The grammar is total: a single-character invalid fallback token covers text outside the profile lexical surface so malformed sources still tokenize.",
+      "String literals are single tokens (quotes and escapes included) classified as string.quoted.double.",
+      "Grammar and bindings are derived from the parsanol/grammars ladl deep grammar via semalume-rs tailor (v0.1.12); tokens(lite) == project(parse(deep)) on the golden corpus."
+    ],
+    "license": "MIT",
+    "ported_at": "2026-12-20",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": false,
+    "upstream": "kaleidl",
+    "upstream_class": "Kaleidl::Lml::Parser",
+    "upstream_file": "lib/kaleidl/lml/parser.rb",
+    "upstream_version": "0.1.22"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "ladl.parg",
+    "semantics": "ladl.smls"
+  },
+  "title": "LADL",
+  "version": "1.0.0"
+}
