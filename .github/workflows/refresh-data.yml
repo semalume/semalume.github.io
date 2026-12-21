@@ -9,10 +9,9 @@ name: Refresh data snapshot
 # event_type `semalume-data-updated` (optional client_payload.run_id, sent by
 # the grammars registry workflow when SITE_DISPATCH_TOKEN is configured).
 #
-# Token: SEMALUME_CI_API_TOKEN (or the organization secret
-# SEMALUME_CI_PAT_TOKEN) is the semalume-ci user's token; it must be able to
-# read actions artifacts of semalume/grammars and write contents, branches and
-# pull requests here (used for checkout, git push and gh pr).
+# Token: SEMALUME_CI_PAT_TOKEN is the semalume-ci user's token; it must be
+# able to read actions artifacts of semalume/grammars and write contents,
+# branches and pull requests here (used for checkout, git push and gh pr).
 
 on:
   repository_dispatch:
@@ -37,11 +36,11 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     env:
-      GH_TOKEN: ${{ secrets.SEMALUME_CI_API_TOKEN || secrets.SEMALUME_CI_PAT_TOKEN }}
+      GH_TOKEN: ${{ secrets.SEMALUME_CI_PAT_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
-          token: ${{ secrets.SEMALUME_CI_API_TOKEN || secrets.SEMALUME_CI_PAT_TOKEN }}
+          token: ${{ secrets.SEMALUME_CI_PAT_TOKEN }}
 
       - uses: actions/setup-node@v4
         with:
@@ -50,7 +49,7 @@ jobs:
       - name: Require semalume-ci token
         run: |
           if [ -z "${GH_TOKEN:-}" ]; then
-            echo "::error::semalume-ci token secret (SEMALUME_CI_API_TOKEN or SEMALUME_CI_PAT_TOKEN) is not configured"
+            echo "::error::SEMALUME_CI_PAT_TOKEN is not configured"
             exit 1
           fi
 
