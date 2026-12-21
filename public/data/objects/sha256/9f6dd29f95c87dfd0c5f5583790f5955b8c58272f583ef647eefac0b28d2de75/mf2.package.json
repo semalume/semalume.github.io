@@ -1,0 +1,61 @@
+{
+  "aliases": [
+    "messageformat2",
+    "messageformat"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:4365437058f6bbeb4a84f86bcfa5af2346cf9a19b9e7d5ba68e7a3aff1dc43fe",
+      "path": "mf2.parg.json",
+      "source_file_hash": "sha256:527d7b243cc4326458ac2a51fca0969a5e1c4020452636883689d06db56856d6",
+      "source_hash": "sha256:527d7b243cc4326458ac2a51fca0969a5e1c4020452636883689d06db56856d6"
+    },
+    "semantics": {
+      "checksum": "sha256:a50cdab413873c668f60c68df8b1c903aba13cf8a6168b3fc91fefcf4b988254",
+      "path": "mf2.smls.json",
+      "source_file_hash": "sha256:242f984d9bf4b3e9d2e2c06163519a61e776ff095aceb933f6dd6f762442e7fc"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.mf2"
+  ],
+  "id": "mf2",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Authored from rhoella's MessageFormat 2 v1 core subset (rhoella/rhoella#269).",
+    "deviations": [
+      "The v1 core subset only: .match selection, plural arms, :currency/:date/:time and bidi isolation are out of scope.",
+      "Grammar and bindings are derived from the parsanol/grammars mf2 deep grammar via semalume-rs tailor (v0.1.12); tokens(lite) == project(parse(deep)) on the golden corpus, which includes the parsanol grammar tests and deep corpus recovery cases."
+    ],
+    "license": [
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-20",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": false,
+    "upstream": "rhoella",
+    "upstream_class": "Rhoella::MF2",
+    "upstream_file": "reference/ruby/rhoella/mf2.rb",
+    "upstream_tag": "rhoella/rhoella#269",
+    "upstream_version": "0.3.61"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "mf2.parg",
+    "semantics": "mf2.smls"
+  },
+  "title": "MessageFormat 2",
+  "version": "1.0.0"
+}

@@ -1,0 +1,63 @@
+{
+  "aliases": [
+    "ftl"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:00a15eb8c679a8d42a9c70f2615d9cc9b588b5fd33c5ba5c886258bedd941a0d",
+      "path": "fluent.parg.json",
+      "source_file_hash": "sha256:dd9f0c256ffa6bde82e29812d2edb51c1fd2e4834aefa61722a13d0f6cfb2a52",
+      "source_hash": "sha256:dd9f0c256ffa6bde82e29812d2edb51c1fd2e4834aefa61722a13d0f6cfb2a52"
+    },
+    "semantics": {
+      "checksum": "sha256:c86ef27828d75defdada62ce127bcd890bc6066e8db4dacd1940d3cc3f95a9c1",
+      "path": "fluent.smls.json",
+      "source_file_hash": "sha256:4dfe1f077e2000bfdbf491c8405d07ed37e8097dadfbae4b70895e123a031e0f"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.ftl"
+  ],
+  "id": "fluent",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [
+      "Grammar and bindings are derived from the parsanol/grammars fluent deep grammar via semalume-rs tailor (v0.1.12); tokens(lite) == project(parse(deep)) on the golden corpus.",
+      "Select-expression variants, multiline block text, call arguments and named arguments are modeled by the deep grammar projection; the golden corpus includes the parsanol grammar tests, deep corpus cases and recovery cases."
+    ],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Fluent",
+    "upstream_file": "lib/rouge/lexers/fluent.rb",
+    "upstream_tag": "fluent",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "fluent.parg",
+    "semantics": "fluent.smls"
+  },
+  "title": "Fluent",
+  "version": "1.0.0"
+}
