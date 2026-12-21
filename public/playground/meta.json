@@ -4,7 +4,7 @@
   "registry_version": "1.0.0",
   "vocabulary_version": "1.0.0",
   "counts": {
-    "languages": 729,
+    "languages": 732,
     "themes": 78
   },
   "languages": [
@@ -2708,6 +2708,14 @@
       ]
     },
     {
+      "id": "ladl",
+      "title": "LADL",
+      "description": "LADL (Label Auto-assignment Definition Language, MN 112) label-style profile realization (LML syntax).",
+      "aliases": [
+        "ladl"
+      ]
+    },
+    {
       "id": "lasso",
       "title": "Lasso",
       "description": "Lasso programming language grammar for Semalume.",
@@ -3073,6 +3081,15 @@
       "title": "Meson",
       "description": "Meson's specification language (mesonbuild.com)",
       "aliases": []
+    },
+    {
+      "id": "mf2",
+      "title": "MessageFormat 2",
+      "description": "MessageFormat 2 (MF2) localization message grammar for Semalume — the rhoella v1 core subset.",
+      "aliases": [
+        "messageformat2",
+        "messageformat"
+      ]
     },
     {
       "id": "mime",
@@ -3680,6 +3697,14 @@
       "title": "Perl (Pygments)",
       "description": "Perl programming language grammar for Semalume, ported from Pygments PerlLexer.",
       "aliases": []
+    },
+    {
+      "id": "pfs",
+      "title": "PFS",
+      "description": "PFS (PubID Format Schema) declaration grammar for Semalume: the declaration language of pubid-grammar's definitions/*.pfs and .pfsmod module documents.",
+      "aliases": [
+        "pubid-format-schema"
+      ]
     },
     {
       "id": "phix",
@@ -4503,14 +4528,6 @@
       "aliases": []
     },
     {
-      "id": "sema",
-      "title": "Sema",
-      "description": "Semalume semantics DSL (.smls) grammar for Semalume.",
-      "aliases": [
-        "smls"
-      ]
-    },
-    {
       "id": "sgf",
       "title": "SmartGameFormat",
       "description": "Smart Game Format board game records.",
@@ -4647,6 +4664,12 @@
       "aliases": [
         "ml"
       ]
+    },
+    {
+      "id": "smls",
+      "title": "SMLS",
+      "description": "SMLS — the Semalume semantics language (.smls) grammar for Semalume.",
+      "aliases": []
     },
     {
       "id": "snbt",
