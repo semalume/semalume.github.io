@@ -1,0 +1,58 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:3a8820df5d5a556e97fb97547665b769374b0c0329421fb65173c81f5b8287e2",
+      "path": "sieve.parg.json",
+      "source_file_hash": "sha256:11ab907f13e428c11bca363b1f629bf552e7b1e19703cd02788d1ac78bb96dbd",
+      "source_hash": "sha256:11ab907f13e428c11bca363b1f629bf552e7b1e19703cd02788d1ac78bb96dbd"
+    },
+    "semantics": {
+      "checksum": "sha256:18ebb85b25393e163794787069ff31de011ebc5c2cf366f7ecb7312cc06930ad",
+      "path": "sieve.smls.json",
+      "source_file_hash": "sha256:f8bc75160cfd3c1946a44c050a7b3e4d84d42a6c76a89b41f4cd37f1779a2349"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.sieve"
+  ],
+  "id": "sieve",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Sieve",
+    "upstream_file": "lib/rouge/lexers/sieve.rb",
+    "upstream_tag": "sieve",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "sieve.parg",
+    "semantics": "sieve.smls"
+  },
+  "title": "Sieve",
+  "version": "1.0.0"
+}

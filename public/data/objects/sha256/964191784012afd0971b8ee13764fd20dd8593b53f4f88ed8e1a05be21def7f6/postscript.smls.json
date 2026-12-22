@@ -1,0 +1,125 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "BASE85STRING"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.line",
+      "selector": "COMMENT"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.function",
+      "selector": "EXECUTABLE_NAME"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "HEXSTRING"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.constant",
+      "selector": "IMMEDIATE_NAME"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.integer",
+      "selector": "INTEGER"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "LBRACE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "LBRACKET"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.constant",
+      "selector": "LITERAL_NAME"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.integer",
+      "selector": "RADIX"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "RBRACE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "RBRACKET"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.float",
+      "selector": "REAL"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "STRING"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "WS"
+    }
+  ],
+  "checksum": "sha256:d2895c79ba3b96f49a9822a582f0c3ccb0bd33608305af09618eacb28c9d133a",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:41d3249d1878b1192091bac18d506c45ddb258ceb6df197652179c037c5c901a",
+    "entry": "main",
+    "file": "postscript.parg",
+    "source_hash": "sha256:0d4ecf3c3a8cf9c6f8ffc982bdc191f0d8bec3f5c227ac2901da089314c5d59f"
+  },
+  "kind": "semalume.semantics",
+  "language": "postscript",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "postscript.smls",
+    "hash": "sha256:a66d76d0e2d1757b9fa293b6bff8bc07be7aca0da77b284f18236e674c7e6323"
+  },
+  "vocabulary_version": "1.0.0"
+}

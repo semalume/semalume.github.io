@@ -1,0 +1,77 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "ASSIGN_OP"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "COMMAND"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.line",
+      "selector": "COMMENT"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "NEWLINE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "WORD"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "WS"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "colon"
+    }
+  ],
+  "checksum": "sha256:aa861752ca6345953b6762bc988e9907ef9e7b0aa3507aae1c217b7ad673d9b1",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:f942f524fcbe619714fa84500a8b0f7ed0e3ec700aacdb965c93deb0dbead67e",
+    "entry": "main",
+    "file": "make.parg",
+    "source_hash": "sha256:9cc6fdabd3b498819d26254e31ab5b9b5ac8b7b38c50ef0d764ba8f9221114df"
+  },
+  "kind": "semalume.semantics",
+  "language": "make",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "make.smls",
+    "hash": "sha256:34cca0a20ce1089d28626c1a78b5b936103feb4619d073ba4c2e49b3155626eb"
+  },
+  "vocabulary_version": "1.0.0"
+}

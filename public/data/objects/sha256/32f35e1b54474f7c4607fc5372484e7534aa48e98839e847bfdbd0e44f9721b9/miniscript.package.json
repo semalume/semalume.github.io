@@ -1,0 +1,56 @@
+{
+  "aliases": [
+    "miniscript",
+    "ms"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:e5249fd531d40331f2523b4bb9e1b11a8c66a63fa7f1dbf24f7d980d3b164c37",
+      "path": "miniscript.parg.json",
+      "source_file_hash": "sha256:e75367e6becf57429c0fc3c3148ec341aa89568b6084ca30d6c304d8c37cc68f",
+      "source_hash": "sha256:e75367e6becf57429c0fc3c3148ec341aa89568b6084ca30d6c304d8c37cc68f"
+    },
+    "semantics": {
+      "checksum": "sha256:48fa0a9fb56d40116a8d69ae3ad35970874552855cf439b2d05f2517ec9bcbdb",
+      "path": "miniscript.smls.json",
+      "source_file_hash": "sha256:5ef42d238d87c33a95d18194823955acc7ebfa59a18b5f1712a123d1422ee88f"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.ms"
+  ],
+  "id": "miniscript",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-minicript",
+    "application/x-miniscript"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.scripting.MiniScriptLexer",
+    "upstream_file": "pygments/lexers/scripting.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "miniscript.parg",
+    "semantics": "miniscript.smls"
+  },
+  "title": "MiniScript",
+  "version": "1.0.0"
+}

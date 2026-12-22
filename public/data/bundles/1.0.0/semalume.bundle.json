@@ -1,6 +1,6 @@
 {
   "bundle_version": "1.0.0",
-  "checksum": "sha256:7f12778656218469d2040480329db73c51dc8188dd43d2d6ff557e840c76070a",
+  "checksum": "sha256:6bafd232dd4118ad99341c9d2e1c090b9c5a0bdaaefd830c926bab3a0a00239d",
   "entries": [
     {
       "checksum": "sha256:81208ef410e69b995e4d417557557608fd72ce328ab70eea4a586c8a32840037",
@@ -321,19 +321,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:a3a5bb420454787eb8dd4a418f85d25518508ee1453c49f23f99583f68a8bc8a",
+      "checksum": "sha256:f114aa8ae944f087a0177a2997977f72e2736cb8c71965feea6dcc7ba1b8d048",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:65887377ed7e1ad4dd7206239c96e53351bb5646675eddc414befc405a574a8b",
-        "package": "sha256:85f9a44ff476d30f171ae82c8956399885f8480114fe1a1609209677a70d23a1",
-        "semantics": "sha256:6bd8178fed0a7e6c0d8568c1451937baf1fb5eb191de8df26e82c289386439a9"
+        "grammar": "sha256:c95af6d4facf7a771091de90cbe87a36dd9e2dde9820db2775e44c657dd1963a",
+        "package": "sha256:dc6b9d8d1cac2d7ec8e4e4ce9c612ce4c4e398566cb4ab9d6cc2d005787e0416",
+        "semantics": "sha256:4bdadf80883bc3498eaae0579c871cf187a844d3f1c671de84e0624e508ec996"
       },
       "files": {
         "grammar": "languages/abnf/abnf.parg.json",
         "package": "languages/abnf/abnf.package.json",
         "semantics": "languages/abnf/abnf.smls.json"
       },
-      "grammar_checksum": "sha256:62dfe04ee5f6ad778978405ac352e6032b5329d15bdb9b0b3959397cf8368279",
+      "grammar_checksum": "sha256:a2883762912951891921fa6bc2ef6fbda054ccd7be65f55e2fabf2e0479071b2",
       "id": "abnf",
       "kind": "language",
       "license": "BSD-2-Clause",
@@ -350,11 +350,11 @@
         "upstream_version": "2.20.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:a60e674eee4dca0c9128a0e8143952350439cd732218a81a7cd28d772329fcff",
+      "source_hash": "sha256:ed5d1b4b976aed3bd03416179e2f9b3220075850d87420ca2584fe698cc9dc26",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/65887377ed7e1ad4dd7206239c96e53351bb5646675eddc414befc405a574a8b/abnf.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/85f9a44ff476d30f171ae82c8956399885f8480114fe1a1609209677a70d23a1/abnf.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/6bd8178fed0a7e6c0d8568c1451937baf1fb5eb191de8df26e82c289386439a9/abnf.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/c95af6d4facf7a771091de90cbe87a36dd9e2dde9820db2775e44c657dd1963a/abnf.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/dc6b9d8d1cac2d7ec8e4e4ce9c612ce4c4e398566cb4ab9d6cc2d005787e0416/abnf.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/4bdadf80883bc3498eaae0579c871cf187a844d3f1c671de84e0624e508ec996/abnf.smls.json"
       },
       "version": "1.0.0"
     },
@@ -891,19 +891,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:087ca89dcaa32fc1686a53c7b91ce022dcd48cf7d5ca41fd1413f0efd10080af",
+      "checksum": "sha256:588f16efba0d58ca5bfada2f6fbfd6f014b6bc6b2c6f75685a395ec712dd4505",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:86b2d1bdd4c31d776318e5ffc964a285be8bc9368d79fe494a8d47ca4b712aa9",
-        "package": "sha256:4f64ffe67c423f2de861a406624f6d9fa3cc6a23713aa1edb6ad1efcff748b66",
-        "semantics": "sha256:df5f1b0a415a3acd6b2143bfd86d7916e533fe31d387dd2dbd1bc0c47b1116a5"
+        "grammar": "sha256:91a4ae97c1c836a8760f840b893eca3735e94cef4f000a4972ca73d050393d89",
+        "package": "sha256:509271918b623b32000ccb5f1d4194f63ad84293bb8e2673eebc99e2ae3a08f0",
+        "semantics": "sha256:5d18042d82eb9a32adb67be86abd34ff6da69921f46b074ff8918cfbe99c5ffb"
       },
       "files": {
         "grammar": "languages/antlr/antlr.parg.json",
         "package": "languages/antlr/antlr.package.json",
         "semantics": "languages/antlr/antlr.smls.json"
       },
-      "grammar_checksum": "sha256:7c254ef5d721a881b12c89a55a433b45ba1c0a1509548f48996d2dd1d75d0344",
+      "grammar_checksum": "sha256:44a0a990798b487449b31cadda33acb27b00e7d2b7bbdbc7f89619307f2d1d5d",
       "id": "antlr",
       "kind": "language",
       "license": "BSD-2-Clause",
@@ -920,11 +920,11 @@
         "upstream_version": "2.20.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:39bf4b59358e473e019da006502c3f1f15a98946864a021a4aa53945b3c7ecf0",
+      "source_hash": "sha256:dad2d9e11fa0381d1b0602858dffaebfc743693403ec5c82ed7cc2c4da35ea62",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/86b2d1bdd4c31d776318e5ffc964a285be8bc9368d79fe494a8d47ca4b712aa9/antlr.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/4f64ffe67c423f2de861a406624f6d9fa3cc6a23713aa1edb6ad1efcff748b66/antlr.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/df5f1b0a415a3acd6b2143bfd86d7916e533fe31d387dd2dbd1bc0c47b1116a5/antlr.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/91a4ae97c1c836a8760f840b893eca3735e94cef4f000a4972ca73d050393d89/antlr.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/509271918b623b32000ccb5f1d4194f63ad84293bb8e2673eebc99e2ae3a08f0/antlr.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/5d18042d82eb9a32adb67be86abd34ff6da69921f46b074ff8918cfbe99c5ffb/antlr.smls.json"
       },
       "version": "1.0.0"
     },
@@ -2567,19 +2567,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:646b6c894d0d4f88b4539a72ff892a07dbb7fcd17c59ad675af3a4519f67ef78",
+      "checksum": "sha256:c8618e6c0d1f0141ee49fd3f1e33d2fc246b0da92d37d9878352f54ee09293d3",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:ca1240590236f00ee3196898abbbc164cdd8cf96871e443e5a38a8bdd10831dd",
-        "package": "sha256:33afbe11ebd38fcd6cb10f03f18de523f5e2ac33304a0b068d39f39594907172",
-        "semantics": "sha256:52477775dcb55fe9a376d98fe58e19b21884c97002d0b585a53fe9ba448d9364"
+        "grammar": "sha256:128ce781b6f5f69ad173a9cc6909625b94db1b74309a3e5512a3c82361618bd9",
+        "package": "sha256:b94b812838fa13ed0c776d8a751d3950f3c444f61aee7c39ee941cb97aca89a6",
+        "semantics": "sha256:035fa6e372d7549d02b89f0d134034390d0650e51b5d4d674c3bcf95e33c3d89"
       },
       "files": {
         "grammar": "languages/bibtex/bibtex.parg.json",
         "package": "languages/bibtex/bibtex.package.json",
         "semantics": "languages/bibtex/bibtex.smls.json"
       },
-      "grammar_checksum": "sha256:472e04eb28231b96d9abc6d2d085cdff3d961c7a95ae5f05aece7172e84b90a7",
+      "grammar_checksum": "sha256:7ef03350b70bd40701664381c288647860966d6676062ded59e74c03408cf0d3",
       "id": "bibtex",
       "kind": "language",
       "license": [
@@ -2604,28 +2604,28 @@
         "upstream_version": "5.1.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:d1e5014ec8ffc1c98ba924578eb1c3b0860f07212947a206671b89607fbe4424",
+      "source_hash": "sha256:0a8968d46c5872e4c074a1675e99e3ecf905b79a5bd27b2c43be39f790a78862",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/ca1240590236f00ee3196898abbbc164cdd8cf96871e443e5a38a8bdd10831dd/bibtex.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/33afbe11ebd38fcd6cb10f03f18de523f5e2ac33304a0b068d39f39594907172/bibtex.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/52477775dcb55fe9a376d98fe58e19b21884c97002d0b585a53fe9ba448d9364/bibtex.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/128ce781b6f5f69ad173a9cc6909625b94db1b74309a3e5512a3c82361618bd9/bibtex.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/b94b812838fa13ed0c776d8a751d3950f3c444f61aee7c39ee941cb97aca89a6/bibtex.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/035fa6e372d7549d02b89f0d134034390d0650e51b5d4d674c3bcf95e33c3d89/bibtex.smls.json"
       },
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:8dd9c9cb8a8eeaefd2488e9ed5a28175b41926b7920472dcc8ea64f035160d4d",
+      "checksum": "sha256:2dd9801e3526b314553673a7136c081a0f50bed9d1b1bcfffbea4b985c1bafcd",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:0f87e2abdcb2ae9f1d0513f928f8a452fc88cc243e18ebecd7489cc7a6c9c5b8",
-        "package": "sha256:a31ff0a146f796ac6f2fcfcd10d53dfeac827cc41bf861be777775175d6d5ab3",
-        "semantics": "sha256:35b556b3e432201a69305e5d5b5300d0f878a49ee4a580fdf420eed972eb0176"
+        "grammar": "sha256:b85e2ada5f81c1600966198e42f3b68beaca4adf47ade16e5dca450e82019f62",
+        "package": "sha256:3318efcab838bd110c2a61a4ff182e544743305762f4f2032a1efc175c7c25f6",
+        "semantics": "sha256:0e6426ca23a764c037010a950530f0192da3b8251b927e6a5177ce6ab940c76a"
       },
       "files": {
         "grammar": "languages/bicep/bicep.parg.json",
         "package": "languages/bicep/bicep.package.json",
         "semantics": "languages/bicep/bicep.smls.json"
       },
-      "grammar_checksum": "sha256:9a05f67981661cca3bae6466e1642b84ababda2a1b177690e59d55d8ffc28d84",
+      "grammar_checksum": "sha256:22eeaa61a972fe65712ff7df0aac03191017168cf5922f5d96ac8c032fca9dc1",
       "id": "bicep",
       "kind": "language",
       "license": [
@@ -2650,11 +2650,11 @@
         "upstream_version": "5.1.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:797e91b94fd4db74c58849c4a27b1ab9e60e6a5d5dbb02daf85cc4ff053f6aab",
+      "source_hash": "sha256:dbcf5bdb1f1c51a999f87efc43846291bd8f3953615be78a758823e141fdac59",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/0f87e2abdcb2ae9f1d0513f928f8a452fc88cc243e18ebecd7489cc7a6c9c5b8/bicep.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/a31ff0a146f796ac6f2fcfcd10d53dfeac827cc41bf861be777775175d6d5ab3/bicep.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/35b556b3e432201a69305e5d5b5300d0f878a49ee4a580fdf420eed972eb0176/bicep.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/b85e2ada5f81c1600966198e42f3b68beaca4adf47ade16e5dca450e82019f62/bicep.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/3318efcab838bd110c2a61a4ff182e544743305762f4f2032a1efc175c7c25f6/bicep.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/0e6426ca23a764c037010a950530f0192da3b8251b927e6a5177ce6ab940c76a/bicep.smls.json"
       },
       "version": "1.0.0"
     },
@@ -2783,19 +2783,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:a3f14ec0432226b3eb8fe7313b9d27ca19624093a824811148077544ed8af0fa",
+      "checksum": "sha256:f5a4aaec46c643d9d271e7d3f672332cac841430cbb0ee34b3b5d3b3db522376",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:fba30cefa318d34b168825c8a7b3cfea83d736fffaaf4fcc4fd3b62236be8d48",
-        "package": "sha256:2582d3d81da09715d628586098496aae82882388472138520702c867424c8e1d",
-        "semantics": "sha256:e62d99095185ff7eb165cf06c36706c1f4d346df74c009aa8d0757078b37f4f5"
+        "grammar": "sha256:55d15fe9d074f71e6c568faedb8405e3b734ef29d2224e0f033b59adc6eb4049",
+        "package": "sha256:95f33cd1502062e891da914f111ca66272e87e376602771aef544e8d6e16bb43",
+        "semantics": "sha256:622b1947d5b5aab36077d5c2f6cfb02281a77f320610d5b41d5ff7bc1a6e48d0"
       },
       "files": {
         "grammar": "languages/blueprint/blueprint.parg.json",
         "package": "languages/blueprint/blueprint.package.json",
         "semantics": "languages/blueprint/blueprint.smls.json"
       },
-      "grammar_checksum": "sha256:fc63c2b54a5b7cc46ab13f23c27bbf1f6ff451980370efc64dd279ce35216b57",
+      "grammar_checksum": "sha256:aff4c43b6a5e172670a5b723ed2fa89be2f3cb60e0dc279dfc0937c285a10ecf",
       "id": "blueprint",
       "kind": "language",
       "license": "BSD-2-Clause",
@@ -2812,28 +2812,28 @@
         "upstream_version": "2.20.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:32ca3b4563e510b5f30c9a49324326ac7bba8d9cf43bddbf191c909eb04b5473",
+      "source_hash": "sha256:a5b8d252b9a6d826f1a11c2d5693161519267a310991f7de073ead479a1acf31",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/fba30cefa318d34b168825c8a7b3cfea83d736fffaaf4fcc4fd3b62236be8d48/blueprint.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/2582d3d81da09715d628586098496aae82882388472138520702c867424c8e1d/blueprint.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/e62d99095185ff7eb165cf06c36706c1f4d346df74c009aa8d0757078b37f4f5/blueprint.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/55d15fe9d074f71e6c568faedb8405e3b734ef29d2224e0f033b59adc6eb4049/blueprint.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/95f33cd1502062e891da914f111ca66272e87e376602771aef544e8d6e16bb43/blueprint.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/622b1947d5b5aab36077d5c2f6cfb02281a77f320610d5b41d5ff7bc1a6e48d0/blueprint.smls.json"
       },
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:c850d2472de9bf824a0be36576a611805bd55151e8ead984f03827ea25e32ffc",
+      "checksum": "sha256:4e13635ca24f928728b840120127d8b8ce69607bac19a578f93850ff14f2efef",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:2e6c74af86d701fa481811114db3b02f9479f6cad883db367383795ed93dafd1",
-        "package": "sha256:6f9b617e93d2fc58bb8e7f2ee374781d784cdee65d3000753b481d0f9a50b97a",
-        "semantics": "sha256:4ba77fc9c26f9c761bd0d9d62aaf1e31b5e418f29fef1309caaf5bc668612b95"
+        "grammar": "sha256:874349287a323835a3c62e571fce0ad0070e6a6fa758edc0d9f9a91f1a316353",
+        "package": "sha256:138be7e35084f0564b9a314d483e05cf1393a77513dc33efb4ccfe296045a5bb",
+        "semantics": "sha256:a48410e5dbf2e0f1e488a24c15a9075fa137dadd3348d9287740f917127be0c8"
       },
       "files": {
         "grammar": "languages/bnf/bnf.parg.json",
         "package": "languages/bnf/bnf.package.json",
         "semantics": "languages/bnf/bnf.smls.json"
       },
-      "grammar_checksum": "sha256:8d6ecf846d0d420178fed536f4adf0d805398351e2b195c7eed68c2f184fd9f5",
+      "grammar_checksum": "sha256:086922cad4e4ba34dea12ab3bb02508c1315eed3653cc1223ae6781abe9181c1",
       "id": "bnf",
       "kind": "language",
       "license": "BSD-2-Clause",
@@ -2850,11 +2850,11 @@
         "upstream_version": "2.20.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:904a92cb7ffb57ba2bb270322abed5db023186b2ac8ddfd2583a1e198a13087b",
+      "source_hash": "sha256:63ac674d9b059ca276d1927275c211d4472cb6b024f2643de6cf1fd7fc9a648b",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/2e6c74af86d701fa481811114db3b02f9479f6cad883db367383795ed93dafd1/bnf.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/6f9b617e93d2fc58bb8e7f2ee374781d784cdee65d3000753b481d0f9a50b97a/bnf.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/4ba77fc9c26f9c761bd0d9d62aaf1e31b5e418f29fef1309caaf5bc668612b95/bnf.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/874349287a323835a3c62e571fce0ad0070e6a6fa758edc0d9f9a91f1a316353/bnf.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/138be7e35084f0564b9a314d483e05cf1393a77513dc33efb4ccfe296045a5bb/bnf.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/a48410e5dbf2e0f1e488a24c15a9075fa137dadd3348d9287740f917127be0c8/bnf.smls.json"
       },
       "version": "1.0.0"
     },
@@ -3057,19 +3057,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:c718d7489875153da531033249772c657990085357db062de33dd3a6a37a658b",
+      "checksum": "sha256:899f271b388d961f7e0f970673877707414a2d8f20e6958a5168fb131e0f1be4",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:100b64ea70ffadc93fef1966163550aa1fca3f7ec4a9594abca62c03e929b361",
-        "package": "sha256:9f2a1aad60da56b9d0027f7bc215f653d8ed853d4af3cf3e687654f145628875",
-        "semantics": "sha256:b9ad4365b20a29e9f2212dad4ea28438fb91e547b704acbc350814957eb35bb3"
+        "grammar": "sha256:8c0dacdbe0e244c3e416ed3cba8ba4fd225718fa3758bd567c63e8054ae98483",
+        "package": "sha256:f0f67db50cfc5b7e5bf8a69d7e3c6d8f8f678215c9e5d9e9fd9d70c35ffaa83f",
+        "semantics": "sha256:d0549788d0fd0b56c9a3c074641b6b34c24f97136c887e1b0e5c42c2ebe9cb05"
       },
       "files": {
         "grammar": "languages/brainfuck/brainfuck.parg.json",
         "package": "languages/brainfuck/brainfuck.package.json",
         "semantics": "languages/brainfuck/brainfuck.smls.json"
       },
-      "grammar_checksum": "sha256:23f93495344f160ebd00ae2c5c0cb61f68cb57301dc98c8566aa2b97f23c6055",
+      "grammar_checksum": "sha256:015b7820d144e0e1f443bafb618294b083f60e88abf63c221e42f6891113b734",
       "id": "brainfuck",
       "kind": "language",
       "license": [
@@ -3093,11 +3093,11 @@
         "upstream_version": "5.1.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:388f9d32d6fff911c85c32ae860dd22937d76e870407f05cc8d88feaea7cd23c",
+      "source_hash": "sha256:8916b181899471544432ddc341817a30104b0aa55b372479e9329fb5544d4b25",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/100b64ea70ffadc93fef1966163550aa1fca3f7ec4a9594abca62c03e929b361/brainfuck.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/9f2a1aad60da56b9d0027f7bc215f653d8ed853d4af3cf3e687654f145628875/brainfuck.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/b9ad4365b20a29e9f2212dad4ea28438fb91e547b704acbc350814957eb35bb3/brainfuck.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/8c0dacdbe0e244c3e416ed3cba8ba4fd225718fa3758bd567c63e8054ae98483/brainfuck.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/f0f67db50cfc5b7e5bf8a69d7e3c6d8f8f678215c9e5d9e9fd9d70c35ffaa83f/brainfuck.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/d0549788d0fd0b56c9a3c074641b6b34c24f97136c887e1b0e5c42c2ebe9cb05/brainfuck.smls.json"
       },
       "version": "1.0.0"
     },
@@ -3148,19 +3148,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:7e9068d43bf3c1024220c1dcab07f94cc56a78b464c3478cfd1621a79e0f2366",
+      "checksum": "sha256:130dc0ac08e59db4e6ca1009ffbde276e39d9cff20266e10d76f24d43503cae0",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:55ab7f158b61ccaf33a6c5724da303b9722b424e2fb7e61be3f26c3b419f5b30",
-        "package": "sha256:c8da36044207756b32de313dc2054ce5e4e0912a4afbdfe41381f3b09b5d1d05",
-        "semantics": "sha256:d555605cbebcbf8461df18a200d3e23cfcc87706e23191279d177d7fcf8a6b26"
+        "grammar": "sha256:95efea1fd18371cd2acfae714bb5bf120c43d0adfedf77e11f0a4a2648650060",
+        "package": "sha256:ff358766b1d70146f83706c9948722e94a49c5bce8f0706574dbb5014569d817",
+        "semantics": "sha256:9a63f3a13679957c37091c1ad8e3c254b793b7851b1e9b9d9da4fd5678794abb"
       },
       "files": {
         "grammar": "languages/bsl/bsl.parg.json",
         "package": "languages/bsl/bsl.package.json",
         "semantics": "languages/bsl/bsl.smls.json"
       },
-      "grammar_checksum": "sha256:76aac01985b992a3e90b54e9e60596330c3bd1a944aa227646796fe674feba89",
+      "grammar_checksum": "sha256:458a3b5236cc60bbfc35cfadf0a09e71d60c0c07ba7967fa654519b171565368",
       "id": "bsl",
       "kind": "language",
       "license": [
@@ -3187,11 +3187,11 @@
         "upstream_version": "5.1.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:05bf866f63844f2191ffb7c1b342e0d41501d1b56d5fd9d19ca14a2d75f9f921",
+      "source_hash": "sha256:21b96c8ad35f773896b37c0ff79356bbcb95ceafc74b6b6f23ec13b8c664d679",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/55ab7f158b61ccaf33a6c5724da303b9722b424e2fb7e61be3f26c3b419f5b30/bsl.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/c8da36044207756b32de313dc2054ce5e4e0912a4afbdfe41381f3b09b5d1d05/bsl.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/d555605cbebcbf8461df18a200d3e23cfcc87706e23191279d177d7fcf8a6b26/bsl.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/95efea1fd18371cd2acfae714bb5bf120c43d0adfedf77e11f0a4a2648650060/bsl.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/ff358766b1d70146f83706c9948722e94a49c5bce8f0706574dbb5014569d817/bsl.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/9a63f3a13679957c37091c1ad8e3c254b793b7851b1e9b9d9da4fd5678794abb/bsl.smls.json"
       },
       "version": "1.0.0"
     },
@@ -3559,19 +3559,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:30f859b2622e8b91e585b7c70a304425e60cf029fa6fef3d31043d954df79986",
+      "checksum": "sha256:4692b1971dce2c665304bdd24c7d68b2983b0a06469b40f0667c077f66bfd773",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:e2e3aa89437b4f3fd103088c74f65aeacfd06c0adfc1c27574eeb20dda3ccd4c",
-        "package": "sha256:658457ab71e08c59dc5c1d7a7765ba15f529296fd823640411fe9739891782c6",
-        "semantics": "sha256:dccc15823d01d3a1e1c28ee367f7d097f9c6a78d35b2dbb14d84197726d064ff"
+        "grammar": "sha256:b60c2c54e67a1314a7e0369ad8c5c4cb0fdfcee774256bcec3678073e5e9100a",
+        "package": "sha256:c78681629d5b4586c305fa84e620fbf100e5b6eb5c4e976a4ca8cb60e0c46196",
+        "semantics": "sha256:ea6156a10c19345e3e60ede7c2c6f595843f166915cb808d5753218832e96d71"
       },
       "files": {
         "grammar": "languages/capnp/capnp.parg.json",
         "package": "languages/capnp/capnp.package.json",
         "semantics": "languages/capnp/capnp.smls.json"
       },
-      "grammar_checksum": "sha256:e44377536ac56137d18bb6b9f867adaa724a076d47802ae044f0c089f115a4f8",
+      "grammar_checksum": "sha256:08615cae17bfeb8702f6c9c7c3093b0fa267322657c6c3d60473dc2fec2a57e7",
       "id": "capnp",
       "kind": "language",
       "license": "BSD-2-Clause",
@@ -3588,11 +3588,11 @@
         "upstream_version": "2.20.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:b40f2858450080310e0defd3fadcd213eb8457a43a049b83898d17b347018ad5",
+      "source_hash": "sha256:7209f2992f77291888e2c12fcd67472a9a6ffe5390d3f17f86a912ff3327da48",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/e2e3aa89437b4f3fd103088c74f65aeacfd06c0adfc1c27574eeb20dda3ccd4c/capnp.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/658457ab71e08c59dc5c1d7a7765ba15f529296fd823640411fe9739891782c6/capnp.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/dccc15823d01d3a1e1c28ee367f7d097f9c6a78d35b2dbb14d84197726d064ff/capnp.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/b60c2c54e67a1314a7e0369ad8c5c4cb0fdfcee774256bcec3678073e5e9100a/capnp.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/c78681629d5b4586c305fa84e620fbf100e5b6eb5c4e976a4ca8cb60e0c46196/capnp.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/ea6156a10c19345e3e60ede7c2c6f595843f166915cb808d5753218832e96d71/capnp.smls.json"
       },
       "version": "1.0.0"
     },
@@ -4257,19 +4257,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:493503f8c74107aef615b3c3be42efe987fe1ab5663104b90551c72c861fa046",
+      "checksum": "sha256:7cd096423349546c850672b5cab938a62a8d4d417e5fc22e075c122a1783d137",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:fbcf990100cf3489023579b98e4d47ffc6b525487013862ad8d1e47434dc22d1",
-        "package": "sha256:b6f7cf27b0bdedecab4ae314a7b112043af74f25c32cce0413ddf81f5ae2278c",
-        "semantics": "sha256:37a012cf076a1785115f72a9bed0dadf01998eca957e7dc223dd628909d00c14"
+        "grammar": "sha256:c21a82653ef912cec16dfec54cf27713b7fa4a97f760b9807c8ce9b66d988b1a",
+        "package": "sha256:5c6b9419d730d50592a21048cf64f27c7392f4fdaf6d1f0426f1497d6c099afc",
+        "semantics": "sha256:cdeacad62179a337ef5d13e6993cf8538be0dfc03134788f0be13c92913021f4"
       },
       "files": {
         "grammar": "languages/clojure/clojure.parg.json",
         "package": "languages/clojure/clojure.package.json",
         "semantics": "languages/clojure/clojure.smls.json"
       },
-      "grammar_checksum": "sha256:e467f1c9a89e487229682d48f3f120d99b41d64a7d5f6e75fd7f43bc70dc3138",
+      "grammar_checksum": "sha256:1d00e68bdd3253fe26ebb9dc18cddd042b2f6d60eff38eba4ccdf389aada3d38",
       "id": "clojure",
       "kind": "language",
       "license": [
@@ -4294,28 +4294,28 @@
         "upstream_version": "5.1.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:a6df74b3e1ef1158462d50ac68fba06c5decc2764e417a73f5f39172e98ec98d",
+      "source_hash": "sha256:6cd31e6afb30b7adc00c5ca5085b56e88e479a95d0dffc5d7174dfa9c1ca1a89",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/fbcf990100cf3489023579b98e4d47ffc6b525487013862ad8d1e47434dc22d1/clojure.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/b6f7cf27b0bdedecab4ae314a7b112043af74f25c32cce0413ddf81f5ae2278c/clojure.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/37a012cf076a1785115f72a9bed0dadf01998eca957e7dc223dd628909d00c14/clojure.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/c21a82653ef912cec16dfec54cf27713b7fa4a97f760b9807c8ce9b66d988b1a/clojure.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/5c6b9419d730d50592a21048cf64f27c7392f4fdaf6d1f0426f1497d6c099afc/clojure.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/cdeacad62179a337ef5d13e6993cf8538be0dfc03134788f0be13c92913021f4/clojure.smls.json"
       },
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:2c8111d736a87b5501ddb009456d01ebe0bffb51cf9fe26f13aa60714229f701",
+      "checksum": "sha256:1748d0cf90d70ba1ac02d340cecce9234f2666f04f45e3040a41ff1fa4513316",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:9941a6f8bdd1d445fe51b0f2899efb9f6ce6fa30622c4c62841a66b55776794f",
-        "package": "sha256:0066e2e05d30e4b53465036569de39bcdb6754043c2fb638908461ffd8f31754",
-        "semantics": "sha256:36512726cb55977d79d23b05dc348bb54dfca8432c805eaa5605e0f5f13f8560"
+        "grammar": "sha256:b352dda75fe3a5816d3c57ff42316a6852acd19e735a2fccd7e915f05934ade0",
+        "package": "sha256:657fe3356604ee49cca81a30aca6415f1b0e25b542e1af4e65bd63ca5667f269",
+        "semantics": "sha256:450d8b6d70e49743752ef57715ad75bb94792ffaac5821321fba8b5ccf164c1c"
       },
       "files": {
         "grammar": "languages/cmake/cmake.parg.json",
         "package": "languages/cmake/cmake.package.json",
         "semantics": "languages/cmake/cmake.smls.json"
       },
-      "grammar_checksum": "sha256:aa19fdd50d273daa15323ccf8fd18b61c7f763be4c673ce4b14a2fe572b46f32",
+      "grammar_checksum": "sha256:11abe9a031daa74df491f45fd3119d909b2033996a5fdda5516e283d92c8954d",
       "id": "cmake",
       "kind": "language",
       "license": [
@@ -4342,11 +4342,11 @@
         "upstream_version": "5.1.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:d7222be3c2da1cf69dd4b6b6b442870bbed2a85e38e0fafcd9f03e95db7e805d",
+      "source_hash": "sha256:c2c2723d780cfe185bb7394c1e12ed0a346fe5879c96d859bac4d83489196bc7",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/9941a6f8bdd1d445fe51b0f2899efb9f6ce6fa30622c4c62841a66b55776794f/cmake.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/0066e2e05d30e4b53465036569de39bcdb6754043c2fb638908461ffd8f31754/cmake.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/36512726cb55977d79d23b05dc348bb54dfca8432c805eaa5605e0f5f13f8560/cmake.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/b352dda75fe3a5816d3c57ff42316a6852acd19e735a2fccd7e915f05934ade0/cmake.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/657fe3356604ee49cca81a30aca6415f1b0e25b542e1af4e65bd63ca5667f269/cmake.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/450d8b6d70e49743752ef57715ad75bb94792ffaac5821321fba8b5ccf164c1c/cmake.smls.json"
       },
       "version": "1.0.0"
     },
@@ -4697,19 +4697,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:80c14ace4a5053fd59682905843657deaee6a2a2c0d9b5613e13a9a8bda0d976",
+      "checksum": "sha256:e768a4d60e1bfb1db29decfa0223ab35d208f7e15c1fab702d994fb23a845f4d",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:81cc6aa21af89e26521fb237e22e2b354467f6790de9091a60992601675b29ee",
-        "package": "sha256:4998a5bd410b214835654b21ed5185ab05f0f7f51a0c6eeb55c8499882b1fd24",
-        "semantics": "sha256:1f52a5f9e06b088b6a5b72bf64ba45b106931298a39c93042ad8d98c53243035"
+        "grammar": "sha256:f29fc01a913e4c292ecdca3ddb554b4591e34fff40df3dfdc6b6b78af5445546",
+        "package": "sha256:0c984a20604366d7f3d60ae667a51e9a366d9ebd778cb545dbec596ab5eca164",
+        "semantics": "sha256:5e3724549123c303bbcffe96bd60466afd82fb4e954f5f250c2f9bfe5a5df53a"
       },
       "files": {
         "grammar": "languages/common_lisp/common_lisp.parg.json",
         "package": "languages/common_lisp/common_lisp.package.json",
         "semantics": "languages/common_lisp/common_lisp.smls.json"
       },
-      "grammar_checksum": "sha256:bf1a44de0bd8c61d0c91b77e4e99ea0eec074136a07377e82749196f3ff7afc3",
+      "grammar_checksum": "sha256:d9bb982ea1cb1b412b095d7ce3af8950888d27a0156fe1998f7af125fe140ee4",
       "id": "common_lisp",
       "kind": "language",
       "license": [
@@ -4734,11 +4734,11 @@
         "upstream_version": "5.1.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:9aabdc37c236b13d42c8f273ba75b99a49a572e062384ea6273c5164cdaddaae",
+      "source_hash": "sha256:da86ba3659fbac7dd5c15d9462e4f63fcf0aeee6949e86c5e55d38c221afbb0b",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/81cc6aa21af89e26521fb237e22e2b354467f6790de9091a60992601675b29ee/common_lisp.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/4998a5bd410b214835654b21ed5185ab05f0f7f51a0c6eeb55c8499882b1fd24/common_lisp.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/1f52a5f9e06b088b6a5b72bf64ba45b106931298a39c93042ad8d98c53243035/common_lisp.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/f29fc01a913e4c292ecdca3ddb554b4591e34fff40df3dfdc6b6b78af5445546/common_lisp.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/0c984a20604366d7f3d60ae667a51e9a366d9ebd778cb545dbec596ab5eca164/common_lisp.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/5e3724549123c303bbcffe96bd60466afd82fb4e954f5f250c2f9bfe5a5df53a/common_lisp.smls.json"
       },
       "version": "1.0.0"
     },
@@ -7010,23 +7010,23 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:6208b7bef28efed2aff55c9d54d0915c5781e63ae59eb8e5d23215eb923e2d31",
+      "checksum": "sha256:8d2434370e4450b9f951e0fd7433a07ed66b6619bf0b4fa75101278729e0eeb4",
       "embedded": [
         "css",
         "html",
         "javascript"
       ],
       "file_sha256": {
-        "grammar": "sha256:9d54606aee292012bab10dee5ecab0760d08a9d6c08f9a7c8cfa7342170af647",
-        "package": "sha256:1f324f8a69055b8a73adbd0b3008fb479cb23fa32fb46362c6e8e2d804865f0a",
-        "semantics": "sha256:72d44ab5b46858418c830aed3f12dd75688b48e6027b4909eedccb28f01086f2"
+        "grammar": "sha256:6135696c40103cbe76727a918f662f8fc1336eefa23248f83a3f43ab926d756b",
+        "package": "sha256:f3915bc9a29bf0f3f0ac1b8782f780e1e6d0279527c0ae73af57e2d3eee92eec",
+        "semantics": "sha256:0d6f18849aec907872cc23412117d77008f9d51ed4c346d2514ae65b3fe34db1"
       },
       "files": {
         "grammar": "languages/dot/dot.parg.json",
         "package": "languages/dot/dot.package.json",
         "semantics": "languages/dot/dot.smls.json"
       },
-      "grammar_checksum": "sha256:48412a6e039d8c785e706104379e1307b3e285c360951965717a28e166b82c11",
+      "grammar_checksum": "sha256:e70eb4f7aab4638fac185c382bc6c85001c59bb46bec96b3e8894b3d9d135904",
       "id": "dot",
       "kind": "language",
       "license": [
@@ -7051,11 +7051,11 @@
         "upstream_version": "5.1.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:9e066e3a8700825cce71dd921e310bbc9d99670e3a18a8db4427f6f91d1ca796",
+      "source_hash": "sha256:fd4df69e75bd3d79b76c7a59cef6253b974e3ce9aef2a363b00928582869d340",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/9d54606aee292012bab10dee5ecab0760d08a9d6c08f9a7c8cfa7342170af647/dot.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/1f324f8a69055b8a73adbd0b3008fb479cb23fa32fb46362c6e8e2d804865f0a/dot.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/72d44ab5b46858418c830aed3f12dd75688b48e6027b4909eedccb28f01086f2/dot.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/6135696c40103cbe76727a918f662f8fc1336eefa23248f83a3f43ab926d756b/dot.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/f3915bc9a29bf0f3f0ac1b8782f780e1e6d0279527c0ae73af57e2d3eee92eec/dot.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/0d6f18849aec907872cc23412117d77008f9d51ed4c346d2514ae65b3fe34db1/dot.smls.json"
       },
       "version": "1.0.0"
     },
@@ -7467,19 +7467,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:96156d9e15620f827dac8832b12cb0d71d852efe3e8c0d3ebed67254b73b4678",
+      "checksum": "sha256:d9aa6ac4f39fb5e21bfbeba8c448b55a0d5a81e0e118e4befacb7b2551f24566",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:50bde779af6d8f67d7af35870daec76684f1b57caecfc663dcc32185ed804daf",
-        "package": "sha256:0fe0576c5cebf006f77849c4bb1ff429f92f5f7971dcef1d09eab85956556cd7",
-        "semantics": "sha256:e31c33f2eb7951ea21218b54e0fa31a432e2430988f57b7d2b0b5607a42b6a64"
+        "grammar": "sha256:84b7180c1be690c7a5bd2328822aa33c63e1e93e451c54f95d92b521009d7411",
+        "package": "sha256:faf38bfa3c6cc9703c370b0c41b140d1691bd26227cb6e0ae8628218e01a6322",
+        "semantics": "sha256:0730f6693b2a95ad887a94e7d08f5d3bdcac7d0e362999d162ab332281abd1e9"
       },
       "files": {
         "grammar": "languages/ebnf/ebnf.parg.json",
         "package": "languages/ebnf/ebnf.package.json",
         "semantics": "languages/ebnf/ebnf.smls.json"
       },
-      "grammar_checksum": "sha256:fe388a8d22c1598e1fe2d0bbfa919ff3520db0e77ebebeb0d022c782f09667ac",
+      "grammar_checksum": "sha256:4e28c7059aed4c84b4341d1b4ffe29b55780288e40da7adf91396fbbef8dc3a1",
       "id": "ebnf",
       "kind": "language",
       "license": "BSD-2-Clause",
@@ -7496,11 +7496,11 @@
         "upstream_version": "2.20.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:102c249f8c90aada43099bee7556e364d5ea214df87678a690d43d4c50e0ab6a",
+      "source_hash": "sha256:509bc780c8cb76c218300f2c82bf45f1eb1cde115da41ba42e4ff50148adcd79",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/50bde779af6d8f67d7af35870daec76684f1b57caecfc663dcc32185ed804daf/ebnf.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/0fe0576c5cebf006f77849c4bb1ff429f92f5f7971dcef1d09eab85956556cd7/ebnf.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/e31c33f2eb7951ea21218b54e0fa31a432e2430988f57b7d2b0b5607a42b6a64/ebnf.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/84b7180c1be690c7a5bd2328822aa33c63e1e93e451c54f95d92b521009d7411/ebnf.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/faf38bfa3c6cc9703c370b0c41b140d1691bd26227cb6e0ae8628218e01a6322/ebnf.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/0730f6693b2a95ad887a94e7d08f5d3bdcac7d0e362999d162ab332281abd1e9/ebnf.smls.json"
       },
       "version": "1.0.0"
     },
@@ -11035,22 +11035,22 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:a279b23078d8def3b145ef1988b6b3602ba86d5782dfedb1c085aee33a89094c",
+      "checksum": "sha256:100d889d99c5edfbcd810f9f9b2f2560c03298115c2f8334a96b50f31e436e30",
       "embedded": [
         "css",
         "javascript"
       ],
       "file_sha256": {
-        "grammar": "sha256:67123821c5c7be7c3887440ab39e5d12a10ea28ac23b040f470477905a23fe07",
-        "package": "sha256:dbc2f7de97842800b23e642b83fa03d36e0517d86819e6436dbb58e082c0da2d",
-        "semantics": "sha256:bfc25de5aaa9d598001d590048a77e0816da5470c5b15f24299561b89c8a868f"
+        "grammar": "sha256:cbae7660b58359079be46730342f959ad6152f09e7bef7d44829f67af1c22a1c",
+        "package": "sha256:d826dee81a7c859825ae6574f0ef15bf577581e87de060e610e55eca9878adb8",
+        "semantics": "sha256:5526518e9eccfa1e20b151493c96e852967f728e266636c3edff988d1ef8d1b0"
       },
       "files": {
         "grammar": "languages/html/html.parg.json",
         "package": "languages/html/html.package.json",
         "semantics": "languages/html/html.smls.json"
       },
-      "grammar_checksum": "sha256:be139919baac437d395ddc88dd97475cac668b8291db9a5a4197f55b1e288584",
+      "grammar_checksum": "sha256:06540f6da5e83d0aebbca4215a41313fe86ffe6aa457cc4189944d528bd2edf3",
       "id": "html",
       "kind": "language",
       "license": [
@@ -11075,11 +11075,11 @@
         "upstream_version": "5.1.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:fe3ebc4eb53fccba3993f9a2ecde7832c3b049a8b7d62f75413439d152a53202",
+      "source_hash": "sha256:eefc1fd7be8a5589fdf217dcc0afd13c61cf683fd53293e35469c4880e3915ff",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/67123821c5c7be7c3887440ab39e5d12a10ea28ac23b040f470477905a23fe07/html.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/dbc2f7de97842800b23e642b83fa03d36e0517d86819e6436dbb58e082c0da2d/html.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/bfc25de5aaa9d598001d590048a77e0816da5470c5b15f24299561b89c8a868f/html.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/cbae7660b58359079be46730342f959ad6152f09e7bef7d44829f67af1c22a1c/html.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/d826dee81a7c859825ae6574f0ef15bf577581e87de060e610e55eca9878adb8/html.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/5526518e9eccfa1e20b151493c96e852967f728e266636c3edff988d1ef8d1b0/html.smls.json"
       },
       "version": "1.0.0"
     },
@@ -11758,22 +11758,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:9fca6537d9e3464dc8be104a2bff46cddb286e60e9ff68fcf36fc5d8bfd9153a",
-      "embedded": [
-        "json",
-        "plaintext"
-      ],
+      "checksum": "sha256:395d5e8dc84bd91657dd9b7172fa27d6020b289ba03ecb674789818782d64e66",
+      "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:2cd5d675dbb1826ea5c656e324e00b2dba90a295476ae4c5ef3ed965034fb2f2",
-        "package": "sha256:bfb4d957bc950daee23b260123884ccc33a31c19fc6b776b3307466c28a51d79",
-        "semantics": "sha256:da9a0c6b3f9c656bb1a50adeffb392de918088fd74dd9b8b85d6fb14b5116815"
+        "grammar": "sha256:eb039ae99220119f0f78f5bd87b1dd46a170bb5d42070ba5f988b33f02c81ce6",
+        "package": "sha256:2a074a9d2601c44f6267a2221713c09bfd4daa5d6cd803e7ea13f8332619de2b",
+        "semantics": "sha256:e03983297d0f7d1af6328ad6b120643915e363402ca765342be4643c376e7b1c"
       },
       "files": {
         "grammar": "languages/http/http.parg.json",
         "package": "languages/http/http.package.json",
         "semantics": "languages/http/http.smls.json"
       },
-      "grammar_checksum": "sha256:2cbef2ca3233d69f36fe86a6c6caa07e83a9cf7cee4e02837e4d0e3a39763ec0",
+      "grammar_checksum": "sha256:6089336260b1454b1cd5549649199ef20fd9e7d289366b706ea628bdecd74e16",
       "id": "http",
       "kind": "language",
       "license": [
@@ -11798,11 +11795,11 @@
         "upstream_version": "5.1.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:17369c078be2a210e93beaec55d1a482a96834614af120e672479cbdfa30a93a",
+      "source_hash": "sha256:ee9a129d28c2313e7e771cc70af957898ff01415e6f13331075195b0c0d4f03d",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/2cd5d675dbb1826ea5c656e324e00b2dba90a295476ae4c5ef3ed965034fb2f2/http.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/bfb4d957bc950daee23b260123884ccc33a31c19fc6b776b3307466c28a51d79/http.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/da9a0c6b3f9c656bb1a50adeffb392de918088fd74dd9b8b85d6fb14b5116815/http.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/eb039ae99220119f0f78f5bd87b1dd46a170bb5d42070ba5f988b33f02c81ce6/http.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/2a074a9d2601c44f6267a2221713c09bfd4daa5d6cd803e7ea13f8332619de2b/http.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/e03983297d0f7d1af6328ad6b120643915e363402ca765342be4643c376e7b1c/http.smls.json"
       },
       "version": "1.0.0"
     },
@@ -13990,19 +13987,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:a4f608ebad73bf644b14acc34e7d790de0263b5c94a2bb405bf0dd3b33d82856",
+      "checksum": "sha256:0379a206ff8fa7696087bbc70c8598519bedbce6882e6f7bd772afbbe22c72ea",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:e33fbcfea9e1cd50b6fe73bbc59d76a22c1634997a46ba271784b135a4b73ef0",
-        "package": "sha256:2670ba58d0fa93053a3bcf80b543ec7fca4a1ca6e2cac3b33750c89d48290b51",
-        "semantics": "sha256:64570bb7697877f4fcdc3646d298a3e1b0b3af49348f2624f3b0299bdafdb077"
+        "grammar": "sha256:ad27e9ac34bf42c71782602efc4485f946f039bc93b12156b2733b7cdf290fac",
+        "package": "sha256:24449955ad4f27f05d0e04d9e27a08f8029ca071007d2d0baf985a5916ed7a6b",
+        "semantics": "sha256:8f482aa59e6ffbc0126119fc1e036bed704e02cb07ace0ca333e0a34ee887e59"
       },
       "files": {
         "grammar": "languages/json5/json5.parg.json",
         "package": "languages/json5/json5.package.json",
         "semantics": "languages/json5/json5.smls.json"
       },
-      "grammar_checksum": "sha256:6da94b1dbdab84b083c611dc6a9acda54720b14cbb82b11b4908b547dad30585",
+      "grammar_checksum": "sha256:09378d80a14cc990c4c5e71f47973b843d2be51cc52c389f0283ec4d6fd146db",
       "id": "json5",
       "kind": "language",
       "license": [
@@ -14029,11 +14026,11 @@
         "upstream_version": "5.1.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:56671b647170af6b6a1b581e6b717a8ce10ca0e1987fab343ae7acc1d4283fa4",
+      "source_hash": "sha256:14a28a76aafb08bc9cdfdaf42c04955d4197273b8c76a99ae93ded44bf5b4618",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/e33fbcfea9e1cd50b6fe73bbc59d76a22c1634997a46ba271784b135a4b73ef0/json5.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/2670ba58d0fa93053a3bcf80b543ec7fca4a1ca6e2cac3b33750c89d48290b51/json5.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/64570bb7697877f4fcdc3646d298a3e1b0b3af49348f2624f3b0299bdafdb077/json5.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/ad27e9ac34bf42c71782602efc4485f946f039bc93b12156b2733b7cdf290fac/json5.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/24449955ad4f27f05d0e04d9e27a08f8029ca071007d2d0baf985a5916ed7a6b/json5.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/8f482aa59e6ffbc0126119fc1e036bed704e02cb07ace0ca333e0a34ee887e59/json5.smls.json"
       },
       "version": "1.0.0"
     },
@@ -14798,19 +14795,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:4d90973ac9fecd74458beb24a93d651997ecd2d71a7a00ffdfde48bc5d6e747f",
+      "checksum": "sha256:06be301502272fe6c5c74e6115a1014ac77a928e4e4971a8bdbd3a21c27002da",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:0b21d57fc747200bea84bd2dc85788681dab1ac5de96f3e61dd1fde40ba27b67",
-        "package": "sha256:00498d599f99922575f06d6622f3d3a1c2d262f9e4d37d17106fb25245a4cc0f",
-        "semantics": "sha256:eded2002d893e288b8cdb890249369a12a9ff0b9eaee65f4d10884a91ae86594"
+        "grammar": "sha256:28a6872cca0531a77640668904a79424b03295dd1d1ab27477e1ca388b84f6da",
+        "package": "sha256:bb81df397150d674c3259d930044c87dbf3e34d35dcdf950de967f48226583c9",
+        "semantics": "sha256:e47c2c94a11d379cf073315091db51e7fd095a49ef763a3dd28fd8d3060d0924"
       },
       "files": {
         "grammar": "languages/kql/kql.parg.json",
         "package": "languages/kql/kql.package.json",
         "semantics": "languages/kql/kql.smls.json"
       },
-      "grammar_checksum": "sha256:fc1b20cfaef8ef89a823ad461d937163a184e466a13ea3cca6967fe4f87929ac",
+      "grammar_checksum": "sha256:1516f8672f76fef87e1d2b6b54e853597b621252348e486467d551bc38182cc9",
       "id": "kql",
       "kind": "language",
       "license": "BSD-2-Clause",
@@ -14827,11 +14824,11 @@
         "upstream_version": "2.20.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:4750b4668aa7700e1506aea6fef7bd97bbe163121ac63ec94175235882e55584",
+      "source_hash": "sha256:0511c2e01067faabb0567df8e20c3d1431712c510feaebe9b215fba81947677c",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/0b21d57fc747200bea84bd2dc85788681dab1ac5de96f3e61dd1fde40ba27b67/kql.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/00498d599f99922575f06d6622f3d3a1c2d262f9e4d37d17106fb25245a4cc0f/kql.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/eded2002d893e288b8cdb890249369a12a9ff0b9eaee65f4d10884a91ae86594/kql.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/28a6872cca0531a77640668904a79424b03295dd1d1ab27477e1ca388b84f6da/kql.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/bb81df397150d674c3259d930044c87dbf3e34d35dcdf950de967f48226583c9/kql.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/e47c2c94a11d379cf073315091db51e7fd095a49ef763a3dd28fd8d3060d0924/kql.smls.json"
       },
       "version": "1.0.0"
     },
@@ -15282,19 +15279,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:cc94ca2ca63acc47bc5c252fd7ec7e65b47ef5026c366345d40dab196c1df7d1",
+      "checksum": "sha256:36aad4f7a869f24f9ce5e4e6e68d7a0b83e8c173885c5e8214a37a3e8a8db48c",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:685d4860f3481e70d7fc3866fb29b98ad7118475d8f68e7778d4bbbb72a6ae7d",
-        "package": "sha256:335f4b234f740afd7ddb14cd24b076b0593f4a734851f941ac25c923372b5a6d",
-        "semantics": "sha256:606633cf6fa28e7481138908c46a067518c753803a72102a1c92e54c92c7417e"
+        "grammar": "sha256:0ed18cddfeb07c93b6c87a8a40551ebff805e6c31143ed70e986fa5f9ff6c456",
+        "package": "sha256:d0efdc94a24234ee8b9aa7539c5ef49818156a95f13c9b9a0d0b3df4419c7efc",
+        "semantics": "sha256:979a0dace826a0658b34820197a791d6d328cff8bc28889f1c91bce215409029"
       },
       "files": {
         "grammar": "languages/limbo/limbo.parg.json",
         "package": "languages/limbo/limbo.package.json",
         "semantics": "languages/limbo/limbo.smls.json"
       },
-      "grammar_checksum": "sha256:fe34089b9de2cafe00efa1cb8f347fc9654aa553cc3da1a68fa015ef482ab530",
+      "grammar_checksum": "sha256:79825bbc67eb28265a5a97bcaf39b1038b81fe98b3b8ffa408b669f3c0547885",
       "id": "limbo",
       "kind": "language",
       "license": "BSD-2-Clause",
@@ -15311,11 +15308,11 @@
         "upstream_version": "2.20.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:903ad4576ccd940e6647d499bcf631d397a16a8a41718bd8d4b58b2fd34c872c",
+      "source_hash": "sha256:98728b56ee85a47b6d814bf1465ee27dcab150a2907b6442d3b02de972d4dfe4",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/685d4860f3481e70d7fc3866fb29b98ad7118475d8f68e7778d4bbbb72a6ae7d/limbo.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/335f4b234f740afd7ddb14cd24b076b0593f4a734851f941ac25c923372b5a6d/limbo.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/606633cf6fa28e7481138908c46a067518c753803a72102a1c92e54c92c7417e/limbo.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/0ed18cddfeb07c93b6c87a8a40551ebff805e6c31143ed70e986fa5f9ff6c456/limbo.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/d0efdc94a24234ee8b9aa7539c5ef49818156a95f13c9b9a0d0b3df4419c7efc/limbo.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/979a0dace826a0658b34820197a791d6d328cff8bc28889f1c91bce215409029/limbo.smls.json"
       },
       "version": "1.0.0"
     },
@@ -16239,21 +16236,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:f398275bdd9f9209e9833ea3b2b51dfe18d3a2a2825b524b073513e173f28a95",
-      "embedded": [
-        "shell"
-      ],
+      "checksum": "sha256:aa861752ca6345953b6762bc988e9907ef9e7b0aa3507aae1c217b7ad673d9b1",
+      "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:17a60d7939bbb9f8929c5a1b7278357adabb9500d586f9ce3596bea7ee0c9742",
-        "package": "sha256:889cfffec247f27d51e5449e7699b2e9abac50aa1506ec1ad0f68f7ac4ea4ab7",
-        "semantics": "sha256:a3f1f39fcee0f86b9e72e553208f59c24797d70e3116c6da91a184237100e329"
+        "grammar": "sha256:7b521986ded338781b18ccdec88af73c02a122f05e7c4a831e1e00d496e3130c",
+        "package": "sha256:b3f353f41a7f431e8264584aeafa0268834d33cfd3c87a9c47cce7ed8731a855",
+        "semantics": "sha256:740d919fefde02616416f87f760eae5dc93b925fa608836d285e73db0f5331cb"
       },
       "files": {
         "grammar": "languages/make/make.parg.json",
         "package": "languages/make/make.package.json",
         "semantics": "languages/make/make.smls.json"
       },
-      "grammar_checksum": "sha256:b79d2abf315280248b0860435e00d8035507c2a89864f460ca0e39c93a35ac35",
+      "grammar_checksum": "sha256:f942f524fcbe619714fa84500a8b0f7ed0e3ec700aacdb965c93deb0dbead67e",
       "id": "make",
       "kind": "language",
       "license": [
@@ -16278,11 +16273,11 @@
         "upstream_version": "5.1.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:3bec2c262b3ef75c84b7adeb6d3447bbe8022afaa70266db84dbcbbd8de6c406",
+      "source_hash": "sha256:9cc6fdabd3b498819d26254e31ab5b9b5ac8b7b38c50ef0d764ba8f9221114df",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/17a60d7939bbb9f8929c5a1b7278357adabb9500d586f9ce3596bea7ee0c9742/make.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/889cfffec247f27d51e5449e7699b2e9abac50aa1506ec1ad0f68f7ac4ea4ab7/make.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/a3f1f39fcee0f86b9e72e553208f59c24797d70e3116c6da91a184237100e329/make.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/7b521986ded338781b18ccdec88af73c02a122f05e7c4a831e1e00d496e3130c/make.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/b3f353f41a7f431e8264584aeafa0268834d33cfd3c87a9c47cce7ed8731a855/make.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/740d919fefde02616416f87f760eae5dc93b925fa608836d285e73db0f5331cb/make.smls.json"
       },
       "version": "1.0.0"
     },
@@ -16609,21 +16604,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:22a6fed6b6fd496ae1108ab20aae6e219efdae3cc5afd64edf0c77862d960720",
-      "embedded": [
-        "shell"
-      ],
+      "checksum": "sha256:e7f09000c86f43a7276e99b8b338b8c0113f0b28e745e504f2edcba27331fd1b",
+      "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:3471b1902a7d7514e7715b85f2e23f2070365cd3b3d10d8cf1b6f80e16fb7a18",
-        "package": "sha256:f6dfe18744ce7f539f74eaaf75d34963c8416eed869251f95597706ec2774b44",
-        "semantics": "sha256:9bee1f500ef6ee17cc01bd1f1b841adcab905f26f161b542e6e12a0b47d15012"
+        "grammar": "sha256:6c0d7f4ca853e08c6185822a034aa4909dd49d759dc604b2849fe515e99f8b4e",
+        "package": "sha256:004bff2c8637dbfc073e247da6baccef8bd1c0b581a11a3b6be436b0073b2f5d",
+        "semantics": "sha256:243d957af643b2408bfba5b8e61f88be0f98bced69ea4bf2fe1ec37f69a2c5f1"
       },
       "files": {
         "grammar": "languages/matlab/matlab.parg.json",
         "package": "languages/matlab/matlab.package.json",
         "semantics": "languages/matlab/matlab.smls.json"
       },
-      "grammar_checksum": "sha256:e42c274d3185a1f0c14e4f038183c16d4ab57d5661e11837bc8f47ba4cf8348d",
+      "grammar_checksum": "sha256:635c733cc09629e3a6e3727e7f37d706c9f36702d306db641802327b037ebf4c",
       "id": "matlab",
       "kind": "language",
       "license": [
@@ -16648,11 +16641,11 @@
         "upstream_version": "5.1.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:3862d491df37946b4f8d8b1cbbe90f89152005292c1db23b41533db06a8e45b9",
+      "source_hash": "sha256:95058faa0f096922f11dd907ecf5ef0383998b1a96551c5ff99b10bed8376fc6",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/3471b1902a7d7514e7715b85f2e23f2070365cd3b3d10d8cf1b6f80e16fb7a18/matlab.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/f6dfe18744ce7f539f74eaaf75d34963c8416eed869251f95597706ec2774b44/matlab.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/9bee1f500ef6ee17cc01bd1f1b841adcab905f26f161b542e6e12a0b47d15012/matlab.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/6c0d7f4ca853e08c6185822a034aa4909dd49d759dc604b2849fe515e99f8b4e/matlab.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/004bff2c8637dbfc073e247da6baccef8bd1c0b581a11a3b6be436b0073b2f5d/matlab.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/243d957af643b2408bfba5b8e61f88be0f98bced69ea4bf2fe1ec37f69a2c5f1/matlab.smls.json"
       },
       "version": "1.0.0"
     },
@@ -17068,19 +17061,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:3c5bada3bdacf3e42a7d80c1ab234f8a5b87ad09f446df505f33263d8d18c6c0",
+      "checksum": "sha256:48fa0a9fb56d40116a8d69ae3ad35970874552855cf439b2d05f2517ec9bcbdb",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:927eaca642c866d32bd4ab79271e469180b29b2a59217b885d298dfe5591005f",
-        "package": "sha256:a39fea5995ae08482dc9d3caae8d58e50361cac5db273fef58a618b8058d959e",
-        "semantics": "sha256:159f4e9a47d861d1f5ab4562cd4fd17de86249e8880d467d04b9fbfc09a5550a"
+        "grammar": "sha256:512ac151f9f4eaafa8a6e931c8c57b0e335900e400047ceb4efb8087353d4a41",
+        "package": "sha256:32f35e1b54474f7c4607fc5372484e7534aa48e98839e847bfdbd0e44f9721b9",
+        "semantics": "sha256:d1be6864fa2ea3b9d43b55127c5d988ce14fbc082033c3a07d7f0afbcfb91eba"
       },
       "files": {
         "grammar": "languages/miniscript/miniscript.parg.json",
         "package": "languages/miniscript/miniscript.package.json",
         "semantics": "languages/miniscript/miniscript.smls.json"
       },
-      "grammar_checksum": "sha256:22344eda56241bc201fa9a1567073d80f73aef4211cd0f6f5e6a67485504f39a",
+      "grammar_checksum": "sha256:e5249fd531d40331f2523b4bb9e1b11a8c66a63fa7f1dbf24f7d980d3b164c37",
       "id": "miniscript",
       "kind": "language",
       "license": "BSD-2-Clause",
@@ -17097,11 +17090,11 @@
         "upstream_version": "2.20.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:4cf493884d1465ec305953a269d69800783d619f382cd68efaeef04a7c0bb1cc",
+      "source_hash": "sha256:e75367e6becf57429c0fc3c3148ec341aa89568b6084ca30d6c304d8c37cc68f",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/927eaca642c866d32bd4ab79271e469180b29b2a59217b885d298dfe5591005f/miniscript.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/a39fea5995ae08482dc9d3caae8d58e50361cac5db273fef58a618b8058d959e/miniscript.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/159f4e9a47d861d1f5ab4562cd4fd17de86249e8880d467d04b9fbfc09a5550a/miniscript.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/512ac151f9f4eaafa8a6e931c8c57b0e335900e400047ceb4efb8087353d4a41/miniscript.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/32f35e1b54474f7c4607fc5372484e7534aa48e98839e847bfdbd0e44f9721b9/miniscript.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/d1be6864fa2ea3b9d43b55127c5d988ce14fbc082033c3a07d7f0afbcfb91eba/miniscript.smls.json"
       },
       "version": "1.0.0"
     },
@@ -20803,19 +20796,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:8aead277cceb758bb36f5a9d04c3942cec9ba882d6584d686b06169ad5aa0728",
+      "checksum": "sha256:d2895c79ba3b96f49a9822a582f0c3ccb0bd33608305af09618eacb28c9d133a",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:6f45b49e2b37e9ceb91164a2efbe168e45babe78bf4400091d38dfc638725e4f",
-        "package": "sha256:4d1c9e152b4b0260d335c769a191a10e6b829c69dfc54e7898b2211638dfd19a",
-        "semantics": "sha256:dbe49f04ecea6439fd0e09221ae13e849827f982250c964a4d550e6475ed357a"
+        "grammar": "sha256:fe4c226b4d7e276bc134488f30cfc819fe2de98eb8294e68c014d74b56014498",
+        "package": "sha256:1f94713154381ba7ccab95d22b95379549f798a3476770181f9e93d8f1f7c048",
+        "semantics": "sha256:964191784012afd0971b8ee13764fd20dd8593b53f4f88ed8e1a05be21def7f6"
       },
       "files": {
         "grammar": "languages/postscript/postscript.parg.json",
         "package": "languages/postscript/postscript.package.json",
         "semantics": "languages/postscript/postscript.smls.json"
       },
-      "grammar_checksum": "sha256:5e38449072c4cc4b1ccd5772a62232ac77c30e94651d1b04022c7c06c5e4cd51",
+      "grammar_checksum": "sha256:41d3249d1878b1192091bac18d506c45ddb258ceb6df197652179c037c5c901a",
       "id": "postscript",
       "kind": "language",
       "license": [
@@ -20842,11 +20835,11 @@
         "upstream_version": "5.1.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:ec082b38c8d5efcd49b2e6e50537018c8efde850eca9e1162a0040c13a8d0d90",
+      "source_hash": "sha256:0d4ecf3c3a8cf9c6f8ffc982bdc191f0d8bec3f5c227ac2901da089314c5d59f",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/6f45b49e2b37e9ceb91164a2efbe168e45babe78bf4400091d38dfc638725e4f/postscript.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/4d1c9e152b4b0260d335c769a191a10e6b829c69dfc54e7898b2211638dfd19a/postscript.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/dbe49f04ecea6439fd0e09221ae13e849827f982250c964a4d550e6475ed357a/postscript.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/fe4c226b4d7e276bc134488f30cfc819fe2de98eb8294e68c014d74b56014498/postscript.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/1f94713154381ba7ccab95d22b95379549f798a3476770181f9e93d8f1f7c048/postscript.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/964191784012afd0971b8ee13764fd20dd8593b53f4f88ed8e1a05be21def7f6/postscript.smls.json"
       },
       "version": "1.0.0"
     },
@@ -21061,19 +21054,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:c978b17ff5d07ca70ede6b45a3bad0a8238675afa547f12386b8baeb81db4c35",
+      "checksum": "sha256:6015c5e7399c2ec0b1c5e6f175e850c2e9a816fbc0dc0bf5d338e254320bbba1",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:0351b582766430b020e511a2ddf32338c069cbe059caaacb6f0b898f687d66f7",
-        "package": "sha256:11223221b43311b6f48ff503321b844655711bb9e564e8fae301706e9d5c80c0",
-        "semantics": "sha256:1887218269e871f6677e75a24e15827a5bc572d53546f7d8ab0244e60e3783a3"
+        "grammar": "sha256:c673f8f9a60d829347d4527182d60923b3840181fb945a3d9fb377938a82d6fd",
+        "package": "sha256:9f159ffe2b2d84a64f3ca82c4d7eae726673578cd8e2b2c0cb1be9bcfac072ee",
+        "semantics": "sha256:1d9b8b780aaa82d556bf42c498e4a37f0b853e1371f526c95a0db97055c20a3e"
       },
       "files": {
         "grammar": "languages/prolog/prolog.parg.json",
         "package": "languages/prolog/prolog.package.json",
         "semantics": "languages/prolog/prolog.smls.json"
       },
-      "grammar_checksum": "sha256:1c9a5ed301e40eff7006ea5eca88fcf27f019d5f79296feb755bf49949d156d3",
+      "grammar_checksum": "sha256:0b5e541a07b66630748416d5aa47e6b682b4647dbc487073324ea57f9aefe10b",
       "id": "prolog",
       "kind": "language",
       "license": [
@@ -21098,11 +21091,11 @@
         "upstream_version": "5.1.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:774fd57b5ad36a16a11d83a046abf1cf364ac7a83dbd7379fe9dfedd54844deb",
+      "source_hash": "sha256:7c9a5003e459d93d4167a6dc9ff1de1c81c9b8d5cb3f3fa13023e3eeb0ad2e9c",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/0351b582766430b020e511a2ddf32338c069cbe059caaacb6f0b898f687d66f7/prolog.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/11223221b43311b6f48ff503321b844655711bb9e564e8fae301706e9d5c80c0/prolog.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/1887218269e871f6677e75a24e15827a5bc572d53546f7d8ab0244e60e3783a3/prolog.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/c673f8f9a60d829347d4527182d60923b3840181fb945a3d9fb377938a82d6fd/prolog.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/9f159ffe2b2d84a64f3ca82c4d7eae726673578cd8e2b2c0cb1be9bcfac072ee/prolog.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/1d9b8b780aaa82d556bf42c498e4a37f0b853e1371f526c95a0db97055c20a3e/prolog.smls.json"
       },
       "version": "1.0.0"
     },
@@ -21191,19 +21184,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:60520d6bc444e33a404561d486686f39418e29a5b02d2640c12985939da79dc2",
+      "checksum": "sha256:ce052068866ea0573f55cb433a9b04c4a37abf3b1e62759049d6b310b3b7cad2",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:14ef0375d33016d14a94bb69ee0cfdc655ce6f8dd9cd31fe804640efd1987867",
-        "package": "sha256:dc7255faf1abffad4c40c640ac2e7ac6e229a82511d6dc90cfd5359a8ee8169d",
-        "semantics": "sha256:fc9d8fe95e6c55c29b75e90408d352e711aa5cab8117403074a2ffdc7deb32a2"
+        "grammar": "sha256:1b00b79478c83ec99805e363fe67ced552f0654efe2de26837f8b97f38ce452c",
+        "package": "sha256:6af97061fd940e5ba9c7f6384264f36f5ca787e78a578258333dc789ac69fe85",
+        "semantics": "sha256:a7cfbb9ce0eaf8d8f043b46d279eb64915e021d8fe336d5566000e2ebfe69e99"
       },
       "files": {
         "grammar": "languages/promql/promql.parg.json",
         "package": "languages/promql/promql.package.json",
         "semantics": "languages/promql/promql.smls.json"
       },
-      "grammar_checksum": "sha256:acebca8311fa5eadbb6ce5efe63a40cf16bd14c8cca53340036b4c119dad2844",
+      "grammar_checksum": "sha256:70ae0162ba690a7113220d47388c5bcfedbf9deae8c62944dce72ecdee712e4d",
       "id": "promql",
       "kind": "language",
       "license": "BSD-2-Clause",
@@ -21220,28 +21213,28 @@
         "upstream_version": "2.20.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:e1a513eff7c1c72a1bf0170a507a60d13a872c8388fdb29c9da2fdd19074ccc7",
+      "source_hash": "sha256:331fcb7ff7353f5c2d34d2e82e81d635044783e799ad61eb972ddb1ab81f34da",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/14ef0375d33016d14a94bb69ee0cfdc655ce6f8dd9cd31fe804640efd1987867/promql.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/dc7255faf1abffad4c40c640ac2e7ac6e229a82511d6dc90cfd5359a8ee8169d/promql.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/fc9d8fe95e6c55c29b75e90408d352e711aa5cab8117403074a2ffdc7deb32a2/promql.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/1b00b79478c83ec99805e363fe67ced552f0654efe2de26837f8b97f38ce452c/promql.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/6af97061fd940e5ba9c7f6384264f36f5ca787e78a578258333dc789ac69fe85/promql.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/a7cfbb9ce0eaf8d8f043b46d279eb64915e021d8fe336d5566000e2ebfe69e99/promql.smls.json"
       },
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:cf075e8e6388b834330b793e9591687c8d974ef02e68eeabbb9837d5035f4388",
+      "checksum": "sha256:e34e2ef7ab88c069085c83b719d420222ed6e448aa883b1a58e2d7d7f094bc8c",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:7fa6968817f27ce77f362dd342323fbeecd0bf4e289331608f5ec2adb6f07ea4",
-        "package": "sha256:ac66f7d6b3c527ebe7dcd68f19924dd66d0ea11b5f44a19e48a524bf2402c0dd",
-        "semantics": "sha256:2fbd2315308127cb656ba654a0d36f8dc2a43773ae5d2f9c3cdb26850340317c"
+        "grammar": "sha256:d649c2e57465c8f47675853aa5945f9cafff269042f4e697a55a2684381a1de5",
+        "package": "sha256:796c6a38cb5740d0fa8bbadcfe2cbaf91f7c4de008c620f6f035b7ab81b31ce3",
+        "semantics": "sha256:4a140a4721fc4fe9576e0f97b5ec0d6fae3792bd200d40c4a0fa8bac30795da8"
       },
       "files": {
         "grammar": "languages/properties/properties.parg.json",
         "package": "languages/properties/properties.package.json",
         "semantics": "languages/properties/properties.smls.json"
       },
-      "grammar_checksum": "sha256:85a38686a681d320580ad039559fb90fd23c5ea38a2a4d34d46860194a2c66a5",
+      "grammar_checksum": "sha256:d926c8583143e7cb8c5e1848d9eebc9f5cf7996802a4ef53ca35771b3e2b7e5a",
       "id": "properties",
       "kind": "language",
       "license": [
@@ -21265,11 +21258,11 @@
         "upstream_version": "5.1.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:6fea4ab766cbd49dc32de0c43db3da613ce373b9bfe3dee86600f6dc222ff353",
+      "source_hash": "sha256:7336b511b5d2abfdf6018a68484e6d7e4639a75e9c3687fe44c01dabceb6961e",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/7fa6968817f27ce77f362dd342323fbeecd0bf4e289331608f5ec2adb6f07ea4/properties.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/ac66f7d6b3c527ebe7dcd68f19924dd66d0ea11b5f44a19e48a524bf2402c0dd/properties.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/2fbd2315308127cb656ba654a0d36f8dc2a43773ae5d2f9c3cdb26850340317c/properties.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/d649c2e57465c8f47675853aa5945f9cafff269042f4e697a55a2684381a1de5/properties.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/796c6a38cb5740d0fa8bbadcfe2cbaf91f7c4de008c620f6f035b7ab81b31ce3/properties.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/4a140a4721fc4fe9576e0f97b5ec0d6fae3792bd200d40c4a0fa8bac30795da8/properties.smls.json"
       },
       "version": "1.0.0"
     },
@@ -22437,19 +22430,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:de6861e4e87adfc5f78126f447ce2e827206e9ccfcea8122010e35c3fa4b7522",
+      "checksum": "sha256:0bf57737cfc8bea7502159ef9ba36d3b3e91362f3553fbbb370a69cb063b0432",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:30ca2bfe24325cd382148d307d25767df34c540e6c193673cd2f2a2409fd8ce1",
-        "package": "sha256:e49b7e9617d262843e11ceb203929cdc5f98b956717afc0fa929bb0dd693e100",
-        "semantics": "sha256:3a8837fe5233091de1d29f3c4b2c2c514e332f2bbf3d8892bcb718070f73c8f2"
+        "grammar": "sha256:906ddb55f45910fb5b32cf5290b96e1f18858922cc3eea109e8ba49032279733",
+        "package": "sha256:48ca79dcc20e45b29a8a5fedd2475db832c9ad117ec08c0bc67f92b21bc6e322",
+        "semantics": "sha256:7603aba27ed0f3a9a681b907d79850d948a0e602680c763a467166c3d48caba0"
       },
       "files": {
         "grammar": "languages/r/r.parg.json",
         "package": "languages/r/r.package.json",
         "semantics": "languages/r/r.smls.json"
       },
-      "grammar_checksum": "sha256:c3b191360acfe058ecc4c5a5769ce76ba5c7af6369570042b99c95372165091e",
+      "grammar_checksum": "sha256:23a83a6992d8d98fc5fe512995b4876d506f6afabdec446f086ba817fb9a51ff",
       "id": "r",
       "kind": "language",
       "license": [
@@ -22474,11 +22467,11 @@
         "upstream_version": "5.1.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:1ed2a7d774e596a1b0d860e9b6bd2c6f96217a6ae49bba0725337ecceaf33084",
+      "source_hash": "sha256:b1d0b78d2ca1b14df0ccd29969285abed1bd86a6ecf8d63833a0931f0bef9a05",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/30ca2bfe24325cd382148d307d25767df34c540e6c193673cd2f2a2409fd8ce1/r.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/e49b7e9617d262843e11ceb203929cdc5f98b956717afc0fa929bb0dd693e100/r.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/3a8837fe5233091de1d29f3c4b2c2c514e332f2bbf3d8892bcb718070f73c8f2/r.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/906ddb55f45910fb5b32cf5290b96e1f18858922cc3eea109e8ba49032279733/r.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/48ca79dcc20e45b29a8a5fedd2475db832c9ad117ec08c0bc67f92b21bc6e322/r.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/7603aba27ed0f3a9a681b907d79850d948a0e602680c763a467166c3d48caba0/r.smls.json"
       },
       "version": "1.0.0"
     },
@@ -23153,19 +23146,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:c2d8c93722833131ab2f5e61f9bbedc154e4533367cbff463d0ac830fd828f59",
+      "checksum": "sha256:f9e27596540560dbc22beda4623316494e8351e6dc2ed8cfc47f0146cf5349fc",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:48e5669306769a49860f91d744dbdde360bd0192b042a0f28bb78d82591cfaca",
-        "package": "sha256:b54bb018132cb460702a7792f49de1c1a7e8b6c1cbf04ea268750fb43af17476",
-        "semantics": "sha256:34821aa36f81d522b655ee63804d198f28011fd11a20c30c3ec49f158e67667f"
+        "grammar": "sha256:04086a753800ee35903e9d024edb4b540457990b91edf54006d223ba214b0e87",
+        "package": "sha256:97bcf651e4fd2b84b989749ae0395c270c5e1a57b264d7c5fa9c9883f17e902d",
+        "semantics": "sha256:4c8f383bcee272bbb0d2244c86e47c827289795e9d666364b74f3ab90613ea35"
       },
       "files": {
         "grammar": "languages/redcode/redcode.parg.json",
         "package": "languages/redcode/redcode.package.json",
         "semantics": "languages/redcode/redcode.smls.json"
       },
-      "grammar_checksum": "sha256:ac0d06faae9bee3c210473accd8490f658e02034463afed735c461a41d6aa9d0",
+      "grammar_checksum": "sha256:29311e810b209752c67d24eb641d4a33ea31ad5a8bdcf535c1391c1cf13e61a2",
       "id": "redcode",
       "kind": "language",
       "license": "BSD-2-Clause",
@@ -23184,11 +23177,11 @@
         "upstream_version": "2.20.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:fe505752a53f730efd02f14288a80bc14304b20a6134793342f4a4d8b4b36ecd",
+      "source_hash": "sha256:7f3521a3aebe2590c59135c6fe70f274b9ce2bbe09158324d318641ac920181e",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/48e5669306769a49860f91d744dbdde360bd0192b042a0f28bb78d82591cfaca/redcode.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/b54bb018132cb460702a7792f49de1c1a7e8b6c1cbf04ea268750fb43af17476/redcode.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/34821aa36f81d522b655ee63804d198f28011fd11a20c30c3ec49f158e67667f/redcode.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/04086a753800ee35903e9d024edb4b540457990b91edf54006d223ba214b0e87/redcode.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/97bcf651e4fd2b84b989749ae0395c270c5e1a57b264d7c5fa9c9883f17e902d/redcode.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/4c8f383bcee272bbb0d2244c86e47c827289795e9d666364b74f3ab90613ea35/redcode.smls.json"
       },
       "version": "1.0.0"
     },
@@ -23231,19 +23224,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:932bf76000fbef7620b65831b9d9ee3a34baf799598135ccc0da6d138601afe1",
+      "checksum": "sha256:ffb669b56c877a4e00a65b213a9b39b7ce7c5f375484a487868d2e61ea10e134",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:aaaf47b79e275e95390e7d5e563621bc2f4ba0a7da717abe755f9a1182b9b6bf",
-        "package": "sha256:f6cebb6627f7f704595416582bd6fdbf9ac87bd59f606d6ec4c1b622aeaf99ce",
-        "semantics": "sha256:221d888d9ee947b69a83dd6938349a5f75e6d7814d845e798c51561174613737"
+        "grammar": "sha256:5f33ac2677f0cb69135e98e097d33a2baacc4bb37c8fa51fcceca54f0a984f0d",
+        "package": "sha256:8ed63bfaecc8d6636e866eb8e08fea003a2cd110a9f9891469f9bc51b30b7f71",
+        "semantics": "sha256:64e6111c67a8af03d505e8383eabaeaa17aa30befd92a74214c16d4db0a2125d"
       },
       "files": {
         "grammar": "languages/rego/rego.parg.json",
         "package": "languages/rego/rego.package.json",
         "semantics": "languages/rego/rego.smls.json"
       },
-      "grammar_checksum": "sha256:66c749db4a760c444da2ba7a3e3fd68d5fdf5082cf458456ee078bf21ef16135",
+      "grammar_checksum": "sha256:6b3db13ca2e499cf6ab6750b475f7df2c4ea545849b06ed4db6d5b4c61efa2ef",
       "id": "rego",
       "kind": "language",
       "license": [
@@ -23268,11 +23261,11 @@
         "upstream_version": "5.1.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:8f3939914f20e40f580bce647e9c37811a6593393fa462d9e2edc06fc24a8a5e",
+      "source_hash": "sha256:86e7e0ffe00435d2bfc7dd35075f1fce1df6978a72a40bd4898a6f4737074a30",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/aaaf47b79e275e95390e7d5e563621bc2f4ba0a7da717abe755f9a1182b9b6bf/rego.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/f6cebb6627f7f704595416582bd6fdbf9ac87bd59f606d6ec4c1b622aeaf99ce/rego.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/221d888d9ee947b69a83dd6938349a5f75e6d7814d845e798c51561174613737/rego.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/5f33ac2677f0cb69135e98e097d33a2baacc4bb37c8fa51fcceca54f0a984f0d/rego.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/8ed63bfaecc8d6636e866eb8e08fea003a2cd110a9f9891469f9bc51b30b7f71/rego.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/64e6111c67a8af03d505e8383eabaeaa17aa30befd92a74214c16d4db0a2125d/rego.smls.json"
       },
       "version": "1.0.0"
     },
@@ -23399,19 +23392,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:6f5af9b4b0e92181fd767e04f05facc8741bb57c3e83325801c831d74cfce6f7",
+      "checksum": "sha256:e2e1390c3935724328163ea831d81e5a8193c77c58b918ef7d1268b961531ca0",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:c02f1e428323fc7288650ec8147d044a2e90b8ec4b5602f9ed2ae61f416da771",
-        "package": "sha256:5c37f788676b9dfbf2576c58bf294e43d5d7456c8d6f5c79b3b4038ce347138a",
-        "semantics": "sha256:742483c02cb3dec7f8793838e83147eea5491d91d35871e44c733650ef218785"
+        "grammar": "sha256:d7238084bec0f58f001de0f7595700dc7688be7bc31ebe7e9e03b97d71579340",
+        "package": "sha256:5448f290f250ed4d77aea332defd46a2fca73eec5ca51c96e7c2327fac4df6b6",
+        "semantics": "sha256:83030db8637cd69e1e918be360d79e353ccd70486c30d2dd7d55bff481cd7c8a"
       },
       "files": {
         "grammar": "languages/restructuredtext/restructuredtext.parg.json",
         "package": "languages/restructuredtext/restructuredtext.package.json",
         "semantics": "languages/restructuredtext/restructuredtext.smls.json"
       },
-      "grammar_checksum": "sha256:741e86a0b644fa1af88574ef343e9ebe02b25bc4efdc3badde8533598c4da6fd",
+      "grammar_checksum": "sha256:881b2a22e55f6709e4c9f4e004fcd1afbe8caea4022945202373ca699a48d108",
       "id": "restructuredtext",
       "kind": "language",
       "license": "BSD-2-Clause",
@@ -23430,11 +23423,11 @@
         "upstream_version": "2.20.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:7922db073561f8ff04e241b8993837e9b391cb861a9daa944645153ecb0a8cd7",
+      "source_hash": "sha256:b7f117eea0683a88ac9b425d11eca91db51bc4cb37ff5834232dcfdb49520488",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/c02f1e428323fc7288650ec8147d044a2e90b8ec4b5602f9ed2ae61f416da771/restructuredtext.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/5c37f788676b9dfbf2576c58bf294e43d5d7456c8d6f5c79b3b4038ce347138a/restructuredtext.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/742483c02cb3dec7f8793838e83147eea5491d91d35871e44c733650ef218785/restructuredtext.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/d7238084bec0f58f001de0f7595700dc7688be7bc31ebe7e9e03b97d71579340/restructuredtext.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/5448f290f250ed4d77aea332defd46a2fca73eec5ca51c96e7c2327fac4df6b6/restructuredtext.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/83030db8637cd69e1e918be360d79e353ccd70486c30d2dd7d55bff481cd7c8a/restructuredtext.smls.json"
       },
       "version": "1.0.0"
     },
@@ -24753,19 +24746,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:2ea11d7b593e816eb5d45f6c6c2cf690b819d818c46d45d5c8e71d15ebd1fc05",
+      "checksum": "sha256:18ebb85b25393e163794787069ff31de011ebc5c2cf366f7ecb7312cc06930ad",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:b31e7ffe07bf95573a0b7778376b78cf34b63b9e2c9fd3ef085c0dd3c123d20b",
-        "package": "sha256:eac43efef5f8e601c321c7352bd452b6725f2f84c652f3c77519fb9a2c30cf06",
-        "semantics": "sha256:b42543f0a9176058bec8600b443b792fe194c2e774592653f32bf7e6ab39375a"
+        "grammar": "sha256:5b54c211ff9a1cef0928da865c6529f2895bc772533198927f9aa07b4642e170",
+        "package": "sha256:313eccb54a58d534ee0878e0e60da9bc08d7f10ba00a00566b9dc92f6437e45e",
+        "semantics": "sha256:006970c1c4245d240129b91ac5ebb9d2713ea28c781b12605f9f9dd5df4da9d9"
       },
       "files": {
         "grammar": "languages/sieve/sieve.parg.json",
         "package": "languages/sieve/sieve.package.json",
         "semantics": "languages/sieve/sieve.smls.json"
       },
-      "grammar_checksum": "sha256:3fefcef80312063157be5f4dfa432c53c6062db45867615f73314bf91d353aee",
+      "grammar_checksum": "sha256:3a8820df5d5a556e97fb97547665b769374b0c0329421fb65173c81f5b8287e2",
       "id": "sieve",
       "kind": "language",
       "license": [
@@ -24790,11 +24783,11 @@
         "upstream_version": "5.1.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:6bbb9b87c9a881f35e33a540597960541745d8abeb4b1c6e0956cb9c7435a400",
+      "source_hash": "sha256:11ab907f13e428c11bca363b1f629bf552e7b1e19703cd02788d1ac78bb96dbd",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/b31e7ffe07bf95573a0b7778376b78cf34b63b9e2c9fd3ef085c0dd3c123d20b/sieve.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/eac43efef5f8e601c321c7352bd452b6725f2f84c652f3c77519fb9a2c30cf06/sieve.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/b42543f0a9176058bec8600b443b792fe194c2e774592653f32bf7e6ab39375a/sieve.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/5b54c211ff9a1cef0928da865c6529f2895bc772533198927f9aa07b4642e170/sieve.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/313eccb54a58d534ee0878e0e60da9bc08d7f10ba00a00566b9dc92f6437e45e/sieve.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/006970c1c4245d240129b91ac5ebb9d2713ea28c781b12605f9f9dd5df4da9d9/sieve.smls.json"
       },
       "version": "1.0.0"
     },
@@ -25140,19 +25133,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:542885e25075069f41fc2aa6124f77ea36987704683ed130767c074e92b78db3",
+      "checksum": "sha256:2de7afd622ad12839f4bd402c7b2887e064c50ee01e5f8089d4befdc40d99d3d",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:2573cc24c38381d39bef8ffb6095973a2a6917ce4447d7b1fb43b2aaf2ce75ea",
-        "package": "sha256:c1b1fe320e369a47ad693206bb01933902469440d165421fe2a9fae4cebc13d7",
-        "semantics": "sha256:b565db24e720df4d6eea56df273847db72cf608b0b5ee5a4a3fbe3392f60e130"
+        "grammar": "sha256:f976ebd4e1acef7d206dc0d61c265d10b5a6882d478f8abb06f1e59c7487ae12",
+        "package": "sha256:d561b820a9c159a01a8710188ed0af50b71468e6db9eb63cec01e70717b1c089",
+        "semantics": "sha256:5d7516475edb72e16e45acea4287487168371457d4b0ff1404967362676c0460"
       },
       "files": {
         "grammar": "languages/smalltalk/smalltalk.parg.json",
         "package": "languages/smalltalk/smalltalk.package.json",
         "semantics": "languages/smalltalk/smalltalk.smls.json"
       },
-      "grammar_checksum": "sha256:bd58ed68030a2a8843269500047477caf76c950bcbb8269afdb0563a9d206883",
+      "grammar_checksum": "sha256:fe85d3ad7c5d777e5e071e6255cf0b0a6773ff286628273d2c883525a71b3138",
       "id": "smalltalk",
       "kind": "language",
       "license": [
@@ -25179,11 +25172,11 @@
         "upstream_version": "5.1.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:68744fd0173c31828224b2ffdfada70e9c11bd755e021ec8df3bc07dbc572ddb",
+      "source_hash": "sha256:0b29a11a01b92f5c109b6743b657feaf4798487b1a9c2dc28dc2b39ec34dd269",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/2573cc24c38381d39bef8ffb6095973a2a6917ce4447d7b1fb43b2aaf2ce75ea/smalltalk.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/c1b1fe320e369a47ad693206bb01933902469440d165421fe2a9fae4cebc13d7/smalltalk.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/b565db24e720df4d6eea56df273847db72cf608b0b5ee5a4a3fbe3392f60e130/smalltalk.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/f976ebd4e1acef7d206dc0d61c265d10b5a6882d478f8abb06f1e59c7487ae12/smalltalk.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/d561b820a9c159a01a8710188ed0af50b71468e6db9eb63cec01e70717b1c089/smalltalk.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/5d7516475edb72e16e45acea4287487168371457d4b0ff1404967362676c0460/smalltalk.smls.json"
       },
       "version": "1.0.0"
     },
@@ -25441,19 +25434,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:14ed85a97dd03485942d633b451423987602d55298fb6076156bedf70fe57131",
+      "checksum": "sha256:e0d12c0fc2d8a6a5ac96f5957505502e4f94a3e85e1fc750a0b1084d980dfbbf",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:a303392b302eb825118512ee6fbd1fde703d79ae374b632f152d2f6e1b439910",
-        "package": "sha256:edd130e4bf9b985f9c07008441d2a9ba72e81073839bec73e2ba9c7e2b8b56d8",
-        "semantics": "sha256:556ac46cec62ab22ddddfdf9941a97e7dc3a907455df17fb9aa80acac65aa67f"
+        "grammar": "sha256:4ea8e046469cd176888d384cbeafb780fe8fe851fb37f267ff8a0125806a14e1",
+        "package": "sha256:9827eefb7f3dc29ad5ffc51291fdc52ff76491a0dcad05bb0cd8729ab2f32210",
+        "semantics": "sha256:18bad7639d81ce1dfc8f637501db537441677200ef3cf218479afcd106ad2735"
       },
       "files": {
         "grammar": "languages/snobol/snobol.parg.json",
         "package": "languages/snobol/snobol.package.json",
         "semantics": "languages/snobol/snobol.smls.json"
       },
-      "grammar_checksum": "sha256:79c4899cfbd51800a75979fc2e01acb01c8d32d150e1fb35dcd009254b6d3bca",
+      "grammar_checksum": "sha256:3f58999f257299416aadd1915ef84c118b3ec388220b13e84f958b13da7228d1",
       "id": "snobol",
       "kind": "language",
       "license": "BSD-2-Clause",
@@ -25470,11 +25463,11 @@
         "upstream_version": "2.20.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:6357cc0a931666ea65a6d529a6e8067861a3a66b5a61d8a44b75424edf64d3e8",
+      "source_hash": "sha256:041cd9d585bc7013715afabc994fdd7282168d06e7ba88855a8980b0bf9df4ee",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/a303392b302eb825118512ee6fbd1fde703d79ae374b632f152d2f6e1b439910/snobol.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/edd130e4bf9b985f9c07008441d2a9ba72e81073839bec73e2ba9c7e2b8b56d8/snobol.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/556ac46cec62ab22ddddfdf9941a97e7dc3a907455df17fb9aa80acac65aa67f/snobol.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/4ea8e046469cd176888d384cbeafb780fe8fe851fb37f267ff8a0125806a14e1/snobol.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/9827eefb7f3dc29ad5ffc51291fdc52ff76491a0dcad05bb0cd8729ab2f32210/snobol.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/18bad7639d81ce1dfc8f637501db537441677200ef3cf218479afcd106ad2735/snobol.smls.json"
       },
       "version": "1.0.0"
     },
@@ -25753,19 +25746,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:3b29c142b765587908c01b060cdb6475ffb5a407439d37fbeb663c0e29ef59c5",
+      "checksum": "sha256:24d96d2d225cf01eb3b76117593ee57a74234d3dff70fc6796a009021043737f",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:66d81553289939dbf876bb45569bd357d5f772425d9898960f3e30107260d786",
-        "package": "sha256:6b53c0faf33e95008d81dace22cbd52238f47022c53e0ddabb47248208061ef0",
-        "semantics": "sha256:fe04b043ce5162cd1e89ecd4107b676f3ac4e82907ca878f414ecb06ab9f3470"
+        "grammar": "sha256:27e11feec054783a3469e08ba80a00158d51fd20f4b201692ec30a0a7289b236",
+        "package": "sha256:ff0f82261d0dc71aed1043ea838a20b57b1a8266afa9aaf19c6f79193d0a93c4",
+        "semantics": "sha256:35b6a9aca3825ea57abbc10b8f6762836f36e4458c56bdd9afd7baf757587a60"
       },
       "files": {
         "grammar": "languages/spice/spice.parg.json",
         "package": "languages/spice/spice.package.json",
         "semantics": "languages/spice/spice.smls.json"
       },
-      "grammar_checksum": "sha256:e21e52e1860e009f02d6561aa411a406e1f8f37445bb6377396159a1ce7f4858",
+      "grammar_checksum": "sha256:ef8c8ec96d991e28588adce3bda1b5ac05f26d381ef9db107d69feefb5161499",
       "id": "spice",
       "kind": "language",
       "license": "BSD-2-Clause",
@@ -25782,11 +25775,11 @@
         "upstream_version": "2.20.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:9868a06189ac710f745f51e82777d016c78587a9214b22684243a61e7b0ce15c",
+      "source_hash": "sha256:cf6b9077612986e0b43028e57db764912c6300e1ac29f29b48cfebbb900ae94c",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/66d81553289939dbf876bb45569bd357d5f772425d9898960f3e30107260d786/spice.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/6b53c0faf33e95008d81dace22cbd52238f47022c53e0ddabb47248208061ef0/spice.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/fe04b043ce5162cd1e89ecd4107b676f3ac4e82907ca878f414ecb06ab9f3470/spice.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/27e11feec054783a3469e08ba80a00158d51fd20f4b201692ec30a0a7289b236/spice.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/ff0f82261d0dc71aed1043ea838a20b57b1a8266afa9aaf19c6f79193d0a93c4/spice.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/35b6a9aca3825ea57abbc10b8f6762836f36e4458c56bdd9afd7baf757587a60/spice.smls.json"
       },
       "version": "1.0.0"
     },
@@ -26310,19 +26303,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:100fbd482568004b125a630934243860e2a345d3ca3f3a451fef999d1070933a",
+      "checksum": "sha256:80ede925b5aebf3b1e27d2bfc5f7c36d620ba15d81d68d72423c2a2e4dd88951",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:444a50a8743f6737fe785c09ae0e408df16c9f1d3428a05dfd746864718bfef0",
-        "package": "sha256:374306c406c3bfe0b0ba6b53045f7a4e4567873b030a38bf76699ff732f0ba5c",
-        "semantics": "sha256:c345bb5928db3b10755dc78b67fde0a1822fe2595de27b514281b7e4d071737b"
+        "grammar": "sha256:8111f6f00944258d91a3aa001734d729a2dfc4951e18d34b17044eb3f6dd5be4",
+        "package": "sha256:2faaef322de8abbfce60033e1773b0ac0e60db4a63afe2fae54ea12c665382c2",
+        "semantics": "sha256:bea8806e91a41bda80ba3b2d1b98a5df1772854601ea7678aafaba3c08c2a659"
       },
       "files": {
         "grammar": "languages/supercollider/supercollider.parg.json",
         "package": "languages/supercollider/supercollider.package.json",
         "semantics": "languages/supercollider/supercollider.smls.json"
       },
-      "grammar_checksum": "sha256:89796a2d50f864e626163dfef62c8da227a594555353d946ecd4c1a2ed070237",
+      "grammar_checksum": "sha256:d6edd1b44eb02802b02604057aa5ebba902275a5e49ee4c96014960ef273574e",
       "id": "supercollider",
       "kind": "language",
       "license": [
@@ -26347,11 +26340,11 @@
         "upstream_version": "5.1.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:82bdd7391298d1b74cbe670bec1eab5ae24123c998455f291fcecbd375851124",
+      "source_hash": "sha256:2879664895fe660d854648e0235bdfde8b9e0558fa0206d6037ea7352bd2f198",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/444a50a8743f6737fe785c09ae0e408df16c9f1d3428a05dfd746864718bfef0/supercollider.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/374306c406c3bfe0b0ba6b53045f7a4e4567873b030a38bf76699ff732f0ba5c/supercollider.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/c345bb5928db3b10755dc78b67fde0a1822fe2595de27b514281b7e4d071737b/supercollider.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/8111f6f00944258d91a3aa001734d729a2dfc4951e18d34b17044eb3f6dd5be4/supercollider.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/2faaef322de8abbfce60033e1773b0ac0e60db4a63afe2fae54ea12c665382c2/supercollider.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/bea8806e91a41bda80ba3b2d1b98a5df1772854601ea7678aafaba3c08c2a659/supercollider.smls.json"
       },
       "version": "1.0.0"
     },
@@ -26915,19 +26908,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:83368dc157e077d5824bf71a70b2fe92be0f3ad8d5d7d6423d2453e04dad6737",
+      "checksum": "sha256:5a9caa878370008f69e9f80edf30c70069f445e27d64fec4e0eca0390cf942e7",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:ea52fa7a4f62ab7adfd7794532760fee4a49b8cb8a841fbf48eb1d831d14bd94",
-        "package": "sha256:4e909a169d3ce8963969fcb81f4fa030ed2374344eaf631878b0d78a763e76ef",
-        "semantics": "sha256:98162973045cb7eccb5641944e05aac24f3e5d45fd206bb0e3441adeecc0c5e8"
+        "grammar": "sha256:36587699b62780f4820354450d57a36af5228de6584643f3072bcf25bf1f510b",
+        "package": "sha256:35cb36501dffdf24053627fa8b0571d9facfd41ac0140512e31d9a2551e0282c",
+        "semantics": "sha256:21909ce1de2600bca01b789d981fa1d06bb8a98b274ab33aafd14429480653b3"
       },
       "files": {
         "grammar": "languages/tcl/tcl.parg.json",
         "package": "languages/tcl/tcl.package.json",
         "semantics": "languages/tcl/tcl.smls.json"
       },
-      "grammar_checksum": "sha256:38e1e51984bc3768bd6db5646b5271fd9d9de577cfaa1f2881b15bb42da8d340",
+      "grammar_checksum": "sha256:22186d23a1b56691c03d20f7eaa3f104a77bfff86ce45dc41a580e425d578b8f",
       "id": "tcl",
       "kind": "language",
       "license": [
@@ -26954,11 +26947,11 @@
         "upstream_version": "5.1.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:9b66e2b5671384828a71832394e16220bcf5c6fc52ca4c04296af428d60db997",
+      "source_hash": "sha256:251ce709897478436adf62720dbfae4566a35bd682b28b54a55b5754aad37674",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/ea52fa7a4f62ab7adfd7794532760fee4a49b8cb8a841fbf48eb1d831d14bd94/tcl.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/4e909a169d3ce8963969fcb81f4fa030ed2374344eaf631878b0d78a763e76ef/tcl.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/98162973045cb7eccb5641944e05aac24f3e5d45fd206bb0e3441adeecc0c5e8/tcl.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/36587699b62780f4820354450d57a36af5228de6584643f3072bcf25bf1f510b/tcl.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/35cb36501dffdf24053627fa8b0571d9facfd41ac0140512e31d9a2551e0282c/tcl.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/21909ce1de2600bca01b789d981fa1d06bb8a98b274ab33aafd14429480653b3/tcl.smls.json"
       },
       "version": "1.0.0"
     },
@@ -27366,19 +27359,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:da274015db01e66836e197355e5acc3b41926555e129a9db276209d37ebae741",
+      "checksum": "sha256:b66d610085ee739953faaa405e32f674a1a613f9c1c1cae42dfda2da6a03469a",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:b267c9f18a59ff1fcbb4b185220c8cad0b2f9d04d3b4fd92b58c5547eab8ab6f",
-        "package": "sha256:579b6bad3d54199b8d48b5e3dd49dea034482f0d0872f0077f80d6521d603baf",
-        "semantics": "sha256:d4e1b5b05d6363b4dc83a14e0977c7b5b249c034039489817fc5a8c9362f5190"
+        "grammar": "sha256:42bacdafdbc744c9191c847a95a03ca2e2b0865c4390736ed9f555be258be97d",
+        "package": "sha256:b231b897bbd7367af884a763ea42bc04c873dd25df17985107a112bd54931dc1",
+        "semantics": "sha256:d85c2bedee230d0dc9828c72b39e6f68b99cf27f5f1de17ed08c89a1fd932e41"
       },
       "files": {
         "grammar": "languages/terraform/terraform.parg.json",
         "package": "languages/terraform/terraform.package.json",
         "semantics": "languages/terraform/terraform.smls.json"
       },
-      "grammar_checksum": "sha256:3661720c637b40e802fb6fbeca85408ee9583a193495116a973a69f130264cbc",
+      "grammar_checksum": "sha256:18cdee4a729ab7584a0bf56c3784fd71150e8dfaa84001e9f7164dc18550d851",
       "id": "terraform",
       "kind": "language",
       "license": [
@@ -27406,11 +27399,11 @@
         "upstream_version": "5.1.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:0807e7995a83333fd31694dd05441f571c8772c867dab62b676355c69c3ab940",
+      "source_hash": "sha256:75c7d73858188e758d9630d946ad9880e98e8ab5ba64a26e0e328e2e1e98bcfe",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/b267c9f18a59ff1fcbb4b185220c8cad0b2f9d04d3b4fd92b58c5547eab8ab6f/terraform.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/579b6bad3d54199b8d48b5e3dd49dea034482f0d0872f0077f80d6521d603baf/terraform.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/d4e1b5b05d6363b4dc83a14e0977c7b5b249c034039489817fc5a8c9362f5190/terraform.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/42bacdafdbc744c9191c847a95a03ca2e2b0865c4390736ed9f555be258be97d/terraform.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/b231b897bbd7367af884a763ea42bc04c873dd25df17985107a112bd54931dc1/terraform.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/d85c2bedee230d0dc9828c72b39e6f68b99cf27f5f1de17ed08c89a1fd932e41/terraform.smls.json"
       },
       "version": "1.0.0"
     },
@@ -27501,19 +27494,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:72fccc7f1cbe074af36e66fa2ab51c96f142fddb4f0722bceeaca7c71e0e15a8",
+      "checksum": "sha256:b3b24f31ebe31e9afbb864ad9a191f2de72358a480a0aae09e5dc871e98ec164",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:76a29de344ea97361d6178e616483f36aef50f6044eb65730ec7fc86249ff856",
-        "package": "sha256:42f650c7c21434530f43a2e1364442aa87241239fdc95062327de19e6f7644f8",
-        "semantics": "sha256:baf68310c82a9a1f55539155974c58c3817d4f5a743f5187efbdb282ef3153b5"
+        "grammar": "sha256:2c7f40e618c600e22e88eac89fa7cfa03bec4c23e79e6b800947e8932ed826bb",
+        "package": "sha256:9e38a4401275efcaa6c9448701f47d0a7c32ecaefc14d5bb67d778e4ef8a3d3a",
+        "semantics": "sha256:d474031bb89a0ad86665a28980e43591ff6c14526988d2ed46481a8e2c515265"
       },
       "files": {
         "grammar": "languages/thrift/thrift.parg.json",
         "package": "languages/thrift/thrift.package.json",
         "semantics": "languages/thrift/thrift.smls.json"
       },
-      "grammar_checksum": "sha256:b70c7d6ae1d96bb76746d41ccd5dd3e1b17dd81139e75c0fa70e1566ad589984",
+      "grammar_checksum": "sha256:1f1bf9c8677b75b761b77dd9dd22d3302e3dd8f96785475e24ae5e195fb8fe83",
       "id": "thrift",
       "kind": "language",
       "license": [
@@ -27538,11 +27531,11 @@
         "upstream_version": "5.1.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:0a6429c6da6e3419e87ca0a3bafd175246b67a153822acdc059262b121767165",
+      "source_hash": "sha256:926872ba8f5876deb4eb05466ce491471cc47cc0cca8d021577ea2b504e7f503",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/76a29de344ea97361d6178e616483f36aef50f6044eb65730ec7fc86249ff856/thrift.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/42f650c7c21434530f43a2e1364442aa87241239fdc95062327de19e6f7644f8/thrift.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/baf68310c82a9a1f55539155974c58c3817d4f5a743f5187efbdb282ef3153b5/thrift.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/2c7f40e618c600e22e88eac89fa7cfa03bec4c23e79e6b800947e8932ed826bb/thrift.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/9e38a4401275efcaa6c9448701f47d0a7c32ecaefc14d5bb67d778e4ef8a3d3a/thrift.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/d474031bb89a0ad86665a28980e43591ff6c14526988d2ed46481a8e2c515265/thrift.smls.json"
       },
       "version": "1.0.0"
     },
@@ -27701,19 +27694,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:3691cbc39a36e5fb10193754706b1b13cd9fdc650618398f3e6bea3810d23e4c",
+      "checksum": "sha256:c76f902161acaa6dae6520a2f6193cbd81541636cf40568088f881a5e121070d",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:107c21b0189e62f57964332b7e1dd53f6a67d9e12c09eeed7f3365a6897902ec",
-        "package": "sha256:261156c5f9fdaea5d85941ebe94d448dd4f4eeb2456e1294b62bb8e2f9dbd762",
-        "semantics": "sha256:a838d8b966140247d845c660f327f16ff0b435f649da2a156e72f62b79d0ab17"
+        "grammar": "sha256:549bb9c42e512a96713712a658173aa9e9584c2d7434fc5b72d19ac7d5f22bad",
+        "package": "sha256:b2d062ef3273221e1d942dba67179bb0b2d9c082826eacfb222d466a8b4de03a",
+        "semantics": "sha256:85a2fcf6ada4209798c7183da3b2eb13c04f04959a6377e754439767ada41f14"
       },
       "files": {
         "grammar": "languages/tnt/tnt.parg.json",
         "package": "languages/tnt/tnt.package.json",
         "semantics": "languages/tnt/tnt.smls.json"
       },
-      "grammar_checksum": "sha256:d506a2af070cbec814f8033a4782ec7bee31e7807f2ec6b4f9e1031b96931e7b",
+      "grammar_checksum": "sha256:b855503ce542c426f2f29915aa3e01b2ed2ab14a88fe9b247ddc42188b0e5edf",
       "id": "tnt",
       "kind": "language",
       "license": [
@@ -27732,11 +27725,11 @@
         "upstream_version": "2.20.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:9b9854520a860200ea0872654747f2d45a7418947c04fb7b21fbb3dcdafbb8d2",
+      "source_hash": "sha256:1595a232a433094f65bc4acf5dd48724255b61d68f0a0fb1b8d5be65d74ab1bf",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/107c21b0189e62f57964332b7e1dd53f6a67d9e12c09eeed7f3365a6897902ec/tnt.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/261156c5f9fdaea5d85941ebe94d448dd4f4eeb2456e1294b62bb8e2f9dbd762/tnt.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/a838d8b966140247d845c660f327f16ff0b435f649da2a156e72f62b79d0ab17/tnt.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/549bb9c42e512a96713712a658173aa9e9584c2d7434fc5b72d19ac7d5f22bad/tnt.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/b2d062ef3273221e1d942dba67179bb0b2d9c082826eacfb222d466a8b4de03a/tnt.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/85a2fcf6ada4209798c7183da3b2eb13c04f04959a6377e754439767ada41f14/tnt.smls.json"
       },
       "version": "1.0.0"
     },
@@ -31193,19 +31186,19 @@
       "version": "1.0.0"
     },
     {
-      "checksum": "sha256:1e5d9c265dd35d9552423de94b41392cfd6ba25141a7afea75278c9d76e7e402",
+      "checksum": "sha256:96ac2122b0caa791834bb8d1a8a79fac0bee4b83c23144c1b01232e3fd611ab6",
       "embedded": [],
       "file_sha256": {
-        "grammar": "sha256:c4417368a451177700e6bfbe5e2bae15a40e759981571b95999997a1f7262f97",
-        "package": "sha256:3a8c5e9155d25057ed59b9d9a7d9e18dad4c24fbf4223745601988a4ad79964d",
-        "semantics": "sha256:5bd225470ddab278145ee6074c02225ea51dba6ada38bd5da32a2ac6dd36faa9"
+        "grammar": "sha256:8b13fecd469f0aee0621987484e05721ac7ae600e0b6db14d4819576c6fd4049",
+        "package": "sha256:1925a41b520266472c4d068df0f8c1e01f3469cb8f5be77f3083849cb8808de2",
+        "semantics": "sha256:d066733d20f49344cb81b3449f701f025ec1959b9dfebe9be18e4d548b382c32"
       },
       "files": {
         "grammar": "languages/zone/zone.parg.json",
         "package": "languages/zone/zone.package.json",
         "semantics": "languages/zone/zone.smls.json"
       },
-      "grammar_checksum": "sha256:795f8d24373e4d3cb602007c4675e227c3e2c11f81a40684cbdad2cb2916dae8",
+      "grammar_checksum": "sha256:65bf16626ac58e00bf0840b0090aea3a1fda11136c2281d6ff5ed4d9eabd4a28",
       "id": "zone",
       "kind": "language",
       "license": "BSD-2-Clause",
@@ -31222,11 +31215,11 @@
         "upstream_version": "2.20.0"
       },
       "schema_version": "1.0.0",
-      "source_hash": "sha256:cf3ece30f05fdb8b1be51f3c81cf091c11812be1d4de59502f96fd9e3b53d6e9",
+      "source_hash": "sha256:82ed844caecc6280df3c7e46118090bb3b74c304ca7e21c67709e9f10544c6f3",
       "urls": {
-        "grammar": "https://www.semalume.org/data/objects/sha256/c4417368a451177700e6bfbe5e2bae15a40e759981571b95999997a1f7262f97/zone.parg.json",
-        "package": "https://www.semalume.org/data/objects/sha256/3a8c5e9155d25057ed59b9d9a7d9e18dad4c24fbf4223745601988a4ad79964d/zone.package.json",
-        "semantics": "https://www.semalume.org/data/objects/sha256/5bd225470ddab278145ee6074c02225ea51dba6ada38bd5da32a2ac6dd36faa9/zone.smls.json"
+        "grammar": "https://www.semalume.org/data/objects/sha256/8b13fecd469f0aee0621987484e05721ac7ae600e0b6db14d4819576c6fd4049/zone.parg.json",
+        "package": "https://www.semalume.org/data/objects/sha256/1925a41b520266472c4d068df0f8c1e01f3469cb8f5be77f3083849cb8808de2/zone.package.json",
+        "semantics": "https://www.semalume.org/data/objects/sha256/d066733d20f49344cb81b3449f701f025ec1959b9dfebe9be18e4d548b382c32/zone.smls.json"
       },
       "version": "1.0.0"
     },

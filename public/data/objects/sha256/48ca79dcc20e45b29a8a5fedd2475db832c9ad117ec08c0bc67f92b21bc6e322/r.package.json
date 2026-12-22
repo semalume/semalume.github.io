@@ -1,0 +1,70 @@
+{
+  "aliases": [
+    "R",
+    "s",
+    "S"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:23a83a6992d8d98fc5fe512995b4876d506f6afabdec446f086ba817fb9a51ff",
+      "path": "r.parg.json",
+      "source_file_hash": "sha256:b1d0b78d2ca1b14df0ccd29969285abed1bd86a6ecf8d63833a0931f0bef9a05",
+      "source_hash": "sha256:b1d0b78d2ca1b14df0ccd29969285abed1bd86a6ecf8d63833a0931f0bef9a05"
+    },
+    "semantics": {
+      "checksum": "sha256:0bf57737cfc8bea7502159ef9ba36d3b3e91362f3553fbbb370a69cb063b0432",
+      "path": "r.smls.json",
+      "source_file_hash": "sha256:260d1aed9056da314e65560428408933facb30b4d1262cba5a3492f3dc2877e0"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.R",
+    "*.r",
+    ".Rhistory",
+    ".Rprofile"
+  ],
+  "id": "r",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-r-source",
+    "text/x-r",
+    "text/x-R",
+    "application/x-r"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::R",
+    "upstream_file": "lib/rouge/lexers/r.rb",
+    "upstream_tag": "r",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "r.parg",
+    "semantics": "r.smls"
+  },
+  "title": "R",
+  "version": "1.0.0"
+}

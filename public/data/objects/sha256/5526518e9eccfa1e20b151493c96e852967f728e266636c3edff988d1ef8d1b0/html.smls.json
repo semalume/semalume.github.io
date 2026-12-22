@@ -1,0 +1,172 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.attribute",
+      "selector": "ATTRIBUTE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "ATTVALUE_VALUE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.other",
+      "selector": "CDATA"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "DTD"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "HTML_COMMENT"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "HTML_CONDITIONAL_COMMENT"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "HTML_TEXT"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "SCRIPTLET"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "SCRIPT_OPEN"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "SEA_WS"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "STYLE_OPEN"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "TAG_CLOSE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "TAG_EQUALS"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "selector": "TAG_NAME"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "TAG_OPEN"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "TAG_SLASH"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "TAG_SLASH_CLOSE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "XML"
+    }
+  ],
+  "checksum": "sha256:100d889d99c5edfbcd810f9f9b2f2560c03298115c2f8334a96b50f31e436e30",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [
+    {
+      "entry": "main",
+      "language": "javascript",
+      "max_depth": 4,
+      "selector": "SCRIPT_BODY",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "javascript",
+      "max_depth": 4,
+      "selector": "SCRIPT_SHORT_BODY",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "css",
+      "max_depth": 4,
+      "selector": "STYLE_BODY",
+      "selector_kind": "rule"
+    },
+    {
+      "entry": "main",
+      "language": "css",
+      "max_depth": 4,
+      "selector": "STYLE_SHORT_BODY",
+      "selector_kind": "rule"
+    }
+  ],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:06540f6da5e83d0aebbca4215a41313fe86ffe6aa457cc4189944d528bd2edf3",
+    "entry": "main",
+    "file": "html.parg",
+    "source_hash": "sha256:eefc1fd7be8a5589fdf217dcc0afd13c61cf683fd53293e35469c4880e3915ff"
+  },
+  "kind": "semalume.semantics",
+  "language": "html",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "html.smls",
+    "hash": "sha256:f596ef4eccf93ef8c5974d5451c32c26518d827eb71913310aecea5e02b70a97"
+  },
+  "vocabulary_version": "1.0.0"
+}

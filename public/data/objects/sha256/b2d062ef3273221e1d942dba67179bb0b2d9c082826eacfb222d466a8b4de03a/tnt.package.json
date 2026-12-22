@@ -1,0 +1,54 @@
+{
+  "aliases": [
+    "tnt"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:b855503ce542c426f2f29915aa3e01b2ed2ab14a88fe9b247ddc42188b0e5edf",
+      "path": "tnt.parg.json",
+      "source_file_hash": "sha256:1595a232a433094f65bc4acf5dd48724255b61d68f0a0fb1b8d5be65d74ab1bf",
+      "source_hash": "sha256:1595a232a433094f65bc4acf5dd48724255b61d68f0a0fb1b8d5be65d74ab1bf"
+    },
+    "semantics": {
+      "checksum": "sha256:c76f902161acaa6dae6520a2f6193cbd81541636cf40568088f881a5e121070d",
+      "path": "tnt.smls.json",
+      "source_file_hash": "sha256:7450b063e3d040b20931039d4f896eda589257e8ee6a7c9a4fcb3d3b7ddef29a"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.tnt"
+  ],
+  "id": "tnt",
+  "kind": "semalume.language-package",
+  "license": [
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-19",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.tnt.TNTLexer",
+    "upstream_file": "pygments/lexers/tnt.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "tnt.parg",
+    "semantics": "tnt.smls"
+  },
+  "title": "TNT (Pygments)",
+  "version": "1.0.0"
+}

@@ -1,0 +1,107 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "ASSIGN"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "Greater_Than_Sign"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "ID"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "Left_Curly_Bracket"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "Left_Parenthesis"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "Left_Square_Bracket"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "Less_Than_Sign"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "Right_Curly_Bracket"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "Right_Parenthesis"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "Right_Square_Bracket"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "Vertical_Line"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "WS"
+    }
+  ],
+  "checksum": "sha256:d9aa6ac4f39fb5e21bfbeba8c448b55a0d5a81e0e118e4befacb7b2551f24566",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:4e28c7059aed4c84b4341d1b4ffe29b55780288e40da7adf91396fbbef8dc3a1",
+    "entry": "main",
+    "file": "ebnf.parg",
+    "source_hash": "sha256:509bc780c8cb76c218300f2c82bf45f1eb1cde115da41ba42e4ff50148adcd79"
+  },
+  "kind": "semalume.semantics",
+  "language": "ebnf",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "ebnf.smls",
+    "hash": "sha256:fa55a347caca7bfb8f294534358390eda5a0ddaf12c1cbdc210bff20d5d029ea"
+  },
+  "vocabulary_version": "1.0.0"
+}
