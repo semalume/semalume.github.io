@@ -1,0 +1,101 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "selector": "Bracket_argument"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "Bracket_comment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.escape",
+      "selector": "Escape_sequence"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "Identifier"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.line",
+      "selector": "Line_comment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "Newline"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "selector": "Quoted_argument"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "Space"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "Unquoted_argument"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "lparen"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "rparen"
+    }
+  ],
+  "checksum": "sha256:1748d0cf90d70ba1ac02d340cecce9234f2666f04f45e3040a41ff1fa4513316",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:11abe9a031daa74df491f45fd3119d909b2033996a5fdda5516e283d92c8954d",
+    "entry": "main",
+    "file": "cmake.parg",
+    "source_hash": "sha256:c2c2723d780cfe185bb7394c1e12ed0a346fe5879c96d859bac4d83489196bc7"
+  },
+  "kind": "semalume.semantics",
+  "language": "cmake",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "cmake.smls",
+    "hash": "sha256:bdd9b83e92c22d6faed094b48994601f92baf3e69135faf05cd2b061eeb04b32"
+  },
+  "vocabulary_version": "1.0.0"
+}

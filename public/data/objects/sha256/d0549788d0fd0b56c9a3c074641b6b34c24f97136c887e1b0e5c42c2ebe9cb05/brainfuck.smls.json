@@ -1,0 +1,89 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "COMMA"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "DOT"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "GT"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "LPAREN"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "LT"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "MINUS"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "PLUS"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "RPAREN"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "WS"
+    }
+  ],
+  "checksum": "sha256:899f271b388d961f7e0f970673877707414a2d8f20e6958a5168fb131e0f1be4",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:015b7820d144e0e1f443bafb618294b083f60e88abf63c221e42f6891113b734",
+    "entry": "main",
+    "file": "brainfuck.parg",
+    "source_hash": "sha256:8916b181899471544432ddc341817a30104b0aa55b372479e9329fb5544d4b25"
+  },
+  "kind": "semalume.semantics",
+  "language": "brainfuck",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "brainfuck.smls",
+    "hash": "sha256:60a86bcc8c44b7c7f2bdf36fbf8275d96bcfdcf386dbce83ac839e49d3c5d92b"
+  },
+  "vocabulary_version": "1.0.0"
+}

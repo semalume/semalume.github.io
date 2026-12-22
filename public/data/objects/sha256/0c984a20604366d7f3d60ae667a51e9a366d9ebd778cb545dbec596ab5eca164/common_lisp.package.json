@@ -1,0 +1,69 @@
+{
+  "aliases": [
+    "cl",
+    "common-lisp",
+    "elisp",
+    "emacs-lisp",
+    "lisp"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:d9bb982ea1cb1b412b095d7ce3af8950888d27a0156fe1998f7af125fe140ee4",
+      "path": "common_lisp.parg.json",
+      "source_file_hash": "sha256:da86ba3659fbac7dd5c15d9462e4f63fcf0aeee6949e86c5e55d38c221afbb0b",
+      "source_hash": "sha256:da86ba3659fbac7dd5c15d9462e4f63fcf0aeee6949e86c5e55d38c221afbb0b"
+    },
+    "semantics": {
+      "checksum": "sha256:e768a4d60e1bfb1db29decfa0223ab35d208f7e15c1fab702d994fb23a845f4d",
+      "path": "common_lisp.smls.json",
+      "source_file_hash": "sha256:bdc23d3fa1eb106bc47cdfe70edd85e6891f79bc446d9fb83e3e6e591bbcedd6"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.cl",
+    "*.lisp",
+    "*.asd",
+    "*.el"
+  ],
+  "id": "common_lisp",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-common-lisp"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::CommonLisp",
+    "upstream_file": "lib/rouge/lexers/common_lisp.rb",
+    "upstream_tag": "common_lisp",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "common_lisp.parg",
+    "semantics": "common_lisp.smls"
+  },
+  "title": "Common Lisp",
+  "version": "1.0.0"
+}

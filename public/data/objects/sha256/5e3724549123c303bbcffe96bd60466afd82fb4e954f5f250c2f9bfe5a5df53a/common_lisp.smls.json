@@ -1,0 +1,65 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "ATOMIC_SYMBOL"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "WS"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "dot"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "lparen"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "rparen"
+    }
+  ],
+  "checksum": "sha256:e768a4d60e1bfb1db29decfa0223ab35d208f7e15c1fab702d994fb23a845f4d",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:d9bb982ea1cb1b412b095d7ce3af8950888d27a0156fe1998f7af125fe140ee4",
+    "entry": "main",
+    "file": "common_lisp.parg",
+    "source_hash": "sha256:da86ba3659fbac7dd5c15d9462e4f63fcf0aeee6949e86c5e55d38c221afbb0b"
+  },
+  "kind": "semalume.semantics",
+  "language": "common_lisp",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "common_lisp.smls",
+    "hash": "sha256:bdc23d3fa1eb106bc47cdfe70edd85e6891f79bc446d9fb83e3e6e591bbcedd6"
+  },
+  "vocabulary_version": "1.0.0"
+}

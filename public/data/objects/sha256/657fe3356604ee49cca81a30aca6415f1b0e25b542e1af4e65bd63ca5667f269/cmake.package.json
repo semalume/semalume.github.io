@@ -1,0 +1,63 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:11abe9a031daa74df491f45fd3119d909b2033996a5fdda5516e283d92c8954d",
+      "path": "cmake.parg.json",
+      "source_file_hash": "sha256:c2c2723d780cfe185bb7394c1e12ed0a346fe5879c96d859bac4d83489196bc7",
+      "source_hash": "sha256:c2c2723d780cfe185bb7394c1e12ed0a346fe5879c96d859bac4d83489196bc7"
+    },
+    "semantics": {
+      "checksum": "sha256:1748d0cf90d70ba1ac02d340cecce9234f2666f04f45e3040a41ff1fa4513316",
+      "path": "cmake.smls.json",
+      "source_file_hash": "sha256:bdd9b83e92c22d6faed094b48994601f92baf3e69135faf05cd2b061eeb04b32"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "CMakeLists.txt",
+    "*.cmake"
+  ],
+  "id": "cmake",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-cmake"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [
+      "Bracket comments and bracket strings are modeled for delimiter levels 0..16 equals signs; levels above 16 fall back to plain-text tokenization (as in the Lua port)."
+    ],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::CMake",
+    "upstream_file": "lib/rouge/lexers/cmake.rb",
+    "upstream_tag": "cmake",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "cmake.parg",
+    "semantics": "cmake.smls"
+  },
+  "title": "CMake",
+  "version": "1.0.0"
+}

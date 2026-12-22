@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "spice",
+    "spicelang"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:ef8c8ec96d991e28588adce3bda1b5ac05f26d381ef9db107d69feefb5161499",
+      "path": "spice.parg.json",
+      "source_file_hash": "sha256:cf6b9077612986e0b43028e57db764912c6300e1ac29f29b48cfebbb900ae94c",
+      "source_hash": "sha256:cf6b9077612986e0b43028e57db764912c6300e1ac29f29b48cfebbb900ae94c"
+    },
+    "semantics": {
+      "checksum": "sha256:24d96d2d225cf01eb3b76117593ee57a74234d3dff70fc6796a009021043737f",
+      "path": "spice.smls.json",
+      "source_file_hash": "sha256:8af3044183ec10957a60b319f0a279a6b2b31d692ea00c446b0b66fe1a9ea223"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.spice"
+  ],
+  "id": "spice",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [
+    "text/x-spice"
+  ],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.spice.SpiceLexer",
+    "upstream_file": "pygments/lexers/spice.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "spice.parg",
+    "semantics": "spice.smls"
+  },
+  "title": "Spice",
+  "version": "1.0.0"
+}

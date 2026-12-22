@@ -1,0 +1,52 @@
+{
+  "aliases": [
+    "capnp"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:08615cae17bfeb8702f6c9c7c3093b0fa267322657c6c3d60473dc2fec2a57e7",
+      "path": "capnp.parg.json",
+      "source_file_hash": "sha256:7209f2992f77291888e2c12fcd67472a9a6ffe5390d3f17f86a912ff3327da48",
+      "source_hash": "sha256:7209f2992f77291888e2c12fcd67472a9a6ffe5390d3f17f86a912ff3327da48"
+    },
+    "semantics": {
+      "checksum": "sha256:4692b1971dce2c665304bdd24c7d68b2983b0a06469b40f0667c077f66bfd773",
+      "path": "capnp.smls.json",
+      "source_file_hash": "sha256:6311345d5b5f6746cf28bb4962b1d29f9618d511b909809d8f6faefec446ecaf"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.capnp"
+  ],
+  "id": "capnp",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.capnproto.CapnProtoLexer",
+    "upstream_file": "pygments/lexers/capnproto.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "capnp.parg",
+    "semantics": "capnp.smls"
+  },
+  "title": "Cap'n Proto",
+  "version": "1.0.0"
+}
