@@ -210,6 +210,10 @@ const themeIssue = issueUrl(
           </div>
         </div>
       </div>
+      <div class="pg-inspect" id="pg-inspect" aria-live="polite">
+        <span class="pane-kicker">Inspector</span>
+        <span class="pg-inspect-body" id="pg-inspect-body">Move the caret in the source to trace capture → selector → role → style.</span>
+      </div>
     </section>
 
     <noscript>
@@ -743,6 +747,22 @@ const themeIssue = issueUrl(
       border-radius: 0.35rem;
     }
 
+    .pg-inspect {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      padding: 0.7rem 1.25rem;
+      border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      line-height: 1.5;
+    }
+
+    .pg-inspect-body {
+      color: color-mix(in srgb, currentColor 78%, transparent);
+      overflow-wrap: anywhere;
+    }
+
     /* ---- Theme rail ---- */
 
     .rail {
@@ -1054,6 +1074,7 @@ const themeIssue = issueUrl(
     const resetButton = byId<HTMLButtonElement>('pg-reset')
     const codeEl = byId<HTMLElement>('pg-code')
     const legendEl = byId<HTMLElement>('pg-legend')
+    const inspectBodyEl = byId<HTMLElement>('pg-inspect-body')
     const themeLabel = byId<HTMLElement>('pg-theme-label')
     const themePicker = byId<HTMLElement>('pg-themes')
     const themeCountEl = byId<HTMLElement>('pg-theme-count')
@@ -1350,6 +1371,42 @@ const themeIssue = issueUrl(
       } catch (error) {
         console.error(error)
         setStatus('This input could not be rendered by the wasm engine.', true)
+      }
+      inspectAtCaret()
+    }
+
+    function inspectAtCaret() {
+      if (!activeRuntime || typeof activeRuntime.explainJson !== 'function') return
+      const source = input.value
+      const caret = input.selectionStart ?? 0
+      const offset = new TextEncoder().encode(source.slice(0, caret)).length
+      try {
+        const info = JSON.parse(
+          activeRuntime.explainJson(source, offset, activeTheme?.text, vocabulary, undefined, undefined),
+        ) as {
+          text?: string
+          capture?: string
+          path?: string
+          binding?: { selector?: string; role?: string } | null
+          token?: { role?: string; modifiers?: string[] } | null
+          style?: { foreground?: string; bold?: boolean; italic?: boolean } | null
+        }
+        if (!info.token) {
+          inspectBodyEl.textContent = `offset ${offset}: no token`
+          return
+        }
+        const binding = info.binding?.role
+          ? `${info.binding.selector || 'rule'} → ${info.binding.role}`
+          : `default → ${info.token.role || 'text'}`
+        const modifiers = info.token.modifiers?.length ? ` [${info.token.modifiers.join(', ')}]` : ''
+        const style = info.style?.foreground
+          ? ` · ${info.style.foreground}${info.style.bold ? ' bold' : ''}${info.style.italic ? ' italic' : ''}`
+          : ''
+        inspectBodyEl.textContent =
+          `${JSON.stringify(info.text || '')} · capture ${info.capture || '—'}` +
+          `${info.path && info.path !== info.capture ? ` (${info.path})` : ''} · ${binding}${modifiers}${style}`
+      } catch (error) {
+        inspectBodyEl.textContent = `inspector unavailable: ${error instanceof Error ? error.message : String(error)}`
       }
     }
 
@@ -1765,6 +1822,11 @@ const themeIssue = issueUrl(
     })
 
     input.addEventListener('input', scheduleRender)
+    input.addEventListener('click', inspectAtCaret)
+    input.addEventListener('keyup', inspectAtCaret)
+    document.addEventListener('selectionchange', () => {
+      if (document.activeElement === input) inspectAtCaret()
+    })
     input.addEventListener('keydown', (event) => {
       if (event.key === 'Tab' && !event.shiftKey) {
         event.preventDefault()

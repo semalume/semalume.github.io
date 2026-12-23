@@ -4,7 +4,9 @@
 export class Runtime {
     free(): void;
     [Symbol.dispose](): void;
+    cstJson(input: string, entry?: string | null): string;
     editorTokensJson(input: string, encoding: string, entry?: string | null): string;
+    explainJson(input: string, offset: number, theme_json?: string | null, vocabulary_json?: string | null, profile_json?: string | null, entry?: string | null): string;
     formatJson(input: string, model_json: string | null | undefined, mode: string, start?: number | null, end?: number | null, offset?: number | null, typed?: string | null, entry?: string | null): string;
     constructor(grammar_json: string, classification_json: string, language?: string | null, embedded_json?: string | null);
     presentJson(input: string, theme_json: string, vocabulary_json: string, profile_json?: string | null, entry?: string | null): string;
@@ -27,7 +29,9 @@ export interface InitOutput {
     readonly memory: WebAssembly.Memory;
     readonly __wbg_runtime_free: (a: number, b: number) => void;
     readonly renderCss: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number, number];
+    readonly runtime_cstJson: (a: number, b: number, c: number, d: number, e: number) => [number, number, number, number];
     readonly runtime_editorTokensJson: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => [number, number, number, number];
+    readonly runtime_explainJson: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number) => [number, number, number, number];
     readonly runtime_formatJson: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number, m: number, n: number) => [number, number, number, number];
     readonly runtime_new: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => [number, number, number];
     readonly runtime_presentJson: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number) => [number, number, number, number];
