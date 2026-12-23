@@ -3,7 +3,9 @@
 export const memory: WebAssembly.Memory;
 export const __wbg_runtime_free: (a: number, b: number) => void;
 export const renderCss: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number, number];
+export const runtime_cstJson: (a: number, b: number, c: number, d: number, e: number) => [number, number, number, number];
 export const runtime_editorTokensJson: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => [number, number, number, number];
+export const runtime_explainJson: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number) => [number, number, number, number];
 export const runtime_formatJson: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number, m: number, n: number) => [number, number, number, number];
 export const runtime_new: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => [number, number, number];
 export const runtime_presentJson: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number) => [number, number, number, number];
