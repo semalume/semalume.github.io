@@ -1,9 +1,11 @@
 name: Refresh data snapshot
 
 # Downloads the latest `semalume-data` artifact from the grammars registry
-# workflow, regenerates public/data/ + src/data/data-distribution.json
-# deterministically, verifies the snapshot against the source and opens or
-# updates a pull request when the snapshot changed.
+# workflow (the canonical data build: manifest.json + SHA256SUMS +
+# artifacts/ + registry/), verifies its checksums and attestation,
+# regenerates public/data/ + src/data/data-distribution.json
+# deterministically from registry/, verifies the snapshot against the source
+# and opens or updates a pull request when the snapshot changed.
 #
 # Triggers: workflow_dispatch (optional run_id); repository_dispatch with
 # event_type `semalume-data-updated` (optional client_payload.run_id, sent by
@@ -75,12 +77,18 @@ jobs:
           gh run download "${{ steps.run.outputs.run_id }}" \
             --repo semalume/grammars --name semalume-data --dir "$RUNNER_TEMP/semalume-data"
 
+      - name: Verify canonical data artifact
+        run: |
+          set -euo pipefail
+          (cd "$RUNNER_TEMP/semalume-data" && sha256sum -c SHA256SUMS)
+          gh attestation verify "$RUNNER_TEMP/semalume-data/manifest.json" --repo semalume/grammars
+
       - name: Refresh data snapshot and verify
         run: |
           set -euo pipefail
-          node scripts/refresh-data-assets.mjs --source "$RUNNER_TEMP/semalume-data" --json > "$RUNNER_TEMP/refresh.json"
+          node scripts/refresh-data-assets.mjs --source "$RUNNER_TEMP/semalume-data/registry" --json > "$RUNNER_TEMP/refresh.json"
           cat "$RUNNER_TEMP/refresh.json"
-          node scripts/check-data-staleness.mjs --registry "$RUNNER_TEMP/semalume-data/index.json"
+          node scripts/check-data-staleness.mjs --registry "$RUNNER_TEMP/semalume-data/registry/index.json"
 
       - name: Open or update pull request
         run: |
@@ -109,7 +117,7 @@ jobs:
             cat > "$RUNNER_TEMP/pr-body.md" <<'EOF'
           Automated refresh of the site data snapshot from semalume/grammars registry run ${{ steps.run.outputs.run_id }}.
 
-          - source: semalume/grammars registry workflow artifact semalume-data
+          - source: semalume/grammars registry workflow artifact semalume-data (canonical data build, checksums + attestation verified)
           - generated with scripts/refresh-data-assets.mjs (build-data-assets --verify and --check passed)
           - staleness verified with scripts/check-data-staleness.mjs against the source registry index
           EOF
