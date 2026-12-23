@@ -2,26 +2,40 @@
 import Base from '../layouts/Base.astro'
 
 const specs = [
-  { code: 'SL 1', title: 'SMLS — the Semalume semantics language', body: 'Source syntax, imports of PARG artifacts and entries, classification bindings, embedded-language rules, and in-file tests.' },
-  { code: 'SL 2', title: 'Token stream and classification artifact format', body: 'The parsanol-tree/v2 span contract, sealed classification artifacts, checksum pairing, canonical JSON, and total-coverage rules.' },
-  { code: 'SL 3', title: 'Theme and styling model', body: 'Semantic roles, modifiers, style properties, output-media mappings, theme artifacts, and accessible defaults.' },
-  { code: 'SL 4', title: 'Grammar porting and import protocol', body: 'Provenance and licensing metadata, conversion rules from ANTLR, tree-sitter, and lexer definitions, and lint requirements.' },
-  { code: 'SL 5', title: 'Conformance protocol', body: 'Corpora, golden token streams, cross-runtime replay, checksum freezing, and promotion gates.' },
+  { n: 1, code: 'SML 1', title: 'Architecture, terminology, and model layers', body: 'The language model, PARG grammars, SMLS bindings, streams, themes, formatting, protocols, and the component boundaries between them.' },
+  { n: 2, code: 'SML 2', title: 'The Semalume semantics language (.smls)', body: 'SMLS source syntax, grammar imports and entries, classification bindings, embedded languages, and the semalume.semantics package.' },
+  { n: 3, code: 'SML 3', title: 'The Semalume theme language (.slt)', body: 'Semantic role selectors, modifiers, style properties, media mappings, theme artifacts, and the semalume.theme package.' },
+  { n: 4, code: 'SML 4', title: 'The Semalume formatting language (.smlf)', body: 'Formatting constructs, block and layout rules, options, and the semalume.formatting package.' },
+  { n: 5, code: 'SML 5', title: 'Vocabulary, roles, and modifiers', body: 'The portable semantic role hierarchy, modifiers, and vocabulary compatibility contract shared by all runtimes.' },
+  { n: 6, code: 'SML 6', title: 'Semantic stream model and serialization', body: 'Source identity, provenance, tokens, diagnostics, XML/JSON serialization, and canonical checksums.' },
+  { n: 7, code: 'SML 7', title: 'Syntax stream, lossless CST, and diagnostics', body: 'Span contracts, lossless CST nodes, recovery, trivia, incremental updates, and structured diagnostics.' },
+  { n: 8, code: 'SML 8', title: 'Presentation model and media projections', body: 'Role and modifier resolution into HTML/CSS, print/PDF, DOCX, LaTeX, ANSI, and editor semantic tokens.' },
+  { n: 9, code: 'SML 9', title: 'Packages, manifests, and data distribution', body: 'Artifact pairing, manifests, build layout, registries, bundles, collections, lockfiles, and checksum verification.' },
+  { n: 10, code: 'SML 10', title: 'Protocols: LSP 3.18/3.19 and SMP', body: 'Language Server Protocol conformance and the native Semalume Model Protocol for tools, editors, and agents.' },
+  { n: 11, code: 'SML 11', title: 'Embedded languages and multilingual streams', body: 'Embedding, delegation, literate compositions, nested grammars, and embedded-language token streams.' },
+  { n: 12, code: 'SML 12', title: 'Metanorma integration profile', body: 'Integration with Metanorma documents, themes, and publishing workflows.' },
+  { n: 13, code: 'SML 13', title: 'Conformance, corpora, and benchmarking', body: 'Corpus contracts, golden streams, cross-runtime replay, conformance gates, and benchmark receipts.' },
+  { n: 14, code: 'SML 14', title: 'Provenance, licensing, and release policy', body: 'Source provenance, upstream licensing and notices, artifact sealing, and release policy.' },
 ]
 ---
-<Base title="Documentation" description="Semalume specifications for SMLS, artifacts, themes, grammar porting, and conformance.">
+
+<Base title="Documentation" description="Semalume specifications for SMLS, artifacts, themes, formatting, protocols, and conformance.">
   <section class="py-16">
     <p class="text-sm font-semibold tracking-widest text-beam-cyan">SPECIFICATIONS</p>
     <h1 class="mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-white sm:text-5xl">Documentation</h1>
     <p class="mt-5 max-w-3xl text-lg leading-8 text-mist-300">
-      Semalume is specified as a small set of contracts: one classification language, one artifact
-      format, one theme model, one porting protocol, and one conformance gate. The source
-      specifications live in <a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/docs">semalume/docs</a>.
+      Semalume is specified by the SML 1–14 series: one semantics language, one artifact and package
+      format, one theme model, one formatting model, and one conformance protocol. The source
+      specifications live in <a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/docs">semalume/docs</a>
+      and the rendered specification site is at
+      <a class="text-beam-cyan hover:text-white" href="https://semalume.github.io/docs/">semalume.github.io/docs</a>.
     </p>
     <div class="mt-10 grid gap-4 md:grid-cols-2">
       {specs.map((spec) => (
         <article class="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-          <p class="font-mono text-xs tracking-widest text-beam-violet">{spec.code}</p>
+          <p class="font-mono text-xs tracking-widest text-beam-violet">
+            <a class="hover:text-white" href={`https://github.com/semalume/docs/blob/main/sources/${spec.n}/document.adoc`}>{spec.code}</a>
+          </p>
           <h2 class="mt-2 text-xl font-semibold text-white">{spec.title}</h2>
           <p class="mt-3 text-sm leading-6 text-mist-300">{spec.body}</p>
         </article>
@@ -29,15 +43,23 @@ const specs = [
     </div>
     <div class="mt-10 rounded-2xl border border-white/10 bg-ink-900/60 p-6">
       <h2 class="text-lg font-semibold text-white">Quick start</h2>
-      <pre class="mt-4 overflow-x-auto font-mono text-sm text-mist-300"># Ruby runtime
+      <pre class="mt-4 overflow-x-auto font-mono text-sm text-mist-300"># Rust
+cargo add semalume
+
+# Ruby
 gem install semalume
 
-# TypeScript
-npm install semalume
-
 # Python
-pip install semalume</pre>
-      <p class="mt-4 text-sm text-mist-500">Runtimes are being built across the fleet; follow the repositories for progress.</p>
+pip install semalume
+
+# TypeScript / wasm
+npm install semalume</pre>
+      <p class="mt-4 text-sm text-mist-500">
+        All four runtimes are published: <a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/semalume-rs">semalume-rs</a>,
+        <a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/semalume-ruby">semalume-ruby</a>,
+        <a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/semalume-py">semalume-py</a>, and
+        <a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/semalume-ts">semalume-ts</a>.
+      </p>
     </div>
   </section>
 </Base>

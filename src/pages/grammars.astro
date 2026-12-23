@@ -6,10 +6,17 @@ import Base from '../layouts/Base.astro'
 const siteRoot = process.cwd()
 
 function readJson(relativePath: string): any {
+  const path = join(siteRoot, relativePath)
+  let text: string
   try {
-    return JSON.parse(readFileSync(join(siteRoot, relativePath), 'utf8'))
-  } catch {
-    return null
+    text = readFileSync(path, 'utf8')
+  } catch (error) {
+    throw new Error(`Unable to read ${relativePath}: ${error instanceof Error ? error.message : String(error)}`)
+  }
+  try {
+    return JSON.parse(text)
+  } catch (error) {
+    throw new Error(`Invalid JSON in ${relativePath}: ${error instanceof Error ? error.message : String(error)}`)
   }
 }
 
@@ -26,9 +33,15 @@ function compareVersions(left: string, right: string): number {
 // The catalog is derived at build time from the published registry snapshot
 // plus the generated playground metadata — never from a hardcoded language
 // list. Anything added to the registry appears here on the next snapshot.
-const registry = readJson('public/data/index.json') || { artifacts: [] }
-const meta = readJson('public/playground/meta.json') || { languages: [] }
-const metaLanguageById = new Map<string, any>((meta.languages || []).map((entry: any) => [entry.id, entry]))
+const registry = readJson('public/data/index.json')
+if (!registry || !Array.isArray(registry.artifacts)) {
+  throw new Error('public/data/index.json must contain an artifacts array')
+}
+const meta = readJson('public/playground/meta.json')
+if (!meta || !Array.isArray(meta.languages)) {
+  throw new Error('public/playground/meta.json must contain a languages array')
+}
+const metaLanguageById = new Map<string, any>(meta.languages.map((entry: any) => [entry.id, entry]))
 
 const latestById = new Map<string, any>()
 for (const artifact of registry.artifacts || []) {

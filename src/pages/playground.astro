@@ -6,10 +6,17 @@ import Base from '../layouts/Base.astro'
 const siteRoot = process.cwd()
 
 function readJson(relativePath: string): any {
+  const path = join(siteRoot, relativePath)
+  let text: string
   try {
-    return JSON.parse(readFileSync(join(siteRoot, relativePath), 'utf8'))
-  } catch {
-    return null
+    text = readFileSync(path, 'utf8')
+  } catch (error) {
+    throw new Error(`Unable to read ${relativePath}: ${error instanceof Error ? error.message : String(error)}`)
+  }
+  try {
+    return JSON.parse(text)
+  } catch (error) {
+    throw new Error(`Invalid JSON in ${relativePath}: ${error instanceof Error ? error.message : String(error)}`)
   }
 }
 
@@ -26,13 +33,22 @@ function compareVersions(left: string, right: string): number {
 // Build-time snapshot of the published registry + generated playground metadata.
 // The client re-resolves all of this through /playground/register.json at boot,
 // so these server-rendered lists are both the no-JS default and the initial paint.
-const registry = readJson('public/data/index.json') || { artifacts: [] }
-const meta = readJson('public/playground/meta.json') || { languages: [], themes: [] }
-const samplesFile = readJson('public/playground/samples.json') || { samples: {} }
-const samples: Record<string, string> = samplesFile.samples || {}
+const registry = readJson('public/data/index.json')
+if (!registry || !Array.isArray(registry.artifacts)) {
+  throw new Error('public/data/index.json must contain an artifacts array')
+}
+const meta = readJson('public/playground/meta.json')
+if (!meta || !Array.isArray(meta.languages) || !Array.isArray(meta.themes)) {
+  throw new Error('public/playground/meta.json must contain languages and themes arrays')
+}
+const samplesFile = readJson('public/playground/samples.json')
+if (!samplesFile || typeof samplesFile.samples !== 'object' || samplesFile.samples === null) {
+  throw new Error('public/playground/samples.json must contain a samples object')
+}
+const samples: Record<string, string> = samplesFile.samples
 
-const metaLanguageById = new Map<string, any>((meta.languages || []).map((entry: any) => [entry.id, entry]))
-const metaThemeById = new Map<string, any>((meta.themes || []).map((entry: any) => [entry.id, entry]))
+const metaLanguageById = new Map<string, any>(meta.languages.map((entry: any) => [entry.id, entry]))
+const metaThemeById = new Map<string, any>(meta.themes.map((entry: any) => [entry.id, entry]))
 
 function latestArtifacts(kind: string): any[] {
   const byId = new Map<string, any>()
@@ -168,7 +184,8 @@ const themeIssue = issueUrl(
             Browse all <span id="pg-catalog-count">{languages.length.toLocaleString('en-US')} languages</span> <span aria-hidden="true">→</span>
           </a>
         </div>
-        <p class="bench-status" id="pg-status" aria-live="polite">Loading the register…</p>
+        <p class="bench-status" id="pg-status">Loading the register…</p>
+        <span class="sr-only" id="pg-announcer" aria-live="polite" aria-atomic="true"></span>
       </div>
 
       <div class="panes">
@@ -1032,6 +1049,7 @@ const themeIssue = issueUrl(
     const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
     const bench = byId<HTMLElement>('pg-bench')
     const statusEl = byId<HTMLElement>('pg-status')
+    const announcerEl = byId<HTMLElement>('pg-announcer')
     const input = byId<HTMLTextAreaElement>('pg-input')
     const resetButton = byId<HTMLButtonElement>('pg-reset')
     const codeEl = byId<HTMLElement>('pg-code')
@@ -1283,9 +1301,17 @@ const themeIssue = issueUrl(
       return style
     }
 
-    function setStatus(message: string, isError = false) {
+    function announce(message: string) {
+      announcerEl.textContent = ''
+      window.setTimeout(() => {
+        announcerEl.textContent = message
+      }, 0)
+    }
+
+    function setStatus(message: string, isError = false, live = false) {
       statusEl.textContent = message
       bench.dataset.state = isError ? 'error' : 'ready'
+      if (live || isError) announce(message)
     }
 
     function sweep() {
@@ -1359,7 +1385,7 @@ const themeIssue = issueUrl(
       const entry = languageById.get(id)
       if (!entry) throw new Error(`unknown language: ${JSON.stringify(id)}`)
       const requestId = ++languageRequestId
-      if (options.announce !== false) setStatus(`Loading ${entry.title}…`)
+      if (options.announce !== false) setStatus(`Loading ${entry.title}…`, false, true)
       const loaded = await loadLanguageData(id)
       if (requestId !== languageRequestId) return
       activeLanguage = entry
@@ -1374,7 +1400,7 @@ const themeIssue = issueUrl(
     async function selectTheme(id: string, options: { animate?: boolean; announce?: boolean } = {}) {
       const requestId = ++themeRequestId
       const known = themeById.get(id)
-      if (options.announce !== false) setStatus(`Loading theme ${known ? known.name : id}…`)
+      if (options.announce !== false) setStatus(`Loading theme ${known ? known.name : id}…`, false, true)
       const loaded = await loadThemeData(id)
       if (requestId !== themeRequestId) return
       activeTheme = loaded
