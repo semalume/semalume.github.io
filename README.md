@@ -97,6 +97,45 @@ read grammars artifacts and push branches/PRs; when it is not configured the
 workflow exits successfully with a notice instead of failing, and the daily
 schedule picks up the refresh once the secret is added.
 
+## Status receipts: benchmark & conformance
+
+The `/status` page publishes summaries derived from the benchmark and
+conformance receipts produced by `semalume/grammars` (`receipts/`): conformance
+pass counts (format, LSP, semantic-lint, SMP) and benchmark latency / throughput
+/ payload summaries (competitive fresh-process tokenize vs Pygments/Rouge, warm
+in-process tokenize, four-runtime JSON tokenize, per-engine comparison,
+incremental reparse, and the runtime payload budget).
+
+The source receipts are checked in as a snapshot under
+`src/data/grammars-receipts/`, so builds and drift gates need no network or
+sibling checkout:
+
+```sh
+# Refresh the snapshot from a sibling grammars checkout (default ../grammars/receipts;
+# override with --source DIR). Adds/updates only; stale files are reported, never deleted.
+npm run receipts:sync
+
+# Fail when the snapshot drifts from the sibling checkout (optional, local).
+npm run check:receipts:upstream
+
+# Regenerate src/data/site-receipts.json (benchmarks + conformance summaries).
+npm run build:receipts
+
+# Drift gate: generated receipts must match the checked-in snapshots byte-for-byte.
+npm run check:receipts
+
+# Negative drift tests (snapshot edits, failing conformance, txt mismatch,
+# unknown files, sync behavior).
+npm run check:receipts:test
+```
+
+Every snapshot file's sha256 is recorded in `src/data/site-receipts.json`.
+`build-status-receipts.mjs` also verifies that each conformance suite passed,
+that the `.txt` summary lines match the JSON receipts, that benchmark samples
+match their iteration counts, that shared inputs agree across receipts, and
+that load-budget token parity holds. `check:receipts` and
+`check:receipts:test` run in the build-check and deploy workflows.
+
 ## Playground and language catalog
 
 The playground (`/playground`) and the language catalog (`/grammars`) are

@@ -13,6 +13,13 @@ const registry = receipts.registry
 const counts = registry.counts
 const grammar = receipts.grammar_profiles
 const themes = receipts.themes
+const benchmarks = receipts.benchmarks
+const conformance = receipts.conformance
+const competitive = benchmarks.competitive
+const warm = benchmarks.warm
+const engines = benchmarks.engines
+const incremental = benchmarks.incremental
+const loadBudget = benchmarks.load_budget
 
 const formatCount = (value: number) => Number(value || 0).toLocaleString('en-US')
 const formatBytes = (bytes: number) => {
@@ -22,6 +29,56 @@ const formatBytes = (bytes: number) => {
   return `${bytes} B`
 }
 const shortSha = (value: string | null) => (value ? value.replace(/^sha256:/, '').slice(0, 16) + '…' : '—')
+const formatMs = (value: number | null | undefined) => {
+  if (value === null || value === undefined) return '—'
+  const n = Number(value)
+  if (!Number.isFinite(n)) return '—'
+  if (n >= 1000) return `${(n / 1000).toFixed(2)} s`
+  if (n >= 10) return `${n.toFixed(1)} ms`
+  if (n >= 1) return `${n.toFixed(2)} ms`
+  return `${n.toFixed(3)} ms`
+}
+const formatUs = (value: number | null | undefined) => {
+  if (value === null || value === undefined) return '—'
+  const n = Number(value)
+  if (!Number.isFinite(n)) return '—'
+  return n >= 1000 ? `${(n / 1000).toFixed(2)} ms` : `${n.toFixed(1)} µs`
+}
+const formatRate = (value: number | null | undefined) =>
+  value === null || value === undefined ? '—' : `${formatCount(Math.round(Number(value)))} tok/s`
+const formatMb = (value: number | null | undefined) =>
+  value === null || value === undefined ? '—' : `${Number(value).toFixed(Number(value) >= 1 ? 2 : 3)} MB/s`
+// Speedup = reference median ÷ Semalume median (>1 means Semalume was faster).
+const formatSpeedup = (value: number | null | undefined) =>
+  value === null || value === undefined ? '—' : `${Number(value).toFixed(Number(value) >= 1 ? 2 : 3)}×`
+// Engine comparison ratio = engine time ÷ Rust time (<1 means the engine took less time).
+const formatRelativeTime = (value: number | null | undefined) =>
+  value === null || value === undefined ? '—' : `${Number(value).toFixed(2)}×`
+const formatPercent = (value: number | null | undefined) =>
+  value === null || value === undefined ? '—' : `${(Number(value) * 100).toFixed(1)}%`
+
+const conformanceLabels: Record<string, string> = {
+  format: 'Formatting',
+  lsp: 'LSP',
+  'semantic-lint': 'Semantic lint',
+  smp: 'SMP',
+}
+const conformanceTarget = (target: any): string => {
+  if (!target) return ''
+  const parts: string[] = []
+  if (target.lsp_target) parts.push(`LSP ${target.lsp_target}${target.lsp319_gated ? ' · 3.19 gated' : ''}`)
+  if (target.protocol) parts.push(`${String(target.protocol).toUpperCase()} ${target.protocol_version || ''}`.trim())
+  if (target.profile) parts.push(`${target.profile}${target.language ? ` (${target.language})` : ''}`)
+  return parts.join(' · ')
+}
+
+const warmJson = (warm.languages as any[]).find((entry) => entry.language === 'json') || {}
+const competitiveJsonLarge =
+  (competitive.tokenize as any[]).find((entry) => entry.language === 'json' && entry.scope === 'large') || {}
+const runtimeArtifact = loadBudget.runtime_artifact || {}
+const formatting = competitive.formatting || {}
+const coldWarm = competitive.cold_vs_warm || {}
+const incrementalResult = incremental || {}
 
 const checkLabels: Record<string, string> = {
   registry_sha256_matches_metadata: 'registry index sha256 matches data-distribution.json',
@@ -31,6 +88,14 @@ const checkLabels: Record<string, string> = {
   bundles_tarball_sha256_ok: 'bundle tarball sha256 matches the published digest',
   published_bundles_locked: 'published bundles match the immutable append-only lock',
   samples_within_registry: 'playground samples reference only registry languages',
+  grammars_receipts_present: 'expected benchmark/conformance receipt snapshots are present and parse',
+  grammars_receipts_recognized: 'every snapshot file is one of the summarised receipts',
+  grammars_receipts_kinds_match: 'each snapshot declares its expected receipt kind',
+  conformance_suites_pass: 'every conformance suite passed every check (failures empty)',
+  conformance_txt_summaries_match: 'checked-in .txt conformance summaries match their JSON receipts',
+  benchmark_samples_match_iterations: 'every timed benchmark records one sample per iteration',
+  benchmark_inputs_consistent: 'shared benchmark inputs agree on bytes and sha256 across receipts',
+  load_budget_token_parity: 'load-budget token parity verified across artifact languages',
 }
 const checkEntries = Object.entries(receipts.checks as Record<string, boolean>)
 
@@ -40,7 +105,10 @@ const gates = [
   { command: 'npm run check:staleness', detail: 'pinned-bundle self-consistency; optional --registry compares against the latest registry' },
   { command: 'npm run check:immutability', detail: 'negative tests that tampered published bundles are rejected' },
   { command: 'npm run check:meta', detail: 'drift gate for playground meta.json + samples.json' },
-  { command: 'npm run check:receipts', detail: 'drift gate for this receipts file' },
+  { command: 'npm run check:receipts', detail: 'drift gate: generated benchmark/conformance summaries must match the checked-in receipt snapshots' },
+  { command: 'npm run check:receipts:test', detail: 'negative drift tests: snapshot edits, failing conformance, txt mismatch, unknown files, sync behavior' },
+  { command: 'npm run check:receipts:upstream', detail: 'optional: fails when src/data/grammars-receipts/ drifts from a sibling ../grammars/receipts checkout' },
+  { command: 'npm run receipts:sync', detail: 'refresh the receipt snapshot from ../grammars/receipts (adds/updates only; never deletes)' },
   { command: 'npm run check:register', detail: 'register resolution, URL rebasing, and sha256 verification smoke test' },
   { command: 'npm run check:conformance', detail: 'built-site conformance: routes, home elements, data assets, internal links' },
   { command: 'npm run check:a11y', detail: 'static accessibility checks incl. contrast, focus-visible, reduced motion, 16px mobile inputs' },
@@ -58,7 +126,7 @@ const stats = [
 
 <Base
   title="Status & receipts"
-  description="Semalume site status: registry snapshot version and age, grammar profiles, corpus declarations, integrity receipts, bundle checksums, and CI gate status."
+  description="Semalume site status: registry snapshot version and age, grammar profiles, corpus declarations, conformance pass counts, benchmark latency/throughput/payload receipts, integrity checks, bundle checksums, and CI gate status."
 >
   <section class="py-16">
     <p class="text-sm font-semibold tracking-widest text-beam-cyan">STATUS &amp; RECEIPTS</p>
@@ -227,11 +295,405 @@ const stats = [
   </section>
 
   <section class="border-t border-white/10 py-14">
-    <p class="text-sm font-semibold tracking-widest text-beam-cyan">CONFORMANCE &amp; BENCHMARK RECEIPTS</p>
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">CONFORMANCE RECEIPTS</p>
+    <h2 class="mt-2 text-3xl font-semibold tracking-tight text-white">Pass counts, straight from the checked-in receipts.</h2>
+    <p class="mt-4 max-w-3xl leading-7 text-mist-300">
+      Counts are generated from the receipt snapshots in
+      <code class="font-mono text-mist-300">src/data/grammars-receipts/</code>, copied from
+      <a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/grammars/tree/main/receipts">semalume/grammars receipts</a>,
+      by <code class="font-mono text-mist-300">scripts/build-status-receipts.mjs</code>. Every snapshot's sha256 is
+      pinned in the generated file, so a receipt change without regeneration fails
+      <code class="font-mono text-mist-300">npm run check:receipts</code>.
+    </p>
+    <div class="mt-6 flex flex-wrap items-center gap-3 font-mono text-xs">
+      <span class:list={[
+        'inline-flex items-center gap-2 rounded-full border px-3 py-1',
+        conformance.totals.pass
+          ? 'border-beam-cyan/50 text-beam-cyan'
+          : 'border-beam-pink/60 text-beam-pink',
+      ]}>
+        <span class="inline-block h-2 w-2 rounded-full" style={`background:${conformance.totals.pass ? 'var(--color-beam-cyan)' : 'var(--color-beam-pink)'}`}></span>
+        {formatCount(conformance.totals.passed)}/{formatCount(conformance.totals.checks)} conformance checks pass · {formatCount(conformance.totals.suites)} suites
+      </span>
+      <span class="text-mist-500">
+        {formatCount(conformance.sources.length)} JSON receipts · {formatCount(conformance.totals.failed)} failures
+      </span>
+    </div>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {(conformance.suites as any[]).map((suite) => (
+        <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+          <div class="flex items-center justify-between gap-2">
+            <p class="font-mono text-xs uppercase tracking-widest text-mist-500">{conformanceLabels[suite.id] || suite.id}</p>
+            <span class:list={[
+              'rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest',
+              suite.pass ? 'border-beam-cyan/50 text-beam-cyan' : 'border-beam-pink/60 text-beam-pink',
+            ]}>{suite.pass ? 'pass' : 'fail'}</span>
+          </div>
+          <p class="mt-2 text-2xl font-semibold text-white">
+            {formatCount(suite.passed)}<span class="text-mist-500">/{formatCount(suite.checks)}</span>
+          </p>
+          <p class="mt-1 text-sm text-mist-500">{conformanceTarget(suite.target) || suite.tool}</p>
+          <p class="mt-3 break-all font-mono text-[11px] text-mist-500">
+            {suite.source} · {shortSha(suite.source_sha256)}
+          </p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="border-t border-white/10 py-14">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">BENCHMARK RECEIPTS</p>
+    <h2 class="mt-2 text-3xl font-semibold tracking-tight text-white">Latency, throughput, payload.</h2>
+    <p class="mt-4 max-w-3xl leading-7 text-mist-300">
+      Every number below is summarised from the checked-in receipts produced by the grammars benchmark tools
+      (<code class="font-mono text-mist-300">benchmark_competitive.rb</code>,
+      <code class="font-mono text-mist-300">benchmark_warm.rb</code>,
+      <code class="font-mono text-mist-300">benchmark.rb</code>,
+      <code class="font-mono text-mist-300">incremental_benchmark.rb</code>,
+      <code class="font-mono text-mist-300">load_budget.rb</code>). Medians are published as recorded, including
+      where Semalume trails a reference lexer.
+    </p>
+    {competitive.waiver?.details && (
+      <p class="mt-3 max-w-3xl text-sm leading-6 text-mist-500">{competitive.waiver.details}</p>
+    )}
+    <dl class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <dt class="font-mono text-xs uppercase tracking-widest text-mist-500">Warm tokenize · JSON 50 KB</dt>
+        <dd class="mt-2 text-2xl font-semibold text-white">{formatMs(warmJson.rust?.median_ms)}</dd>
+        <dd class="mt-1 text-sm text-mist-500">
+          {formatCount(warmJson.tokens)} tokens · {formatCount(warm.iterations)} samples · {formatSpeedup(warmJson.speedups?.vs_pygments)} vs Pygments
+        </dd>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <dt class="font-mono text-xs uppercase tracking-widest text-mist-500">Fresh-process CLI · JSON 50 KB</dt>
+        <dd class="mt-2 text-2xl font-semibold text-white">{formatMs(competitiveJsonLarge.semalume?.median_ms)}</dd>
+        <dd class="mt-1 text-sm text-mist-500">
+          {formatRate(competitiveJsonLarge.semalume?.tokens_per_second)} · {formatBytes(competitiveJsonLarge.input_bytes)} payload · includes startup
+        </dd>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <dt class="font-mono text-xs uppercase tracking-widest text-mist-500">Runtime payload · {formatCount(runtimeArtifact.files)} artifacts</dt>
+        <dd class="mt-2 text-2xl font-semibold text-white">{formatBytes(runtimeArtifact.bytes)}</dd>
+        <dd class="mt-1 text-sm text-mist-500">
+          {formatPercent(1 - Number(runtimeArtifact.reduction_ratio || 0))} smaller than the {formatBytes(runtimeArtifact.baseline_bytes)} pre-strip baseline
+        </dd>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <dt class="font-mono text-xs uppercase tracking-widest text-mist-500">Incremental edit · JSON {formatBytes(incrementalResult.input_bytes)}</dt>
+        <dd class="mt-2 text-2xl font-semibold text-white">{formatMs(incrementalResult.incremental_change_ms)}</dd>
+        <dd class="mt-1 text-sm text-mist-500">
+          {formatSpeedup(incrementalResult.change_speedup_vs_full_tokenize)} faster than full tokenize ({formatMs(incrementalResult.full_tokenize_ms)})
+        </dd>
+      </div>
+    </dl>
+
+    <h3 class="mt-12 text-xl font-semibold text-white">Competitive tokenization <span class="text-sm font-normal text-mist-500">fresh-process CLI vs in-process reference lexers</span></h3>
+    <p class="mt-1 text-sm text-mist-500">
+      Speedup = reference median ÷ Semalume median (&gt;1 means Semalume was faster). Semalume CLI timings include
+      process startup, artifact load and output serialization; references are in-process warm timings.
+    </p>
+    <div class="mt-4 overflow-x-auto rounded-2xl border border-white/10">
+      <table class="w-full min-w-[54rem] border-collapse text-left text-sm">
+        <caption class="sr-only">Competitive tokenization: Semalume fresh-process CLI compared with Pygments and Rouge on corpus and ~50 KB inputs</caption>
+        <thead>
+          <tr class="border-b border-white/10 bg-ink-900/60 font-mono text-[11px] uppercase tracking-widest text-mist-500">
+            <th scope="col" class="px-4 py-3 font-medium">Language</th>
+            <th scope="col" class="px-4 py-3 font-medium">Scope</th>
+            <th scope="col" class="px-4 py-3 font-medium">Payload</th>
+            <th scope="col" class="px-4 py-3 font-medium">Semalume</th>
+            <th scope="col" class="px-4 py-3 font-medium">Throughput</th>
+            <th scope="col" class="px-4 py-3 font-medium">vs Pygments</th>
+            <th scope="col" class="px-4 py-3 font-medium">vs Rouge</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/10">
+          {(competitive.tokenize as any[]).map((row) => {
+            const references = row.references || []
+            const pygments = references.find((reference: any) => reference.id === 'pygments')
+            const rouge = references.find((reference: any) => reference.id === 'rouge')
+            return (
+              <tr class="align-top">
+                <td class="px-4 py-3 font-mono text-xs text-beam-cyan">{row.language}</td>
+                <td class="px-4 py-3 text-xs text-mist-500">{row.scope}</td>
+                <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">
+                  {formatBytes(row.input_bytes)} · {formatCount(row.tokens)} tok
+                </td>
+                <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">{formatMs(row.semalume?.median_ms)}</td>
+                <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">{formatRate(row.semalume?.tokens_per_second)}</td>
+                <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">
+                  {pygments ? formatSpeedup(row.speedups?.vs_pygments) : <span class="text-mist-500">skipped</span>}
+                </td>
+                <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">
+                  {rouge ? formatSpeedup(row.speedups?.vs_rouge) : <span class="text-mist-500">skipped</span>}
+                </td>
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="mt-12 text-xl font-semibold text-white">Warm in-process tokenization <span class="text-sm font-normal text-mist-500">{formatCount(warm.iterations)} samples per engine</span></h3>
+    <p class="mt-1 text-sm text-mist-500">{warm.methodology}</p>
+    <div class="mt-4 overflow-x-auto rounded-2xl border border-white/10">
+      <table class="w-full min-w-[48rem] border-collapse text-left text-sm">
+        <caption class="sr-only">Warm in-process tokenization medians for Rust, Pygments and Rouge on the competitive large inputs</caption>
+        <thead>
+          <tr class="border-b border-white/10 bg-ink-900/60 font-mono text-[11px] uppercase tracking-widest text-mist-500">
+            <th scope="col" class="px-4 py-3 font-medium">Language</th>
+            <th scope="col" class="px-4 py-3 font-medium">Payload</th>
+            <th scope="col" class="px-4 py-3 font-medium">Rust warm</th>
+            <th scope="col" class="px-4 py-3 font-medium">Pygments</th>
+            <th scope="col" class="px-4 py-3 font-medium">Rouge</th>
+            <th scope="col" class="px-4 py-3 font-medium">vs Pygments</th>
+            <th scope="col" class="px-4 py-3 font-medium">vs Rouge</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/10">
+          {(warm.languages as any[]).map((row) => (
+            <tr class="align-top">
+              <td class="px-4 py-3 font-mono text-xs text-beam-cyan">{row.language}</td>
+              <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">
+                {formatBytes(row.input_bytes)} · {formatCount(row.tokens)} tok
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">{formatMs(row.rust?.median_ms)}</td>
+              <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">{formatMs(row.pygments?.median_ms)}</td>
+              <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">{formatMs(row.rouge?.median_ms)}</td>
+              <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">
+                {row.pygments ? formatSpeedup(row.speedups?.vs_pygments) : <span class="text-mist-500">skipped</span>}
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">
+                {row.rouge ? formatSpeedup(row.speedups?.vs_rouge) : <span class="text-mist-500">skipped</span>}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-12 grid gap-5 lg:grid-cols-2">
+      <div>
+        <h3 class="text-xl font-semibold text-white">Four runtimes, one JSON input</h3>
+        <p class="mt-1 text-sm text-mist-500">
+          {formatBytes(competitive.runtimes_json?.input_bytes)} synthetic JSON input · {formatCount(competitive.runtimes_json?.iterations)} timed iterations after {formatCount(competitive.runtimes_json?.warmup)} warmups.
+        </p>
+        <div class="mt-4 overflow-x-auto rounded-2xl border border-white/10">
+          <table class="w-full min-w-[34rem] border-collapse text-left text-sm">
+            <caption class="sr-only">Four runtime JSON tokenize medians: Rust CLI, Ruby Magnus, Python PyO3, TypeScript wasm</caption>
+            <thead>
+              <tr class="border-b border-white/10 bg-ink-900/60 font-mono text-[11px] uppercase tracking-widest text-mist-500">
+                <th scope="col" class="px-4 py-3 font-medium">Runtime</th>
+                <th scope="col" class="px-4 py-3 font-medium">Method</th>
+                <th scope="col" class="px-4 py-3 font-medium">Median</th>
+                <th scope="col" class="px-4 py-3 font-medium">Throughput</th>
+                <th scope="col" class="px-4 py-3 font-medium">MB/s</th>
+                <th scope="col" class="px-4 py-3 font-medium">Tokens match</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10">
+              {((competitive.runtimes_json?.runtimes as any[]) || []).map((runtime) => (
+                <tr class="align-top">
+                  <td class="px-4 py-3 font-mono text-xs text-beam-cyan">{runtime.id}</td>
+                  <td class="px-4 py-3 font-mono text-[11px] text-mist-500">{runtime.method}</td>
+                  <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">{formatMs(runtime.median_ms)}</td>
+                  <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">{formatRate(runtime.tokens_per_second)}</td>
+                  <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">{formatMb(runtime.mb_per_second)}</td>
+                  <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">
+                    {runtime.id === 'rust-cli' ? 'baseline' : runtime.tokens_match_rust_cli === true ? 'yes' : runtime.tokens_match_rust_cli === false ? 'no' : '—'}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3 class="text-xl font-semibold text-white">Engine comparison <span class="text-sm font-normal text-mist-500">in-process, per iteration</span></h3>
+        <p class="mt-1 text-sm text-mist-500">
+          {formatBytes(engines.input?.bytes)} JSON input · {formatCount(engines.iterations)} iterations after {formatCount(engines.warmup)} warmups.
+          Times vs Rust: 1.00× is the same time as the Rust engine; &lt;1× took less time, &gt;1× took more.
+        </p>
+        <div class="mt-4 overflow-x-auto rounded-2xl border border-white/10">
+          <table class="w-full min-w-[26rem] border-collapse text-left text-sm">
+            <caption class="sr-only">Per-iteration engine comparison on the JSON large input relative to the Rust engine</caption>
+            <thead>
+              <tr class="border-b border-white/10 bg-ink-900/60 font-mono text-[11px] uppercase tracking-widest text-mist-500">
+                <th scope="col" class="px-4 py-3 font-medium">Engine</th>
+                <th scope="col" class="px-4 py-3 font-medium">Kind</th>
+                <th scope="col" class="px-4 py-3 font-medium">Per iteration</th>
+                <th scope="col" class="px-4 py-3 font-medium">Time vs Rust</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10">
+              {(engines.results as any[]).map((row) => (
+                <tr class="align-top">
+                  <td class="px-4 py-3 font-mono text-xs text-beam-cyan">{row.id}</td>
+                  <td class="px-4 py-3 font-mono text-[11px] text-mist-500">{row.kind}</td>
+                  <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">{formatUs(row.per_iteration_us)}</td>
+                  <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">{formatRelativeTime(row.ratio_vs_rust)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 grid gap-5 lg:grid-cols-2">
+      <div class="rounded-2xl border border-white/10 bg-ink-900/60 p-6">
+        <h3 class="text-lg font-semibold text-white">Formatting <span class="text-sm font-normal text-mist-500">json-large.json · {formatBytes(formatting.input_bytes)}</span></h3>
+        <dl class="mt-4 grid gap-3 text-sm">
+          <div class="flex items-baseline justify-between gap-4">
+            <dt class="text-mist-500">Full document</dt>
+            <dd class="font-mono text-mist-300">{formatMs(formatting.full?.median_ms)} · {formatCount(formatting.full?.edits)} edit · {formatBytes(formatting.full?.formatted_bytes)} out</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-4">
+            <dt class="text-mist-500">Range {formatting.range?.range || ''}</dt>
+            <dd class="font-mono text-mist-300">{formatMs(formatting.range?.median_ms)} · {formatCount(formatting.range?.edits)} edits · {formatBytes(formatting.range?.formatted_bytes)} out</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-4">
+            <dt class="text-mist-500">Throughput (full / range)</dt>
+            <dd class="font-mono text-mist-300">{formatMb(formatting.full?.mb_per_second)} / {formatMb(formatting.range?.mb_per_second)}</dd>
+          </div>
+        </dl>
+        <p class="mt-3 text-xs text-mist-500">CLI wall times: includes process startup and artifact load.</p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-ink-900/60 p-6">
+        <h3 class="text-lg font-semibold text-white">Cold start vs warm <span class="text-sm font-normal text-mist-500">{formatBytes(coldWarm.tiny_input_bytes)} JSON case</span></h3>
+        <dl class="mt-4 grid gap-3 text-sm">
+          <div class="flex items-baseline justify-between gap-4">
+            <dt class="text-mist-500">Rust CLI fresh process</dt>
+            <dd class="font-mono text-mist-300">{formatMs(coldWarm.rust_cli_fresh_process?.median_ms)} median · {formatMs(coldWarm.rust_cli_fresh_process?.min_ms)}–{formatMs(coldWarm.rust_cli_fresh_process?.max_ms)} range · first {formatMs(coldWarm.rust_cli_fresh_process?.first_run_ms)}</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-4">
+            <dt class="text-mist-500">Rust engine in-process</dt>
+            <dd class="font-mono text-mist-300">{formatUs(coldWarm.rust_engine_in_process?.per_iteration_us)} per iteration</dd>
+          </div>
+          {((coldWarm.runtimes as any[]) || []).map((runtime) => (
+            <div class="flex items-baseline justify-between gap-4">
+              <dt class="text-mist-500">{runtime.id}</dt>
+              <dd class="font-mono text-mist-300">init {formatMs(runtime.runtime_init_ms)} · first {formatMs(runtime.first_tokenize_ms)} · warm {formatMs(runtime.median_ms)}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-ink-900/60 p-6">
+        <h3 class="text-lg font-semibold text-white">Incremental reparse <span class="text-sm font-normal text-mist-500">JSON {formatBytes(incrementalResult.input_bytes)} · {formatCount(incrementalResult.input_lines)} lines</span></h3>
+        <dl class="mt-4 grid grid-cols-2 gap-3 text-sm">
+          <div>
+            <dt class="text-mist-500">Full tokenize</dt>
+            <dd class="font-mono text-mist-300">{formatMs(incrementalResult.full_tokenize_ms)}</dd>
+          </div>
+          <div>
+            <dt class="text-mist-500">Full open (tokenize + CST)</dt>
+            <dd class="font-mono text-mist-300">{formatMs(incrementalResult.full_open_ms)}</dd>
+          </div>
+          <div>
+            <dt class="text-mist-500">Incremental change</dt>
+            <dd class="font-mono text-beam-cyan">{formatMs(incrementalResult.incremental_change_ms)}</dd>
+          </div>
+          <div>
+            <dt class="text-mist-500">Incremental CST</dt>
+            <dd class="font-mono text-mist-300">{formatMs(incrementalResult.incremental_cst_ms)}</dd>
+          </div>
+          <div>
+            <dt class="text-mist-500">Speedup vs full tokenize</dt>
+            <dd class="font-mono text-mist-300">{formatSpeedup(incrementalResult.change_speedup_vs_full_tokenize)}</dd>
+          </div>
+          <div>
+            <dt class="text-mist-500">Speedup vs full open</dt>
+            <dd class="font-mono text-mist-300">{formatSpeedup(incrementalResult.change_speedup_vs_full_open)}</dd>
+          </div>
+          <div>
+            <dt class="text-mist-500">Diagnostics (miss / hit)</dt>
+            <dd class="font-mono text-mist-300">{formatMs(incrementalResult.diagnostics_miss_ms)} / {formatMs(incrementalResult.diagnostics_hit_ms)}</dd>
+          </div>
+          <div>
+            <dt class="text-mist-500">tree-sitter baseline (full / incremental)</dt>
+            <dd class="font-mono text-mist-300">{formatMs(incrementalResult.tree_sitter_baseline?.full_parse_ms)} / {formatMs(incrementalResult.tree_sitter_baseline?.incremental_parse_ms)}</dd>
+          </div>
+        </dl>
+        <p class="mt-3 text-xs text-mist-500">Synthetic 300-item JSON document, single mid-document edit; median of {formatCount(incrementalResult.trials)} trials.</p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-ink-900/60 p-6">
+        <h3 class="text-lg font-semibold text-white">Runtime payload budget</h3>
+        <dl class="mt-4 grid gap-3 text-sm">
+          <div class="flex items-baseline justify-between gap-4">
+            <dt class="text-mist-500">Runtime artifacts ({formatCount(runtimeArtifact.files)} files)</dt>
+            <dd class="font-mono text-mist-300">{formatBytes(runtimeArtifact.bytes)} · {formatPercent(runtimeArtifact.reduction_ratio)} of {formatBytes(runtimeArtifact.baseline_bytes)} baseline</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-4">
+            <dt class="text-mist-500">Mean bytes per language</dt>
+            <dd class="font-mono text-mist-300">{formatBytes(runtimeArtifact.bytes_per_language_mean)}</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-4">
+            <dt class="text-mist-500">Metadata sidecar ({formatCount(loadBudget.metadata_sidecar?.files)} files)</dt>
+            <dd class="font-mono text-mist-300">{formatBytes(loadBudget.metadata_sidecar?.bytes)} · strips {((loadBudget.metadata_sidecar?.stripped_fields as string[]) || []).join(', ')}</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-4">
+            <dt class="text-mist-500">Token parity after stripping</dt>
+            <dd class="font-mono text-beam-cyan">{loadBudget.token_parity?.verified ? 'verified' : 'failed'} · {formatCount(loadBudget.token_parity?.languages)} languages</dd>
+          </div>
+        </dl>
+        <div class="mt-4 overflow-x-auto rounded-xl border border-white/10 bg-white/[0.03]">
+          <table class="w-full border-collapse text-left text-xs">
+            <caption class="sr-only">Per-language payload samples: stripped artifact bytes vs baseline and CLI tokenize time</caption>
+            <thead>
+              <tr class="border-b border-white/10 font-mono text-[10px] uppercase tracking-widest text-mist-500">
+                <th scope="col" class="px-3 py-2 font-medium">Sample</th>
+                <th scope="col" class="px-3 py-2 font-medium">Bytes</th>
+                <th scope="col" class="px-3 py-2 font-medium">Baseline</th>
+                <th scope="col" class="px-3 py-2 font-medium">CLI tokenize</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10">
+              {((loadBudget.samples as any[]) || []).map((sample) => (
+                <tr>
+                  <td class="px-3 py-2 font-mono text-beam-cyan">{sample.language}</td>
+                  <td class="px-3 py-2 font-mono text-mist-300">{formatBytes(sample.bytes)} ({formatPercent(sample.reduction_ratio)})</td>
+                  <td class="px-3 py-2 font-mono text-mist-300">{formatBytes(sample.baseline_bytes)}</td>
+                  <td class="px-3 py-2 font-mono text-mist-300">{formatMs(sample.cli_tokenize_ms)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-8 rounded-2xl border border-white/10 bg-ink-900/60 p-6">
+      <h3 class="text-lg font-semibold text-white">Source snapshots</h3>
+      <p class="mt-1 text-sm text-mist-500">
+        Every generated summary pins the sha256 of the checked-in snapshot it read
+        (<code class="font-mono text-mist-300">src/data/grammars-receipts/</code>);
+        <code class="font-mono text-mist-300">npm run check:receipts:test</code> proves a drifted snapshot fails the gate.
+      </p>
+      <ul class="mt-4 divide-y divide-white/10">
+        {[...(benchmarks.sources as any[]), ...(conformance.sources as any[])].map((source) => (
+          <li class="flex flex-wrap items-center justify-between gap-2 py-2.5 text-xs">
+            <span class="font-mono text-beam-cyan">{source.file}</span>
+            <span class="text-mist-500">{source.measured_at || '—'}</span>
+            <span class="break-all font-mono text-mist-500">{shortSha(source.sha256)}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-4 text-sm leading-6 text-mist-500">
+        Refresh from a sibling grammars checkout with <code class="font-mono text-mist-300">npm run receipts:sync</code>, then
+        <code class="font-mono text-mist-300">npm run build:receipts</code>. Drift gates:
+        <code class="font-mono text-mist-300">npm run check:receipts</code> (generated vs snapshot) and
+        <code class="font-mono text-mist-300">npm run check:receipts:upstream</code> (snapshot vs
+        <code class="font-mono text-mist-300">../grammars/receipts</code>). Full receipts live in
+        <a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/grammars/tree/main/receipts">semalume/grammars/receipts</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-t border-white/10 py-14">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">SITE GATES</p>
     <h2 class="mt-2 text-3xl font-semibold tracking-tight text-white">Gates that back the claims.</h2>
     <p class="mt-4 max-w-3xl leading-7 text-mist-300">
-      The homepage claims — 100% span coverage by contract, zero drift between runtimes, sealed
-      artifacts — are enforced by the conformance and differential-token suites in
+      The homepage claims — 100% span coverage by contract, zero drift between runtimes, sealed artifacts — are
+      enforced by the conformance and differential-token suites in
       <a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/grammars">semalume/grammars</a>
       and the runtime repositories; benchmark receipts are published by their release CI
       (<a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/semalume-rs">semalume-rs</a>,
