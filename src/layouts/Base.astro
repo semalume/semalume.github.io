@@ -2,44 +2,122 @@
 import '../styles/global.css'
 import PrismMark from '../components/PrismMark.astro'
 
+interface ArticleMeta {
+  publishedTime?: string
+  author?: string
+  section?: string
+  tags?: string[]
+}
+
 interface Props {
   title?: string
   description?: string
   noindex?: boolean
+  ogType?: 'website' | 'article'
+  image?: string
+  imageAlt?: string
+  article?: ArticleMeta
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[]
 }
 const {
   title = 'Semalume',
   description = 'Semalume is a semantic syntax-highlighting stack: PARG code grammars, SMLS classification, portable artifacts, and themes for every runtime.',
   noindex = false,
+  ogType = 'website',
+  image = '/og-image.png',
+  imageAlt = 'Semalume — semantic syntax highlighting, open and portable',
+  article,
+  jsonLd,
 } = Astro.props
 const path = Astro.url.pathname
-const canonical = new URL(Astro.url.pathname, Astro.site).href
+// Canonical URLs and internal links always carry a trailing slash; normalize so
+// non-slash and slash forms never compete as duplicate URLs.
+const canonicalPath = path.endsWith('/') ? path : `${path}/`
+const canonical = new URL(canonicalPath, Astro.site).href
+const siteOrigin = Astro.site ? new URL(Astro.site).origin : 'https://www.semalume.org'
+const imageUrl = new URL(image, siteOrigin).href
 const nav = [
-  { href: '/playground', label: 'Playground' },
-  { href: '/docs', label: 'Docs' },
-  { href: '/grammars', label: 'Grammars' },
-  { href: '/themes', label: 'Themes' },
-  { href: '/data', label: 'Data' },
+  { href: '/playground/', label: 'Playground' },
+  { href: '/docs/', label: 'Docs' },
+  { href: '/grammars/', label: 'Grammars' },
+  { href: '/themes/', label: 'Themes' },
+  { href: '/data/', label: 'Data' },
   { href: '/blog/', label: 'News' },
-  { href: '/about', label: 'About' },
+  { href: '/about/', label: 'About' },
 ]
 const norm = (p: string) => (p.endsWith('/') ? p : `${p}/`)
 const isActive = (href: string) => norm(path) === norm(href)
 const year = new Date().getFullYear()
+
+const organizationLd = {
+  '@type': 'Organization',
+  '@id': `${siteOrigin}/#organization`,
+  name: 'Semalume',
+  url: `${siteOrigin}/`,
+  logo: `${siteOrigin}/og-image.png`,
+  parentOrganization: { '@type': 'Organization', name: 'Ribose', url: 'https://www.ribose.com' },
+  sameAs: ['https://github.com/semalume'],
+}
+const websiteLd = {
+  '@type': 'WebSite',
+  '@id': `${siteOrigin}/#website`,
+  name: 'Semalume',
+  url: `${siteOrigin}/`,
+  description,
+  publisher: { '@id': `${siteOrigin}/#organization` },
+}
+let structuredData: Record<string, unknown> | Record<string, unknown>[] = jsonLd ?? {
+  '@context': 'https://schema.org',
+  '@graph': [organizationLd, websiteLd],
+}
+if (!jsonLd && (ogType === 'article' || article)) {
+  structuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: title,
+    description,
+    image: [imageUrl],
+    datePublished: article?.publishedTime,
+    dateModified: article?.publishedTime,
+    author: article?.author ? { '@type': 'Person', name: article.author } : organizationLd,
+    publisher: organizationLd,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    ...(article?.tags?.length ? { keywords: article.tags.join(', ') } : {}),
+    ...(article?.section ? { articleSection: article.section } : {}),
+  }
+}
+const jsonLdText = JSON.stringify(structuredData)
 ---
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050814" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {!noindex && <link rel="canonical" href={canonical} />}
     <meta name="description" content={description} />
+    <meta property="og:site_name" content="Semalume" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {!noindex && <meta property="og:url" content={canonical} />}
     {noindex && <meta name="robots" content="noindex" />}
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    {article?.publishedTime && <meta property="article:published_time" content={article.publishedTime} />}
+    {article?.author && <meta property="article:author" content={article.author} />}
+    {article?.section && <meta property="article:section" content={article.section} />}
+    {article?.tags?.map((tag) => <meta property="article:tag" content={tag} />)}
+    {!noindex && <script type="application/ld+json" is:inline set:html={jsonLdText} />}
     <title>{title === 'Semalume' ? title : `${title} — Semalume`}</title>
     <script is:inline>
       (() => {
@@ -138,6 +216,7 @@ const year = new Date().getFullYear()
             · semalume.org · An open source project of <a class="hover:text-mist-100" href="https://www.ribose.com" rel="noopener">Ribose</a>
           </p>
           <div class="flex flex-wrap gap-5">
+            <a class="hover:text-mist-100" href="/status/">Status</a>
             <a class="hover:text-mist-100" href="/about/">About</a>
             <a class="hover:text-mist-100" href="/privacy/">Privacy</a>
             <a class="hover:text-mist-100" href="/terms/">Terms</a>

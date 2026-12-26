@@ -1,9 +1,16 @@
 #!/usr/bin/env node
-// Builds the static data bundle consumed by /playground from the local
-// grammars and themes mirrors: curated language artifacts (+ embedded
-// dependency closure), theme artifacts, a theme index with swatches, and the
-// vocabulary artifact. Output is written only under public/playground/ (the
-// site's own directory).
+// DEPRECATED / UNWIRED (see issue #55): this was the pre-registry pipeline that
+// produced the legacy static bundle under public/playground/languages and
+// public/playground/themes. It is not referenced by package.json, CI, or the
+// site; the registry-driven playground reads public/playground/register.json +
+// public/data instead. The legacy output assets are intentionally retained (not
+// deleted) pending explicit owner approval; do not wire this script back in.
+//
+// Original description: Builds the static data bundle consumed by /playground
+// from the local grammars and themes mirrors: curated language artifacts (+
+// embedded dependency closure), theme artifacts, a theme index with swatches,
+// and the vocabulary artifact. Output is written only under public/playground/
+// (the site's own directory).
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'

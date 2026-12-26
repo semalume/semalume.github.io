@@ -1,0 +1,278 @@
+---
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import Base from '../layouts/Base.astro'
+
+const siteRoot = process.cwd()
+const receipts = JSON.parse(readFileSync(join(siteRoot, 'src/data/site-receipts.json'), 'utf8'))
+const distribution = JSON.parse(readFileSync(join(siteRoot, 'src/data/data-distribution.json'), 'utf8'))
+const published = JSON.parse(readFileSync(join(siteRoot, 'src/data/published-bundles.json'), 'utf8'))
+
+const builtAt = new Date()
+const registry = receipts.registry
+const counts = registry.counts
+const grammar = receipts.grammar_profiles
+const themes = receipts.themes
+
+const formatCount = (value: number) => Number(value || 0).toLocaleString('en-US')
+const formatBytes = (bytes: number) => {
+  if (!bytes) return '0 B'
+  if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(2)} MB`
+  if (bytes >= 1024) return `${(bytes / 1024).toFixed(1)} KB`
+  return `${bytes} B`
+}
+const shortSha = (value: string | null) => (value ? value.replace(/^sha256:/, '').slice(0, 16) + '…' : '—')
+
+const checkLabels: Record<string, string> = {
+  registry_sha256_matches_metadata: 'registry index sha256 matches data-distribution.json',
+  vocabulary_sha256_matches_registry: 'vocabulary sha256 matches the registry and bundle object',
+  bundles_checksum_ok: 'bundle manifest canonical checksum matches the registry',
+  bundles_manifest_sha256_ok: 'bundle manifest file sha256 matches the published digest',
+  bundles_tarball_sha256_ok: 'bundle tarball sha256 matches the published digest',
+  published_bundles_locked: 'published bundles match the immutable append-only lock',
+  samples_within_registry: 'playground samples reference only registry languages',
+}
+const checkEntries = Object.entries(receipts.checks as Record<string, boolean>)
+
+const gates = [
+  { command: 'npm run build:data', detail: 'validate the source tree and regenerate public/data + metadata + the immutability lock' },
+  { command: 'npm run check:data', detail: 'offline verification of manifests, tarballs, object digests, and published-bundle immutability' },
+  { command: 'npm run check:staleness', detail: 'pinned-bundle self-consistency; optional --registry compares against the latest registry' },
+  { command: 'npm run check:immutability', detail: 'negative tests that tampered published bundles are rejected' },
+  { command: 'npm run check:meta', detail: 'drift gate for playground meta.json + samples.json' },
+  { command: 'npm run check:receipts', detail: 'drift gate for this receipts file' },
+  { command: 'npm run check:register', detail: 'register resolution, URL rebasing, and sha256 verification smoke test' },
+  { command: 'npm run check:conformance', detail: 'built-site conformance: routes, home elements, data assets, internal links' },
+  { command: 'npm run check:a11y', detail: 'static accessibility checks incl. contrast, focus-visible, reduced motion, 16px mobile inputs' },
+  { command: 'npm run check:perf', detail: 'catalog/HTML/JS size budgets' },
+  { command: 'npm run check:browser', detail: 'headless Chrome wasm smoke (playground tokens, diagnostics, share link, themes, catalog)' },
+]
+
+const stats = [
+  { label: 'Registry version', value: registry.version, detail: `snapshot sha ${shortSha(registry.sha256)}` },
+  { label: 'Artifacts', value: formatCount(counts.total), detail: `${formatCount(counts.languages)} languages · ${formatCount(counts.themes)} themes · ${formatCount(counts.formatting)} formatting` },
+  { label: 'Vocabulary', value: registry.vocabulary_version, detail: shortSha(registry.vocabulary_sha256) },
+  { label: 'Published bundles', value: (receipts.bundles as any[]).map((bundle) => bundle.bundle_version).join(', '), detail: `${(published.bundles || []).length} locked version(s)` },
+]
+---
+
+<Base
+  title="Status & receipts"
+  description="Semalume site status: registry snapshot version and age, grammar profiles, corpus declarations, integrity receipts, bundle checksums, and CI gate status."
+>
+  <section class="py-16">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">STATUS &amp; RECEIPTS</p>
+    <h1 class="mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-white sm:text-5xl">Claims you can check.</h1>
+    <p class="mt-5 max-w-3xl text-lg leading-8 text-mist-300">
+      Every number on this page is derived from the published registry snapshot and its generated
+      receipts. The integrity checks below run against the committed bytes at build time; a stale or
+      invalid snapshot fails the build instead of rendering a passing claim.
+    </p>
+    <div class="mt-6 flex flex-wrap items-center gap-3 font-mono text-xs">
+      <span class:list={[
+        'inline-flex items-center gap-2 rounded-full border px-3 py-1',
+        receipts.checks_pass
+          ? 'border-beam-cyan/50 text-beam-cyan'
+          : 'border-beam-pink/60 text-beam-pink',
+      ]}>
+        <span class="inline-block h-2 w-2 rounded-full" style={`background:${receipts.checks_pass ? 'var(--color-beam-cyan)' : 'var(--color-beam-pink)'}`}></span>
+        {receipts.checks_pass ? 'all local receipts pass' : 'receipt checks failed'}
+      </span>
+      <span class="text-mist-500">
+        built <time id="status-built" datetime={builtAt.toISOString()}>{builtAt.toISOString().slice(0, 10)}</time>
+        <span id="status-age" class="text-mist-500"></span>
+      </span>
+      <span class="text-mist-500">latest provenance date {registry.latest_ported_at || '—'}</span>
+    </div>
+    <dl class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {stats.map((stat) => (
+        <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+          <dt class="font-mono text-xs uppercase tracking-widest text-mist-500">{stat.label}</dt>
+          <dd class="mt-2 text-xl font-semibold text-white">{stat.value}</dd>
+          <dd class="mt-1 break-all font-mono text-xs text-mist-500">{stat.detail}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="mt-4 text-sm text-mist-500">
+      Snapshot source: <code class="font-mono text-mist-300">semalume/grammars</code> registry workflow
+      artifact <code class="font-mono text-mist-300">semalume-data</code>; refreshed by
+      <code class="font-mono text-mist-300">.github/workflows/refresh-data.yml</code> (daily schedule +
+      dispatch) and verified by the gates below.
+    </p>
+  </section>
+
+  <section class="border-t border-white/10 py-14">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">INTEGRITY RECEIPTS</p>
+    <h2 class="mt-2 text-3xl font-semibold tracking-tight text-white">Verified at build time.</h2>
+    <div class="mt-8 grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
+      <div class="rounded-2xl border border-white/10 bg-ink-900/60 p-6">
+        <ul class="divide-y divide-white/10">
+          {checkEntries.map(([key, value]) => (
+            <li class="flex items-start justify-between gap-4 py-3">
+              <span>
+                <span class="font-mono text-xs text-mist-500">{key}</span>
+                <span class="mt-0.5 block text-sm text-mist-300">{checkLabels[key] || key}</span>
+              </span>
+              <span class:list={[
+                'shrink-0 rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest',
+                value ? 'border-beam-cyan/50 text-beam-cyan' : 'border-beam-pink/60 text-beam-pink',
+              ]}>{value ? 'pass' : 'fail'}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-4 text-sm leading-6 text-mist-500">
+          Reproduce locally with <code class="font-mono text-mist-300">npm run check:data</code> and
+          <code class="font-mono text-mist-300">npm run check:immutability</code>. The receipts file is
+          <code class="font-mono text-mist-300">src/data/site-receipts.json</code> (drift-gated by
+          <code class="font-mono text-mist-300">npm run check:receipts</code>).
+        </p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-ink-900/60 p-6">
+        <h3 class="text-xl font-semibold text-white">Bundle checksums</h3>
+        <div class="mt-4 grid gap-4">
+          {(receipts.bundles as any[]).map((bundle) => (
+            <div class="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+              <p class="font-mono text-xs tracking-widest text-beam-violet">BUNDLE {bundle.bundle_version} {bundle.locked ? '· LOCKED' : '· UNLOCKED'}</p>
+              <dl class="mt-3 grid gap-2 text-xs">
+                <div>
+                  <dt class="font-mono text-[10px] uppercase tracking-widest text-mist-500">Canonical checksum</dt>
+                  <dd class="mt-1 break-all font-mono text-mist-300">{bundle.checksum}</dd>
+                </div>
+                <div>
+                  <dt class="font-mono text-[10px] uppercase tracking-widest text-mist-500">Manifest sha256</dt>
+                  <dd class="mt-1 break-all font-mono text-mist-300">{bundle.manifest_sha256}</dd>
+                </div>
+                <div>
+                  <dt class="font-mono text-[10px] uppercase tracking-widest text-mist-500">Tarball sha256 ({formatBytes(bundle.tarball_bytes)})</dt>
+                  <dd class="mt-1 break-all font-mono text-mist-300">{bundle.tarball_sha256}</dd>
+                </div>
+              </dl>
+              <p class="mt-3 flex flex-wrap gap-3 font-mono text-[11px]">
+                <a class="text-beam-cyan hover:text-white" href={`/data/bundles/${bundle.bundle_version}/semalume.bundle.json`}>manifest</a>
+                <a class="text-beam-cyan hover:text-white" href={`/data/bundles/${bundle.bundle_version}.tar.gz`}>tarball</a>
+                <a class="text-beam-cyan hover:text-white" href="/data/index.json">registry index</a>
+                <a class="text-beam-cyan hover:text-white" href="/data/">data distribution →</a>
+              </p>
+            </div>
+          ))}
+        </div>
+        <div class="mt-5 rounded-xl border border-white/10 bg-white/[0.03] p-4 font-mono text-xs text-mist-500">
+          <p>wasm engine · {formatBytes(receipts.wasm.bytes)} · {shortSha(receipts.wasm.sha256)}</p>
+          <p class="mt-1">playground metadata · {receipts.playground.languages} languages · {receipts.playground.themes} themes · {receipts.playground.samples} samples</p>
+          <p class="mt-1">distribution counts · {distribution.counts.total} artifacts</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-white/10 py-14">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">GRAMMAR PROFILES &amp; CORPUS</p>
+    <h2 class="mt-2 text-3xl font-semibold tracking-tight text-white">What the registry actually holds.</h2>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <p class="font-mono text-xs uppercase tracking-widest text-mist-500">Languages</p>
+        <p class="mt-2 text-2xl font-semibold text-white">{formatCount(grammar.languages)}</p>
+        <p class="mt-1 text-sm text-mist-500">{formatCount(grammar.grammar_entries)} grammar entries</p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <p class="font-mono text-xs uppercase tracking-widest text-mist-500">Embedded closures</p>
+        <p class="mt-2 text-2xl font-semibold text-white">{formatCount(grammar.embedded_edges)}</p>
+        <p class="mt-1 text-sm text-mist-500">edges across {formatCount(grammar.languages_with_embedded)} languages</p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <p class="font-mono text-xs uppercase tracking-widest text-mist-500">Corpus declarations</p>
+        <p class="mt-2 text-2xl font-semibold text-white">{formatCount(grammar.corpus_references)}</p>
+        <p class="mt-1 text-sm text-mist-500">packages declaring a golden corpus</p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <p class="font-mono text-xs uppercase tracking-widest text-mist-500">Aliases</p>
+        <p class="mt-2 text-2xl font-semibold text-white">{formatCount(grammar.aliases)}</p>
+        <p class="mt-1 text-sm text-mist-500">registered language aliases</p>
+      </div>
+    </div>
+
+    <div class="mt-8 grid gap-5 lg:grid-cols-2">
+      <div class="rounded-2xl border border-white/10 bg-ink-900/60 p-6">
+        <h3 class="text-lg font-semibold text-white">Provenance upstreams</h3>
+        <p class="mt-1 text-sm text-mist-500">{formatCount(registry.provenance_count)} provenance records</p>
+        <ul class="mt-4 divide-y divide-white/10">
+          {(registry.provenance_upstreams as any[]).slice(0, 10).map((upstream) => (
+            <li class="flex items-center justify-between gap-4 py-2.5">
+              <span class="font-mono text-sm text-beam-cyan">{upstream.id}</span>
+              <span class="text-sm text-mist-300">{formatCount(upstream.count)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-ink-900/60 p-6">
+        <h3 class="text-lg font-semibold text-white">Licenses &amp; themes</h3>
+        <ul class="mt-3 divide-y divide-white/10">
+          {(registry.licenses as any[]).map((license) => (
+            <li class="flex items-center justify-between gap-4 py-2.5">
+              <span class="font-mono text-sm text-beam-cyan">{license.id}</span>
+              <span class="text-sm text-mist-300">{formatCount(license.count)} artifacts</span>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-4 text-sm leading-6 text-mist-300">
+          {formatCount(themes.count)} themes ({formatCount(themes.dark)} dark / {formatCount(themes.light)} light),
+          {formatCount(themes.selectors_total)} selectors; media coverage: {formatCount(themes.with_html)} HTML,
+          {formatCount(themes.with_print)} print/PDF, {formatCount(themes.with_ansi)} ANSI.
+        </p>
+        <p class="mt-2 text-sm">
+          <a class="font-semibold text-beam-cyan hover:text-white" href="/themes/">Open the live theme catalog →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-white/10 py-14">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">CONFORMANCE &amp; BENCHMARK RECEIPTS</p>
+    <h2 class="mt-2 text-3xl font-semibold tracking-tight text-white">Gates that back the claims.</h2>
+    <p class="mt-4 max-w-3xl leading-7 text-mist-300">
+      The homepage claims — 100% span coverage by contract, zero drift between runtimes, sealed
+      artifacts — are enforced by the conformance and differential-token suites in
+      <a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/grammars">semalume/grammars</a>
+      and the runtime repositories; benchmark receipts are published by their release CI
+      (<a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/semalume-rs">semalume-rs</a>,
+      <a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/semalume-ts">semalume-ts</a>).
+      This site's own gates run on every pull request and deploy:
+    </p>
+    <div class="mt-8 overflow-x-auto rounded-2xl border border-white/10">
+      <table class="w-full min-w-[36rem] border-collapse text-left text-sm">
+        <thead>
+          <tr class="border-b border-white/10 bg-ink-900/60 font-mono text-[11px] uppercase tracking-widest text-mist-500">
+            <th class="px-5 py-3 font-medium">Command</th>
+            <th class="px-5 py-3 font-medium">What it checks</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/10">
+          {gates.map((gate) => (
+            <tr class="align-top">
+              <td class="whitespace-nowrap px-5 py-3 font-mono text-xs text-beam-cyan">{gate.command}</td>
+              <td class="px-5 py-3 leading-6 text-mist-300">{gate.detail}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-6 text-sm text-mist-500">
+      Workflow definitions:
+      <a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/semalume.github.io/blob/main/.github/workflows/check.yml">check.yml</a>,
+      <a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/semalume.github.io/blob/main/.github/workflows/deploy.yml">deploy.yml</a>,
+      <a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/semalume.github.io/blob/main/.github/workflows/refresh-data.yml">refresh-data.yml</a>.
+    </p>
+  </section>
+
+  <script>
+    const built = document.getElementById('status-built')
+    const ageEl = document.getElementById('status-age')
+    if (built && ageEl) {
+      const date = new Date(built.getAttribute('datetime') || '')
+      if (!Number.isNaN(date.getTime())) {
+        const days = Math.max(0, Math.floor((Date.now() - date.getTime()) / 86400000))
+        ageEl.textContent = days === 0 ? '· today' : `· ${days} day${days === 1 ? '' : 's'} old`
+      }
+    }
+  </script>
+</Base>

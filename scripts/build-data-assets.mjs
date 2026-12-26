@@ -53,9 +53,11 @@ const workspaceRoot = resolve(siteRoot, '..')
 const DEFAULT_BASE_URL = 'https://www.semalume.org/data'
 const DEFAULT_OUT_DIR = join(siteRoot, 'public', 'data')
 const DEFAULT_METADATA_FILE = join(siteRoot, 'src', 'data', 'data-distribution.json')
+const DEFAULT_PUBLISHED_FILE = join(siteRoot, 'src', 'data', 'published-bundles.json')
 const MARKER_FILE = '.semalume-data-assets.json'
 const SITE_METADATA_KIND = 'semalume.site-data-metadata'
 const SITE_ASSETS_KIND = 'semalume.site-data-assets'
+const PUBLISHED_BUNDLES_KIND = 'semalume.published-bundles'
 const CONTRACT_SCHEMA_VERSION = '1.0.0'
 
 const SEMVER_RE = /^[0-9]+\.[0-9]+\.[0-9]+$/
@@ -117,6 +119,8 @@ Options:
   --out DIR           Site asset output directory (default: public/data)
   --metadata FILE     Generated metadata JSON path
                       (default: src/data/data-distribution.json)
+  --published FILE    Published-bundle immutability lock
+                      (default: src/data/published-bundles.json)
   --base-url URL      Expected registry base URL (default: inferred from
                       index.json, else ${DEFAULT_BASE_URL})
   --check             Validate source and fail if generated assets are stale
@@ -129,6 +133,7 @@ function parseCli(argv) {
     source: undefined,
     out: undefined,
     metadata: undefined,
+    published: undefined,
     baseUrl: undefined,
     check: false,
     verify: false,
@@ -164,6 +169,12 @@ function parseCli(argv) {
       case '--metadata': {
         const [value, next] = takeValue(arg, index)
         options.metadata = value
+        index = next
+        break
+      }
+      case '--published': {
+        const [value, next] = takeValue(arg, index)
+        options.published = value
         index = next
         break
       }
@@ -1191,6 +1202,131 @@ function buildPlan(sourceDir, options) {
 }
 
 // ---------------------------------------------------------------------------
+// Published-bundle immutability
+// ---------------------------------------------------------------------------
+//
+// Once a bundle_version is published its bytes must never change. The lock
+// file records the canonical manifest checksum plus the manifest file and
+// tarball digests for every published version; rebuilding a recorded version
+// with different bytes (or dropping one) fails the build instead of silently
+// mutating the "immutable" bundle in place.
+
+function planPublishedSummary(plan) {
+  return plan.metadata.bundles
+    .map((bundle) => ({
+      bundle_version: bundle.bundle_version,
+      checksum: bundle.checksum,
+      manifest_sha256: bundle.manifest.sha256,
+      manifest_bytes: bundle.manifest.bytes,
+      tarball_sha256: bundle.tarball.sha256,
+      tarball_bytes: bundle.tarball.bytes,
+    }))
+    .sort((a, b) => compareSemver(a.bundle_version, b.bundle_version))
+}
+
+function readPublishedBundles(path) {
+  if (!existsSync(path)) return null
+  const record = readJsonFile(path, 'published-bundles lock')
+  const doc = record.json
+  if (doc.kind !== PUBLISHED_BUNDLES_KIND) {
+    throw new Error(
+      `${path}: expected kind ${JSON.stringify(PUBLISHED_BUNDLES_KIND)}, got ${JSON.stringify(doc.kind)}`,
+    )
+  }
+  if (!Array.isArray(doc.bundles)) {
+    throw new Error(`${path}: bundles must be an array`)
+  }
+  for (const entry of doc.bundles) {
+    if (!entry || typeof entry !== 'object' || !isSemver(entry.bundle_version)) {
+      throw new Error(`${path}: malformed published bundle entry`)
+    }
+    for (const field of ['checksum', 'manifest_sha256', 'tarball_sha256']) {
+      if (!isSha256(entry[field])) {
+        throw new Error(`${path}: bundle ${entry.bundle_version} has invalid ${field}`)
+      }
+    }
+  }
+  return doc
+}
+
+function comparePublishedEntry(recorded, current) {
+  const fields = ['checksum', 'manifest_sha256', 'manifest_bytes', 'tarball_sha256', 'tarball_bytes']
+  const diffs = []
+  for (const field of fields) {
+    if (recorded[field] !== current[field]) {
+      diffs.push(`${field}: published ${recorded[field]} != rebuilt ${current[field]}`)
+    }
+  }
+  return diffs
+}
+
+function verifyPublishedBundles(current, published, path) {
+  if (!published) {
+    throw new Error(
+      `${path}: missing published-bundles lock; run \`npm run build:data\` to publish new bundle versions`,
+    )
+  }
+  const byVersion = new Map((published.bundles || []).map((entry) => [entry.bundle_version, entry]))
+  const currentByVersion = new Map(current.map((entry) => [entry.bundle_version, entry]))
+  for (const entry of current) {
+    const recorded = byVersion.get(entry.bundle_version)
+    if (!recorded) {
+      throw new Error(
+        `published bundle ${entry.bundle_version} is not recorded in ${path}; rebuild with \`npm run build:data\` to record a newly published version`,
+      )
+    }
+    const diffs = comparePublishedEntry(recorded, entry)
+    if (diffs.length > 0) {
+      throw new Error(
+        `published bundle ${entry.bundle_version} is immutable and its bytes changed:\n  - ${diffs.join('\n  - ')}`,
+      )
+    }
+  }
+  for (const recorded of published.bundles || []) {
+    if (!currentByVersion.has(recorded.bundle_version)) {
+      throw new Error(
+        `published bundle ${recorded.bundle_version} is recorded in ${path} but missing from the registry snapshot`,
+      )
+    }
+  }
+}
+
+function mergePublishedBundles(current, published, path) {
+  if (published) verifyPublishedBundles(current, published, path)
+  const existing = published ? published.bundles || [] : []
+  const byVersion = new Map(existing.map((entry) => [entry.bundle_version, entry]))
+  const merged = [...existing]
+  for (const entry of current) {
+    if (!byVersion.has(entry.bundle_version)) {
+      byVersion.set(entry.bundle_version, entry)
+      merged.push(entry)
+    }
+  }
+  merged.sort((a, b) => compareSemver(a.bundle_version, b.bundle_version))
+  const doc = {
+    kind: PUBLISHED_BUNDLES_KIND,
+    schema_version: CONTRACT_SCHEMA_VERSION,
+    policy:
+      'Append-only immutability lock: once a bundle_version is published its checksum, manifest sha256/bytes and tarball sha256/bytes must never change. build-data-assets fails when a recorded version is rebuilt with different bytes.',
+    bundles: merged,
+  }
+  const text = prettyJson(doc)
+  const previousText = published ? readFileSync(path, 'utf8') : null
+  return { doc, text, changed: previousText !== text }
+}
+
+function writeTextAtomic(path, text) {
+  mkdirSync(dirname(path), { recursive: true })
+  const tmp = `${path}.tmp-${process.pid}`
+  try {
+    writeFileSync(tmp, text)
+    renameSync(tmp, path)
+  } finally {
+    if (existsSync(tmp)) rmSync(tmp, { force: true })
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Compare / write
 // ---------------------------------------------------------------------------
 
@@ -1340,6 +1476,10 @@ function main(argv) {
   const metadataFile = resolve(
     options.metadata || process.env.SEMALUME_DATA_METADATA || DEFAULT_METADATA_FILE,
   )
+  const publishedFile = resolve(
+    options.published || process.env.SEMALUME_PUBLISHED_BUNDLES || DEFAULT_PUBLISHED_FILE,
+  )
+  const published = readPublishedBundles(publishedFile)
 
   if (options.verify) {
     // Recompute from the published generated assets themselves: index.json,
@@ -1356,16 +1496,35 @@ function main(argv) {
     }
     const plan = buildPlan(outDir, options)
     checkGenerated(outDir, metadataFile, plan)
+    verifyPublishedBundles(planPublishedSummary(plan), published, publishedFile)
+    console.log(
+      `published bundle immutability verified: ${planPublishedSummary(plan)
+        .map((bundle) => bundle.bundle_version)
+        .join(', ')}`,
+    )
     return 0
   }
 
   const sourceDir = resolveSourceDir(options)
   const plan = buildPlan(sourceDir, options)
+  const summary = planPublishedSummary(plan)
   if (options.check) {
     checkGenerated(outDir, metadataFile, plan)
+    verifyPublishedBundles(summary, published, publishedFile)
     return 0
   }
+  // Refuse to rewrite a published version with different bytes; only new
+  // bundle versions are appended to the lock.
+  const merged = mergePublishedBundles(summary, published, publishedFile)
   writeGenerated(outDir, metadataFile, plan)
+  if (merged.changed) {
+    writeTextAtomic(publishedFile, merged.text)
+    console.log(
+      `recorded published bundle locks: ${merged.doc.bundles
+        .map((bundle) => bundle.bundle_version)
+        .join(', ')} → ${displayPath(publishedFile)}`,
+    )
+  }
   return 0
 }
 

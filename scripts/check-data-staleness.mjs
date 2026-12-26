@@ -24,6 +24,7 @@ const here = dirname(fileURLToPath(import.meta.url))
 const siteRoot = resolve(here, '..')
 const DEFAULT_METADATA = join(siteRoot, 'src', 'data', 'data-distribution.json')
 const DEFAULT_PUBLIC_DATA = join(siteRoot, 'public', 'data')
+const DEFAULT_PUBLISHED = join(siteRoot, 'src', 'data', 'published-bundles.json')
 
 function sha256Hex(bytes) {
   return createHash('sha256').update(bytes).digest('hex')
@@ -37,6 +38,7 @@ function parseArgs(argv) {
   const options = {
     metadata: DEFAULT_METADATA,
     publicDir: DEFAULT_PUBLIC_DATA,
+    published: DEFAULT_PUBLISHED,
     registry: null,
     registryUrl: null,
     json: false,
@@ -45,12 +47,13 @@ function parseArgs(argv) {
     const arg = argv[index]
     if (arg === '--metadata') options.metadata = resolve(argv[++index])
     else if (arg === '--public-dir') options.publicDir = resolve(argv[++index])
+    else if (arg === '--published') options.published = resolve(argv[++index])
     else if (arg === '--registry') options.registry = argv[++index]
     else if (arg === '--registry-url') options.registryUrl = argv[++index]
     else if (arg === '--json') options.json = true
     else if (arg === '--help' || arg === '-h') {
       console.log(
-        'usage: check-data-staleness.mjs [--metadata FILE] [--public-dir DIR] [--registry FILE|DIR|URL] [--registry-url URL] [--json]'
+        'usage: check-data-staleness.mjs [--metadata FILE] [--public-dir DIR] [--published FILE] [--registry FILE|DIR|URL] [--registry-url URL] [--json]'
       )
       process.exit(0)
     } else {
@@ -191,6 +194,52 @@ function checkSelfConsistency(options, errors) {
       }
     } else if (!existsSync(tarballPath)) {
       errors.push(`missing snapshot bundle tarball: ${tarballPath}`)
+    }
+  }
+  if (options.published) {
+    if (!existsSync(options.published)) {
+      errors.push(`missing published-bundles immutability lock: ${options.published}`)
+    } else {
+      const lock = readJsonFile(options.published, 'published-bundles lock')
+      if (lock.kind !== 'semalume.published-bundles' || !Array.isArray(lock.bundles)) {
+        errors.push(`${options.published}: not a semalume.published-bundles lock`)
+      } else {
+        const bundleByVersion = new Map(
+          (metadata.bundles || []).map((bundle) => [bundle.bundle_version, bundle])
+        )
+        const lockedVersions = new Set()
+        for (const locked of lock.bundles) {
+          lockedVersions.add(locked.bundle_version)
+          const bundle = bundleByVersion.get(locked.bundle_version)
+          if (!bundle) {
+            errors.push(
+              `published bundle ${locked.bundle_version} is recorded in ${options.published} but missing from metadata`
+            )
+            continue
+          }
+          const actualFields = {
+            checksum: bundle.checksum,
+            manifest_sha256: bundle.manifest && bundle.manifest.sha256,
+            manifest_bytes: bundle.manifest && bundle.manifest.bytes,
+            tarball_sha256: bundle.tarball && bundle.tarball.sha256,
+            tarball_bytes: bundle.tarball && bundle.tarball.bytes,
+          }
+          for (const field of Object.keys(actualFields)) {
+            if (locked[field] !== actualFields[field]) {
+              errors.push(
+                `published bundle ${locked.bundle_version} is immutable: ${field} published ${locked[field]} != snapshot ${actualFields[field]}`
+              )
+            }
+          }
+        }
+        for (const bundle of metadata.bundles || []) {
+          if (!lockedVersions.has(bundle.bundle_version)) {
+            errors.push(
+              `bundle ${bundle.bundle_version} is not recorded in published-bundles lock ${options.published}`
+            )
+          }
+        }
+      }
     }
   }
   return { metadata, index }

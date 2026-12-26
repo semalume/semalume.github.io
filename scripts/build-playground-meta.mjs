@@ -24,14 +24,23 @@
 //   # or, with an explicit sibling grammars checkout:
 //   node scripts/build-playground-meta.mjs --grammars ../grammars
 //
-// If the sibling grammars corpus is unavailable the samples file is left
-// unchanged when it already exists (metadata is still regenerated from the
-// repository snapshot). Languages without a sample fall back to a short
-// placeholder comment at runtime, so the playground never crashes on them.
+// If the sibling grammars corpus is unavailable (as in CI snapshot refreshes)
+// samples are rebuilt from the curated sample set plus previously generated
+// sample text, pruned to the current registry languages and stamped with the
+// current registry_version. That keeps samples.json in sync with the snapshot
+// instead of silently keeping a stale sibling of meta.json.
+//
+// Usage:
+//   node scripts/build-playground-meta.mjs [--data-dir DIR] [--playground-dir DIR]
+//        [--grammars DIR] [--no-grammars] [--check]
+//
+// --check regenerates in memory and fails when meta.json/samples.json differ
+// from what is committed (drift gate for CI).
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { latestArtifacts } from '../src/lib/register-loader.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const siteRoot = resolve(here, '..')
@@ -42,6 +51,7 @@ function parseArgs(argv) {
     dataDir: join(siteRoot, 'public', 'data'),
     playgroundDir: join(siteRoot, 'public', 'playground'),
     grammarsDir: join(workspaceRoot, 'grammars'),
+    check: false,
   }
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index]
@@ -49,9 +59,10 @@ function parseArgs(argv) {
     else if (arg === '--playground-dir') options.playgroundDir = resolve(argv[++index])
     else if (arg === '--grammars') options.grammarsDir = resolve(argv[++index])
     else if (arg === '--no-grammars') options.grammarsDir = null
+    else if (arg === '--check') options.check = true
     else if (arg === '--help' || arg === '-h') {
       console.log(
-        'usage: build-playground-meta.mjs [--data-dir DIR] [--playground-dir DIR] [--grammars DIR] [--no-grammars]',
+        'usage: build-playground-meta.mjs [--data-dir DIR] [--playground-dir DIR] [--grammars DIR] [--no-grammars] [--check]',
       )
       process.exit(0)
     } else {
@@ -88,16 +99,6 @@ function sha256HexFromTag(tag, label) {
   const match = /^sha256:([0-9a-f]{64})$/.exec(String(tag || ''))
   if (!match) throw new Error(`${label}: invalid sha256 tag ${JSON.stringify(tag)}`)
   return match[1]
-}
-
-function compareVersions(left, right) {
-  const parse = (value) => String(value || '0.0.0').split('.').map((part) => Number(part) || 0)
-  const a = parse(left)
-  const b = parse(right)
-  for (let index = 0; index < 3; index += 1) {
-    if ((a[index] || 0) !== (b[index] || 0)) return (a[index] || 0) < (b[index] || 0) ? -1 : 1
-  }
-  return 0
 }
 
 // Derive the content-addressed object path from a registry entry:
@@ -197,15 +198,7 @@ function buildMeta(options) {
   )
   const grammarsAvailable = !!options.grammarsDir && existsSync(join(options.grammarsDir, 'languages'))
 
-  const latestByKind = (kind) => {
-    const byId = new Map()
-    for (const artifact of registry.artifacts) {
-      if (!artifact || artifact.kind !== kind) continue
-      const previous = byId.get(artifact.id)
-      if (!previous || compareVersions(artifact.version, previous.version) > 0) byId.set(artifact.id, artifact)
-    }
-    return [...byId.values()].sort((left, right) => (left.id < right.id ? -1 : left.id > right.id ? 1 : 0))
-  }
+  const latestByKind = (kind) => latestArtifacts(registry, kind)
   const languageArtifacts = latestByKind('language')
   const languages = []
   for (const artifact of languageArtifacts) {
@@ -217,11 +210,13 @@ function buildMeta(options) {
     const previous = previousLanguages.get(artifact.id)
     const curated = curatedLanguages.get(artifact.id)
     const title = pkg.title || (manifest && manifest.title) || artifact.id
+    // Prefer the current package/manifest description; previous generated meta
+    // is only a last-resort fallback so stale descriptions do not stick.
     const description =
       (manifest && manifest.description) ||
-      (previous && previous.description) ||
-      (curated && curated.description) ||
       pkg.description ||
+      (curated && curated.description) ||
+      (previous && previous.description) ||
       ''
     const aliases = Array.isArray(pkg.aliases) && pkg.aliases.length
       ? pkg.aliases
@@ -260,20 +255,38 @@ function buildMeta(options) {
   return { meta, registry, grammarsAvailable, curatedLanguages }
 }
 
+function registryLanguageIds(registry) {
+  const ids = new Set()
+  for (const artifact of registry.artifacts || []) {
+    if (artifact && artifact.kind === 'language') ids.add(artifact.id)
+  }
+  return [...ids].sort()
+}
+
 function buildSamples(options, registry, grammarsAvailable, curatedLanguages) {
   const samplesPath = join(options.playgroundDir, 'samples.json')
   const existingSamples = readJsonIfExists(samplesPath)
+  const languageIds = registryLanguageIds(registry)
 
   if (!grammarsAvailable) {
-    if (existingSamples) {
-      console.log('grammars corpus not found; keeping existing samples.json unchanged')
-      return { samples: null, note: 'kept existing samples.json' }
-    }
-    // No corpus and no prior file: still preserve the curated samples.
+    const previousSamples =
+      (existingSamples && existingSamples.samples && typeof existingSamples.samples === 'object'
+        ? existingSamples.samples
+        : {}) || {}
     const samples = {}
-    for (const id of [...curatedLanguages.keys()].sort()) {
-      const sample = curatedLanguages.get(id) && curatedLanguages.get(id).sample
-      if (typeof sample === 'string' && sample.length > 0) samples[id] = sample
+    let fromCurated = 0
+    let fromPrevious = 0
+    for (const id of languageIds) {
+      const curated = curatedLanguages.get(id)
+      const curatedSample =
+        curated && typeof curated.sample === 'string' && curated.sample.length > 0 ? curated.sample : ''
+      const previousSample =
+        typeof previousSamples[id] === 'string' && previousSamples[id].length > 0 ? previousSamples[id] : ''
+      const sample = curatedSample || previousSample
+      if (!sample) continue
+      samples[id] = sample
+      if (curatedSample) fromCurated += 1
+      else fromPrevious += 1
     }
     const payload = {
       kind: 'semalume.playground-samples',
@@ -282,17 +295,16 @@ function buildSamples(options, registry, grammarsAvailable, curatedLanguages) {
       count: Object.keys(samples).length,
       samples,
     }
-    return { samples: payload, note: 'wrote curated samples (no grammars corpus)' }
+    return {
+      samples: payload,
+      note: `rebuilt existing samples (no grammars corpus): curated ${fromCurated}, prior ${fromPrevious}, total ${payload.count}/${languageIds.length}`,
+    }
   }
 
-  const languageIds = new Set()
-  for (const artifact of registry.artifacts) {
-    if (artifact.kind === 'language') languageIds.add(artifact.id)
-  }
   const samples = {}
   let fromCurated = 0
   let fromCorpus = 0
-  for (const id of [...languageIds].sort()) {
+  for (const id of languageIds) {
     const curated = curatedLanguages.get(id)
     if (curated && typeof curated.sample === 'string' && curated.sample.length > 0) {
       samples[id] = curated.sample
@@ -312,22 +324,51 @@ function buildSamples(options, registry, grammarsAvailable, curatedLanguages) {
     count: Object.keys(samples).length,
     samples,
   }
-  return { samples: payload, note: `curated ${fromCurated}, corpus ${fromCorpus}, total ${payload.count}/${languageIds.size}` }
+  return { samples: payload, note: `curated ${fromCurated}, corpus ${fromCorpus}, total ${payload.count}/${languageIds.length}` }
+}
+
+function readTextIfExists(path) {
+  try {
+    return readFileSync(path, 'utf8')
+  } catch {
+    return null
+  }
 }
 
 function main() {
   const options = parseArgs(process.argv.slice(2))
   const { meta, registry, grammarsAvailable, curatedLanguages } = buildMeta(options)
   const metaPath = join(options.playgroundDir, 'meta.json')
-  writeFileSync(metaPath, JSON.stringify(meta, null, 2) + '\n')
+  const metaText = JSON.stringify(meta, null, 2) + '\n'
+
+  const { samples, note } = buildSamples(options, registry, grammarsAvailable, curatedLanguages)
+  const samplesPath = join(options.playgroundDir, 'samples.json')
+  const samplesText = samples ? JSON.stringify(samples, null, 2) + '\n' : null
+
+  if (options.check) {
+    const problems = []
+    if (readTextIfExists(metaPath) !== metaText) problems.push('meta.json')
+    if (samplesText !== null && readTextIfExists(samplesPath) !== samplesText) problems.push('samples.json')
+    if (problems.length > 0) {
+      console.error(
+        `playground metadata is stale (${problems.join(', ')}); run \`npm run build:playground-meta\``,
+      )
+      process.exitCode = 1
+      return
+    }
+    console.log(
+      `playground metadata up to date: ${meta.counts.languages} languages, ${meta.counts.themes} themes (registry ${meta.registry_version})`,
+    )
+    return
+  }
+
+  writeFileSync(metaPath, metaText)
   console.log(
     `playground meta: ${meta.counts.languages} languages, ${meta.counts.themes} themes (registry ${meta.registry_version}) → ${metaPath}`,
   )
 
-  const { samples, note } = buildSamples(options, registry, grammarsAvailable, curatedLanguages)
-  if (samples) {
-    const samplesPath = join(options.playgroundDir, 'samples.json')
-    writeFileSync(samplesPath, JSON.stringify(samples, null, 2) + '\n')
+  if (samplesText !== null) {
+    writeFileSync(samplesPath, samplesText)
     console.log(`playground samples: ${note} → ${samplesPath}`)
   }
 }

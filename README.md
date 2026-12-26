@@ -39,34 +39,63 @@ npm run check:data:source -- --source ../grammars/dist/data
 `npm run build` runs `check:data` first, and the deploy workflow runs the
 same gate before publishing, so stale or invalid bundles fail the build.
 
+### Published-bundle immutability
+
+Once a `bundle_version` is published, its bytes are immutable. The lock file
+`src/data/published-bundles.json` records the canonical manifest checksum plus
+the manifest and tarball digests/byte counts for every published version.
+`build-data-assets.mjs` (in build, `--check`, and `--verify` modes) and
+`check-data-staleness.mjs` both refuse to proceed when a recorded version is
+rebuilt with different bytes or disappears from the registry; only new bundle
+versions are appended to the lock.
+
+```sh
+# Negative tests: tampered checksum/tarball/missing-lock entries are rejected.
+npm run check:immutability
+```
+
+The lock records the current 1.0.0 bundle as the frozen baseline; future
+releases append new versions instead of mutating 1.0.0 in place.
+
 ### Automated snapshot refresh and staleness
 
 The `Refresh data snapshot` workflow (`.github/workflows/refresh-data.yml`)
 downloads the latest `semalume-data` artifact from the grammars `registry`
 workflow (or a specific `run_id` via `workflow_dispatch`, or a
-`semalume-data-updated` `repository_dispatch` event), then runs:
+`semalume-data-updated` `repository_dispatch` event; a daily schedule also
+runs as a fallback), then runs:
 
 ```sh
 node scripts/refresh-data-assets.mjs --source <extracted semalume-data dir>
 node scripts/check-data-staleness.mjs --registry <dir>/index.json
 ```
 
-`refresh-data-assets.mjs` validates the source tree, skips work when the
+`refresh-data-assets.mjs` validates the source tree, skips data work when the
 snapshot already matches (same registry version, bundle checksums, vocabulary
 and artifact counts), otherwise regenerates `public/data/` +
-`src/data/data-distribution.json` with `build-data-assets.mjs` and re-runs it
-with `--verify` and `--check`. When files changed the workflow commits to the
+`src/data/data-distribution.json` (and appends new versions to
+`src/data/published-bundles.json`) with `build-data-assets.mjs` and re-runs it
+with `--verify` and `--check`. It then always regenerates
+`public/playground/meta.json` + `public/playground/samples.json` (with
+`--no-grammars`, pruning stale sample ids and restamping the registry version)
+and runs `build-playground-meta --check` as a drift gate. When any of those
+files changed the workflow commits them together on the
 `automated/data-snapshot-refresh` branch and opens or updates a pull request.
 
 `check-data-staleness.mjs` (also `npm run check:staleness`, wired into the
 build-check and deploy workflows) enforces the pinned-bundle policy by default:
-the recorded registry/bundle checksums must match the generated files. Pass
-`--registry FILE|DIR|URL` or `--registry-url URL` (or set
-`SEMALUME_REGISTRY_URL`) to compare the snapshot with the latest registry and
-fail when the snapshot lags it. Cross-repo dispatch needs the
-`SITE_DISPATCH_TOKEN` secret on the grammars repository (optional; a missing
-secret skips the dispatch and the refresh workflow still works via
-`workflow_dispatch`).
+the recorded registry/bundle checksums must match the generated files and the
+immutability lock. Pass `--registry FILE|DIR|URL` or `--registry-url URL` (or
+set `SEMALUME_REGISTRY_URL`) to compare the snapshot with the latest registry
+and fail when the snapshot lags it.
+
+Cross-repo dispatch from `semalume/grammars` needs the `SITE_DISPATCH_TOKEN`
+secret on the **grammars** repository (that secret is not stored here and is
+optional: the grammars workflow skips the dispatch when it is absent). The
+refresh workflow here needs `SEMALUME_CI_PAT_TOKEN` (the semalume-ci token) to
+read grammars artifacts and push branches/PRs; when it is not configured the
+workflow exits successfully with a notice instead of failing, and the daily
+schedule picks up the refresh once the secret is added.
 
 ## Playground and language catalog
 
@@ -103,8 +132,56 @@ the catalog stays in sync with the snapshot. Rerun
 `public/data/` with `npm run refresh:data` and whenever new languages are added
 to the registry (for example `parg`, `smls`, `pubid`, `lml`) — they appear on
 the site with no code changes. Without the sibling grammars corpus the script
-keeps the existing `samples.json` unchanged; languages without a sample fall
-back to a short placeholder comment at runtime.
+rebuilds `samples.json` from the curated set + previous sample text, pruned to
+the current registry languages and restamped with the registry version (it no
+longer keeps a stale file); descriptions prefer the current package manifest
+over previous generated metadata. Languages without a sample fall back to a
+short placeholder comment at runtime.
+
+Playground client logic lives in `src/scripts/playground/` (`main.ts`,
+`language-combo.ts`, `theme-rail.ts`, `diagnostics.ts`, `share.ts`) and its CSS
+in `src/styles/playground.css`; shared Node snapshot helpers and build-time
+wasm preview rendering live in `src/lib/site-snapshot.mjs` and
+`src/lib/wasm-preview.mjs`. The playground renders wasm diagnostics with
+severity/position/recovery state and a retry action, verifies the local
+vocabulary fallback against `index.vocabulary.sha256` before using it, tracks
+edits per language (drafts survive language switches), and provides share
+(compressed URL fragment), copy HTML/tokens, and JSON export controls with
+dynamic issue prefills. `/themes` renders every registry theme with a real
+wasm-projected preview, swatches, media coverage, provenance, and deep links to
+`/playground/?theme=...`. `/grammars` paginates 60 cards per page and filters
+client-side from an embedded catalog; `/status` publishes registry-driven
+receipts and checks (see `scripts/build-status-receipts.mjs`).
+
+### Legacy playground assets policy
+
+`public/playground/languages/` and `public/playground/themes/` are legacy
+pre-registry static assets (95 files). They are **retained** intentionally:
+removing source assets requires explicit owner approval, so nothing under those
+directories is deleted by automation. `scripts/build-playground-assets.mjs` is
+the old unwired pipeline that produced them and is kept (deprecated) for
+provenance; the registry pipeline (`register.json` + `public/data`) does not
+reference those directories. The performance gate reports their size for
+visibility only.
+
+### Accessibility, performance, and browser gates
+
+CI (`.github/workflows/check.yml` and `deploy.yml`) runs, in addition to the
+data and conformance checks:
+
+```sh
+npm run check:a11y      # landmarks, labels, contrast, focus-visible, reduced motion, 16px inputs
+npm run check:perf      # catalog pagination + HTML/JS/CSS size budgets
+npm run check:browser   # headless Chrome wasm smoke + optional visual screenshots
+```
+
+`check:browser` serves `dist/`, drives headless Chrome (found via `CHROME_PATH`
+or standard paths; skipped when absent unless `--require-chrome`) and asserts
+the wasm playground boots and renders tokens, a shared malformed snippet shows
+diagnostics, `/themes` renders 78 cards, `/grammars` is paginated, and status
+and SEO metadata are present. Pass `--screenshots DIR` to capture visual
+snapshots (CI uploads them as an artifact). Static gates avoid new heavy
+dependencies.
 
 ## Deployment
 

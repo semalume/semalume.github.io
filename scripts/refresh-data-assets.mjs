@@ -1,13 +1,17 @@
 #!/usr/bin/env node
 // refresh-data-assets.mjs — deterministic driver for refreshing the site data
 // snapshot (public/data/ + src/data/data-distribution.json) from a built
-// `semalume-data` artifact tree (index.json + bundles/<version>/... + tarball).
+// `semalume-data` artifact tree (index.json + bundles/<version>/... + tarball),
+// then regenerating the playground metadata and samples (public/playground/
+// meta.json + samples.json) from the refreshed snapshot.
 //
 // The source is validated first; if the snapshot already matches the source
 // registry (same registry_version, bundle checksums, vocabulary and artifact
 // counts) nothing is rewritten (unless --force). Otherwise build-data-assets
 // regenerates the assets and is then re-run in --verify and --check modes to
-// prove the snapshot is complete and deterministic for the source.
+// prove the snapshot is complete and deterministic for the source. Playground
+// metadata is always regenerated and verified with build-playground-meta
+// --check so the snapshot and its derived playground files cannot drift.
 
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
@@ -17,8 +21,11 @@ import { fileURLToPath } from 'node:url'
 const here = dirname(fileURLToPath(import.meta.url))
 const siteRoot = resolve(here, '..')
 const BUILD_SCRIPT = join(here, 'build-data-assets.mjs')
+const META_SCRIPT = join(here, 'build-playground-meta.mjs')
 const DEFAULT_OUT = join(siteRoot, 'public', 'data')
 const DEFAULT_METADATA = join(siteRoot, 'src', 'data', 'data-distribution.json')
+const DEFAULT_META = join(siteRoot, 'public', 'playground', 'meta.json')
+const DEFAULT_SAMPLES = join(siteRoot, 'public', 'playground', 'samples.json')
 
 function parseArgs(argv) {
   const options = {
@@ -127,6 +134,25 @@ function runBuild(args, { quiet = false } = {}) {
   })
 }
 
+function readTextIfExists(path) {
+  try {
+    return readFileSync(path, 'utf8')
+  } catch {
+    return null
+  }
+}
+
+function refreshPlaygroundMetadata({ quiet = false } = {}) {
+  // CI has no sibling grammars corpus: --no-grammars rebuilds samples from the
+  // curated set + previous text, pruned to the current registry languages.
+  execFileSync(process.execPath, [META_SCRIPT, '--no-grammars'], {
+    stdio: quiet ? ['ignore', 'ignore', 'inherit'] : 'inherit',
+  })
+  execFileSync(process.execPath, [META_SCRIPT, '--no-grammars', '--check'], {
+    stdio: quiet ? ['ignore', 'ignore', 'inherit'] : 'inherit',
+  })
+}
+
 function main(argv) {
   const options = parseArgs(argv)
   const sourceDir = resolve(options.source)
@@ -135,52 +161,78 @@ function main(argv) {
     ? readJson(options.metadata, 'current metadata')
     : null
 
-  if (!options.force && snapshotMatches(existing, sourceIndex)) {
-    const summary = {
-      status: 'current',
-      registry_version: sourceIndex.registry_version,
-      bundles: sourceIndex.bundles.map((bundle) => bundle.bundle_version),
-      counts: existing.counts,
-    }
-    if (options.summaryJson) console.log(JSON.stringify(summary, null, 2))
-    else {
-      console.log(
-        `Data snapshot already matches registry ${sourceIndex.registry_version} ` +
-          `(${existing.counts.total} artifacts); nothing to do.`
-      )
-    }
-    return 0
+  const metaPath = DEFAULT_META
+  const samplesPath = DEFAULT_SAMPLES
+  const before = {
+    metadata: readTextIfExists(options.metadata),
+    meta: readTextIfExists(metaPath),
+    samples: readTextIfExists(samplesPath),
   }
 
-  const buildOptions = { quiet: !!options.summaryJson }
-  runBuild(['--source', sourceDir, '--out', options.out, '--metadata', options.metadata], buildOptions)
-  runBuild(['--verify', '--out', options.out, '--metadata', options.metadata], buildOptions)
-  runBuild(
-    ['--check', '--source', sourceDir, '--out', options.out, '--metadata', options.metadata],
-    buildOptions
-  )
-
-  const updated = readJson(options.metadata, 'refreshed metadata')
-  if (!snapshotMatches(updated, sourceIndex)) {
-    throw new Error('refreshed snapshot metadata does not match the source registry')
+  const quiet = !!options.summaryJson
+  let dataRefreshed = false
+  if (options.force || !snapshotMatches(existing, sourceIndex)) {
+    runBuild(['--source', sourceDir, '--out', options.out, '--metadata', options.metadata], { quiet })
+    runBuild(['--verify', '--out', options.out, '--metadata', options.metadata], { quiet })
+    runBuild(
+      ['--check', '--source', sourceDir, '--out', options.out, '--metadata', options.metadata],
+      { quiet },
+    )
+    const updated = readJson(options.metadata, 'refreshed metadata')
+    if (!snapshotMatches(updated, sourceIndex)) {
+      throw new Error('refreshed snapshot metadata does not match the source registry')
+    }
+    dataRefreshed = true
   }
+
+  // Always regenerate + drift-check playground metadata/samples so a snapshot
+  // refresh can never leave them stale (and can repair drift on a no-op run).
+  refreshPlaygroundMetadata({ quiet })
+
+  const after = {
+    metadata: readTextIfExists(options.metadata),
+    meta: readTextIfExists(metaPath),
+    samples: readTextIfExists(samplesPath),
+  }
+  const changedFiles = []
+  if (dataRefreshed) changedFiles.push('public/data')
+  if (before.metadata !== after.metadata) changedFiles.push('src/data/data-distribution.json')
+  if (before.meta !== after.meta) changedFiles.push('public/playground/meta.json')
+  if (before.samples !== after.samples) changedFiles.push('public/playground/samples.json')
+
+  const finalMetadata = existsSync(options.metadata)
+    ? readJson(options.metadata, 'refreshed metadata')
+    : null
+  const bundles = (finalMetadata?.bundles || sourceIndex.bundles || []).map((bundle) => ({
+    bundle_version: bundle.bundle_version,
+    checksum: bundle.checksum,
+  }))
   const summary = {
-    status: 'refreshed',
+    status: changedFiles.length > 0 ? 'refreshed' : 'current',
+    changed_files: changedFiles,
+    registry_version:
+      finalMetadata?.registry?.registry_version ?? sourceIndex.registry_version,
+    registry_sha256: finalMetadata?.registry?.sha256 ?? null,
+    bundles,
+    counts: finalMetadata?.counts ?? existing?.counts ?? null,
     previous_registry_version: existing?.registry?.registry_version || null,
-    registry_version: updated.registry.registry_version,
-    registry_sha256: updated.registry.sha256,
-    bundles: updated.bundles.map((bundle) => ({
-      bundle_version: bundle.bundle_version,
-      checksum: bundle.checksum,
-    })),
-    counts: updated.counts,
     previous_counts: existing?.counts || null,
+    playground_metadata: {
+      meta_changed: before.meta !== after.meta,
+      samples_changed: before.samples !== after.samples,
+    },
   }
-  if (options.summaryJson) console.log(JSON.stringify(summary, null, 2))
-  else {
+  if (options.summaryJson) {
+    console.log(JSON.stringify(summary, null, 2))
+  } else if (summary.status === 'current') {
     console.log(
-      `Refreshed data snapshot: registry ${summary.previous_registry_version || '(none)'} -> ` +
-        `${summary.registry_version}, artifacts ${existing?.counts?.total ?? 0} -> ${updated.counts.total}.`
+      `Data snapshot already matches registry ${summary.registry_version} ` +
+        `(${summary.counts ? summary.counts.total : '?'} artifacts); playground metadata up to date.`,
+    )
+  } else {
+    console.log(
+      `Refreshed snapshot from registry ${summary.previous_registry_version || '(none)'} -> ` +
+        `${summary.registry_version}; changed: ${changedFiles.join(', ')}.`,
     )
   }
   return 0

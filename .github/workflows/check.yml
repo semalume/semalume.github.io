@@ -16,11 +16,32 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Validate data distribution assets
+      - name: Validate data distribution assets + published-bundle immutability
         run: npm run check:data
       - name: Check data snapshot staleness
         run: npm run check:staleness
+      - name: Check playground metadata/samples drift
+        run: npm run check:meta
+      - name: Check status receipts drift
+        run: npm run check:receipts
+      - name: Test published-bundle immutability guards
+        run: npm run check:immutability
       - name: Test playground register loader
         run: npm run check:register
       - name: Build site
         run: npm run build
+      - name: Check baseline site conformance
+        run: npm run check:conformance
+      - name: Accessibility gate (structure, labels, contrast, focus, reduced motion, mobile inputs)
+        run: npm run check:a11y
+      - name: Performance budget gate (catalog pagination, HTML/JS/CSS budgets)
+        run: npm run check:perf
+      - name: Browser smoke test (headless Chrome: wasm playground, diagnostics, share link, themes, catalog)
+        run: npm run check:browser -- --require-chrome --screenshots .artifacts/visual
+      - name: Upload visual snapshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-snapshots
+          path: .artifacts/visual
+          if-no-files-found: ignore

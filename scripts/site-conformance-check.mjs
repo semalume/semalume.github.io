@@ -68,6 +68,11 @@ const REQUIRED_ROUTES = [
     label: "/data/ (data distribution)",
     routes: ["/data/", "/data"],
   },
+  {
+    id: "status",
+    label: "/status/ (status & receipts)",
+    routes: ["/status/", "/status"],
+  },
 ];
 
 const MAX_REPORTED_BROKEN = 25;
