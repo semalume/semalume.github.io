@@ -36,7 +36,7 @@ jobs:
         run: npm run check:a11y
       - name: Performance budget gate (catalog pagination, HTML/JS/CSS budgets)
         run: npm run check:perf
-      - name: Browser smoke test (headless Chrome: wasm playground, diagnostics, share link, themes, catalog)
+      - name: "Browser smoke test (headless Chrome: wasm playground, diagnostics, share link, themes, catalog)"
         run: npm run check:browser -- --require-chrome --screenshots .artifacts/visual
       - name: Upload visual snapshots
         if: always()
