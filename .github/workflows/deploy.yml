@@ -23,16 +23,28 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Validate data distribution assets
+      - name: Validate data distribution assets + published-bundle immutability
         run: npm run check:data
       - name: Check data snapshot staleness
         run: npm run check:staleness
+      - name: Check playground metadata/samples drift
+        run: npm run check:meta
+      - name: Check status receipts drift
+        run: npm run check:receipts
+      - name: Test published-bundle immutability guards
+        run: npm run check:immutability
       - name: Install, build, and upload
         uses: withastro/action@v6
         with:
           node-version: 24
       - name: Check baseline site conformance
         run: npm run check:conformance
+      - name: Accessibility gate
+        run: npm run check:a11y
+      - name: Performance budget gate
+        run: npm run check:perf
+      - name: Browser smoke test
+        run: npm run check:browser -- --require-chrome
 
   deploy:
     needs: build

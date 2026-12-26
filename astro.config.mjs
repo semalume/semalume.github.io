@@ -7,6 +7,7 @@ export default defineConfig({
   // JSX-style removal, which glued text to adjacent inline elements.
   compressHTML: true,
   site: 'https://www.semalume.org',
+  trailingSlash: 'always',
   integrations: [sitemap()],
   vite: { plugins: [tailwindcss()] },
 })

@@ -1,0 +1,135 @@
+{
+  "kind": "semalume.site-receipts",
+  "schema_version": "1.0.0",
+  "registry": {
+    "version": "1.0.0",
+    "schema_version": "1.0.0",
+    "sha256": "sha256:34102853bd9316dd085e900578ba310b061c81bc8fddd6d45e581c606b7cbbc2",
+    "artifact_count": 827,
+    "counts": {
+      "languages": 732,
+      "themes": 78,
+      "formatting": 17,
+      "total": 827
+    },
+    "licenses": [
+      {
+        "count": 729,
+        "id": "BSD-2-Clause"
+      },
+      {
+        "count": 237,
+        "id": "MIT"
+      }
+    ],
+    "provenance_count": 810,
+    "provenance_upstreams": [
+      {
+        "id": "pygments",
+        "count": 538
+      },
+      {
+        "id": "rouge",
+        "count": 261
+      },
+      {
+        "id": "metanorma",
+        "count": 2
+      },
+      {
+        "id": "pubid-grammar",
+        "count": 2
+      },
+      {
+        "id": "ceradoc-adoc",
+        "count": 1
+      },
+      {
+        "id": "expressir-grammar",
+        "count": 1
+      },
+      {
+        "id": "kaleidl",
+        "count": 1
+      },
+      {
+        "id": "lutaml/lutaml",
+        "count": 1
+      },
+      {
+        "id": "parsanol-ruby",
+        "count": 1
+      },
+      {
+        "id": "rhoella",
+        "count": 1
+      },
+      {
+        "id": "semalume-ruby",
+        "count": 1
+      }
+    ],
+    "latest_ported_at": "2026-12-21",
+    "vocabulary_version": "1.0.0",
+    "vocabulary_sha256": "sha256:49abaacb35ec83befd5757c4124c98e5c92b912d8a5653c9388b1ea035f53050"
+  },
+  "bundles": [
+    {
+      "bundle_version": "1.0.0",
+      "checksum": "sha256:229164ce07b5f55f31bd104d86ad6d79a3ad86191e34ef579afe3dd682b31704",
+      "manifest_sha256": "sha256:abc6af5bd5d27b5dc583cbc432b3c094e07d2ba6f94f85ba61699a58f5cdba97",
+      "tarball_sha256": "sha256:1ee2ebc0f32564a369bff5e6465016f5be6cbae4dac72874941053d199f348ae",
+      "tarball_bytes": 8356353,
+      "locked": true
+    }
+  ],
+  "grammar_profiles": {
+    "languages": 732,
+    "languages_with_embedded": 118,
+    "embedded_edges": 316,
+    "grammar_entries": 732,
+    "languages_with_multiple_entries": 0,
+    "corpus_references": 732,
+    "aliases": 801,
+    "declared_licenses": [
+      {
+        "id": "BSD-2-Clause",
+        "count": 729
+      },
+      {
+        "id": "MIT",
+        "count": 237
+      }
+    ]
+  },
+  "themes": {
+    "count": 78,
+    "dark": 41,
+    "light": 37,
+    "with_html": 78,
+    "with_print": 78,
+    "with_ansi": 78,
+    "selectors_total": 4975,
+    "swatches": 370
+  },
+  "playground": {
+    "languages": 732,
+    "themes": 78,
+    "samples": 732,
+    "meta_registry_version": "1.0.0"
+  },
+  "wasm": {
+    "bytes": 4306163,
+    "sha256": "sha256:08c514c470bc17e7e9e55dcc5dfa874fd1716f4f3b2d0edfffb4fc755f20b166"
+  },
+  "checks": {
+    "registry_sha256_matches_metadata": true,
+    "vocabulary_sha256_matches_registry": true,
+    "bundles_checksum_ok": true,
+    "bundles_manifest_sha256_ok": true,
+    "bundles_tarball_sha256_ok": true,
+    "published_bundles_locked": true,
+    "samples_within_registry": true
+  },
+  "checks_pass": true
+}

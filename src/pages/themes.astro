@@ -1,70 +1,341 @@
 ---
+import { join } from 'node:path'
 import Base from '../layouts/Base.astro'
+import {
+  loadRegistry,
+  loadPlaygroundMeta,
+  readArtifactJson,
+  latestLanguageArtifacts,
+  latestThemeArtifacts,
+  buildThemeEntries,
+} from '../lib/site-snapshot.mjs'
+import { createPreviewRenderer, describeThemeMedia } from '../lib/wasm-preview.mjs'
 
-const roles = [
-  { name: 'keyword.control', style: 'text-beam-pink', desc: 'if, return, class, def' },
-  { name: 'entity.name.function', style: 'text-beam-cyan', desc: 'function and method names' },
-  { name: 'string.quoted', style: 'text-emerald-300', desc: 'quoted literals' },
-  { name: 'comment', style: 'text-mist-500 italic', desc: 'line and block comments' },
-  { name: 'constant.numeric', style: 'text-orange-300', desc: 'numbers and literals' },
-  { name: 'operator', style: 'text-beam-violet', desc: 'operators and punctuation' },
+const siteRoot = process.cwd()
+const dataDir = join(siteRoot, 'public', 'data')
+const registry = loadRegistry(siteRoot)
+const meta = loadPlaygroundMeta(siteRoot)
+const metaThemes = new Map<string, any>(meta.themes.map((entry: any) => [entry.id, entry]))
+const languageArtifacts = latestLanguageArtifacts(registry)
+const themeArtifacts = latestThemeArtifacts(registry)
+const themeMetaEntries = buildThemeEntries(registry, meta)
+const themeMetaById = new Map(themeMetaEntries.map((entry) => [entry.id, entry]))
+
+// One shared sample across every theme so previews compare like-for-like.
+const previewSample = `{
+  "name": "semalume",
+  "version": 1,
+  "stable": true,
+  "note": "semantic tokens, not regex paint"
+}`
+const previewLanguageId = languageArtifacts.some((artifact: any) => artifact.id === 'json')
+  ? 'json'
+  : languageArtifacts[0]?.id
+
+let renderer: Awaited<ReturnType<typeof createPreviewRenderer>> | null = null
+let previewFailure = ''
+try {
+  renderer = await createPreviewRenderer(siteRoot)
+} catch (error) {
+  previewFailure = error instanceof Error ? error.message : String(error)
+  console.warn('[themes] build-time previews unavailable', error)
+}
+
+interface ThemeCard {
+  id: string
+  name: string
+  version: string
+  dark: boolean
+  background: string
+  foreground: string
+  previewHtml: string
+  roles: string[]
+  roleStyles: Record<string, string>
+  swatches: string[]
+  media: { key: string; label: string }[]
+  license: string[]
+  upstream: string
+  upstreamVersion: string
+  variantOf: string | null
+  artifactPath: string
+  playgroundUrl: string
+}
+
+const cards: ThemeCard[] = []
+for (const artifact of themeArtifacts) {
+  const metaEntry = metaThemes.get(artifact.id) || themeMetaById.get(artifact.id)
+  let themeObject: any = null
+  try {
+    themeObject = readArtifactJson(dataDir, artifact, 'theme')
+  } catch (error) {
+    console.warn(`[themes] missing theme object for ${artifact.id}`, error)
+  }
+  let preview = {
+    html: '',
+    background: (metaEntry && metaEntry.background) || '#0b1226',
+    foreground: '#e8f0ff',
+    roles: [] as string[],
+    roleStyles: {} as Record<string, string>,
+  }
+  if (renderer && previewLanguageId) {
+    try {
+      preview = renderer.renderPreview(previewSample, previewLanguageId, artifact.id)
+    } catch (error) {
+      console.warn(`[themes] preview failed for ${artifact.id}`, error)
+    }
+  }
+  const provenance = (themeObject && themeObject.provenance) || {}
+  let artifactPath = ''
+  try {
+    artifactPath = new URL(artifact.urls.theme).pathname
+  } catch {}
+  const card: ThemeCard = {
+    id: artifact.id,
+    name: (metaEntry && metaEntry.name) || (themeObject && themeObject.name) || artifact.id,
+    version: artifact.version,
+    dark: metaEntry ? metaEntry.dark !== false : true,
+    background: preview.background,
+    foreground: preview.foreground,
+    previewHtml: preview.html,
+    roles: preview.roles,
+    roleStyles: preview.roleStyles || {},
+    swatches: (metaEntry && metaEntry.swatches) || [],
+    media: describeThemeMedia(themeObject),
+    license: Array.isArray(provenance.license) ? provenance.license : [],
+    upstream: provenance.upstream || '',
+    upstreamVersion: provenance.upstream_version || '',
+    variantOf: (themeObject && themeObject.variant_of) || null,
+    artifactPath,
+    playgroundUrl: `/playground/?theme=${encodeURIComponent(artifact.id)}`,
+  }
+  cards.push(card)
+}
+
+const defaultCard = cards.find((card) => card.id === 'github.dark') || cards[0]
+
+const darkCount = cards.filter((card) => card.dark).length
+const lightCount = cards.length - darkCount
+const mediaCount = (key: string) => cards.filter((card) => card.media.some((entry) => entry.key === key)).length
+const formatCount = (value: number) => value.toLocaleString('en-US')
+
+const stats = [
+  { label: 'Themes', value: formatCount(cards.length), detail: `registry ${registry.registry_version}` },
+  { label: 'Dark / light', value: `${formatCount(darkCount)} / ${formatCount(lightCount)}`, detail: 'inferred from base background' },
+  { label: 'Languages', value: formatCount(languageArtifacts.length), detail: 'theme artwork pairs with any grammar' },
+  { label: 'Media', value: `${mediaCount('html')} HTML · ${mediaCount('print')} print · ${mediaCount('ansi')} ANSI`, detail: 'coverage declared per theme' },
 ]
 ---
-<Base title="Themes" description="Semalume themes map semantic roles to styling for HTML, PDF, terminals, and editors.">
+
+<Base
+  title="Themes"
+  description="Semalume themes from the published registry: real previews, swatches, media coverage, provenance, versions, and deep links into the playground."
+>
   <section class="py-16">
     <p class="text-sm font-semibold tracking-widest text-beam-cyan">THEMES &amp; STYLING</p>
     <h1 class="mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-white sm:text-5xl">Style follows meaning.</h1>
     <p class="mt-5 max-w-3xl text-lg leading-8 text-mist-300">
-      Themes are portable data artifacts keyed by semantic roles and modifiers. The same token
-      stream can become HTML with CSS custom properties, a PDF palette, an ANSI terminal theme, or
-      an editor color scheme — with accessibility and print rules checked per theme.
+      Every theme below is a sealed registry artifact, rendered live through the same wasm engine the
+      playground uses. Themes map semantic roles to styling for HTML, print/PDF, terminals, and
+      editors — the palette changes without touching a grammar.
     </p>
 
-    <div class="mt-12 grid gap-5 lg:grid-cols-[1fr_1fr]">
+    <dl class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {stats.map((stat) => (
+        <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+          <dt class="font-mono text-xs uppercase tracking-widest text-mist-500">{stat.label}</dt>
+          <dd class="mt-2 text-xl font-semibold text-white">{stat.value}</dd>
+          <dd class="mt-1 text-sm text-mist-500">{stat.detail}</dd>
+        </div>
+      ))}
+    </dl>
+
+    {previewFailure && (
+      <p class="mt-6 rounded-xl border border-white/10 bg-ink-900/60 p-4 font-mono text-xs text-mist-500">
+        Build-time previews are unavailable ({previewFailure}); cards still link to the live playground.
+      </p>
+    )}
+  </section>
+
+  {defaultCard && (
+    <section class="grid gap-10 border-t border-white/10 py-14 lg:grid-cols-[1.1fr_0.9fr]">
       <div class="rounded-2xl border border-white/10 bg-ink-900/70 p-6">
-        <p class="font-mono text-xs tracking-widest text-beam-violet">PREVIEW · SEMALUME DARK</p>
-        <pre class="mt-4 overflow-x-auto font-mono text-sm leading-7"><span class="text-beam-pink">def</span> <span class="text-beam-cyan">highlight</span>(source, grammar)
-  <span class="tok-comment"># tokens carry roles, themes carry color</span>
-  tokens = <span class="text-beam-cyan">Semalume</span>.<span class="text-beam-cyan">tokenize</span>(source, grammar)
-  tokens.<span class="text-beam-cyan">map</span>(&amp;:role)
-<span class="text-beam-pink">end</span></pre>
+        <p class="font-mono text-xs tracking-widest text-beam-violet">LIVE PREVIEW · {defaultCard.id.toUpperCase()}</p>
+        <pre
+          class="mt-4 overflow-x-auto rounded-xl p-4 font-mono text-sm leading-7"
+          style={`background:${defaultCard.background};color:${defaultCard.foreground}`}
+        ><code set:html={defaultCard.previewHtml}></code></pre>
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <a class="text-sm font-semibold text-beam-cyan hover:text-white" href={defaultCard.playgroundUrl}>
+            Open {defaultCard.name} in the playground →
+          </a>
+          <span class="font-mono text-[11px] text-mist-500">roles rendered: {defaultCard.roles.join(', ')}</span>
+        </div>
       </div>
       <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-        <p class="font-mono text-xs tracking-widest text-beam-violet">ROLE → STYLE</p>
+        <p class="font-mono text-xs tracking-widest text-beam-violet">ROLE → STYLE · {defaultCard.id}</p>
         <ul class="mt-4 divide-y divide-white/10">
-          {roles.map((role) => (
-            <li class="flex items-center justify-between gap-4 py-3">
-              <span class:list={['font-mono text-sm', role.style]}>{role.name}</span>
-              <span class="text-right text-xs text-mist-500">{role.desc}</span>
+          {defaultCard.roles.map((role) => (
+            <li class="flex items-center justify-between gap-4 py-2.5">
+              <span class="font-mono text-sm" style={defaultCard.roleStyles[role] || undefined}>{role}</span>
+              <span class="font-mono text-xs text-mist-500">semantic role</span>
             </li>
           ))}
         </ul>
+        <p class="mt-4 text-sm leading-6 text-mist-500">
+          Previews are produced at build time by tokenizing the shared JSON sample with the registry
+          grammar and projecting it through each theme artifact with <code>presentJson</code>.
+        </p>
+      </div>
+    </section>
+  )}
+
+  <section class="border-t border-white/10 py-14">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="text-sm font-semibold tracking-widest text-beam-cyan">THEME CATALOG</p>
+        <h2 class="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+          {formatCount(cards.length)} registry themes, live.
+        </h2>
+      </div>
+      <div class="flex items-center gap-3">
+        <label class="sr-only" for="theme-filter">Filter themes</label>
+        <input
+          id="theme-filter"
+          class="w-full rounded-lg border border-white/10 bg-ink-950 px-3 py-2 font-mono text-sm text-mist-100 placeholder:text-mist-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-beam-cyan sm:w-64"
+          type="search"
+          placeholder="Filter themes by id or name…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <p id="theme-count" class="shrink-0 font-mono text-xs text-mist-500" aria-live="polite">{formatCount(cards.length)} themes</p>
       </div>
     </div>
+    <p id="theme-empty" class="mt-6 font-mono text-sm text-mist-500" hidden>No themes match that filter.</p>
 
-    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-        <h2 class="font-semibold text-white">Light &amp; dark</h2>
-        <p class="mt-2 text-sm leading-6 text-mist-300">Paired palettes with consistent role coverage.</p>
-      </div>
-      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-        <h2 class="font-semibold text-white">Print / PDF</h2>
-        <p class="mt-2 text-sm leading-6 text-mist-300">High-contrast, measured color for scientific publishing.</p>
-      </div>
-      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-        <h2 class="font-semibold text-white">ANSI</h2>
-        <p class="mt-2 text-sm leading-6 text-mist-300">Deterministic terminal palettes for CLIs and logs.</p>
-      </div>
-      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-        <h2 class="font-semibold text-white">Accessible</h2>
-        <p class="mt-2 text-sm leading-6 text-mist-300">Contrast and distinguishability checks in CI.</p>
-      </div>
-    </div>
+    <div id="theme-cards" class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {cards.map((card) => (
+        <article
+          class="theme-card flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4"
+          data-search={`${card.id} ${card.name} ${card.dark ? 'dark' : 'light'}`.toLowerCase()}
+        >
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <h3 class="truncate text-sm font-semibold text-white">{card.name}</h3>
+              <p class="truncate font-mono text-[11px] text-mist-500">{card.id}</p>
+            </div>
+            <div class="flex shrink-0 flex-wrap justify-end gap-1.5 font-mono text-[10px] text-mist-500">
+              <span class="rounded-full border border-white/10 px-2 py-0.5">v{card.version}</span>
+              <span class="rounded-full border border-white/10 px-2 py-0.5">{card.dark ? 'dark' : 'light'}</span>
+            </div>
+          </div>
 
-    <div class="mt-12">
-      <a class="rounded-lg bg-white px-5 py-3 text-sm font-semibold text-ink-950 transition hover:bg-beam-cyan" href="https://github.com/semalume/themes">
-        Open semalume/themes
-      </a>
+          <pre
+            class="theme-preview overflow-x-auto rounded-xl p-3 font-mono text-[11px] leading-5"
+            style={`background:${card.background};color:${card.foreground}`}
+            aria-label={`${card.name} theme preview`}
+          ><code set:html={card.previewHtml}></code></pre>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            {card.swatches.map((color) => (
+              <span
+                class="inline-block h-4 w-4 rounded border border-white/10"
+                style={`background:${color}`}
+                title={color}
+                aria-hidden="true"
+              ></span>
+            ))}
+            <span class="font-mono text-[10px] text-mist-500">{card.background}</span>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            {card.media.map((entry) => (
+              <span class="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[10px] text-mist-300">
+                {entry.label}
+              </span>
+            ))}
+            {card.variantOf && card.variantOf !== card.id && (
+              <span class="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[10px] text-mist-500">
+                variant of {card.variantOf}
+              </span>
+            )}
+          </div>
+
+          {(card.upstream || card.license.length > 0) && (
+            <p class="font-mono text-[10px] leading-4 text-mist-500">
+              {card.upstream && `via ${card.upstream}${card.upstreamVersion ? ` ${card.upstreamVersion}` : ''}`}
+              {card.upstream && card.license.length > 0 ? ' · ' : ''}
+              {card.license.join(' / ')}
+            </p>
+          )}
+
+          <div class="mt-auto flex items-center justify-between gap-2 pt-1">
+            <a class="text-sm font-semibold text-beam-cyan hover:text-white" href={card.playgroundUrl}>
+              Try in playground →
+            </a>
+            {card.artifactPath && (
+              <a class="font-mono text-[11px] text-mist-500 hover:text-mist-100" href={card.artifactPath}>
+                artifact
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
     </div>
   </section>
+
+  <section class="border-t border-white/10 py-14">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <p class="max-w-2xl text-sm leading-6 text-mist-300">
+        Theme sources live in <code class="font-mono text-mist-100">semalume/themes</code>; the
+        compiled artifacts and provenance are published in the registry data distribution.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a class="rounded-lg bg-white px-5 py-3 text-sm font-semibold text-ink-950 transition hover:bg-beam-cyan" href="https://github.com/semalume/themes">
+          Open semalume/themes
+        </a>
+        <a class="rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-mist-100 transition hover:border-white/30" href="/playground/">
+          Open the playground
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .theme-card[hidden] {
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      #theme-filter {
+        font-size: 16px;
+      }
+    }
+  </style>
+
+  <script>
+    const filterInput = document.getElementById('theme-filter') as HTMLInputElement | null
+    const countEl = document.getElementById('theme-count')
+    const emptyEl = document.getElementById('theme-empty')
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('.theme-card'))
+    const total = cards.length
+    const formatCount = (value: number) => value.toLocaleString('en-US')
+
+    if (filterInput && countEl) {
+      const applyFilter = () => {
+        const tokens = filterInput.value.trim().toLowerCase().split(/\s+/).filter(Boolean)
+        let visible = 0
+        for (const card of cards) {
+          const haystack = card.dataset.search || ''
+          const matches = tokens.every((token) => haystack.includes(token))
+          card.hidden = !matches
+          if (matches) visible += 1
+        }
+        countEl.textContent = tokens.length
+          ? `${formatCount(visible)} of ${formatCount(total)} themes`
+          : `${formatCount(total)} themes`
+        if (emptyEl) emptyEl.hidden = visible !== 0
+      }
+      filterInput.addEventListener('input', applyFilter)
+    }
+  </script>
 </Base>

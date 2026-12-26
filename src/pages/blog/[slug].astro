@@ -15,7 +15,16 @@ const { Content } = await render(post)
 const isoDate = post.data.date ? post.data.date.toISOString().slice(0, 10) : post.id.slice(0, 10)
 ---
 
-<Base title={post.data.title} description={post.data.description}>
+<Base
+  title={post.data.title}
+  description={post.data.description || `Semalume news: ${post.data.title}`}
+  ogType="article"
+  article={{
+    publishedTime: isoDate,
+    author: post.data.author,
+    tags: post.data.subjects,
+  }}
+>
   <article>
     <header class="border-b border-white/10 py-14">
       <p class="font-mono text-xs">

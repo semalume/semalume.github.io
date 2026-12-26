@@ -1,0 +1,15 @@
+{
+  "bundles": [
+    {
+      "bundle_version": "1.0.0",
+      "checksum": "sha256:229164ce07b5f55f31bd104d86ad6d79a3ad86191e34ef579afe3dd682b31704",
+      "manifest_bytes": 1649421,
+      "manifest_sha256": "sha256:abc6af5bd5d27b5dc583cbc432b3c094e07d2ba6f94f85ba61699a58f5cdba97",
+      "tarball_bytes": 8356353,
+      "tarball_sha256": "sha256:1ee2ebc0f32564a369bff5e6465016f5be6cbae4dac72874941053d199f348ae"
+    }
+  ],
+  "kind": "semalume.published-bundles",
+  "policy": "Append-only immutability lock: once a bundle_version is published its checksum, manifest sha256/bytes and tarball sha256/bytes must never change. build-data-assets fails when a recorded version is rebuilt with different bytes.",
+  "schema_version": "1.0.0"
+}

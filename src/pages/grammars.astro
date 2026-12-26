@@ -1,70 +1,29 @@
 ---
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
 import Base from '../layouts/Base.astro'
+import { loadPlaygroundSnapshot } from '../lib/site-snapshot.mjs'
 
 const siteRoot = process.cwd()
-
-function readJson(relativePath: string): any {
-  const path = join(siteRoot, relativePath)
-  let text: string
-  try {
-    text = readFileSync(path, 'utf8')
-  } catch (error) {
-    throw new Error(`Unable to read ${relativePath}: ${error instanceof Error ? error.message : String(error)}`)
-  }
-  try {
-    return JSON.parse(text)
-  } catch (error) {
-    throw new Error(`Invalid JSON in ${relativePath}: ${error instanceof Error ? error.message : String(error)}`)
-  }
-}
-
-function compareVersions(left: string, right: string): number {
-  const parse = (value: string) => String(value || '0.0.0').split('.').map((part) => Number(part) || 0)
-  const a = parse(left)
-  const b = parse(right)
-  for (let index = 0; index < 3; index += 1) {
-    if ((a[index] || 0) !== (b[index] || 0)) return (a[index] || 0) < (b[index] || 0) ? -1 : 1
-  }
-  return 0
-}
-
 // The catalog is derived at build time from the published registry snapshot
 // plus the generated playground metadata — never from a hardcoded language
 // list. Anything added to the registry appears here on the next snapshot.
-const registry = readJson('public/data/index.json')
-if (!registry || !Array.isArray(registry.artifacts)) {
-  throw new Error('public/data/index.json must contain an artifacts array')
-}
-const meta = readJson('public/playground/meta.json')
-if (!meta || !Array.isArray(meta.languages)) {
-  throw new Error('public/playground/meta.json must contain a languages array')
-}
-const metaLanguageById = new Map<string, any>(meta.languages.map((entry: any) => [entry.id, entry]))
+const snapshot = loadPlaygroundSnapshot(siteRoot)
+const registry = snapshot.registry
+const languages = snapshot.languages
 
-const latestById = new Map<string, any>()
-for (const artifact of registry.artifacts || []) {
-  if (!artifact || artifact.kind !== 'language') continue
-  const previous = latestById.get(artifact.id)
-  if (!previous || compareVersions(artifact.version, previous.version) > 0) latestById.set(artifact.id, artifact)
-}
+const PAGE_SIZE = 60
+const totalPages = Math.max(1, Math.ceil(languages.length / PAGE_SIZE))
+const firstPage = languages.slice(0, PAGE_SIZE)
 
-const languages = [...latestById.values()]
-  .sort((left, right) => (left.id < right.id ? -1 : left.id > right.id ? 1 : 0))
-  .map((artifact) => {
-    const entry = metaLanguageById.get(artifact.id)
-    const title = (entry && entry.title) || artifact.id
-    const description = (entry && entry.description) || ''
-    const aliases: string[] = (entry && entry.aliases) || []
-    return {
-      id: artifact.id,
-      title,
-      description,
-      aliases,
-      search: [artifact.id, title, ...aliases, description].join(' ').toLowerCase(),
-    }
-  })
+const serializedLanguages = languages.map((language) => ({
+  id: language.id,
+  title: language.title,
+  description: language.description,
+  aliases: language.aliases,
+}))
+const catalogData = JSON.stringify({ pageSize: PAGE_SIZE, languages: serializedLanguages })
+// Compact attribute/script-safe form: escape `<` so the JSON can never close
+// the surrounding script element.
+const catalogDataHtml = catalogData.replace(/</g, '\\u003c')
 
 const formatCount = (value: number) => value.toLocaleString('en-US')
 
@@ -106,7 +65,7 @@ const sources = [
     <p id="grammar-empty" class="mt-6 font-mono text-sm text-mist-500" hidden>No languages match that filter.</p>
 
     <ul id="grammar-catalog" class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="Registered languages">
-      {languages.map((language) => (
+      {firstPage.map((language) => (
         <li class="grammar-card" data-search={language.search}>
           <a
             class="group flex h-full flex-col gap-1.5 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:border-beam-cyan/60 hover:bg-white/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-beam-cyan"
@@ -133,6 +92,30 @@ const sources = [
       ))}
     </ul>
 
+    <nav id="grammar-pagination" class="mt-8 flex flex-wrap items-center justify-center gap-3" aria-label="Grammar catalog pages">
+      <button
+        type="button"
+        id="grammar-prev"
+        class="rounded-lg border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-mist-100 transition hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-40"
+      >
+        ← Previous
+      </button>
+      <span id="grammar-page" class="font-mono text-xs text-mist-500">Page 1 of {totalPages}</span>
+      <button
+        type="button"
+        id="grammar-next"
+        class="rounded-lg border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-mist-100 transition hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-40"
+      >
+        Next →
+      </button>
+    </nav>
+    <noscript>
+      <p class="mt-4 text-center font-mono text-xs text-mist-500">
+        Showing page 1 of {totalPages}. Enable JavaScript to filter or page through all
+        {formatCount(languages.length)} languages, or inspect <a class="text-beam-cyan" href="/data/index.json">the registry index</a>.
+      </p>
+    </noscript>
+
     <div class="mt-12 grid gap-4">
       {sources.map((source) => (
         <div class="flex flex-col gap-2 rounded-2xl border border-white/10 bg-ink-900/50 p-5 sm:flex-row sm:items-center sm:justify-between">
@@ -149,21 +132,157 @@ const sources = [
     </div>
   </section>
 
+  <script type="application/json" id="grammar-data" is:inline set:html={catalogDataHtml}></script>
+
   <style>
     .grammar-card[hidden] {
       display: none;
     }
+
+    @media (max-width: 640px) {
+      #grammar-filter {
+        font-size: 16px;
+      }
+    }
   </style>
 
   <script>
+    type CatalogLanguage = { id: string; title: string; description: string; aliases: string[] }
+    type CatalogData = { pageSize: number; languages: CatalogLanguage[] }
+
     const filterInput = document.getElementById('grammar-filter') as HTMLInputElement | null
     const countEl = document.getElementById('grammar-count')
     const emptyEl = document.getElementById('grammar-empty')
-    const cards = Array.from(document.querySelectorAll<HTMLElement>('.grammar-card'))
-    const total = cards.length
+    const catalogEl = document.getElementById('grammar-catalog')
+    const paginationEl = document.getElementById('grammar-pagination')
+    const pageEl = document.getElementById('grammar-page')
+    const prevButton = document.getElementById('grammar-prev') as HTMLButtonElement | null
+    const nextButton = document.getElementById('grammar-next') as HTMLButtonElement | null
+    const dataEl = document.getElementById('grammar-data')
     const formatCount = (value: number) => value.toLocaleString('en-US')
 
-    if (filterInput && countEl) {
+    let catalog: CatalogData | null = null
+    if (dataEl && dataEl.textContent) {
+      try {
+        const parsed = JSON.parse(dataEl.textContent)
+        if (parsed && Array.isArray(parsed.languages) && Number.isFinite(parsed.pageSize) && parsed.pageSize > 0) {
+          catalog = parsed
+        }
+      } catch {
+        catalog = null
+      }
+    }
+
+    if (catalog && filterInput && countEl && catalogEl) {
+      const languages = catalog.languages.map((language) => ({
+        ...language,
+        search: [language.id, language.title, ...language.aliases, language.description].join(' ').toLowerCase(),
+      }))
+      const total = languages.length
+      const pageSize = catalog.pageSize
+      let query = ''
+      let page = 1
+
+      const buildCard = (language: CatalogLanguage & { search: string }): HTMLLIElement => {
+        const item = document.createElement('li')
+        item.className = 'grammar-card'
+        item.dataset.search = language.search
+        const link = document.createElement('a')
+        link.className =
+          'group flex h-full flex-col gap-1.5 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:border-beam-cyan/60 hover:bg-white/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-beam-cyan'
+        link.href = `/playground/?lang=${encodeURIComponent(language.id)}`
+        link.title = `Open ${language.title} in the playground`
+
+        const head = document.createElement('span')
+        head.className = 'flex items-baseline justify-between gap-3'
+        const title = document.createElement('span')
+        title.className = 'text-sm font-semibold text-white'
+        title.textContent = language.title
+        const idEl = document.createElement('span')
+        idEl.className = 'shrink-0 font-mono text-[0.66rem] text-mist-500'
+        idEl.textContent = language.id
+        head.append(title, idEl)
+        link.append(head)
+
+        if (language.aliases.length > 0) {
+          const aliases = document.createElement('span')
+          aliases.className = 'font-mono text-[0.66rem] leading-4 text-beam-violet'
+          aliases.textContent = language.aliases.slice(0, 6).join(' · ')
+          link.append(aliases)
+        }
+        if (language.description) {
+          const description = document.createElement('span')
+          description.className = 'line-clamp-3 text-xs leading-5 text-mist-300'
+          description.textContent = language.description
+          link.append(description)
+        }
+        const hint = document.createElement('span')
+        hint.className = 'mt-auto pt-1 font-mono text-[0.62rem] text-mist-500 transition-colors group-hover:text-beam-cyan'
+        hint.textContent = 'Try in playground →'
+        link.append(hint)
+        item.append(link)
+        return item
+      }
+
+      const updateUrl = () => {
+        const url = new URL(window.location.href)
+        if (page > 1) url.searchParams.set('page', String(page))
+        else url.searchParams.delete('page')
+        window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`)
+      }
+
+      const render = () => {
+        const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
+        const filtered = tokens.length
+          ? languages.filter((language) => tokens.every((token) => language.search.includes(token)))
+          : languages
+        const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize))
+        if (page > totalPages) page = totalPages
+        if (page < 1) page = 1
+        const start = (page - 1) * pageSize
+        const visible = filtered.slice(start, start + pageSize)
+        catalogEl.replaceChildren(...visible.map(buildCard))
+        countEl!.textContent = tokens.length
+          ? `${formatCount(filtered.length)} of ${formatCount(total)} languages`
+          : `${formatCount(total)} languages`
+        if (emptyEl) emptyEl.hidden = filtered.length !== 0
+        if (paginationEl) paginationEl.hidden = totalPages <= 1
+        if (pageEl) pageEl.textContent = `Page ${page} of ${totalPages}`
+        if (prevButton) prevButton.disabled = page <= 1
+        if (nextButton) nextButton.disabled = page >= totalPages
+        updateUrl()
+      }
+
+      const initialPage = Number.parseInt(new URLSearchParams(window.location.search).get('page') || '1', 10)
+      if (Number.isFinite(initialPage) && initialPage > 1) {
+        page = initialPage
+        render()
+      } else {
+        const totalPages = Math.max(1, Math.ceil(total / pageSize))
+        if (paginationEl) paginationEl.hidden = totalPages <= 1
+        if (pageEl) pageEl.textContent = `Page 1 of ${totalPages}`
+        if (prevButton) prevButton.disabled = true
+        if (nextButton) nextButton.disabled = totalPages <= 1
+      }
+
+      filterInput.addEventListener('input', () => {
+        query = filterInput.value
+        page = 1
+        render()
+      })
+      prevButton?.addEventListener('click', () => {
+        page -= 1
+        render()
+      })
+      nextButton?.addEventListener('click', () => {
+        page += 1
+        render()
+      })
+    } else if (filterInput && countEl) {
+      // No embedded catalog (e.g. JS block stripped): fall back to filtering the
+      // server-rendered cards on the current page.
+      const cards = Array.from(document.querySelectorAll<HTMLElement>('.grammar-card'))
+      const total = cards.length
       const applyFilter = () => {
         const tokens = filterInput.value.trim().toLowerCase().split(/\s+/).filter(Boolean)
         let visible = 0

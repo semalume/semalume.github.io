@@ -3,19 +3,29 @@ name: Refresh data snapshot
 # Downloads the latest `semalume-data` artifact from the grammars registry
 # workflow (the canonical data build: manifest.json + SHA256SUMS +
 # artifacts/ + registry/), verifies its checksums and attestation,
-# regenerates public/data/ + src/data/data-distribution.json
-# deterministically from registry/, verifies the snapshot against the source
-# and opens or updates a pull request when the snapshot changed.
+# regenerates public/data/ + src/data/data-distribution.json (and the
+# published-bundle immutability lock for new bundle versions), regenerates
+# public/playground/meta.json + samples.json, runs the drift gates, and opens
+# or updates a pull request when anything changed.
 #
-# Triggers: workflow_dispatch (optional run_id); repository_dispatch with
-# event_type `semalume-data-updated` (optional client_payload.run_id, sent by
-# the grammars registry workflow when SITE_DISPATCH_TOKEN is configured).
+# Triggers:
+#   - schedule: daily fallback so the snapshot refreshes even when the
+#     cross-repo dispatch from semalume/grammars is not configured.
+#   - repository_dispatch with event_type `semalume-data-updated` (optional
+#     client_payload.run_id). The grammars registry workflow sends this when
+#     its SITE_DISPATCH_TOKEN secret is configured; that secret lives in the
+#     grammars repository, not here.
+#   - workflow_dispatch (optional run_id).
 #
 # Token: SEMALUME_CI_PAT_TOKEN is the semalume-ci user's token; it must be
 # able to read actions artifacts of semalume/grammars and write contents,
 # branches and pull requests here (used for checkout, git push and gh pr).
+# When it is absent the workflow degrades to a documented no-op notice instead
+# of failing, and the daily schedule still runs once the secret is added.
 
 on:
+  schedule:
+    - cron: '23 4 * * *'
   repository_dispatch:
     types: [semalume-data-updated]
   workflow_dispatch:
@@ -40,23 +50,29 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.SEMALUME_CI_PAT_TOKEN }}
     steps:
+      - name: Check semalume-ci token
+        id: token
+        run: |
+          if [ -n "${GH_TOKEN:-}" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::SEMALUME_CI_PAT_TOKEN is not configured; skipping the automated snapshot refresh. Add the semalume-ci token to enable it, or let grammars dispatch with SITE_DISPATCH_TOKEN."
+          fi
+
       - uses: actions/checkout@v4
+        if: steps.token.outputs.available == 'true'
         with:
           token: ${{ secrets.SEMALUME_CI_PAT_TOKEN }}
 
       - uses: actions/setup-node@v4
+        if: steps.token.outputs.available == 'true'
         with:
           node-version: '22'
 
-      - name: Require semalume-ci token
-        run: |
-          if [ -z "${GH_TOKEN:-}" ]; then
-            echo "::error::SEMALUME_CI_PAT_TOKEN is not configured"
-            exit 1
-          fi
-
       - name: Resolve registry run
         id: run
+        if: steps.token.outputs.available == 'true'
         env:
           INPUT_RUN_ID: ${{ inputs.run_id || github.event.client_payload.run_id || '' }}
         run: |
@@ -72,29 +88,41 @@ jobs:
           echo "run_id=$RUN_ID" >> "$GITHUB_OUTPUT"
 
       - name: Download semalume-data artifact
+        if: steps.token.outputs.available == 'true'
         run: |
           set -euo pipefail
           gh run download "${{ steps.run.outputs.run_id }}" \
             --repo semalume/grammars --name semalume-data --dir "$RUNNER_TEMP/semalume-data"
 
       - name: Verify canonical data artifact
+        if: steps.token.outputs.available == 'true'
         run: |
           set -euo pipefail
           (cd "$RUNNER_TEMP/semalume-data" && sha256sum -c SHA256SUMS)
           gh attestation verify "$RUNNER_TEMP/semalume-data/manifest.json" --repo semalume/grammars
 
-      - name: Refresh data snapshot and verify
+      - name: Refresh data snapshot, metadata, and samples
+        if: steps.token.outputs.available == 'true'
         run: |
           set -euo pipefail
           node scripts/refresh-data-assets.mjs --source "$RUNNER_TEMP/semalume-data/registry" --json > "$RUNNER_TEMP/refresh.json"
           cat "$RUNNER_TEMP/refresh.json"
           node scripts/check-data-staleness.mjs --registry "$RUNNER_TEMP/semalume-data/registry/index.json"
 
-      - name: Open or update pull request
+      - name: Drift gates (metadata, samples, immutability)
+        if: steps.token.outputs.available == 'true'
         run: |
           set -euo pipefail
-          if git diff --quiet -- public/data src/data/data-distribution.json; then
-            echo "data snapshot already current; no pull request created"
+          node scripts/check-data-staleness.mjs
+          node scripts/build-playground-meta.mjs --no-grammars --check
+          node scripts/test-published-immutability.mjs
+
+      - name: Open or update pull request
+        if: steps.token.outputs.available == 'true'
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- public/data src/data/data-distribution.json src/data/published-bundles.json public/playground/meta.json public/playground/samples.json; then
+            echo "data snapshot and playground metadata already current; no pull request created"
             exit 0
           fi
           MESSAGE=$(node -e 'const fs=require("fs");const s=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));process.stdout.write(s.status + " registry " + s.registry_version + " (" + s.counts.total + " artifacts)")' "$RUNNER_TEMP/refresh.json")
@@ -102,7 +130,7 @@ jobs:
           git config user.email "369825098+semalume-ci@users.noreply.github.com"
           BRANCH="automated/data-snapshot-refresh"
           git checkout -B "$BRANCH"
-          git add public/data src/data/data-distribution.json
+          git add public/data src/data/data-distribution.json src/data/published-bundles.json public/playground/meta.json public/playground/samples.json
           git commit -m "chore(data): refresh snapshot from registry run ${{ steps.run.outputs.run_id }}" -m "$MESSAGE"
           REMOTE_SHA=$(git ls-remote --heads origin "$BRANCH" | awk '{print $1}')
           if [ -n "$REMOTE_SHA" ]; then
@@ -118,7 +146,8 @@ jobs:
           Automated refresh of the site data snapshot from semalume/grammars registry run ${{ steps.run.outputs.run_id }}.
 
           - source: semalume/grammars registry workflow artifact semalume-data (canonical data build, checksums + attestation verified)
-          - generated with scripts/refresh-data-assets.mjs (build-data-assets --verify and --check passed)
+          - generated with scripts/refresh-data-assets.mjs (build-data-assets --verify and --check passed; published-bundle immutability enforced)
+          - regenerated public/playground/meta.json + samples.json (build-playground-meta --check drift gate passed)
           - staleness verified with scripts/check-data-staleness.mjs against the source registry index
           EOF
             gh pr create --base main --head "$BRANCH" \
