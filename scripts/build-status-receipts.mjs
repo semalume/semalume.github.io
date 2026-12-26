@@ -2,13 +2,20 @@
 // build-status-receipts.mjs — generates deterministic, registry-driven
 // receipts for the /status page so the site's claims are inspectable:
 // artifact counts, grammar profiles, corpus declarations, media coverage,
+// benchmark + conformance summaries from the checked-in grammars receipts,
 // checksums, and pass/fail of the local integrity checks.
 //
 //   node scripts/build-status-receipts.mjs          write src/data/site-receipts.json
 //   node scripts/build-status-receipts.mjs --check  fail when it is stale/drifted
+//
+// The benchmark/conformance inputs are the checked-in snapshots under
+// src/data/grammars-receipts/ (copied from semalume/grammars receipts by
+// scripts/sync-grammars-receipts.mjs). Every snapshot file's sha256 is
+// recorded in the generated receipts, so editing a snapshot without
+// regenerating (or regenerating without the snapshot) fails --check.
 
 import { createHash } from 'node:crypto'
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
@@ -29,6 +36,30 @@ const dataDir = join(siteRoot, 'public', 'data')
 const metadataPath = join(siteRoot, 'src', 'data', 'data-distribution.json')
 const publishedPath = join(siteRoot, 'src', 'data', 'published-bundles.json')
 const receiptsPath = join(siteRoot, 'src', 'data', 'site-receipts.json')
+const grammarsReceiptsDir = join(siteRoot, 'src', 'data', 'grammars-receipts')
+
+// Checked-in source snapshots summarised into the `benchmarks` / `conformance`
+// sections. Adding a receipt upstream is a deliberate change here first: an
+// unrecognised snapshot file fails the `grammars_receipts_recognized` check.
+const BENCHMARK_RECEIPTS = {
+  competitive: { file: 'benchmark-competitive.json', kind: 'semalume.competitive-benchmark-receipt' },
+  warm: { file: 'benchmark-warm.json', kind: 'semalume.warm-benchmark-receipt' },
+  engines: { file: 'benchmark-json.json', kind: 'semalume.benchmark-receipt' },
+  incremental: { file: 'incremental-benchmark.json', kind: 'semalume.incremental-benchmark-receipt' },
+  load_budget: { file: 'load-budget.json', kind: 'semalume.load-budget' },
+}
+
+const CONFORMANCE_RECEIPTS = [
+  { id: 'format', file: 'format-conformance.json', txt: 'format-conformance.txt', kind: 'semalume.format-conformance-receipt' },
+  { id: 'lsp', file: 'lsp-conformance.json', txt: 'lsp-conformance.txt', kind: 'semalume.lsp-conformance-receipt' },
+  { id: 'semantic-lint', file: 'semantic-lint-conformance.json', txt: 'semantic-lint-conformance.txt', kind: 'semalume.semantic-lint-conformance-receipt' },
+  { id: 'smp', file: 'smp-conformance.json', txt: 'smp-conformance.txt', kind: 'semalume.smp-conformance-receipt' },
+]
+
+const EXPECTED_RECEIPT_FILES = [
+  ...Object.values(BENCHMARK_RECEIPTS).map((receipt) => receipt.file),
+  ...CONFORMANCE_RECEIPTS.flatMap((receipt) => [receipt.file, receipt.txt]),
+].sort()
 
 const sha256Tag = (bytes) => `sha256:${createHash('sha256').update(bytes).digest('hex')}`
 
@@ -57,11 +88,528 @@ function countKinds(artifacts) {
   return counts
 }
 
-function buildReceipts() {
+const isNumber = (value) => typeof value === 'number' && Number.isFinite(value)
+const num = (value) => (isNumber(value) ? value : null)
+
+// Receipts carry bare hex digests; the site receipts file prefixes every
+// digest with its algorithm so the two forms cannot be confused.
+function normalizeSha(value) {
+  if (typeof value !== 'string' || value.length === 0) return null
+  return value.startsWith('sha256:') ? value : `sha256:${value}`
+}
+
+// Drops absent (null/undefined) keys recursively so the published summary stays
+// concise and stays byte-stable when a receipt omits an optional measurement.
+function prune(value) {
+  if (Array.isArray(value)) return value.map(prune)
+  if (value && typeof value === 'object') {
+    const out = {}
+    for (const [key, entry] of Object.entries(value)) {
+      if (entry === undefined || entry === null) continue
+      out[key] = prune(entry)
+    }
+    return out
+  }
+  return value
+}
+
+// Latency / throughput / payload fields shared by every timed measurement.
+// Sample counts stay in the snapshot receipts (and are verified by the
+// `benchmark_samples_match_iterations` check); the summary publishes the
+// medians, spread and rates the page quotes.
+function timingSummary(entry) {
+  if (!entry || typeof entry !== 'object') return null
+  return prune({
+    engine: entry.engine,
+    kind: entry.kind,
+    method: entry.method,
+    median_ms: num(entry.median_ms),
+    min_ms: num(entry.min_ms),
+    max_ms: num(entry.max_ms),
+    first_run_ms: num(entry.first_run_ms),
+    tokens: num(entry.tokens),
+    tokens_per_second: num(entry.tokens_per_second),
+    mb_per_second: num(entry.mb_per_second),
+    runtime_init_ms: num(entry.runtime_init_ms),
+    first_tokenize_ms: num(entry.first_tokenize_ms),
+    cold_total_ms: num(entry.cold_total_ms),
+  })
+}
+
+function loadGrammarsReceipts(dir) {
+  const files = existsSync(dir)
+    ? readdirSync(dir, { withFileTypes: true })
+        .filter((entry) => entry.isFile())
+        .map((entry) => entry.name)
+        .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))
+    : []
+  const entries = new Map()
+  const problems = []
+  for (const file of files) {
+    const bytes = readFileSync(join(dir, file))
+    const entry = { file, sha256: sha256Tag(bytes), bytes: bytes.length, json: null, text: null }
+    if (file.endsWith('.json')) {
+      try {
+        entry.json = JSON.parse(bytes.toString('utf8'))
+      } catch (error) {
+        problems.push(`${file}: ${error.message}`)
+      }
+    } else if (file.endsWith('.txt')) {
+      entry.text = bytes.toString('utf8').trim()
+    }
+    entries.set(file, entry)
+  }
+  return { dir, files, entries, problems }
+}
+
+const receiptJson = (receipts, file) => receipts.entries.get(file)?.json || null
+
+function summarizeCompetitive(receipt) {
+  if (!receipt) return null
+  const measurements = receipt.measurements || {}
+  const inputs = receipt.inputs || {}
+  const tokenize = []
+  for (const [language, scopes] of Object.entries(measurements.tokenize || {})) {
+    for (const [scope, engines] of Object.entries(scopes || {})) {
+      const semalume = engines.semalume_rust_cli || null
+      tokenize.push(
+        prune({
+          language,
+          scope,
+          input_bytes: num(inputs[language]?.[scope]?.bytes),
+          input_sha256: normalizeSha(inputs[language]?.[scope]?.sha256),
+          tokens: num(semalume?.tokens),
+          semalume: timingSummary(semalume),
+          references: ['pygments', 'rouge']
+            .filter((id) => engines[id])
+            .map((id) => prune({ id, ...timingSummary(engines[id]) })),
+          speedups: engines.speedup_reference_over_semalume || {},
+          skipped: ['pygments', 'rouge']
+            .filter((id) => !engines[id])
+            .map((id) => ({
+              id,
+              reason: (receipt.skipped || {})[`${language}/${scope}/${id}`] || 'not recorded',
+            })),
+        }),
+      )
+    }
+  }
+
+  const cold = measurements.cold_vs_warm
+  const formatting = measurements.formatting
+  const runtimes = measurements.runtimes_json
+  const machine = receipt.machine || {}
+
+  return prune({
+    kind: receipt.kind,
+    tool: receipt.tool,
+    measured_at: receipt.generated_at,
+    iterations: num(receipt.config?.iterations),
+    warmup: num(receipt.config?.warmup),
+    languages: receipt.config?.languages,
+    large_target_bytes: num(receipt.config?.large_target_bytes),
+    machine: prune({ os: machine.os, cpu_count: num(machine.cpu_count), load_average: machine.load_average }),
+    tokenize,
+    cold_vs_warm: cold
+      ? prune({
+          tiny_input_bytes: num(cold.tiny_input?.bytes),
+          rust_cli_fresh_process: timingSummary(cold.rust_cli_fresh_process),
+          rust_engine_in_process: prune({
+            per_iteration_us: num(cold.rust_engine_in_process_warm?.per_iteration_us),
+            external_wall_ms: num(cold.rust_engine_in_process_warm?.external_wall_ms),
+          }),
+          runtimes: Object.entries(cold.in_process_runtimes || {}).map(([id, entry]) =>
+            prune({ id, ...timingSummary(entry) }),
+          ),
+        })
+      : null,
+    formatting: formatting
+      ? prune({
+          input_bytes: num(formatting.input?.bytes),
+          input_sha256: normalizeSha(formatting.input?.sha256),
+          model: formatting.model,
+          full: prune({
+            ...timingSummary(formatting.full),
+            edits: num(formatting.full?.edits),
+            formatted_bytes: num(formatting.full?.formatted_bytes),
+          }),
+          range: prune({
+            ...timingSummary(formatting.range),
+            edits: num(formatting.range?.edits),
+            formatted_bytes: num(formatting.range?.formatted_bytes),
+            range: formatting.range?.range,
+          }),
+        })
+      : null,
+    runtimes_json: runtimes
+      ? prune({
+          language: runtimes.language,
+          input_bytes: num(runtimes.input?.bytes),
+          input_sha256: normalizeSha(runtimes.input?.sha256),
+          iterations: num(runtimes.iterations),
+          warmup: num(runtimes.warmup),
+          runtimes: Object.entries(runtimes.runtimes || {}).map(([id, entry]) =>
+            prune({
+              id,
+              ...timingSummary(entry),
+              runtime: entry.runtime,
+              tokens_match_rust_cli:
+                typeof entry.tokens_match_rust_cli === 'boolean' ? entry.tokens_match_rust_cli : null,
+            }),
+          ),
+        })
+      : null,
+    skipped: receipt.skipped,
+    limitations: receipt.limitations,
+    waiver: prune({ status: receipt.waiver_or_plan?.status, details: receipt.waiver_or_plan?.details }),
+  })
+}
+
+function summarizeWarm(receipt) {
+  if (!receipt) return null
+  const machine = receipt.machine || {}
+  return prune({
+    kind: receipt.kind,
+    tool: receipt.tool,
+    measured_at: receipt.measured_at,
+    iterations: num(receipt.iterations),
+    warmup: num(receipt.warmup),
+    methodology: receipt.methodology,
+    machine: prune({ os: machine.os, cpu_count: num(machine.cpu_count) }),
+    languages: Object.entries(receipt.languages || {}).map(([language, entry]) =>
+      prune({
+        language,
+        input_bytes: num(entry.input?.bytes),
+        input_sha256: normalizeSha(entry.input?.sha256),
+        tokens: num(entry.rust?.tokens),
+        rust: timingSummary(entry.rust),
+        pygments: timingSummary(entry.pygments),
+        rouge: timingSummary(entry.rouge),
+        speedups: entry.speedups,
+      }),
+    ),
+  })
+}
+
+function summarizeEngines(receipt) {
+  if (!receipt) return null
+  return prune({
+    kind: receipt.kind,
+    language: receipt.language,
+    input: prune({
+      path: receipt.input?.path,
+      bytes: num(receipt.input?.bytes),
+      sha256: normalizeSha(receipt.input?.sha256),
+    }),
+    iterations: num(receipt.iterations),
+    warmup: num(receipt.warmup),
+    results: Object.entries(receipt.results || {}).map(([id, entry]) =>
+      prune({
+        id,
+        engine: entry.engine,
+        kind: entry.kind,
+        per_iteration_us: num(entry.per_iteration_us),
+        tokens: num(entry.tokens),
+        ratio_vs_rust: num(receipt.ratios_vs_rust?.[id]),
+      }),
+    ),
+    note: receipt.note,
+    waiver: prune({ status: receipt.waiver_or_plan?.status, details: receipt.waiver_or_plan?.details }),
+  })
+}
+
+function summarizeIncremental(receipt) {
+  if (!receipt) return null
+  const result = receipt.result || {}
+  return prune({
+    kind: receipt.kind,
+    tool: receipt.tool,
+    measured_at: receipt.measured_at,
+    methodology: receipt.methodology,
+    language: result.language,
+    input_bytes: num(result.input_bytes),
+    input_lines: num(result.input_lines),
+    trials: num(result.trials),
+    full_tokenize_ms: num(result.full_tokenize_ms),
+    full_open_ms: num(result.full_open_ms),
+    incremental_change_ms: num(result.incremental_change_ms),
+    incremental_cst_ms: num(result.incremental_cst_ms),
+    change_speedup_vs_full_tokenize: num(result.change_speedup_vs_full_tokenize),
+    change_speedup_vs_full_open: num(result.change_speedup_vs_full_open),
+    diagnostics_miss_ms: num(result.diagnostics_miss_ms),
+    diagnostics_hit_ms: num(result.diagnostics_hit_ms),
+    semantic_delta_ms: num(result.semantic_delta_ms),
+    tree_sitter_baseline: prune({
+      full_parse_ms: num(result.tree_sitter_baseline?.full_parse_ms),
+      incremental_parse_ms: num(result.tree_sitter_baseline?.incremental_parse_ms),
+    }),
+  })
+}
+
+function summarizeLoadBudget(receipt) {
+  if (!receipt) return null
+  const artifact = receipt.runtime_artifact || {}
+  return prune({
+    kind: receipt.kind,
+    tool: receipt.tool,
+    measured_at: receipt.measured_at,
+    runtime_artifact: prune({
+      files: num(artifact.files),
+      bytes: num(artifact.bytes),
+      baseline_bytes: num(artifact.baseline_bytes),
+      reduction_bytes: num(artifact.reduction_bytes),
+      reduction_ratio: num(artifact.reduction_ratio),
+      bytes_per_language_mean: num(artifact.bytes_per_language_mean),
+    }),
+    metadata_sidecar: prune({
+      files: num(receipt.metadata_sidecar?.files),
+      bytes: num(receipt.metadata_sidecar?.bytes),
+      stripped_fields: receipt.metadata_sidecar?.stripped_fields,
+    }),
+    samples: (receipt.samples || []).map((sample) =>
+      prune({
+        language: sample.language,
+        bytes: num(sample.bytes),
+        baseline_bytes: num(sample.baseline_bytes),
+        reduction_ratio: num(sample.reduction_ratio),
+        cli_tokenize_ms: num(sample.cli_tokenize_ms),
+      }),
+    ),
+    token_parity: prune({
+      verified: receipt.token_parity?.verified === true,
+      languages: num(receipt.token_parity?.languages),
+      method: receipt.token_parity?.method,
+    }),
+  })
+}
+
+// Every timed entry that records raw samples must record exactly `iterations`
+// samples; a truncated sample list means the median cannot be reproduced.
+function collectSampleEntries(receipts) {
+  const entries = []
+  const add = (label, entry) => {
+    if (entry && typeof entry === 'object' && Array.isArray(entry.samples_ms)) {
+      entries.push({ label, samples: entry.samples_ms.length, iterations: entry.iterations })
+    }
+  }
+  const competitive = receiptJson(receipts, BENCHMARK_RECEIPTS.competitive.file)
+  if (competitive) {
+    for (const [language, scopes] of Object.entries(competitive.measurements?.tokenize || {})) {
+      for (const [scope, engines] of Object.entries(scopes || {})) {
+        for (const [id, entry] of Object.entries(engines || {})) {
+          add(`competitive/${language}/${scope}/${id}`, entry)
+        }
+      }
+    }
+    for (const scope of ['full', 'range']) {
+      add(`competitive/formatting/${scope}`, competitive.measurements?.formatting?.[scope])
+    }
+    for (const [id, entry] of Object.entries(competitive.measurements?.runtimes_json?.runtimes || {})) {
+      add(`competitive/runtimes_json/${id}`, entry)
+    }
+    add('competitive/cold_vs_warm/rust_cli', competitive.measurements?.cold_vs_warm?.rust_cli_fresh_process)
+    for (const [id, entry] of Object.entries(
+      competitive.measurements?.cold_vs_warm?.in_process_runtimes || {},
+    )) {
+      add(`competitive/cold_vs_warm/${id}`, entry)
+    }
+  }
+  const warm = receiptJson(receipts, BENCHMARK_RECEIPTS.warm.file)
+  for (const [language, entry] of Object.entries(warm?.languages || {})) {
+    for (const id of ['rust', 'pygments', 'rouge']) add(`warm/${language}/${id}`, entry[id])
+  }
+  return entries
+}
+
+// Shared inputs must agree across receipts: the warm receipt reuses the
+// competitive receipt's large inputs, and the engine comparison and the
+// formatting measurement both read benchmarks/json-large.json.
+function collectInputMismatches(receipts) {
+  const mismatches = []
+  const competitive = receiptJson(receipts, BENCHMARK_RECEIPTS.competitive.file)
+  const warm = receiptJson(receipts, BENCHMARK_RECEIPTS.warm.file)
+  const engines = receiptJson(receipts, BENCHMARK_RECEIPTS.engines.file)
+
+  if (competitive) {
+    for (const [language, scopes] of Object.entries(competitive.inputs || {})) {
+      for (const [scope, input] of Object.entries(scopes || {})) {
+        const measured = competitive.measurements?.tokenize?.[language]?.[scope]?.semalume_rust_cli
+        if (!measured) continue
+        if (num(input.bytes) !== num(measured.input_bytes)) {
+          mismatches.push(
+            `competitive/${language}/${scope}: tokenize input_bytes ${measured.input_bytes} != declared ${input.bytes}`,
+          )
+        }
+      }
+    }
+  }
+
+  for (const [language, entry] of Object.entries(warm?.languages || {})) {
+    const declared = competitive?.inputs?.[language]?.large
+    if (!declared) continue
+    const warmSha = normalizeSha(entry.input?.sha256)
+    if (warmSha && warmSha !== normalizeSha(declared.sha256)) {
+      mismatches.push(`warm/${language}: input sha256 differs from the competitive large input`)
+    }
+    if (num(entry.input?.bytes) !== num(declared.bytes)) {
+      mismatches.push(`warm/${language}: input bytes differ from the competitive large input`)
+    }
+  }
+
+  const formattingInput = competitive?.measurements?.formatting?.input
+  if (engines && formattingInput) {
+    if (normalizeSha(engines.input?.sha256) !== normalizeSha(formattingInput.sha256)) {
+      mismatches.push('engines: json-large.json sha256 differs from the formatting measurement input')
+    }
+  }
+
+  return mismatches
+}
+
+function parseConformanceSummary(text) {
+  const match = /^(\S.*):\s+(\d+)\s+checks passed$/i.exec(String(text || '').trim())
+  if (!match) return null
+  return { label: match[1], count: Number(match[2]) }
+}
+
+function buildReceiptEvidence(receipts) {
+  const benchmark = {}
+  const benchmarkSources = []
+  const conformanceSources = []
+  for (const [id, definition] of Object.entries(BENCHMARK_RECEIPTS)) {
+    const entry = receipts.entries.get(definition.file)
+    const json = entry?.json || null
+    if (entry) {
+      benchmarkSources.push({
+        file: definition.file,
+        section: id,
+        kind: json?.kind || null,
+        kind_ok: !!json && json.kind === definition.kind,
+        schema_version: json?.schema_version || null,
+        measured_at: json?.generated_at || json?.measured_at || null,
+        sha256: entry.sha256,
+      })
+    }
+    if (id === 'competitive') benchmark.competitive = summarizeCompetitive(json)
+    else if (id === 'warm') benchmark.warm = summarizeWarm(json)
+    else if (id === 'engines') benchmark.engines = summarizeEngines(json)
+    else if (id === 'incremental') benchmark.incremental = summarizeIncremental(json)
+    else if (id === 'load_budget') benchmark.load_budget = summarizeLoadBudget(json)
+  }
+
+  const suites = []
+  const summaryMismatches = []
+  for (const definition of CONFORMANCE_RECEIPTS) {
+    const entry = receipts.entries.get(definition.file)
+    const json = entry?.json
+    const textEntry = receipts.entries.get(definition.txt)
+    if (!json) {
+      if (textEntry) summaryMismatches.push(`${definition.txt} present without ${definition.file}`)
+      continue
+    }
+    const failures = Array.isArray(json.failures) ? json.failures : []
+    const results = Array.isArray(json.results) ? json.results : []
+    const failedResults = results.filter((result) => result && result.passed === false).length
+    const failed = num(json.checks) !== null && num(json.passed) !== null ? json.checks - json.passed : failures.length
+    const summary = parseConformanceSummary(textEntry?.text)
+    if (textEntry) {
+      if (!summary) summaryMismatches.push(`${definition.txt}: unparseable summary line`)
+      else if (summary.count !== json.passed || summary.count !== json.checks) {
+        summaryMismatches.push(
+          `${definition.txt}: ${summary.count} checks passed != ${json.passed}/${json.checks} in ${definition.file}`,
+        )
+      }
+    }
+    conformanceSources.push({
+      file: definition.file,
+      section: definition.id,
+      kind: json.kind,
+      kind_ok: json.kind === definition.kind,
+      schema_version: json.schema_version || null,
+      measured_at: json.measured_at || json.generated_at || null,
+      sha256: entry.sha256,
+    })
+    suites.push(
+      prune({
+        id: definition.id,
+        kind: json.kind,
+        tool: json.tool,
+        checks: num(json.checks),
+        passed: num(json.passed),
+        failed,
+        failure_records: failures.length,
+        failed_results: failedResults,
+        pass: num(json.checks) !== null && json.checks === json.passed && failures.length === 0 && failedResults === 0,
+        target: prune({
+          lsp_target: json.lsp_target,
+          lsp319_gated: typeof json.lsp319_gated === 'boolean' ? json.lsp319_gated : null,
+          protocol: json.protocol,
+          protocol_version: json.protocol_version,
+          language: json.language,
+          profile: json.profile,
+        }),
+        summary: textEntry?.text || null,
+        source: definition.file,
+        source_sha256: entry.sha256,
+      }),
+    )
+  }
+
+  const totals = {
+    suites: suites.length,
+    checks: suites.reduce((sum, suite) => sum + (suite.checks || 0), 0),
+    passed: suites.reduce((sum, suite) => sum + (suite.passed || 0), 0),
+    failed: suites.reduce((sum, suite) => sum + (suite.failed || 0), 0),
+  }
+  totals.pass = suites.length === CONFORMANCE_RECEIPTS.length && suites.every((suite) => suite.pass)
+
+  const samples = collectSampleEntries(receipts)
+  const sampleMismatches = samples.filter((entry) => num(entry.iterations) === null || entry.samples !== entry.iterations)
+  const inputMismatches = collectInputMismatches(receipts)
+  const missing = EXPECTED_RECEIPT_FILES.filter((file) => !receipts.entries.has(file))
+  const unknown = receipts.files.filter((file) => !EXPECTED_RECEIPT_FILES.includes(file))
+  const loadBudget = receiptJson(receipts, BENCHMARK_RECEIPTS.load_budget.file)
+  const sources = [...benchmarkSources, ...conformanceSources]
+
+  return {
+    benchmarks: {
+      sources: benchmarkSources,
+      ...benchmark,
+    },
+    conformance: {
+      sources: conformanceSources,
+      suites,
+      totals,
+    },
+    evidenceChecks: {
+      grammars_receipts_present: missing.length === 0 && receipts.problems.length === 0,
+      grammars_receipts_recognized: unknown.length === 0,
+      grammars_receipts_kinds_match: sources.every((source) => source.kind_ok),
+      conformance_suites_pass: totals.pass,
+      conformance_txt_summaries_match: summaryMismatches.length === 0,
+      benchmark_samples_match_iterations: samples.length > 0 && sampleMismatches.length === 0,
+      benchmark_inputs_consistent: inputMismatches.length === 0,
+      load_budget_token_parity:
+        loadBudget?.token_parity?.verified === true &&
+        num(loadBudget.token_parity.languages) === num(loadBudget.runtime_artifact?.files),
+    },
+    evidenceProblems: {
+      missing,
+      unknown,
+      parse: receipts.problems,
+      sampleMismatches,
+      inputMismatches,
+      summaryMismatches,
+    },
+  }
+}
+
+function buildReceipts(options = {}) {
   const registry = loadRegistry(siteRoot)
   const snapshot = loadPlaygroundSnapshot(siteRoot)
   const metadata = readJsonFile(metadataPath, 'data-distribution metadata')
   const published = existsSync(publishedPath) ? readJsonFile(publishedPath, 'published-bundles lock') : null
+  const receiptsDir = options.receiptsDir || grammarsReceiptsDir
 
   const languages = latestLanguageArtifacts(registry)
   const themes = latestThemeArtifacts(registry)
@@ -174,6 +722,8 @@ function buildReceipts() {
   const wasmPath = join(siteRoot, 'public', 'playground', 'wasm', 'semalume_ts_bg.wasm')
   const wasmBytes = existsSync(wasmPath) ? readFileSync(wasmPath) : null
 
+  const evidence = buildReceiptEvidence(loadGrammarsReceipts(receiptsDir))
+
   const checks = {
     registry_sha256_matches_metadata: metadata.registry && metadata.registry.sha256 === registrySha,
     vocabulary_sha256_matches_registry:
@@ -183,12 +733,13 @@ function buildReceipts() {
     bundles_tarball_sha256_ok: bundleChecks.length > 0 && bundleChecks.every((bundle) => bundle.tarball_sha256_ok),
     published_bundles_locked: bundleChecks.length > 0 && bundleChecks.every((bundle) => bundle.locked_ok),
     samples_within_registry: Object.keys(snapshot.samples || {}).every((id) => languageIds.has(id)),
+    ...evidence.evidenceChecks,
   }
   const checksPass = Object.values(checks).every(Boolean)
 
   const receipts = {
     kind: 'semalume.site-receipts',
-    schema_version: '1.0.0',
+    schema_version: '1.1.0',
     registry: {
       version: registry.registry_version || null,
       schema_version: registry.schema_version || null,
@@ -245,24 +796,47 @@ function buildReceipts() {
     wasm: wasmBytes
       ? { bytes: wasmBytes.length, sha256: sha256Tag(wasmBytes) }
       : { bytes: 0, sha256: null },
+    benchmarks: evidence.benchmarks,
+    conformance: evidence.conformance,
     checks,
     checks_pass: checksPass,
+  }
+  if (!checksPass && Object.values(evidence.evidenceProblems).some((list) => list.length > 0)) {
+    console.error('grammars receipt evidence problems:', JSON.stringify(evidence.evidenceProblems, null, 2))
   }
   return receipts
 }
 
+function parseOptions(argv) {
+  const options = { check: false, receiptsDir: null, outputPath: null, help: false }
+  for (let index = 0; index < argv.length; index += 1) {
+    const arg = argv[index]
+    if (arg === '--check') options.check = true
+    else if (arg === '--receipts-dir') options.receiptsDir = resolve(argv[++index])
+    else if (arg === '--output') options.outputPath = resolve(argv[++index])
+    else if (arg === '--help' || arg === '-h') options.help = true
+    else throw new Error(`unknown argument: ${arg}`)
+  }
+  return options
+}
+
 function main(argv) {
-  const check = argv.includes('--check')
-  if (argv.includes('--help') || argv.includes('-h')) {
-    console.log('usage: build-status-receipts.mjs [--check]')
+  const options = parseOptions(argv)
+  if (options.help) {
+    console.log(
+      'usage: build-status-receipts.mjs [--check] [--receipts-dir DIR] [--output FILE]',
+    )
     return 0
   }
-  const receipts = buildReceipts()
+  const outputPath = options.outputPath || receiptsPath
+  const receipts = buildReceipts({ receiptsDir: options.receiptsDir })
   const text = JSON.stringify(receipts, null, 2) + '\n'
-  if (check) {
-    const existing = existsSync(receiptsPath) ? readFileSync(receiptsPath, 'utf8') : null
+  if (options.check) {
+    const existing = existsSync(outputPath) ? readFileSync(outputPath, 'utf8') : null
     if (existing !== text) {
-      console.error('site receipts are stale; run `node scripts/build-status-receipts.mjs`')
+      console.error(
+        `site receipts are stale; run \`node scripts/build-status-receipts.mjs\` (source snapshots: ${options.receiptsDir || grammarsReceiptsDir})`,
+      )
       return 1
     }
     if (!receipts.checks_pass) {
@@ -272,13 +846,17 @@ function main(argv) {
     console.log('site receipts up to date and checks pass')
     return 0
   }
-  writeFileSync(receiptsPath, text)
+  writeFileSync(outputPath, text)
   if (!receipts.checks_pass) {
     console.error('site receipt checks failed:', JSON.stringify(receipts.checks))
     return 1
   }
   console.log(
-    `site receipts: ${receipts.registry.counts.languages} languages, ${receipts.registry.counts.themes} themes, checks pass → ${receiptsPath}`,
+    `site receipts: ${receipts.registry.counts.languages} languages, ${receipts.registry.counts.themes} themes, ` +
+      `${receipts.conformance.totals.checks}/${receipts.conformance.totals.checks} conformance checks in ` +
+      `${receipts.conformance.totals.suites} suites, ` +
+      `${receipts.benchmarks.sources.length + receipts.conformance.sources.length} receipt snapshots, ` +
+      `checks pass → ${outputPath}`,
   )
   return 0
 }

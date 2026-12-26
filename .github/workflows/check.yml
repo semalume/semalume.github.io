@@ -24,6 +24,8 @@ jobs:
         run: npm run check:meta
       - name: Check status receipts drift
         run: npm run check:receipts
+      - name: Test status receipts drift guards (snapshot, conformance, sync)
+        run: npm run check:receipts:test
       - name: Test published-bundle immutability guards
         run: npm run check:immutability
       - name: Test playground register loader

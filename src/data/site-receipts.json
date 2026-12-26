@@ -1,6 +1,6 @@
 {
   "kind": "semalume.site-receipts",
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "registry": {
     "version": "1.0.0",
     "schema_version": "1.0.0",
@@ -122,6 +122,1186 @@
     "bytes": 4306163,
     "sha256": "sha256:08c514c470bc17e7e9e55dcc5dfa874fd1716f4f3b2d0edfffb4fc755f20b166"
   },
+  "benchmarks": {
+    "sources": [
+      {
+        "file": "benchmark-competitive.json",
+        "section": "competitive",
+        "kind": "semalume.competitive-benchmark-receipt",
+        "kind_ok": true,
+        "schema_version": "1.0.0",
+        "measured_at": "2026-12-18T15:06:07Z",
+        "sha256": "sha256:af27ee8eed4fe77108a4b84d466c384579676c1f3dfdcaab6c6bc874e3701ad0"
+      },
+      {
+        "file": "benchmark-warm.json",
+        "section": "warm",
+        "kind": "semalume.warm-benchmark-receipt",
+        "kind_ok": true,
+        "schema_version": "1.0.0",
+        "measured_at": "2026-12-19T02:20:44Z",
+        "sha256": "sha256:95fff67451abfe0b4403743f75202be2ee00a21e135cc073f9c1321cded71894"
+      },
+      {
+        "file": "benchmark-json.json",
+        "section": "engines",
+        "kind": "semalume.benchmark-receipt",
+        "kind_ok": true,
+        "schema_version": "1.0.0",
+        "measured_at": null,
+        "sha256": "sha256:40a2c2ce117568a6b8f2f812bf86b3def6db7f161f3e26c062eb3115771aec12"
+      },
+      {
+        "file": "incremental-benchmark.json",
+        "section": "incremental",
+        "kind": "semalume.incremental-benchmark-receipt",
+        "kind_ok": true,
+        "schema_version": "1.0.0",
+        "measured_at": "2026-12-19",
+        "sha256": "sha256:2abbf06665c25b53742ea21328b7f56588945c75f9a770ef034c8c30e88138f6"
+      },
+      {
+        "file": "load-budget.json",
+        "section": "load_budget",
+        "kind": "semalume.load-budget",
+        "kind_ok": true,
+        "schema_version": "1.0.0",
+        "measured_at": "2026-12-19",
+        "sha256": "sha256:cbb2495f08a65f488dd7a552d797a3afd55604ba85d52e883af41880b951fc06"
+      }
+    ],
+    "competitive": {
+      "kind": "semalume.competitive-benchmark-receipt",
+      "tool": "grammars/tools/benchmark_competitive.rb",
+      "measured_at": "2026-12-18T15:06:07Z",
+      "iterations": 3,
+      "warmup": 2,
+      "languages": [
+        "json",
+        "markdown",
+        "adoc",
+        "ruby",
+        "python"
+      ],
+      "large_target_bytes": 51200,
+      "machine": {
+        "os": "Darwin 23.1.0 arm64",
+        "cpu_count": 10,
+        "load_average": [
+          53.52,
+          55.86,
+          76.45
+        ]
+      },
+      "tokenize": [
+        {
+          "language": "json",
+          "scope": "corpus",
+          "input_bytes": 362,
+          "input_sha256": "sha256:ed47919755c0ba238cdcc432f91baa8a38e54f856d645a169d0aec2dddf69845",
+          "tokens": 207,
+          "semalume": {
+            "engine": "semalume-rs-cli",
+            "kind": "highlighter",
+            "method": "fresh_process_per_run",
+            "median_ms": 23.694,
+            "min_ms": 15.334,
+            "max_ms": 642.967,
+            "first_run_ms": 642.967,
+            "tokens": 207,
+            "tokens_per_second": 8736.39,
+            "mb_per_second": 0.0153
+          },
+          "references": [
+            {
+              "id": "pygments",
+              "engine": "pygments-2.20.0",
+              "kind": "lexer",
+              "method": "in_process_warm",
+              "median_ms": 0.0565,
+              "min_ms": 0.055,
+              "max_ms": 0.0634,
+              "tokens": 141,
+              "tokens_per_second": 2495576.79,
+              "mb_per_second": 6.4071
+            },
+            {
+              "id": "rouge",
+              "engine": "rouge-5.1.0",
+              "kind": "lexer",
+              "method": "in_process_warm",
+              "median_ms": 0.888,
+              "min_ms": 0.606,
+              "max_ms": 0.929,
+              "tokens": 126,
+              "tokens_per_second": 141891.89,
+              "mb_per_second": 0.4077
+            }
+          ],
+          "speedups": {
+            "vs_pygments": 0.002,
+            "vs_rouge": 0.037
+          },
+          "skipped": []
+        },
+        {
+          "language": "json",
+          "scope": "large",
+          "input_bytes": 51206,
+          "input_sha256": "sha256:69f67896bbc7a1ec2f7314f7acccfbf6edda5f6d6822212a17769c1ac1311088",
+          "tokens": 35113,
+          "semalume": {
+            "engine": "semalume-rs-cli",
+            "kind": "highlighter",
+            "method": "fresh_process_per_run",
+            "median_ms": 2196.063,
+            "min_ms": 950.22,
+            "max_ms": 2681.516,
+            "first_run_ms": 2681.516,
+            "tokens": 35113,
+            "tokens_per_second": 15989.07,
+            "mb_per_second": 0.0233
+          },
+          "references": [
+            {
+              "id": "pygments",
+              "engine": "pygments-2.20.0",
+              "kind": "lexer",
+              "method": "in_process_warm",
+              "median_ms": 18.4326,
+              "min_ms": 14.9027,
+              "max_ms": 36.4406,
+              "tokens": 26336,
+              "tokens_per_second": 1428771,
+              "mb_per_second": 2.778
+            },
+            {
+              "id": "rouge",
+              "engine": "rouge-5.1.0",
+              "kind": "lexer",
+              "method": "in_process_warm",
+              "median_ms": 115.44,
+              "min_ms": 92.727,
+              "max_ms": 186.17,
+              "tokens": 29261,
+              "tokens_per_second": 253473.67,
+              "mb_per_second": 0.4436
+            }
+          ],
+          "speedups": {
+            "vs_pygments": 0.008,
+            "vs_rouge": 0.053
+          },
+          "skipped": []
+        },
+        {
+          "language": "markdown",
+          "scope": "corpus",
+          "input_bytes": 2184,
+          "input_sha256": "sha256:5630ddac7d0bea686797bbb572e0c26854bd48748ecf29fd04dc9bf3cb75299c",
+          "tokens": 226,
+          "semalume": {
+            "engine": "semalume-rs-cli",
+            "kind": "highlighter",
+            "method": "fresh_process_per_run",
+            "median_ms": 110.148,
+            "min_ms": 94.793,
+            "max_ms": 128.419,
+            "first_run_ms": 110.148,
+            "tokens": 226,
+            "tokens_per_second": 2051.78,
+            "mb_per_second": 0.0198
+          },
+          "references": [
+            {
+              "id": "pygments",
+              "engine": "pygments-2.20.0",
+              "kind": "lexer",
+              "method": "in_process_warm",
+              "median_ms": 1.8981,
+              "min_ms": 1.8791,
+              "max_ms": 1.9134,
+              "tokens": 715,
+              "tokens_per_second": 376687.51,
+              "mb_per_second": 1.1506
+            },
+            {
+              "id": "rouge",
+              "engine": "rouge-5.1.0",
+              "kind": "lexer",
+              "method": "in_process_warm",
+              "median_ms": 6.09,
+              "min_ms": 4.993,
+              "max_ms": 11.428,
+              "tokens": 68,
+              "tokens_per_second": 11165.85,
+              "mb_per_second": 0.3586
+            }
+          ],
+          "speedups": {
+            "vs_pygments": 0.017,
+            "vs_rouge": 0.055
+          },
+          "skipped": []
+        },
+        {
+          "language": "markdown",
+          "scope": "large",
+          "input_bytes": 51342,
+          "input_sha256": "sha256:46f09693c6c8e4efd9cc1fa7ba50e5b0cba69b4b5e15975365ddd1c68cc2a37f",
+          "tokens": 11093,
+          "semalume": {
+            "engine": "semalume-rs-cli",
+            "kind": "highlighter",
+            "method": "fresh_process_per_run",
+            "median_ms": 1127.96,
+            "min_ms": 937.866,
+            "max_ms": 2196.42,
+            "first_run_ms": 2196.42,
+            "tokens": 11093,
+            "tokens_per_second": 9834.57,
+            "mb_per_second": 0.0455
+          },
+          "references": [
+            {
+              "id": "pygments",
+              "engine": "pygments-2.20.0",
+              "kind": "lexer",
+              "method": "in_process_warm",
+              "median_ms": 43.1167,
+              "min_ms": 42.7225,
+              "max_ms": 51.384,
+              "tokens": 15480,
+              "tokens_per_second": 359025.9,
+              "mb_per_second": 1.1908
+            },
+            {
+              "id": "rouge",
+              "engine": "rouge-5.1.0",
+              "kind": "lexer",
+              "method": "in_process_warm",
+              "median_ms": 59.83,
+              "min_ms": 55.371,
+              "max_ms": 69.046,
+              "tokens": 8255,
+              "tokens_per_second": 137974.26,
+              "mb_per_second": 0.8581
+            }
+          ],
+          "speedups": {
+            "vs_pygments": 0.038,
+            "vs_rouge": 0.053
+          },
+          "skipped": []
+        },
+        {
+          "language": "adoc",
+          "scope": "corpus",
+          "input_bytes": 2661,
+          "input_sha256": "sha256:5cdc431b2ed6c4adee26247cfea7c39f7e6ad05466b321533cd4d05507c88d15",
+          "tokens": 588,
+          "semalume": {
+            "engine": "semalume-rs-cli",
+            "kind": "highlighter",
+            "method": "fresh_process_per_run",
+            "median_ms": 29.036,
+            "min_ms": 25.832,
+            "max_ms": 29.497,
+            "first_run_ms": 29.497,
+            "tokens": 588,
+            "tokens_per_second": 20250.72,
+            "mb_per_second": 0.0916
+          },
+          "references": [],
+          "speedups": {},
+          "skipped": [
+            {
+              "id": "pygments",
+              "reason": "no Pygments lexer for adoc in installed pygments"
+            },
+            {
+              "id": "rouge",
+              "reason": "no Rouge lexer for adoc in installed rouge"
+            }
+          ]
+        },
+        {
+          "language": "adoc",
+          "scope": "large",
+          "input_bytes": 51240,
+          "input_sha256": "sha256:5cf426d225ddf84cd5922e80c95dd4080af31746f90b29474cfe44aba6cae289",
+          "tokens": 18117,
+          "semalume": {
+            "engine": "semalume-rs-cli",
+            "kind": "highlighter",
+            "method": "fresh_process_per_run",
+            "median_ms": 237.162,
+            "min_ms": 234.939,
+            "max_ms": 237.716,
+            "first_run_ms": 237.162,
+            "tokens": 18117,
+            "tokens_per_second": 76390.82,
+            "mb_per_second": 0.2161
+          },
+          "references": [],
+          "speedups": {},
+          "skipped": [
+            {
+              "id": "pygments",
+              "reason": "no Pygments lexer for adoc in installed pygments"
+            },
+            {
+              "id": "rouge",
+              "reason": "no Rouge lexer for adoc in installed rouge"
+            }
+          ]
+        },
+        {
+          "language": "ruby",
+          "scope": "corpus",
+          "input_bytes": 3503,
+          "input_sha256": "sha256:306f408629d6a55752eaa6bdfa3d651abb8c02094f56813fa23c0a5947892720",
+          "tokens": 669,
+          "semalume": {
+            "engine": "semalume-rs-cli",
+            "kind": "highlighter",
+            "method": "fresh_process_per_run",
+            "median_ms": 67.891,
+            "min_ms": 63.856,
+            "max_ms": 68.172,
+            "first_run_ms": 67.891,
+            "tokens": 669,
+            "tokens_per_second": 9854.03,
+            "mb_per_second": 0.0516
+          },
+          "references": [
+            {
+              "id": "pygments",
+              "engine": "pygments-2.20.0",
+              "kind": "lexer",
+              "method": "in_process_warm",
+              "median_ms": 3.9349,
+              "min_ms": 3.9256,
+              "max_ms": 4.0427,
+              "tokens": 677,
+              "tokens_per_second": 172049.37,
+              "mb_per_second": 0.8902
+            },
+            {
+              "id": "rouge",
+              "engine": "rouge-5.1.0",
+              "kind": "lexer",
+              "method": "in_process_warm",
+              "median_ms": 6.157,
+              "min_ms": 4.42,
+              "max_ms": 6.332,
+              "tokens": 591,
+              "tokens_per_second": 95988.31,
+              "mb_per_second": 0.5689
+            }
+          ],
+          "speedups": {
+            "vs_pygments": 0.058,
+            "vs_rouge": 0.091
+          },
+          "skipped": []
+        },
+        {
+          "language": "ruby",
+          "scope": "large",
+          "input_bytes": 51507,
+          "input_sha256": "sha256:47b5d4404652555ab15c008769153114f67022cf16b3f1921de3d7c0aeba8d28",
+          "tokens": 19788,
+          "semalume": {
+            "engine": "semalume-rs-cli",
+            "kind": "highlighter",
+            "method": "fresh_process_per_run",
+            "median_ms": 1677.877,
+            "min_ms": 1536.03,
+            "max_ms": 1827.809,
+            "first_run_ms": 1827.809,
+            "tokens": 19788,
+            "tokens_per_second": 11793.47,
+            "mb_per_second": 0.0307
+          },
+          "references": [
+            {
+              "id": "pygments",
+              "engine": "pygments-2.20.0",
+              "kind": "lexer",
+              "method": "in_process_warm",
+              "median_ms": 145.9111,
+              "min_ms": 141.4138,
+              "max_ms": 158.0293,
+              "tokens": 20758,
+              "tokens_per_second": 142264.68,
+              "mb_per_second": 0.353
+            },
+            {
+              "id": "rouge",
+              "engine": "rouge-5.1.0",
+              "kind": "lexer",
+              "method": "in_process_warm",
+              "median_ms": 137.895,
+              "min_ms": 130.574,
+              "max_ms": 141.224,
+              "tokens": 17751,
+              "tokens_per_second": 128728.38,
+              "mb_per_second": 0.3735
+            }
+          ],
+          "speedups": {
+            "vs_pygments": 0.087,
+            "vs_rouge": 0.082
+          },
+          "skipped": []
+        },
+        {
+          "language": "python",
+          "scope": "corpus",
+          "input_bytes": 2495,
+          "input_sha256": "sha256:771d8cf38228431ddceb20f3f21f05b42b53b511c2460a147e6ff126900392b7",
+          "tokens": 1071,
+          "semalume": {
+            "engine": "semalume-rs-cli",
+            "kind": "highlighter",
+            "method": "fresh_process_per_run",
+            "median_ms": 28.672,
+            "min_ms": 26.591,
+            "max_ms": 28.696,
+            "first_run_ms": 28.696,
+            "tokens": 1071,
+            "tokens_per_second": 37353.52,
+            "mb_per_second": 0.087
+          },
+          "references": [
+            {
+              "id": "pygments",
+              "engine": "pygments-2.20.0",
+              "kind": "lexer",
+              "method": "in_process_warm",
+              "median_ms": 2.5927,
+              "min_ms": 2.5875,
+              "max_ms": 2.6984,
+              "tokens": 888,
+              "tokens_per_second": 342499.04,
+              "mb_per_second": 0.9623
+            },
+            {
+              "id": "rouge",
+              "engine": "rouge-5.1.0",
+              "kind": "lexer",
+              "method": "in_process_warm",
+              "median_ms": 2.9,
+              "min_ms": 2.649,
+              "max_ms": 7.452,
+              "tokens": 872,
+              "tokens_per_second": 300689.66,
+              "mb_per_second": 0.8603
+            }
+          ],
+          "speedups": {
+            "vs_pygments": 0.09,
+            "vs_rouge": 0.101
+          },
+          "skipped": []
+        },
+        {
+          "language": "python",
+          "scope": "large",
+          "input_bytes": 51296,
+          "input_sha256": "sha256:3a8b32ce7010764ca4e799fc7dc92e36b9c16c632eebeb56cda7f6acd81c8000",
+          "tokens": 16352,
+          "semalume": {
+            "engine": "semalume-rs-cli",
+            "kind": "highlighter",
+            "method": "fresh_process_per_run",
+            "median_ms": 305.356,
+            "min_ms": 296.39,
+            "max_ms": 312.543,
+            "first_run_ms": 312.543,
+            "tokens": 16352,
+            "tokens_per_second": 53550.61,
+            "mb_per_second": 0.168
+          },
+          "references": [
+            {
+              "id": "pygments",
+              "engine": "pygments-2.20.0",
+              "kind": "lexer",
+              "method": "in_process_warm",
+              "median_ms": 63.2362,
+              "min_ms": 55.1792,
+              "max_ms": 90.3725,
+              "tokens": 17024,
+              "tokens_per_second": 269212.67,
+              "mb_per_second": 0.8112
+            },
+            {
+              "id": "rouge",
+              "engine": "rouge-5.1.0",
+              "kind": "lexer",
+              "method": "in_process_warm",
+              "median_ms": 45.623,
+              "min_ms": 43.56,
+              "max_ms": 47.495,
+              "tokens": 14560,
+              "tokens_per_second": 319137.28,
+              "mb_per_second": 1.1243
+            }
+          ],
+          "speedups": {
+            "vs_pygments": 0.207,
+            "vs_rouge": 0.149
+          },
+          "skipped": []
+        }
+      ],
+      "cold_vs_warm": {
+        "tiny_input_bytes": 34,
+        "rust_cli_fresh_process": {
+          "engine": "semalume-rs-cli",
+          "kind": "highlighter",
+          "method": "fresh_process_per_run",
+          "median_ms": 5.412,
+          "min_ms": 4.783,
+          "max_ms": 6.114,
+          "first_run_ms": 4.783,
+          "tokens": 23,
+          "tokens_per_second": 4249.82,
+          "mb_per_second": 0.0063
+        },
+        "rust_engine_in_process": {
+          "per_iteration_us": 67.38,
+          "external_wall_ms": 18.456
+        },
+        "runtimes": [
+          {
+            "id": "ruby-magnus",
+            "engine": "ruby-magnus",
+            "kind": "highlighter",
+            "method": "in_process_warm",
+            "median_ms": 0.117,
+            "min_ms": 0.113,
+            "max_ms": 0.12,
+            "tokens": 23,
+            "tokens_per_second": 196581.26,
+            "mb_per_second": 0.2906,
+            "runtime_init_ms": 85.956,
+            "first_tokenize_ms": 0.855,
+            "cold_total_ms": 86.811
+          },
+          {
+            "id": "python-pyo3",
+            "engine": "python-pyo3",
+            "kind": "highlighter",
+            "method": "in_process_warm",
+            "median_ms": 0.0944,
+            "min_ms": 0.0913,
+            "max_ms": 0.095,
+            "tokens": 23,
+            "tokens_per_second": 243708.63,
+            "mb_per_second": 0.3603,
+            "runtime_init_ms": 0.8244,
+            "first_tokenize_ms": 0.7781,
+            "cold_total_ms": 1.6025
+          },
+          {
+            "id": "typescript-wasm",
+            "engine": "typescript-wasm",
+            "kind": "highlighter",
+            "method": "in_process_warm",
+            "median_ms": 0.3463,
+            "min_ms": 0.3328,
+            "max_ms": 0.8299,
+            "tokens": 23,
+            "tokens_per_second": 66425.99,
+            "mb_per_second": 0.0982,
+            "runtime_init_ms": 7.6952,
+            "first_tokenize_ms": 12.4589,
+            "cold_total_ms": 20.1541
+          }
+        ]
+      },
+      "formatting": {
+        "input_bytes": 35417,
+        "input_sha256": "sha256:2a6c97898192382d559289d04ba95bbea60afa79c0303713fb029407a1756e4d",
+        "model": "build/artifacts/formatting/json.smlf.json",
+        "full": {
+          "engine": "semalume-rs-cli-format",
+          "kind": "formatter",
+          "method": "fresh_process_per_run",
+          "median_ms": 60.438,
+          "min_ms": 55.192,
+          "max_ms": 63.119,
+          "mb_per_second": 0.586,
+          "edits": 1,
+          "formatted_bytes": 28581
+        },
+        "range": {
+          "engine": "semalume-rs-cli-format",
+          "kind": "formatter",
+          "method": "fresh_process_per_run",
+          "median_ms": 54.669,
+          "min_ms": 54.442,
+          "max_ms": 55.088,
+          "mb_per_second": 0.6478,
+          "edits": 60,
+          "formatted_bytes": 32001,
+          "range": "0:17708"
+        }
+      },
+      "runtimes_json": {
+        "language": "json",
+        "input_bytes": 51206,
+        "input_sha256": "sha256:69f67896bbc7a1ec2f7314f7acccfbf6edda5f6d6822212a17769c1ac1311088",
+        "iterations": 3,
+        "warmup": 2,
+        "runtimes": [
+          {
+            "id": "rust-cli",
+            "engine": "semalume-rs-cli",
+            "kind": "highlighter",
+            "method": "fresh_process_per_run",
+            "median_ms": 2196.063,
+            "min_ms": 950.22,
+            "max_ms": 2681.516,
+            "first_run_ms": 2681.516,
+            "tokens": 35113,
+            "tokens_per_second": 15989.07,
+            "mb_per_second": 0.0233
+          },
+          {
+            "id": "ruby-magnus",
+            "engine": "ruby-magnus",
+            "kind": "highlighter",
+            "method": "in_process_warm",
+            "median_ms": 531.948,
+            "min_ms": 520.13,
+            "max_ms": 601.537,
+            "tokens": 35113,
+            "tokens_per_second": 66008.33,
+            "mb_per_second": 0.0963,
+            "runtime_init_ms": 3.38,
+            "first_tokenize_ms": 527.481,
+            "runtime": "ruby 4.0.7",
+            "tokens_match_rust_cli": true
+          },
+          {
+            "id": "python-pyo3",
+            "engine": "python-pyo3",
+            "kind": "highlighter",
+            "method": "in_process_warm",
+            "median_ms": 511.5278,
+            "min_ms": 507.8495,
+            "max_ms": 514.5144,
+            "tokens": 35113,
+            "tokens_per_second": 68643.38,
+            "mb_per_second": 0.1001,
+            "runtime_init_ms": 0.3593,
+            "first_tokenize_ms": 492.7487,
+            "runtime": "python 3.10.5",
+            "tokens_match_rust_cli": true
+          },
+          {
+            "id": "typescript-wasm",
+            "engine": "typescript-wasm",
+            "kind": "highlighter",
+            "method": "in_process_warm",
+            "median_ms": 618.7517,
+            "min_ms": 617.633,
+            "max_ms": 674.4122,
+            "tokens": 35113,
+            "tokens_per_second": 56748.13,
+            "mb_per_second": 0.0828,
+            "runtime_init_ms": 6.6241,
+            "first_tokenize_ms": 1216.82,
+            "runtime": "node v24.14.0",
+            "tokens_match_rust_cli": true
+          }
+        ]
+      },
+      "skipped": {
+        "adoc/corpus/pygments": "no Pygments lexer for adoc in installed pygments",
+        "adoc/corpus/rouge": "no Rouge lexer for adoc in installed rouge",
+        "adoc/large/pygments": "no Pygments lexer for adoc in installed pygments",
+        "adoc/large/rouge": "no Rouge lexer for adoc in installed rouge"
+      },
+      "limitations": [
+        "Semalume Rust CLI timings include fresh-process startup, artifact JSON loading, tokenization and stdout serialization; Pygments and Rouge are timed in-process after warmup, so the comparison is conservative for Semalume.",
+        "The Rust engine is a generic PARG artifact interpreter; compiled hot-path codegen and zero-copy artifact loading are not enabled in this receipt.",
+        "Installed Pygments 2.20.0 and Rouge 5.1.0 provide no AsciiDoc lexer; adoc speedups are null and recorded under skipped.",
+        "Formatting timings are CLI wall times and therefore include process startup and artifact load; the formatted output is serialized on stdout.",
+        "Timings were taken on a shared machine; load_average is recorded and sample spread is visible in samples_ms. Synthetic inputs are repeated corpus text, not natural large documents."
+      ],
+      "waiver": {
+        "status": "documented",
+        "details": "Measured ratios are recorded as-is without claiming parity where Semalume trails. Speedups compare fresh-process Semalume CLI medians against in-process reference lexers; the Rust engine is a generic PARG artifact interpreter and plans for compiled hot-path codegen and zero-copy artifact loading remain future work. See skipped entries for unavailable baselines and limitations for methodology caveats."
+      }
+    },
+    "warm": {
+      "kind": "semalume.warm-benchmark-receipt",
+      "tool": "grammars/tools/benchmark_warm.rb",
+      "measured_at": "2026-12-19T02:20:44Z",
+      "iterations": 15,
+      "warmup": 3,
+      "methodology": "in-process warm tokenization: lexicon/lexer loaded once, warmed up, repeated samples measured; Rust engine via examples/tokenize_bench, Pygments (python3) and Rouge (ruby) in-process on the same shared corpus input.",
+      "machine": {
+        "os": "Darwin 23.1.0 arm64",
+        "cpu_count": 10
+      },
+      "languages": [
+        {
+          "language": "json",
+          "input_bytes": 51206,
+          "input_sha256": "sha256:69f67896bbc7a1ec2f7314f7acccfbf6edda5f6d6822212a17769c1ac1311088",
+          "tokens": 35113,
+          "rust": {
+            "engine": "rust-native",
+            "kind": "highlighter",
+            "method": "in_process_warm",
+            "median_ms": 453.1483,
+            "min_ms": 418.6798,
+            "max_ms": 1154.9065,
+            "tokens": 35113,
+            "runtime_init_ms": 0.888,
+            "first_tokenize_ms": 425.9389
+          },
+          "pygments": {
+            "engine": "pygments-2.20.0",
+            "median_ms": 10.4236,
+            "min_ms": 10.126,
+            "max_ms": 13.1061,
+            "tokens": 26336
+          },
+          "rouge": {
+            "engine": "rouge-5.1.0",
+            "median_ms": 61.677,
+            "min_ms": 60.306,
+            "max_ms": 83.321,
+            "tokens": 29261
+          },
+          "speedups": {
+            "vs_pygments": 0.023,
+            "vs_rouge": 0.136
+          }
+        },
+        {
+          "language": "markdown",
+          "input_bytes": 51342,
+          "input_sha256": "sha256:46f09693c6c8e4efd9cc1fa7ba50e5b0cba69b4b5e15975365ddd1c68cc2a37f",
+          "tokens": 11093,
+          "rust": {
+            "engine": "rust-native",
+            "kind": "highlighter",
+            "method": "in_process_warm",
+            "median_ms": 650.3195,
+            "min_ms": 577.0949,
+            "max_ms": 1433.465,
+            "tokens": 11093,
+            "runtime_init_ms": 7.8469,
+            "first_tokenize_ms": 655.5932
+          },
+          "pygments": {
+            "engine": "pygments-2.20.0",
+            "median_ms": 60.5147,
+            "min_ms": 31.2028,
+            "max_ms": 78.8503,
+            "tokens": 15480
+          },
+          "rouge": {
+            "engine": "rouge-5.1.0",
+            "median_ms": 42.094,
+            "min_ms": 40.222,
+            "max_ms": 188.976,
+            "tokens": 8255
+          },
+          "speedups": {
+            "vs_pygments": 0.093,
+            "vs_rouge": 0.065
+          }
+        },
+        {
+          "language": "adoc",
+          "input_bytes": 51240,
+          "input_sha256": "sha256:5cf426d225ddf84cd5922e80c95dd4080af31746f90b29474cfe44aba6cae289",
+          "tokens": 18117,
+          "rust": {
+            "engine": "rust-native",
+            "kind": "highlighter",
+            "method": "in_process_warm",
+            "median_ms": 182.3331,
+            "min_ms": 174.0248,
+            "max_ms": 196.7249,
+            "tokens": 18117,
+            "runtime_init_ms": 7.0293,
+            "first_tokenize_ms": 185.0891
+          },
+          "speedups": {}
+        },
+        {
+          "language": "ruby",
+          "input_bytes": 51507,
+          "input_sha256": "sha256:47b5d4404652555ab15c008769153114f67022cf16b3f1921de3d7c0aeba8d28",
+          "tokens": 19788,
+          "rust": {
+            "engine": "rust-native",
+            "kind": "highlighter",
+            "method": "in_process_warm",
+            "median_ms": 1266.8744,
+            "min_ms": 1215.9277,
+            "max_ms": 2376.1531,
+            "tokens": 19788,
+            "runtime_init_ms": 7.0579,
+            "first_tokenize_ms": 1255.3268
+          },
+          "pygments": {
+            "engine": "pygments-2.20.0",
+            "median_ms": 124.3348,
+            "min_ms": 119.0629,
+            "max_ms": 140.6921,
+            "tokens": 20758
+          },
+          "rouge": {
+            "engine": "rouge-5.1.0",
+            "median_ms": 116.498,
+            "min_ms": 114.176,
+            "max_ms": 119.84,
+            "tokens": 17751
+          },
+          "speedups": {
+            "vs_pygments": 0.098,
+            "vs_rouge": 0.092
+          }
+        },
+        {
+          "language": "python",
+          "input_bytes": 51296,
+          "input_sha256": "sha256:3a8b32ce7010764ca4e799fc7dc92e36b9c16c632eebeb56cda7f6acd81c8000",
+          "tokens": 16352,
+          "rust": {
+            "engine": "rust-native",
+            "kind": "highlighter",
+            "method": "in_process_warm",
+            "median_ms": 254.0135,
+            "min_ms": 245.1063,
+            "max_ms": 265.7969,
+            "tokens": 16352,
+            "runtime_init_ms": 3.9005,
+            "first_tokenize_ms": 252.3275
+          },
+          "pygments": {
+            "engine": "pygments-2.20.0",
+            "median_ms": 50.8089,
+            "min_ms": 49.9464,
+            "max_ms": 53.3208,
+            "tokens": 17024
+          },
+          "rouge": {
+            "engine": "rouge-5.1.0",
+            "median_ms": 43.567,
+            "min_ms": 42.726,
+            "max_ms": 47.095,
+            "tokens": 14560
+          },
+          "speedups": {
+            "vs_pygments": 0.2,
+            "vs_rouge": 0.172
+          }
+        }
+      ]
+    },
+    "engines": {
+      "kind": "semalume.benchmark-receipt",
+      "language": "json",
+      "input": {
+        "path": "grammars/benchmarks/json-large.json",
+        "bytes": 35417,
+        "sha256": "sha256:2a6c97898192382d559289d04ba95bbea60afa79c0303713fb029407a1756e4d"
+      },
+      "iterations": 25,
+      "warmup": 3,
+      "results": [
+        {
+          "id": "rust",
+          "engine": "rust",
+          "kind": "highlighter",
+          "per_iteration_us": 46257.42,
+          "tokens": 10051,
+          "ratio_vs_rust": 1
+        },
+        {
+          "id": "ruby-magnus",
+          "engine": "ruby-magnus",
+          "kind": "highlighter",
+          "per_iteration_us": 64874.96,
+          "tokens": 10051,
+          "ratio_vs_rust": 1.4
+        },
+        {
+          "id": "python-pyo3",
+          "engine": "python-pyo3",
+          "kind": "highlighter",
+          "per_iteration_us": 62084.41,
+          "tokens": 10051,
+          "ratio_vs_rust": 1.34
+        },
+        {
+          "id": "typescript-wasm",
+          "engine": "typescript-wasm",
+          "kind": "highlighter",
+          "per_iteration_us": 58875.61,
+          "tokens": 10051,
+          "ratio_vs_rust": 1.27
+        },
+        {
+          "id": "rouge",
+          "engine": "rouge-5.1.0",
+          "kind": "lexer",
+          "per_iteration_us": 17595.76,
+          "tokens": 8443,
+          "ratio_vs_rust": 0.38
+        },
+        {
+          "id": "pygments",
+          "engine": "pygments-2.20.0",
+          "kind": "lexer",
+          "per_iteration_us": 4639.12,
+          "tokens": 8395,
+          "ratio_vs_rust": 0.1
+        },
+        {
+          "id": "prism-ruby",
+          "engine": "prism-ruby-2.3.0",
+          "kind": "parser",
+          "per_iteration_us": 999.32,
+          "tokens": 0,
+          "ratio_vs_rust": 0.02
+        },
+        {
+          "id": "prismjs",
+          "engine": "prismjs-1.30.0",
+          "kind": "highlighter",
+          "per_iteration_us": 3547.37,
+          "tokens": 5581,
+          "ratio_vs_rust": 0.08
+        },
+        {
+          "id": "tree-sitter-json",
+          "engine": "tree-sitter-json",
+          "kind": "parser",
+          "per_iteration_us": 1968.96,
+          "tokens": 12741,
+          "ratio_vs_rust": 0.04
+        },
+        {
+          "id": "lezer-json",
+          "engine": "lezer-json",
+          "kind": "parser+highlight",
+          "per_iteration_us": 4505.88,
+          "tokens": 5581,
+          "ratio_vs_rust": 0.1
+        }
+      ],
+      "note": "In-process wall time per iteration on the same runner after warmup. Each engine's `kind` distinguishes highlighters, lexers, and parser-only baselines (tree-sitter, Lezer, Prism parse). Compare per_iteration_us within the same kind.",
+      "waiver": {
+        "status": "documented",
+        "details": "Semalume's Rust engine is a generic PARG PEG artifact interpreter; on the JSON input its per-iteration time is recorded in ratios_vs_rust. Where it trails specialized native parsers (tree-sitter/Lezer) or hand-written lexers, the receipt records the measured ratio rather than claiming parity; planned work is compiled hot-path codegen (semalume-codegen) and zero-copy artifact loading, which are not yet enabled."
+      }
+    },
+    "incremental": {
+      "kind": "semalume.incremental-benchmark-receipt",
+      "tool": "grammars/tools/incremental_benchmark.rb",
+      "measured_at": "2026-12-19",
+      "methodology": "median wall-clock over repeated trials on a synthetic 300-item JSON document with a single mid-document edit; full-open includes tokenize + CST shape parse; tree-sitter-json full/incremental parse on the same text and edit as the incremental baseline.",
+      "language": "json",
+      "input_bytes": 21550,
+      "input_lines": 304,
+      "trials": 7,
+      "full_tokenize_ms": 61.041,
+      "full_open_ms": 157.8735,
+      "incremental_change_ms": 9.6046,
+      "incremental_cst_ms": 2.918,
+      "change_speedup_vs_full_tokenize": 6.36,
+      "change_speedup_vs_full_open": 16.44,
+      "diagnostics_miss_ms": 4.1688,
+      "diagnostics_hit_ms": 2.1736,
+      "semantic_delta_ms": 9.0314,
+      "tree_sitter_baseline": {
+        "full_parse_ms": 1.8498,
+        "incremental_parse_ms": 0.0764
+      }
+    },
+    "load_budget": {
+      "kind": "semalume.load-budget",
+      "tool": "grammars/tools/load_budget.rb",
+      "measured_at": "2026-12-19",
+      "runtime_artifact": {
+        "files": 561,
+        "bytes": 42575161,
+        "baseline_bytes": 54940393,
+        "reduction_bytes": 12365232,
+        "reduction_ratio": 0.7749,
+        "bytes_per_language_mean": 75891.6
+      },
+      "metadata_sidecar": {
+        "files": 561,
+        "bytes": 432489256,
+        "stripped_fields": [
+          "source",
+          "docs",
+          "tests",
+          "lint"
+        ]
+      },
+      "samples": [
+        {
+          "language": "json",
+          "bytes": 6966,
+          "baseline_bytes": 12016,
+          "reduction_ratio": 0.5797,
+          "cli_tokenize_ms": 4.43
+        },
+        {
+          "language": "express",
+          "bytes": 147809,
+          "baseline_bytes": 190840,
+          "reduction_ratio": 0.7745,
+          "cli_tokenize_ms": 21.35
+        },
+        {
+          "language": "ruby",
+          "bytes": 294203,
+          "baseline_bytes": 390595,
+          "reduction_ratio": 0.7532,
+          "cli_tokenize_ms": 33.88
+        }
+      ],
+      "token_parity": {
+        "verified": true,
+        "languages": 561,
+        "method": "corpus token streams identical before/after metadata stripping"
+      }
+    }
+  },
+  "conformance": {
+    "sources": [
+      {
+        "file": "format-conformance.json",
+        "section": "format",
+        "kind": "semalume.format-conformance-receipt",
+        "kind_ok": true,
+        "schema_version": "1.0.0",
+        "measured_at": null,
+        "sha256": "sha256:8199ab6aa6e57959e0281d0a24394662a4e4b21896faabe397e72a8593c064a4"
+      },
+      {
+        "file": "lsp-conformance.json",
+        "section": "lsp",
+        "kind": "semalume.lsp-conformance-receipt",
+        "kind_ok": true,
+        "schema_version": "1.0.0",
+        "measured_at": null,
+        "sha256": "sha256:442c64d61d3a435a502ff8d1e18fbab07674b6c220cec012f323b7a2baf2f2e3"
+      },
+      {
+        "file": "semantic-lint-conformance.json",
+        "section": "semantic-lint",
+        "kind": "semalume.semantic-lint-conformance-receipt",
+        "kind_ok": true,
+        "schema_version": "1.0.0",
+        "measured_at": null,
+        "sha256": "sha256:2ce57c63b86c5e66ef80f70a0a9ca14c7f4f531f3f59fa109326d5c129dd03d0"
+      },
+      {
+        "file": "smp-conformance.json",
+        "section": "smp",
+        "kind": "semalume.smp-conformance-receipt",
+        "kind_ok": true,
+        "schema_version": "1.0.0",
+        "measured_at": null,
+        "sha256": "sha256:3ad579ff6443c67d1decff1d288d1ebd5841e0d82e22f636d88e4fe977ce5ed2"
+      }
+    ],
+    "suites": [
+      {
+        "id": "format",
+        "kind": "semalume.format-conformance-receipt",
+        "tool": "grammars/tools/format_conformance.rb",
+        "checks": 166,
+        "passed": 166,
+        "failed": 0,
+        "failure_records": 0,
+        "failed_results": 0,
+        "pass": true,
+        "target": {},
+        "summary": "Format conformance: 166 checks passed",
+        "source": "format-conformance.json",
+        "source_sha256": "sha256:8199ab6aa6e57959e0281d0a24394662a4e4b21896faabe397e72a8593c064a4"
+      },
+      {
+        "id": "lsp",
+        "kind": "semalume.lsp-conformance-receipt",
+        "tool": "grammars/tools/lsp_conformance.rb",
+        "checks": 88,
+        "passed": 88,
+        "failed": 0,
+        "failure_records": 0,
+        "failed_results": 0,
+        "pass": true,
+        "target": {
+          "lsp_target": "3.18",
+          "lsp319_gated": true
+        },
+        "summary": "LSP conformance: 88 checks passed",
+        "source": "lsp-conformance.json",
+        "source_sha256": "sha256:442c64d61d3a435a502ff8d1e18fbab07674b6c220cec012f323b7a2baf2f2e3"
+      },
+      {
+        "id": "semantic-lint",
+        "kind": "semalume.semantic-lint-conformance-receipt",
+        "tool": "grammars/tools/semantic_lint_conformance.rb",
+        "checks": 81,
+        "passed": 81,
+        "failed": 0,
+        "failure_records": 0,
+        "failed_results": 0,
+        "pass": true,
+        "target": {
+          "language": "express",
+          "profile": "express.smll"
+        },
+        "summary": "Semantic-lint conformance: 81 checks passed",
+        "source": "semantic-lint-conformance.json",
+        "source_sha256": "sha256:2ce57c63b86c5e66ef80f70a0a9ca14c7f4f531f3f59fa109326d5c129dd03d0"
+      },
+      {
+        "id": "smp",
+        "kind": "semalume.smp-conformance-receipt",
+        "tool": "grammars/tools/smp_conformance.rb",
+        "checks": 41,
+        "passed": 41,
+        "failed": 0,
+        "failure_records": 0,
+        "failed_results": 0,
+        "pass": true,
+        "target": {
+          "protocol": "smp",
+          "protocol_version": "1.0.0"
+        },
+        "summary": "SMP conformance: 41 checks passed",
+        "source": "smp-conformance.json",
+        "source_sha256": "sha256:3ad579ff6443c67d1decff1d288d1ebd5841e0d82e22f636d88e4fe977ce5ed2"
+      }
+    ],
+    "totals": {
+      "suites": 4,
+      "checks": 376,
+      "passed": 376,
+      "failed": 0,
+      "pass": true
+    }
+  },
   "checks": {
     "registry_sha256_matches_metadata": true,
     "vocabulary_sha256_matches_registry": true,
@@ -129,7 +1309,15 @@
     "bundles_manifest_sha256_ok": true,
     "bundles_tarball_sha256_ok": true,
     "published_bundles_locked": true,
-    "samples_within_registry": true
+    "samples_within_registry": true,
+    "grammars_receipts_present": true,
+    "grammars_receipts_recognized": true,
+    "grammars_receipts_kinds_match": true,
+    "conformance_suites_pass": true,
+    "conformance_txt_summaries_match": true,
+    "benchmark_samples_match_iterations": true,
+    "benchmark_inputs_consistent": true,
+    "load_budget_token_parity": true
   },
   "checks_pass": true
 }
