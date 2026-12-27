@@ -79,6 +79,11 @@ const runtimeArtifact = loadBudget.runtime_artifact || {}
 const formatting = competitive.formatting || {}
 const coldWarm = competitive.cold_vs_warm || {}
 const incrementalResult = incremental || {}
+const tokenParity = benchmarks.token_parity || {}
+const adversarial = benchmarks.adversarial || {}
+const tailoring = benchmarks.tailoring || {}
+const lspSuite = (conformance.suites as any[]).find((suite) => suite.id === 'lsp') || {}
+const smpSuite = (conformance.suites as any[]).find((suite) => suite.id === 'smp') || {}
 
 const checkLabels: Record<string, string> = {
   registry_sha256_matches_metadata: 'registry index sha256 matches data-distribution.json',
@@ -342,6 +347,51 @@ const stats = [
   </section>
 
   <section class="border-t border-white/10 py-14">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">SOTA GATES</p>
+    <h2 class="mt-2 text-3xl font-semibold tracking-tight text-white">Proof behind the claims.</h2>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <p class="font-mono text-xs uppercase tracking-widest text-mist-500">Token-stream parity</p>
+        <p class="mt-2 text-2xl font-semibold text-white">{formatCount(tokenParity.passed)}/{formatCount(tokenParity.checks)}</p>
+        <p class="mt-1 text-sm text-mist-500">{formatCount(tokenParity.vectors)} vectors · {formatCount(tokenParity.tokens)} tokens across {(tokenParity.languages || []).join(', ')}</p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <p class="font-mono text-xs uppercase tracking-widest text-mist-500">LSP conformance</p>
+        <p class="mt-2 text-2xl font-semibold text-white">{formatCount(lspSuite.passed)}/{formatCount(lspSuite.checks)}</p>
+        <p class="mt-1 text-sm text-mist-500">includes call hierarchy, rename, references, semantic tokens and diagnostics</p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <p class="font-mono text-xs uppercase tracking-widest text-mist-500">Adversarial tokens</p>
+        <p class="mt-2 text-2xl font-semibold text-white">{formatCount(adversarial.case_count)}</p>
+        <p class="mt-1 text-sm text-mist-500">generated edge-case tokenization cases gated in CI</p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <p class="font-mono text-xs uppercase tracking-widest text-mist-500">Tailoring wave</p>
+        <p class="mt-2 text-2xl font-semibold text-white">{formatCount(tailoring.counts?.resolved)}</p>
+        <p class="mt-1 text-sm text-mist-500">{formatCount(tailoring.counts?.blocked)} blocked candidates recorded explicitly</p>
+      </div>
+    </div>
+    <div class="mt-6 grid gap-4 lg:grid-cols-2">
+      <div class="rounded-2xl border border-white/10 bg-ink-900/60 p-5">
+        <h3 class="text-lg font-semibold text-white">Canonical build cache</h3>
+        <p class="mt-2 text-sm leading-6 text-mist-500">
+          The canonical data workflow restores a content-keyed per-language build cache and passes it
+          to <code class="font-mono text-mist-300">semalume build --cache</code>. Unchanged languages
+          reuse compiled artifacts; cache hits are reported in the workflow summary.
+        </p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-ink-900/60 p-5">
+        <h3 class="text-lg font-semibold text-white">Release provenance</h3>
+        <p class="mt-2 text-sm leading-6 text-mist-500">
+          Every release verifies the expected platform set, gem versions, SHA256SUMS, and the Ruby 4.1
+          native library in every Linux/macOS platform gem before publishing, then checks RubyGems and
+          the GitHub release assets after publication.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-white/10 py-14">
     <p class="text-sm font-semibold tracking-widest text-beam-cyan">BENCHMARK RECEIPTS</p>
     <h2 class="mt-2 text-3xl font-semibold tracking-tight text-white">Latency, throughput, payload.</h2>
     <p class="mt-4 max-w-3xl leading-7 text-mist-300">
@@ -404,6 +454,7 @@ const stats = [
             <th scope="col" class="px-4 py-3 font-medium">Throughput</th>
             <th scope="col" class="px-4 py-3 font-medium">vs Pygments</th>
             <th scope="col" class="px-4 py-3 font-medium">vs Rouge</th>
+            <th scope="col" class="px-4 py-3 font-medium">vs Tree-sitter</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-white/10">
@@ -411,6 +462,7 @@ const stats = [
             const references = row.references || []
             const pygments = references.find((reference: any) => reference.id === 'pygments')
             const rouge = references.find((reference: any) => reference.id === 'rouge')
+            const treeSitter = references.find((reference: any) => reference.id === 'tree_sitter')
             return (
               <tr class="align-top">
                 <td class="px-4 py-3 font-mono text-xs text-beam-cyan">{row.language}</td>
@@ -425,6 +477,9 @@ const stats = [
                 </td>
                 <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">
                   {rouge ? formatSpeedup(row.speedups?.vs_rouge) : <span class="text-mist-500">skipped</span>}
+                </td>
+                <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">
+                  {treeSitter ? formatSpeedup(row.speedups?.vs_tree_sitter) : <span class="text-mist-500">skipped</span>}
                 </td>
               </tr>
             )

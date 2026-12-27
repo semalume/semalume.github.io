@@ -47,6 +47,9 @@ const BENCHMARK_RECEIPTS = {
   engines: { file: 'benchmark-json.json', kind: 'semalume.benchmark-receipt' },
   incremental: { file: 'incremental-benchmark.json', kind: 'semalume.incremental-benchmark-receipt' },
   load_budget: { file: 'load-budget.json', kind: 'semalume.load-budget' },
+  adversarial: { file: 'adversarial-tokens.json', kind: 'semalume.adversarial-token-receipt' },
+  tailoring: { file: 'tailoring-wave-verification.json', kind: 'semalume.tailoring-wave-verification' },
+  token_parity: { file: 'token-stream-parity.json', kind: 'semalume.token-stream-parity-receipt' },
 }
 
 const CONFORMANCE_RECEIPTS = [
@@ -180,11 +183,11 @@ function summarizeCompetitive(receipt) {
           input_sha256: normalizeSha(inputs[language]?.[scope]?.sha256),
           tokens: num(semalume?.tokens),
           semalume: timingSummary(semalume),
-          references: ['pygments', 'rouge']
+          references: ['pygments', 'rouge', 'tree_sitter']
             .filter((id) => engines[id])
             .map((id) => prune({ id, ...timingSummary(engines[id]) })),
           speedups: engines.speedup_reference_over_semalume || {},
-          skipped: ['pygments', 'rouge']
+          skipped: ['pygments', 'rouge', 'tree_sitter']
             .filter((id) => !engines[id])
             .map((id) => ({
               id,
@@ -495,6 +498,9 @@ function buildReceiptEvidence(receipts) {
     else if (id === 'engines') benchmark.engines = summarizeEngines(json)
     else if (id === 'incremental') benchmark.incremental = summarizeIncremental(json)
     else if (id === 'load_budget') benchmark.load_budget = summarizeLoadBudget(json)
+    else if (id === 'adversarial') benchmark.adversarial = prune({ kind: json?.kind, case_count: num(json?.case_count) })
+    else if (id === 'tailoring') benchmark.tailoring = prune({ kind: json?.kind, counts: json?.counts })
+    else if (id === 'token_parity') benchmark.token_parity = prune({ kind: json?.kind, vectors: num(json?.vectors), languages: json?.languages, embedded_languages: json?.embedded_languages, tokens: num(json?.tokens), diagnostics: num(json?.diagnostics), checks: num(json?.checks), passed: num(json?.passed), failures: json?.failures })
   }
 
   const suites = []
