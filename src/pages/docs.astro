@@ -61,5 +61,27 @@ npm install semalume</pre>
         <a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/semalume-ts">semalume-ts</a>.
       </p>
     </div>
+    <div class="mt-6 rounded-2xl border border-white/10 bg-ink-900/60 p-6">
+      <h2 class="text-lg font-semibold text-white">Language server &amp; editor integration</h2>
+      <p class="mt-3 text-sm leading-6 text-mist-300">
+        Build the Rust engine and start the stdio LSP server against a language's compiled grammar and classification:
+      </p>
+      <pre class="mt-4 overflow-x-auto font-mono text-sm text-mist-300">cargo build --release
+semalume-rs lsp --grammar &lt;language&gt;.parg.json --classification &lt;language&gt;.smls.json</pre>
+      <p class="mt-4 text-sm leading-6 text-mist-300">
+        The server speaks LSP 3.18 (3.19 capabilities gated) and provides semantic tokens, diagnostics,
+        completion, definition, references, rename, call hierarchy, formatting, inline completion, and workspace
+        indexing. A minimal VS Code client ships in
+        <a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/semalume-rs/tree/main/editors/vscode">semalume-rs/editors/vscode</a>:
+        build the server, run <code>npm install</code> in that folder, open it in VS Code, and launch with F5.
+      </p>
+      <p class="mt-2 text-sm leading-6 text-mist-500">
+        Client settings: <code>semalume.serverPath</code> (path to the built <code>semalume-rs</code> binary),
+        <code>semalume.grammarPath</code> (<code>.parg.json</code>), <code>semalume.classificationPath</code>
+        (<code>.smls.json</code>), and <code>semalume.languageId</code> (default <code>semalume</code>).
+        The LSP surface is checked by the conformance receipts on the
+        <a class="text-beam-cyan hover:text-white" href="/status/">status page</a>.
+      </p>
+    </div>
   </section>
 </Base>

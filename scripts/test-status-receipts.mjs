@@ -83,6 +83,16 @@ await check('generated receipts publish benchmark and conformance summaries', ()
   assert(receipts.benchmarks.load_budget.runtime_artifact.bytes > 0, 'load budget payload missing')
   assert(receipts.benchmarks.sources.length === 8, `benchmark sources ${receipts.benchmarks.sources.length}`)
   assert(receipts.conformance.sources.length === 4, `conformance sources ${receipts.conformance.sources.length}`)
+  assert(receipts.runtime_optimizations.sources.length === 3, `runtime sources ${receipts.runtime_optimizations.sources.length}`)
+  assert(receipts.runtime_optimizations.receipts.length === 3, `runtime receipts ${receipts.runtime_optimizations.receipts.length}`)
+  assert(receipts.checks.runtime_receipts_present === true, 'runtime receipts must be present')
+  assert(receipts.checks.runtime_receipts_parse === true, 'runtime receipts must parse')
+  const binding = receipts.runtime_optimizations.receipts.find((receipt) => receipt.id === 'binding_lookup')
+  assert(binding && binding.speedup === 3.18, 'binding lookup speedup missing')
+  const parallel = receipts.runtime_optimizations.receipts.find((receipt) => receipt.id === 'parallel_batch')
+  assert(parallel && parallel.speedup === 4.66, 'parallel batch speedup missing')
+  const precompile = receipts.runtime_optimizations.receipts.find((receipt) => receipt.id === 'precompile')
+  assert(precompile && precompile.prepared_plans === 1 && precompile.token_parity === true, 'precompile receipt missing')
 })
 
 const tempRoot = mkdtempSync(join(tmpdir(), 'semalume-receipts-'))
@@ -102,6 +112,41 @@ try {
     const result = run(BUILD_SCRIPT, ['--check', '--receipts-dir', drifted, '--output', baseOutput])
     assert(!result.ok, '--check must fail when a snapshot file drifts')
     assert(/stale/.test(result.output), `unexpected error: ${result.output.slice(0, 300)}`)
+  })
+
+  await check('runtime optimization snapshot changes fail --check', () => {
+    const runtimeDir = join(siteRoot, 'src', 'data', 'runtime-receipts')
+    const mutated = join(tempRoot, 'snapshot-runtime-drift')
+    cpSync(runtimeDir, mutated, { recursive: true })
+    const receiptPath = join(mutated, '2026-12-27-binding-index.md')
+    writeFileSync(receiptPath, readFileSync(receiptPath, 'utf8').replace('3.18×', '3.19×'))
+    const result = run(BUILD_SCRIPT, [
+      '--check',
+      '--runtime-receipts-dir',
+      mutated,
+      '--output',
+      baseOutput,
+    ])
+    assert(!result.ok, '--check must fail when a runtime receipt snapshot drifts')
+    assert(/stale/.test(result.output), `unexpected error: ${result.output.slice(0, 300)}`)
+  })
+
+  await check('unparseable runtime optimization receipt fails the evidence checks', () => {
+    const runtimeDir = join(siteRoot, 'src', 'data', 'runtime-receipts')
+    const broken = join(tempRoot, 'snapshot-runtime-broken')
+    cpSync(runtimeDir, broken, { recursive: true })
+    const receiptPath = join(broken, '2026-12-27-parallel-batch.md')
+    writeFileSync(receiptPath, readFileSync(receiptPath, 'utf8').replace('| speedup | 4.66× |', '| speedup | n/a |'))
+    const output = join(tempRoot, 'broken-runtime-receipts.json')
+    const result = run(BUILD_SCRIPT, [
+      '--runtime-receipts-dir',
+      broken,
+      '--output',
+      output,
+    ])
+    assert(!result.ok, 'generator must exit non-zero when a runtime receipt metric is invalid')
+    const receipts = readJson(output)
+    assert(receipts.checks.runtime_receipts_parse === false, 'runtime_receipts_parse should be false')
   })
 
   await check('storage change without regeneration is reported as stale', () => {
