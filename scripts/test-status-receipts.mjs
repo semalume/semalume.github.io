@@ -81,7 +81,7 @@ await check('generated receipts publish benchmark and conformance summaries', ()
   assert(receipts.benchmarks.competitive.tokenize.length > 0, 'competitive tokenize rows missing')
   assert(receipts.benchmarks.warm.languages.length > 0, 'warm rows missing')
   assert(receipts.benchmarks.load_budget.runtime_artifact.bytes > 0, 'load budget payload missing')
-  assert(receipts.benchmarks.sources.length === 5, `benchmark sources ${receipts.benchmarks.sources.length}`)
+  assert(receipts.benchmarks.sources.length === 8, `benchmark sources ${receipts.benchmarks.sources.length}`)
   assert(receipts.conformance.sources.length === 4, `conformance sources ${receipts.conformance.sources.length}`)
 })
 
