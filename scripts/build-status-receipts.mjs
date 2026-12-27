@@ -183,11 +183,11 @@ function summarizeCompetitive(receipt) {
           input_sha256: normalizeSha(inputs[language]?.[scope]?.sha256),
           tokens: num(semalume?.tokens),
           semalume: timingSummary(semalume),
-          references: ['pygments', 'rouge', 'tree_sitter']
+          references: ['pygments', 'rouge', 'tree_sitter', 'shiki', 'syntect']
             .filter((id) => engines[id])
             .map((id) => prune({ id, ...timingSummary(engines[id]) })),
           speedups: engines.speedup_reference_over_semalume || {},
-          skipped: ['pygments', 'rouge', 'tree_sitter']
+          skipped: ['pygments', 'rouge', 'tree_sitter', 'shiki', 'syntect']
             .filter((id) => !engines[id])
             .map((id) => ({
               id,
