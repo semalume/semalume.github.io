@@ -471,6 +471,17 @@ const stats = [
       <code class="font-mono text-mist-300">load_budget.rb</code>). Medians are published as recorded, including
       where Semalume trails a reference lexer.
     </p>
+    <p class="mt-3 max-w-3xl text-sm leading-6 text-mist-500">
+      Receipts record p50/p95/p99 samples, process CPU time, RSS, and quiet-host metadata; the competitive
+      receipt covers {formatCount((competitive.languages || []).length)} languages
+      {competitive.machine?.quiet_host !== undefined && (
+        <>
+          {' '}and the measured host was {competitive.machine.quiet_host ? 'quiet' : 'contended'} (load average{' '}
+          {competitive.machine.load_average_start?.[0] ?? '—'} → {competitive.machine.load_average_end?.[0] ?? '—'},
+          threshold {competitive.machine.quiet_threshold ?? '—'}).
+        </>
+      )}
+    </p>
     {competitive.waiver?.details && (
       <p class="mt-3 max-w-3xl text-sm leading-6 text-mist-500">{competitive.waiver.details}</p>
     )}
@@ -512,7 +523,7 @@ const stats = [
     </p>
     <div class="mt-4 overflow-x-auto rounded-2xl border border-white/10">
       <table class="w-full min-w-[54rem] border-collapse text-left text-sm">
-        <caption class="sr-only">Competitive tokenization: Semalume fresh-process CLI compared with Pygments and Rouge on corpus and ~50 KB inputs</caption>
+        <caption class="sr-only">Competitive tokenization: Semalume fresh-process CLI compared with Pygments, Rouge, Tree-sitter, Shiki, and Syntect on corpus and ~50 KB inputs</caption>
         <thead>
           <tr class="border-b border-white/10 bg-ink-900/60 font-mono text-[11px] uppercase tracking-widest text-mist-500">
             <th scope="col" class="px-4 py-3 font-medium">Language</th>

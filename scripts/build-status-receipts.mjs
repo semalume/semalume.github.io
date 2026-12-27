@@ -173,6 +173,9 @@ function timingSummary(entry) {
     kind: entry.kind,
     method: entry.method,
     median_ms: num(entry.median_ms),
+    p50_ms: num(entry.p50_ms),
+    p95_ms: num(entry.p95_ms),
+    p99_ms: num(entry.p99_ms),
     min_ms: num(entry.min_ms),
     max_ms: num(entry.max_ms),
     first_run_ms: num(entry.first_run_ms),
@@ -182,6 +185,9 @@ function timingSummary(entry) {
     runtime_init_ms: num(entry.runtime_init_ms),
     first_tokenize_ms: num(entry.first_tokenize_ms),
     cold_total_ms: num(entry.cold_total_ms),
+    cpu_ms: num(entry.cpu_ms),
+    rss_bytes: num(entry.rss_bytes),
+    peak_rss_bytes: num(entry.peak_rss_bytes),
   })
 }
 
@@ -257,7 +263,15 @@ function summarizeCompetitive(receipt) {
     warmup: num(receipt.config?.warmup),
     languages: receipt.config?.languages,
     large_target_bytes: num(receipt.config?.large_target_bytes),
-    machine: prune({ os: machine.os, cpu_count: num(machine.cpu_count), load_average: machine.load_average }),
+    machine: prune({
+      os: machine.os,
+      cpu_count: num(machine.cpu_count),
+      load_average: machine.load_average,
+      load_average_start: machine.load_average_start,
+      load_average_end: machine.load_average_end,
+      quiet_host: typeof machine.quiet_host === 'boolean' ? machine.quiet_host : null,
+      quiet_threshold: num(machine.quiet_threshold),
+    }),
     tokenize,
     cold_vs_warm: cold
       ? prune({
