@@ -100,41 +100,49 @@ schedule picks up the refresh once the secret is added.
 ## Status receipts: benchmark & conformance
 
 The `/status` page publishes summaries derived from the benchmark and
-conformance receipts produced by `semalume/grammars` (`receipts/`): conformance
-pass counts (format, LSP, semantic-lint, SMP) and benchmark latency / throughput
-/ payload summaries (competitive fresh-process tokenize vs Pygments/Rouge, warm
+conformance receipts produced by `semalume/grammars` (`receipts/`) and selected
+optimization receipts produced by `semalume/semalume-rs`
+(`benchmarks/receipts/`): conformance pass counts (format, LSP, semantic-lint,
+SMP), benchmark latency / throughput / payload summaries (competitive
+fresh-process tokenize vs Pygments/Rouge/Tree-sitter/Shiki/Syntect, warm
 in-process tokenize, four-runtime JSON tokenize, per-engine comparison,
-incremental reparse, and the runtime payload budget).
+incremental reparse, and the runtime payload budget), and runtime
+optimizations (binding lookup index, parallel batch tokenize, precompile
+plans).
 
-The source receipts are checked in as a snapshot under
-`src/data/grammars-receipts/`, so builds and drift gates need no network or
-sibling checkout:
+The source receipts are checked in as snapshots under
+`src/data/grammars-receipts/` and `src/data/runtime-receipts/`, so builds and
+drift gates need no network or sibling checkout:
 
 ```sh
-# Refresh the snapshot from a sibling grammars checkout (default ../grammars/receipts;
-# override with --source DIR). Adds/updates only; stale files are reported, never deleted.
+# Refresh the snapshots from sibling checkouts (grammars: ../grammars/receipts,
+# semalume-rs: ../semalume-rs/benchmarks/receipts; override with --source DIR).
+# Adds/updates only; stale files are reported, never deleted.
 npm run receipts:sync
+npm run receipts:sync:runtime
 
-# Fail when the snapshot drifts from the sibling checkout (optional, local).
+# Fail when a snapshot drifts from the sibling checkout (optional, local).
 npm run check:receipts:upstream
+npm run check:receipts:runtime:upstream
 
-# Regenerate src/data/site-receipts.json (benchmarks + conformance summaries).
+# Regenerate src/data/site-receipts.json (benchmarks + conformance + runtime summaries).
 npm run build:receipts
 
 # Drift gate: generated receipts must match the checked-in snapshots byte-for-byte.
 npm run check:receipts
 
-# Negative drift tests (snapshot edits, failing conformance, txt mismatch,
-# unknown files, sync behavior).
+# Negative drift tests (snapshot edits, runtime receipt failures, failing
+# conformance, txt mismatch, unknown files, sync behavior).
 npm run check:receipts:test
 ```
 
 Every snapshot file's sha256 is recorded in `src/data/site-receipts.json`.
 `build-status-receipts.mjs` also verifies that each conformance suite passed,
 that the `.txt` summary lines match the JSON receipts, that benchmark samples
-match their iteration counts, that shared inputs agree across receipts, and
-that load-budget token parity holds. `check:receipts` and
-`check:receipts:test` run in the build-check and deploy workflows.
+match their iteration counts, that shared inputs agree across receipts, that
+load-budget token parity holds, and that the runtime optimization receipt
+metrics parse. `check:receipts` and `check:receipts:test` run in the
+build-check and deploy workflows.
 
 ## Playground and language catalog
 

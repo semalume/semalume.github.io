@@ -37,6 +37,7 @@ const metadataPath = join(siteRoot, 'src', 'data', 'data-distribution.json')
 const publishedPath = join(siteRoot, 'src', 'data', 'published-bundles.json')
 const receiptsPath = join(siteRoot, 'src', 'data', 'site-receipts.json')
 const grammarsReceiptsDir = join(siteRoot, 'src', 'data', 'grammars-receipts')
+const runtimeReceiptsDir = join(siteRoot, 'src', 'data', 'runtime-receipts')
 
 // Checked-in source snapshots summarised into the `benchmarks` / `conformance`
 // sections. Adding a receipt upstream is a deliberate change here first: an
@@ -63,6 +64,51 @@ const EXPECTED_RECEIPT_FILES = [
   ...Object.values(BENCHMARK_RECEIPTS).map((receipt) => receipt.file),
   ...CONFORMANCE_RECEIPTS.flatMap((receipt) => [receipt.file, receipt.txt]),
 ].sort()
+
+// Semalume-rs performance receipts live as short Markdown reports in
+// benchmarks/receipts/. The snapshot under src/data/runtime-receipts/ pins the
+// exact files summarised by the runtime_optimizations section on /status.
+const RUNTIME_RECEIPTS = [
+  {
+    id: 'binding_lookup',
+    file: '2026-12-27-binding-index.md',
+    title: 'Binding lookup index',
+    measured_at: '2026-12-27',
+    issue: 'semalume/semalume-rs#94',
+    metrics: {
+      indexed_ms: { label: 'indexed', type: 'number' },
+      linear_scan_ms: { label: 'linear scan', type: 'number' },
+      speedup: { label: 'speedup', type: 'number' },
+    },
+  },
+  {
+    id: 'parallel_batch',
+    file: '2026-12-27-parallel-batch.md',
+    title: 'Parallel batch tokenize',
+    measured_at: '2026-12-27',
+    issue: 'semalume/semalume-rs#95',
+    metrics: {
+      sequential_median_ms: { label: 'sequential median', type: 'number' },
+      parallel_median_ms: { label: 'parallel median', type: 'number' },
+      speedup: { label: 'speedup', type: 'number' },
+    },
+  },
+  {
+    id: 'precompile',
+    file: '2026-12-27-precompile.md',
+    title: 'Precompile PARG plans',
+    measured_at: '2026-12-27',
+    issue: 'semalume/semalume-rs#98',
+    metrics: {
+      prepared_plans: { label: 'prepared plans', type: 'number' },
+      lazy_load_ms: { label: 'lazy load + first tokenize', type: 'number' },
+      precompile_phase_ms: { label: 'precompile phase', type: 'number' },
+      first_tokenize_after_precompile_ms: { label: 'first tokenize after precompile', type: 'number' },
+      token_parity: { label: 'token parity', type: 'boolean' },
+    },
+    caveat: 'Timings were recorded under heavy host load; the deterministic results are one prepared plan and identical token output.',
+  },
+]
 
 const sha256Tag = (bytes) => `sha256:${createHash('sha256').update(bytes).digest('hex')}`
 
@@ -475,6 +521,102 @@ function parseConformanceSummary(text) {
   return { label: match[1], count: Number(match[2]) }
 }
 
+function parseRuntimeTable(text) {
+  const rows = new Map()
+  for (const line of String(text || '').split(/\r?\n/)) {
+    const match = /^\|\s*(.+?)\s*\|\s*(.+?)\s*\|$/.exec(line.trim())
+    if (!match) continue
+    const label = match[1].trim().toLowerCase()
+    if (label === 'metric' || /^:?-{3,}:?$/.test(label)) continue
+    rows.set(label, match[2].trim())
+  }
+  return rows
+}
+
+function parseRuntimeMetric(raw, type) {
+  const value = String(raw || '').trim()
+  if (type === 'boolean') {
+    if (value === 'true') return true
+    if (value === 'false') return false
+    return null
+  }
+  const match = /^(-?\d+(?:\.\d+)?)(?:\s*(?:×|x|ms))?$/.exec(value)
+  if (!match) return null
+  const number = Number(match[1])
+  return Number.isFinite(number) ? number : null
+}
+
+function loadRuntimeReceipts(dir) {
+  const files = existsSync(dir)
+    ? readdirSync(dir, { withFileTypes: true })
+        .filter((entry) => entry.isFile())
+        .map((entry) => entry.name)
+        .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))
+    : []
+  const entries = new Map()
+  for (const file of files) {
+    const bytes = readFileSync(join(dir, file))
+    entries.set(file, {
+      file,
+      text: bytes.toString('utf8'),
+      sha256: sha256Tag(bytes),
+      bytes: bytes.length,
+    })
+  }
+
+  const expectedFiles = RUNTIME_RECEIPTS.map((definition) => definition.file)
+  const missing = expectedFiles.filter((file) => !entries.has(file))
+  const unknown = files.filter((file) => !expectedFiles.includes(file))
+  const parseProblems = []
+  const sources = []
+  const receipts = []
+  for (const definition of RUNTIME_RECEIPTS) {
+    const entry = entries.get(definition.file)
+    if (!entry) continue
+    sources.push({
+      file: definition.file,
+      section: definition.id,
+      measured_at: definition.measured_at,
+      sha256: entry.sha256,
+    })
+    const rows = parseRuntimeTable(entry.text)
+    const summary = {
+      id: definition.id,
+      title: definition.title,
+      measured_at: definition.measured_at,
+      issue: definition.issue,
+      source: { file: definition.file, sha256: entry.sha256, bytes: entry.bytes },
+      source_url: `https://github.com/semalume/semalume-rs/blob/main/benchmarks/receipts/${definition.file}`,
+    }
+    const notMentioned = !entry.text.includes(definition.issue)
+    if (notMentioned) parseProblems.push(`${definition.file}: missing issue reference ${definition.issue}`)
+    for (const [key, spec] of Object.entries(definition.metrics)) {
+      const raw = rows.get(spec.label.toLowerCase())
+      const value = raw === undefined ? null : parseRuntimeMetric(raw, spec.type)
+      if (value === null) {
+        parseProblems.push(`${definition.file}: missing or invalid metric "${spec.label}"`)
+        continue
+      }
+      summary[key] = value
+    }
+    if (definition.caveat) summary.caveat = definition.caveat
+    receipts.push(summary)
+  }
+
+  return {
+    section: {
+      sources,
+      receipts,
+    },
+    checks: {
+      runtime_receipts_present: missing.length === 0,
+      runtime_receipts_recognized: unknown.length === 0,
+      runtime_receipts_parse: parseProblems.length === 0 && receipts.length === RUNTIME_RECEIPTS.length,
+    },
+    problems: { missing, unknown, parse: parseProblems },
+  }
+}
+
 function buildReceiptEvidence(receipts) {
   const benchmark = {}
   const benchmarkSources = []
@@ -729,6 +871,7 @@ function buildReceipts(options = {}) {
   const wasmBytes = existsSync(wasmPath) ? readFileSync(wasmPath) : null
 
   const evidence = buildReceiptEvidence(loadGrammarsReceipts(receiptsDir))
+  const runtime = loadRuntimeReceipts(options.runtimeReceiptsDir || runtimeReceiptsDir)
 
   const checks = {
     registry_sha256_matches_metadata: metadata.registry && metadata.registry.sha256 === registrySha,
@@ -740,12 +883,13 @@ function buildReceipts(options = {}) {
     published_bundles_locked: bundleChecks.length > 0 && bundleChecks.every((bundle) => bundle.locked_ok),
     samples_within_registry: Object.keys(snapshot.samples || {}).every((id) => languageIds.has(id)),
     ...evidence.evidenceChecks,
+    ...runtime.checks,
   }
   const checksPass = Object.values(checks).every(Boolean)
 
   const receipts = {
     kind: 'semalume.site-receipts',
-    schema_version: '1.1.0',
+    schema_version: '1.2.0',
     registry: {
       version: registry.registry_version || null,
       schema_version: registry.schema_version || null,
@@ -804,21 +948,26 @@ function buildReceipts(options = {}) {
       : { bytes: 0, sha256: null },
     benchmarks: evidence.benchmarks,
     conformance: evidence.conformance,
+    runtime_optimizations: runtime.section,
     checks,
     checks_pass: checksPass,
   }
   if (!checksPass && Object.values(evidence.evidenceProblems).some((list) => list.length > 0)) {
     console.error('grammars receipt evidence problems:', JSON.stringify(evidence.evidenceProblems, null, 2))
   }
+  if (!checksPass && Object.values(runtime.problems).some((list) => list.length > 0)) {
+    console.error('runtime receipt evidence problems:', JSON.stringify(runtime.problems, null, 2))
+  }
   return receipts
 }
 
 function parseOptions(argv) {
-  const options = { check: false, receiptsDir: null, outputPath: null, help: false }
+  const options = { check: false, receiptsDir: null, runtimeReceiptsDir: null, outputPath: null, help: false }
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index]
     if (arg === '--check') options.check = true
     else if (arg === '--receipts-dir') options.receiptsDir = resolve(argv[++index])
+    else if (arg === '--runtime-receipts-dir') options.runtimeReceiptsDir = resolve(argv[++index])
     else if (arg === '--output') options.outputPath = resolve(argv[++index])
     else if (arg === '--help' || arg === '-h') options.help = true
     else throw new Error(`unknown argument: ${arg}`)
@@ -830,18 +979,21 @@ function main(argv) {
   const options = parseOptions(argv)
   if (options.help) {
     console.log(
-      'usage: build-status-receipts.mjs [--check] [--receipts-dir DIR] [--output FILE]',
+      'usage: build-status-receipts.mjs [--check] [--receipts-dir DIR] [--runtime-receipts-dir DIR] [--output FILE]',
     )
     return 0
   }
   const outputPath = options.outputPath || receiptsPath
-  const receipts = buildReceipts({ receiptsDir: options.receiptsDir })
+  const receipts = buildReceipts({
+    receiptsDir: options.receiptsDir,
+    runtimeReceiptsDir: options.runtimeReceiptsDir,
+  })
   const text = JSON.stringify(receipts, null, 2) + '\n'
   if (options.check) {
     const existing = existsSync(outputPath) ? readFileSync(outputPath, 'utf8') : null
     if (existing !== text) {
       console.error(
-        `site receipts are stale; run \`node scripts/build-status-receipts.mjs\` (source snapshots: ${options.receiptsDir || grammarsReceiptsDir})`,
+        `site receipts are stale; run \`node scripts/build-status-receipts.mjs\` (source snapshots: ${options.receiptsDir || grammarsReceiptsDir}, ${options.runtimeReceiptsDir || runtimeReceiptsDir})`,
       )
       return 1
     }
@@ -861,7 +1013,7 @@ function main(argv) {
     `site receipts: ${receipts.registry.counts.languages} languages, ${receipts.registry.counts.themes} themes, ` +
       `${receipts.conformance.totals.checks}/${receipts.conformance.totals.checks} conformance checks in ` +
       `${receipts.conformance.totals.suites} suites, ` +
-      `${receipts.benchmarks.sources.length + receipts.conformance.sources.length} receipt snapshots, ` +
+      `${receipts.benchmarks.sources.length + receipts.conformance.sources.length + receipts.runtime_optimizations.sources.length} receipt snapshots, ` +
       `checks pass → ${outputPath}`,
   )
   return 0

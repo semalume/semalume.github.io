@@ -1,6 +1,6 @@
 {
   "kind": "semalume.site-receipts",
-  "schema_version": "1.1.0",
+  "schema_version": "1.2.0",
   "registry": {
     "version": "1.0.0",
     "schema_version": "1.0.0",
@@ -1695,6 +1695,78 @@
       "pass": true
     }
   },
+  "runtime_optimizations": {
+    "sources": [
+      {
+        "file": "2026-12-27-binding-index.md",
+        "section": "binding_lookup",
+        "measured_at": "2026-12-27",
+        "sha256": "sha256:18795d9c600780ad42625e3c0dc98a2f26a180ef902e92ce38322bb6ba680f8d"
+      },
+      {
+        "file": "2026-12-27-parallel-batch.md",
+        "section": "parallel_batch",
+        "measured_at": "2026-12-27",
+        "sha256": "sha256:da3d5cbc83e6f9cfd7599767e67b8330dfa1bf20e4fdb3d56e1c709cfe89d9a6"
+      },
+      {
+        "file": "2026-12-27-precompile.md",
+        "section": "precompile",
+        "measured_at": "2026-12-27",
+        "sha256": "sha256:d20b720655eb83ef906ea7c5de379bb9c13ed5be4273f6f0d4c9150f56fde7b5"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "binding_lookup",
+        "title": "Binding lookup index",
+        "measured_at": "2026-12-27",
+        "issue": "semalume/semalume-rs#94",
+        "source": {
+          "file": "2026-12-27-binding-index.md",
+          "sha256": "sha256:18795d9c600780ad42625e3c0dc98a2f26a180ef902e92ce38322bb6ba680f8d",
+          "bytes": 866
+        },
+        "source_url": "https://github.com/semalume/semalume-rs/blob/main/benchmarks/receipts/2026-12-27-binding-index.md",
+        "indexed_ms": 106.86,
+        "linear_scan_ms": 340.03,
+        "speedup": 3.18
+      },
+      {
+        "id": "parallel_batch",
+        "title": "Parallel batch tokenize",
+        "measured_at": "2026-12-27",
+        "issue": "semalume/semalume-rs#95",
+        "source": {
+          "file": "2026-12-27-parallel-batch.md",
+          "sha256": "sha256:da3d5cbc83e6f9cfd7599767e67b8330dfa1bf20e4fdb3d56e1c709cfe89d9a6",
+          "bytes": 992
+        },
+        "source_url": "https://github.com/semalume/semalume-rs/blob/main/benchmarks/receipts/2026-12-27-parallel-batch.md",
+        "sequential_median_ms": 5342.99,
+        "parallel_median_ms": 1146.06,
+        "speedup": 4.66
+      },
+      {
+        "id": "precompile",
+        "title": "Precompile PARG plans",
+        "measured_at": "2026-12-27",
+        "issue": "semalume/semalume-rs#98",
+        "source": {
+          "file": "2026-12-27-precompile.md",
+          "sha256": "sha256:d20b720655eb83ef906ea7c5de379bb9c13ed5be4273f6f0d4c9150f56fde7b5",
+          "bytes": 917
+        },
+        "source_url": "https://github.com/semalume/semalume-rs/blob/main/benchmarks/receipts/2026-12-27-precompile.md",
+        "prepared_plans": 1,
+        "lazy_load_ms": 1043.24,
+        "precompile_phase_ms": 56.02,
+        "first_tokenize_after_precompile_ms": 1958.93,
+        "token_parity": true,
+        "caveat": "Timings were recorded under heavy host load; the deterministic results are one prepared plan and identical token output."
+      }
+    ]
+  },
   "checks": {
     "registry_sha256_matches_metadata": true,
     "vocabulary_sha256_matches_registry": true,
@@ -1710,7 +1782,10 @@
     "conformance_txt_summaries_match": true,
     "benchmark_samples_match_iterations": true,
     "benchmark_inputs_consistent": true,
-    "load_budget_token_parity": true
+    "load_budget_token_parity": true,
+    "runtime_receipts_present": true,
+    "runtime_receipts_recognized": true,
+    "runtime_receipts_parse": true
   },
   "checks_pass": true
 }

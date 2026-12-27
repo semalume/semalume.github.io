@@ -20,6 +20,12 @@ const warm = benchmarks.warm
 const engines = benchmarks.engines
 const incremental = benchmarks.incremental
 const loadBudget = benchmarks.load_budget
+const runtimeOptimizations = receipts.runtime_optimizations || { sources: [], receipts: [] }
+const runtimeReceipt = (id: string) =>
+  (runtimeOptimizations.receipts as any[]).find((receipt) => receipt.id === id) || {}
+const bindingReceipt = runtimeReceipt('binding_lookup')
+const parallelReceipt = runtimeReceipt('parallel_batch')
+const precompileReceipt = runtimeReceipt('precompile')
 
 const formatCount = (value: number) => Number(value || 0).toLocaleString('en-US')
 const formatBytes = (bytes: number) => {
@@ -101,6 +107,9 @@ const checkLabels: Record<string, string> = {
   benchmark_samples_match_iterations: 'every timed benchmark records one sample per iteration',
   benchmark_inputs_consistent: 'shared benchmark inputs agree on bytes and sha256 across receipts',
   load_budget_token_parity: 'load-budget token parity verified across artifact languages',
+  runtime_receipts_present: 'runtime optimization receipt snapshots are present',
+  runtime_receipts_recognized: 'every runtime receipt snapshot is recognised',
+  runtime_receipts_parse: 'runtime receipt metrics and issue references parse',
 }
 const checkEntries = Object.entries(receipts.checks as Record<string, boolean>)
 
@@ -113,7 +122,9 @@ const gates = [
   { command: 'npm run check:receipts', detail: 'drift gate: generated benchmark/conformance summaries must match the checked-in receipt snapshots' },
   { command: 'npm run check:receipts:test', detail: 'negative drift tests: snapshot edits, failing conformance, txt mismatch, unknown files, sync behavior' },
   { command: 'npm run check:receipts:upstream', detail: 'optional: fails when src/data/grammars-receipts/ drifts from a sibling ../grammars/receipts checkout' },
-  { command: 'npm run receipts:sync', detail: 'refresh the receipt snapshot from ../grammars/receipts (adds/updates only; never deletes)' },
+  { command: 'npm run check:receipts:runtime:upstream', detail: 'optional: fails when src/data/runtime-receipts/ drifts from a sibling ../semalume-rs/benchmarks/receipts checkout' },
+  { command: 'npm run receipts:sync', detail: 'refresh the grammars receipt snapshot from ../grammars/receipts (adds/updates only; never deletes)' },
+  { command: 'npm run receipts:sync:runtime', detail: 'refresh the semalume-rs optimization receipt snapshot from ../semalume-rs/benchmarks/receipts (adds/updates only)' },
   { command: 'npm run check:register', detail: 'register resolution, URL rebasing, and sha256 verification smoke test' },
   { command: 'npm run check:conformance', detail: 'built-site conformance: routes, home elements, data assets, internal links' },
   { command: 'npm run check:a11y', detail: 'static accessibility checks incl. contrast, focus-visible, reduced motion, 16px mobile inputs' },
@@ -371,6 +382,63 @@ const stats = [
         <p class="mt-1 text-sm text-mist-500">{formatCount(tailoring.counts?.blocked)} blocked candidates recorded explicitly</p>
       </div>
     </div>
+    <div class="mt-10 flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h3 class="text-xl font-semibold text-white">Engine optimizations <span class="text-sm font-normal text-mist-500">semalume-rs runtime receipts</span></h3>
+        <p class="mt-1 text-sm text-mist-500">
+          Pinned from the checked-in Markdown receipts under
+          <code class="font-mono text-mist-300">src/data/runtime-receipts/</code>; the snapshot sha256 is recorded in
+          the receipts file and verified by <code class="font-mono text-mist-300">npm run check:receipts</code>.
+        </p>
+      </div>
+      <a class="font-mono text-xs text-beam-cyan hover:text-white" href="https://github.com/semalume/semalume-rs/tree/main/benchmarks/receipts">runtime receipts →</a>
+    </div>
+    <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <p class="font-mono text-xs uppercase tracking-widest text-mist-500">Binding lookup index</p>
+        <p class="mt-2 text-2xl font-semibold text-white">{formatSpeedup(bindingReceipt.speedup)}</p>
+        <p class="mt-1 text-sm text-mist-500">
+          Ruby classification · indexed {formatMs(bindingReceipt.indexed_ms)} vs {formatMs(bindingReceipt.linear_scan_ms)} linear scan
+        </p>
+        {bindingReceipt.source_url && (
+          <a class="mt-3 inline-block font-mono text-[11px] text-beam-cyan hover:text-white" href={bindingReceipt.source_url}>receipt →</a>
+        )}
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <p class="font-mono text-xs uppercase tracking-widest text-mist-500">Parallel batch tokenize</p>
+        <p class="mt-2 text-2xl font-semibold text-white">{formatSpeedup(parallelReceipt.speedup)}</p>
+        <p class="mt-1 text-sm text-mist-500">
+          Ordered parallel batch · sequential {formatMs(parallelReceipt.sequential_median_ms)} vs parallel {formatMs(parallelReceipt.parallel_median_ms)} · identical tokens
+        </p>
+        {parallelReceipt.source_url && (
+          <a class="mt-3 inline-block font-mono text-[11px] text-beam-cyan hover:text-white" href={parallelReceipt.source_url}>receipt →</a>
+        )}
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <p class="font-mono text-xs uppercase tracking-widest text-mist-500">Precompile PARG plans</p>
+        <p class="mt-2 text-2xl font-semibold text-white">
+          {formatCount(precompileReceipt.prepared_plans)}<span class="ml-2 text-base font-normal text-mist-500">prepared plan</span>
+        </p>
+        <p class="mt-1 text-sm text-mist-500">
+          Explicit warm-up phase · token parity {precompileReceipt.token_parity === true ? 'verified' : 'failed'} · {formatMs(precompileReceipt.precompile_phase_ms)} precompile phase
+        </p>
+        {precompileReceipt.source_url && (
+          <a class="mt-3 inline-block font-mono text-[11px] text-beam-cyan hover:text-white" href={precompileReceipt.source_url}>receipt →</a>
+        )}
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <p class="font-mono text-xs uppercase tracking-widest text-mist-500">CI perf gates</p>
+        <p class="mt-2 text-2xl font-semibold text-white">2.0× / 1.25×</p>
+        <p class="mt-1 text-sm text-mist-500">
+          Minimum binding-lookup and parallel-batch speedups enforced in semalume-rs CI, alongside the tokenize budget gate.
+        </p>
+        <a class="mt-3 inline-block font-mono text-[11px] text-beam-cyan hover:text-white" href="https://github.com/semalume/semalume-rs/blob/main/.github/workflows/ci.yml">CI workflow →</a>
+      </div>
+    </div>
+    <p class="mt-4 text-sm leading-6 text-mist-500">
+      The Rust token-stream hot path also uses a linear line/column cursor for composed tokenization and
+      precompiled binding/embedded-language lookup maps. Precompile receipt caveat: {precompileReceipt.caveat}
+    </p>
     <div class="mt-6 grid gap-4 lg:grid-cols-2">
       <div class="rounded-2xl border border-white/10 bg-ink-900/60 p-5">
         <h3 class="text-lg font-semibold text-white">Canonical build cache</h3>
@@ -730,11 +798,12 @@ const stats = [
       <h3 class="text-lg font-semibold text-white">Source snapshots</h3>
       <p class="mt-1 text-sm text-mist-500">
         Every generated summary pins the sha256 of the checked-in snapshot it read
-        (<code class="font-mono text-mist-300">src/data/grammars-receipts/</code>);
+        (<code class="font-mono text-mist-300">src/data/grammars-receipts/</code>,
+        <code class="font-mono text-mist-300">src/data/runtime-receipts/</code>);
         <code class="font-mono text-mist-300">npm run check:receipts:test</code> proves a drifted snapshot fails the gate.
       </p>
       <ul class="mt-4 divide-y divide-white/10">
-        {[...(benchmarks.sources as any[]), ...(conformance.sources as any[])].map((source) => (
+        {[...(benchmarks.sources as any[]), ...(conformance.sources as any[]), ...(runtimeOptimizations.sources as any[])].map((source) => (
           <li class="flex flex-wrap items-center justify-between gap-2 py-2.5 text-xs">
             <span class="font-mono text-beam-cyan">{source.file}</span>
             <span class="text-mist-500">{source.measured_at || '—'}</span>
@@ -744,11 +813,16 @@ const stats = [
       </ul>
       <p class="mt-4 text-sm leading-6 text-mist-500">
         Refresh from a sibling grammars checkout with <code class="font-mono text-mist-300">npm run receipts:sync</code>, then
-        <code class="font-mono text-mist-300">npm run build:receipts</code>. Drift gates:
-        <code class="font-mono text-mist-300">npm run check:receipts</code> (generated vs snapshot) and
-        <code class="font-mono text-mist-300">npm run check:receipts:upstream</code> (snapshot vs
-        <code class="font-mono text-mist-300">../grammars/receipts</code>). Full receipts live in
-        <a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/grammars/tree/main/receipts">semalume/grammars/receipts</a>.
+        <code class="font-mono text-mist-300">npm run build:receipts</code>. Runtime optimization receipts refresh from a sibling
+        semalume-rs checkout with <code class="font-mono text-mist-300">npm run receipts:sync:runtime</code>. Drift gates:
+        <code class="font-mono text-mist-300">npm run check:receipts</code> (generated vs snapshot),
+        <code class="font-mono text-mist-300">npm run check:receipts:upstream</code> (grammars snapshot vs
+        <code class="font-mono text-mist-300">../grammars/receipts</code>), and
+        <code class="font-mono text-mist-300">npm run check:receipts:runtime:upstream</code> (runtime snapshot vs
+        <code class="font-mono text-mist-300">../semalume-rs/benchmarks/receipts</code>). Full receipts live in
+        <a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/grammars/tree/main/receipts">semalume/grammars/receipts</a>
+        and
+        <a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/semalume-rs/tree/main/benchmarks/receipts">semalume/semalume-rs/benchmarks/receipts</a>.
       </p>
     </div>
   </section>
