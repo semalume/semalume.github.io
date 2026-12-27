@@ -455,6 +455,8 @@ const stats = [
             <th scope="col" class="px-4 py-3 font-medium">vs Pygments</th>
             <th scope="col" class="px-4 py-3 font-medium">vs Rouge</th>
             <th scope="col" class="px-4 py-3 font-medium">vs Tree-sitter</th>
+            <th scope="col" class="px-4 py-3 font-medium">vs Shiki</th>
+            <th scope="col" class="px-4 py-3 font-medium">vs Syntect</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-white/10">
@@ -463,6 +465,8 @@ const stats = [
             const pygments = references.find((reference: any) => reference.id === 'pygments')
             const rouge = references.find((reference: any) => reference.id === 'rouge')
             const treeSitter = references.find((reference: any) => reference.id === 'tree_sitter')
+            const shiki = references.find((reference: any) => reference.id === 'shiki')
+            const syntect = references.find((reference: any) => reference.id === 'syntect')
             return (
               <tr class="align-top">
                 <td class="px-4 py-3 font-mono text-xs text-beam-cyan">{row.language}</td>
@@ -480,6 +484,12 @@ const stats = [
                 </td>
                 <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">
                   {treeSitter ? formatSpeedup(row.speedups?.vs_tree_sitter) : <span class="text-mist-500">skipped</span>}
+                </td>
+                <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">
+                  {shiki ? formatSpeedup(row.speedups?.vs_shiki) : <span class="text-mist-500">skipped</span>}
+                </td>
+                <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">
+                  {syntect ? formatSpeedup(row.speedups?.vs_syntect) : <span class="text-mist-500">skipped</span>}
                 </td>
               </tr>
             )
