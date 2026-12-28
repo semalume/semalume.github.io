@@ -86,6 +86,7 @@ const formatting = competitive.formatting || {}
 const coldWarm = competitive.cold_vs_warm || {}
 const incrementalResult = incremental || {}
 const tokenParity = benchmarks.token_parity || {}
+const tokenDigest = benchmarks.token_digest || {}
 const adversarial = benchmarks.adversarial || {}
 const tailoring = benchmarks.tailoring || {}
 const lspSuite = (conformance.suites as any[]).find((suite) => suite.id === 'lsp') || {}
@@ -365,6 +366,7 @@ const stats = [
         <p class="font-mono text-xs uppercase tracking-widest text-mist-500">Token-stream parity</p>
         <p class="mt-2 text-2xl font-semibold text-white">{formatCount(tokenParity.passed)}/{formatCount(tokenParity.checks)}</p>
         <p class="mt-1 text-sm text-mist-500">{formatCount(tokenParity.vectors)} vectors · {formatCount(tokenParity.tokens)} tokens across {(tokenParity.languages || []).join(', ')}</p>
+        <p class="mt-1 text-sm text-mist-500">Full registry: {formatCount(tokenDigest.vectors)} digests · {formatCount(tokenDigest.languages)} languages · {formatCount(tokenDigest.shard_count)} shards</p>
       </div>
       <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
         <p class="font-mono text-xs uppercase tracking-widest text-mist-500">LSP conformance</p>
