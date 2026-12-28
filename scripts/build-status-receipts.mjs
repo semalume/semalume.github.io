@@ -51,6 +51,7 @@ const BENCHMARK_RECEIPTS = {
   adversarial: { file: 'adversarial-tokens.json', kind: 'semalume.adversarial-token-receipt' },
   tailoring: { file: 'tailoring-wave-verification.json', kind: 'semalume.tailoring-wave-verification' },
   token_parity: { file: 'token-stream-parity.json', kind: 'semalume.token-stream-parity-receipt' },
+  token_digest: { file: 'token-stream-digest-parity.json', kind: 'semalume.token-stream-digest-parity-receipt' },
 }
 
 const CONFORMANCE_RECEIPTS = [
@@ -657,6 +658,7 @@ function buildReceiptEvidence(receipts) {
     else if (id === 'adversarial') benchmark.adversarial = prune({ kind: json?.kind, case_count: num(json?.case_count) })
     else if (id === 'tailoring') benchmark.tailoring = prune({ kind: json?.kind, counts: json?.counts })
     else if (id === 'token_parity') benchmark.token_parity = prune({ kind: json?.kind, vectors: num(json?.vectors), languages: json?.languages, embedded_languages: json?.embedded_languages, tokens: num(json?.tokens), diagnostics: num(json?.diagnostics), checks: num(json?.checks), passed: num(json?.passed), failures: json?.failures })
+    else if (id === 'token_digest') benchmark.token_digest = prune({ kind: json?.kind, languages: num(json?.languages), vectors: num(json?.vectors), valid_vectors: num(json?.valid_vectors), malformed_vectors: num(json?.malformed_vectors), shard_count: num(json?.shard_count), shard_vectors: json?.shard_vectors, skipped: num(json?.skipped), checks: num(json?.checks), passed: num(json?.passed), failures: json?.failures })
   }
 
   const suites = []
