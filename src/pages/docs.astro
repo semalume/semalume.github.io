@@ -77,9 +77,11 @@ semalume-rs lsp --grammar &lt;language&gt;.parg.json --classification &lt;langua
       </p>
       <p class="mt-2 text-sm leading-6 text-mist-500">
         Client settings: <code>semalume.serverPath</code> (path to the built <code>semalume-rs</code> binary),
+        <code>semalume.workspaceManifestPath</code> (multi-language <code>semalume.workspace</code> manifest),
         <code>semalume.grammarPath</code> (<code>.parg.json</code>), <code>semalume.classificationPath</code>
         (<code>.smls.json</code>), and <code>semalume.languageId</code> (default <code>semalume</code>).
-        The LSP surface is checked by the conformance receipts on the
+        Workspace mode scans multiple workspace roots, indexes unopened files, and applies file-watcher
+        create/change/delete notifications. The LSP surface is checked by the conformance receipts on the
         <a class="text-beam-cyan hover:text-white" href="/status/">status page</a>.
       </p>
     </div>
