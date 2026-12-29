@@ -109,6 +109,46 @@ const RUNTIME_RECEIPTS = [
     },
     caveat: 'Timings were recorded under heavy host load; the deterministic results are one prepared plan and identical token output.',
   },
+  {
+    id: 'compiled_json',
+    file: '2026-12-28-compiled-json.md',
+    title: 'Compiled JSON backend',
+    measured_at: '2026-12-28',
+    issue: 'semalume/semalume-rs#105',
+    metrics: {
+      input_bytes: { label: 'input bytes', type: 'number' },
+      tokens: { label: 'tokens', type: 'number' },
+      compiled_median_ms: { label: 'compiled median', type: 'number' },
+      interpreter_median_ms: { label: 'interpreter median', type: 'number' },
+      speedup: { label: 'speedup', type: 'number' },
+    },
+  },
+  {
+    id: 'compiled_plan',
+    file: '2026-12-28-compiled-plan.md',
+    title: 'Shared compiled-plan runtime',
+    measured_at: '2026-12-28',
+    issue: 'semalume/semalume-rs#111',
+    metrics: {
+      min_speedup: { label: 'min speedup p50', type: 'number', column: 'speedup p50', aggregate: 'min' },
+      max_speedup: { label: 'max speedup p50', type: 'number', column: 'speedup p50', aggregate: 'max' },
+    },
+    caveat: 'Captured under heavy host load; the compiled and interpreter paths were measured interleaved in one process with byte-identical streams.',
+  },
+  {
+    id: 'compiled_plan_specialization',
+    file: '2026-12-29-compiled-plan-specialization.md',
+    title: 'Compiled-plan specialization',
+    measured_at: '2026-12-29',
+    issue: 'semalume/semalume-rs#115',
+    metrics: {
+      min_runtime_speedup: { label: 'min runtime speedup', type: 'number', column: 'runtime speedup', aggregate: 'min' },
+      max_runtime_speedup: { label: 'max runtime speedup', type: 'number', column: 'runtime speedup', aggregate: 'max' },
+      min_vs_interpreter: { label: 'min vs interpreter', type: 'number', column: 'vs interpreter', aggregate: 'min' },
+      max_vs_interpreter: { label: 'max vs interpreter', type: 'number', column: 'vs interpreter', aggregate: 'max' },
+    },
+    caveat: 'Thread CPU time (CLOCK_THREAD_CPUTIME_ID) on a heavily loaded host; every language improved vs the baseline runtime and beats the interpreter.',
+  },
 ]
 
 const sha256Tag = (bytes) => `sha256:${createHash('sha256').update(bytes).digest('hex')}`
@@ -555,10 +595,41 @@ function parseRuntimeMetric(raw, type) {
     if (value === 'false') return false
     return null
   }
-  const match = /^(-?\d+(?:\.\d+)?)(?:\s*(?:×|x|ms))?$/.exec(value)
+  const match = /^(-?\d[\d,]*(?:\.\d+)?)(?:\s*(?:×|x|ms))?$/.exec(value)
   if (!match) return null
-  const number = Number(match[1])
+  const number = Number(match[1].replace(/,/g, ''))
   return Number.isFinite(number) ? number : null
+}
+
+function parseMarkdownTable(text) {
+  const rows = []
+  let header = null
+  for (const line of String(text || '').split(/\r?\n/)) {
+    const trimmed = line.trim()
+    if (!trimmed.startsWith('|') || !trimmed.endsWith('|')) continue
+    const cells = trimmed.slice(1, -1).split('|').map((cell) => cell.trim())
+    if (!header) {
+      header = cells.map((cell) => cell.toLowerCase())
+      continue
+    }
+    if (cells.every((cell) => /^:?-{3,}:?$/.test(cell))) continue
+    const row = {}
+    header.forEach((key, index) => {
+      row[key] = cells[index]
+    })
+    rows.push(row)
+  }
+  return rows
+}
+
+function aggregateColumnMetric(text, spec) {
+  const values = parseMarkdownTable(text)
+    .map((row) => parseRuntimeMetric(row[String(spec.column).toLowerCase()], 'number'))
+    .filter((value) => value !== null)
+  if (values.length === 0) return null
+  if (spec.aggregate === 'min') return Math.min(...values)
+  if (spec.aggregate === 'max') return Math.max(...values)
+  return null
 }
 
 function loadRuntimeReceipts(dir) {
@@ -606,8 +677,12 @@ function loadRuntimeReceipts(dir) {
     const notMentioned = !entry.text.includes(definition.issue)
     if (notMentioned) parseProblems.push(`${definition.file}: missing issue reference ${definition.issue}`)
     for (const [key, spec] of Object.entries(definition.metrics)) {
-      const raw = rows.get(spec.label.toLowerCase())
-      const value = raw === undefined ? null : parseRuntimeMetric(raw, spec.type)
+      const value = spec.column
+        ? aggregateColumnMetric(entry.text, spec)
+        : (() => {
+            const raw = rows.get(spec.label.toLowerCase())
+            return raw === undefined ? null : parseRuntimeMetric(raw, spec.type)
+          })()
       if (value === null) {
         parseProblems.push(`${definition.file}: missing or invalid metric "${spec.label}"`)
         continue
