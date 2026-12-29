@@ -129,8 +129,9 @@ await check('unlisted json key resolves through default_source by artifact id', 
 await check('json grammar + semantics URLs rebase onto the local origin and verify sha256', async () => {
   const entry = selectArtifact(index, 'language', 'json')
   const refs = languageFileRefs(entry, origin)
-  for (const role of ['grammar', 'semantics']) {
+  for (const role of ['grammar', 'semantics', 'compiled']) {
     const ref = refs[role]
+    assert(ref, `${role} ref missing`)
     assert(ref.url.startsWith(`${origin}/data/objects/sha256/`), `${role} url not rebased: ${ref.url}`)
     assert(new URL(ref.url).pathname === new URL(entry.urls[role]).pathname, `${role} pathname changed`)
     assert(/^sha256:[0-9a-f]{64}$/.test(ref.sha256), `${role} digest shape`)

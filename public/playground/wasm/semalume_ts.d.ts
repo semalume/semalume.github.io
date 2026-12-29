@@ -8,7 +8,8 @@ export class Runtime {
     editorTokensJson(input: string, encoding: string, entry?: string | null): string;
     explainJson(input: string, offset: number, theme_json?: string | null, vocabulary_json?: string | null, profile_json?: string | null, entry?: string | null): string;
     formatJson(input: string, model_json: string | null | undefined, mode: string, start?: number | null, end?: number | null, offset?: number | null, typed?: string | null, entry?: string | null): string;
-    constructor(grammar_json: string, classification_json: string, language?: string | null, embedded_json?: string | null);
+    constructor(grammar_json: string, classification_json: string, language?: string | null, embedded_json?: string | null, compiled_plan_json?: string | null);
+    precompile(): number;
     presentJson(input: string, theme_json: string, vocabulary_json: string, profile_json?: string | null, entry?: string | null): string;
     renderAnsi(input: string, theme_json: string, vocabulary_json: string, mode: string, entry?: string | null, profile_json?: string | null): string;
     renderDocxXml(input: string, theme_json: string, vocabulary_json: string, profile_json?: string | null, entry?: string | null): string;
@@ -18,6 +19,7 @@ export class Runtime {
     renderPdf(input: string, theme_json: string, vocabulary_json: string, profile_json?: string | null, entry?: string | null): Uint8Array;
     semanticStreamJson(input: string, entry?: string | null): string;
     semanticTokensJson(input: string, encoding: string, entry?: string | null): string;
+    tokenizeBatchJson(inputs: string[], entry?: string | null): string[];
     tokenizeJson(input: string, entry?: string | null): string;
 }
 
@@ -28,22 +30,24 @@ export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembl
 export interface InitOutput {
     readonly memory: WebAssembly.Memory;
     readonly __wbg_runtime_free: (a: number, b: number) => void;
-    readonly renderCss: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number, number];
-    readonly runtime_cstJson: (a: number, b: number, c: number, d: number, e: number) => [number, number, number, number];
-    readonly runtime_editorTokensJson: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => [number, number, number, number];
-    readonly runtime_explainJson: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number) => [number, number, number, number];
-    readonly runtime_formatJson: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number, m: number, n: number) => [number, number, number, number];
-    readonly runtime_new: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => [number, number, number];
-    readonly runtime_presentJson: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number) => [number, number, number, number];
-    readonly runtime_renderAnsi: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number, m: number) => [number, number, number, number];
-    readonly runtime_renderDocx: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number) => [number, number, number, number];
-    readonly runtime_renderDocxXml: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number) => [number, number, number, number];
-    readonly runtime_renderHtml: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => [number, number, number, number];
-    readonly runtime_renderLatex: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number) => [number, number, number, number];
-    readonly runtime_renderPdf: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number) => [number, number, number, number];
-    readonly runtime_semanticStreamJson: (a: number, b: number, c: number, d: number, e: number) => [number, number, number, number];
-    readonly runtime_semanticTokensJson: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => [number, number, number, number];
-    readonly runtime_tokenizeJson: (a: number, b: number, c: number, d: number, e: number) => [number, number, number, number];
+    readonly renderCss: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => void;
+    readonly runtime_cstJson: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
+    readonly runtime_editorTokensJson: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => void;
+    readonly runtime_explainJson: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number, m: number) => void;
+    readonly runtime_formatJson: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number, m: number, n: number, o: number) => void;
+    readonly runtime_new: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number) => void;
+    readonly runtime_precompile: (a: number) => number;
+    readonly runtime_presentJson: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number) => void;
+    readonly runtime_renderAnsi: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number, m: number, n: number) => void;
+    readonly runtime_renderDocx: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number) => void;
+    readonly runtime_renderDocxXml: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number) => void;
+    readonly runtime_renderHtml: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => void;
+    readonly runtime_renderLatex: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number) => void;
+    readonly runtime_renderPdf: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number) => void;
+    readonly runtime_semanticStreamJson: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
+    readonly runtime_semanticTokensJson: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => void;
+    readonly runtime_tokenizeBatchJson: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
+    readonly runtime_tokenizeJson: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
     readonly parsanol_c_last_error: () => number;
     readonly parsanol_c_parse: (a: bigint, b: number, c: number, d: number) => number;
     readonly parsanol_c_parse_len: (a: bigint, b: number, c: number, d: number, e: number) => number;
@@ -95,13 +99,15 @@ export interface InitOutput {
     readonly parsanol_result_success: (a: number) => number;
     readonly parsanol_version: () => number;
     readonly parsanol_string_free: (a: number) => void;
-    readonly __wbindgen_exn_store: (a: number) => void;
-    readonly __externref_table_alloc: () => number;
+    readonly __wbindgen_export: (a: number, b: number) => number;
+    readonly __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
+    readonly __wbindgen_export3: (a: number, b: number, c: number) => void;
+    readonly __wbindgen_export4: (a: number) => void;
+    readonly __wbindgen_export5: () => number;
     readonly __wbindgen_externrefs: WebAssembly.Table;
-    readonly __wbindgen_malloc: (a: number, b: number) => number;
-    readonly __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
-    readonly __wbindgen_free: (a: number, b: number, c: number) => void;
-    readonly __externref_table_dealloc: (a: number) => void;
+    readonly __wbindgen_add_to_stack_pointer: (a: number) => number;
+    readonly __wbindgen_export6: (a: number) => void;
+    readonly __wbindgen_export7: (a: number, b: number) => void;
     readonly __wbindgen_start: () => void;
 }
 

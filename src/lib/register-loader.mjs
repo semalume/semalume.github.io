@@ -465,6 +465,15 @@ export function languageFileRefs(entry, origin = null) {
     }
     refs[role] = { url: rebaseUrl(url, origin), sha256 }
   }
+  if (entry.urls && entry.urls.compiled) {
+    const sha256 = entry.file_sha256 && entry.file_sha256.compiled
+    if (!sha256) {
+      throw new RegisterError(
+        `language ${JSON.stringify(entry.id)}: registry entry has urls.compiled but is missing file_sha256.compiled`,
+      )
+    }
+    refs.compiled = { url: rebaseUrl(entry.urls.compiled, origin), sha256 }
+  }
   return refs
 }
 
