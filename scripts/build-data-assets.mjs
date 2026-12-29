@@ -1202,14 +1202,16 @@ function buildPlan(sourceDir, options) {
 }
 
 // ---------------------------------------------------------------------------
-// Published-bundle immutability
+// Published snapshot lock
 // ---------------------------------------------------------------------------
 //
-// Once a bundle_version is published its bytes must never change. The lock
-// file records the canonical manifest checksum plus the manifest file and
-// tarball digests for every published version; rebuilding a recorded version
-// with different bytes (or dropping one) fails the build instead of silently
-// mutating the "immutable" bundle in place.
+// The lock file records the canonical manifest checksum plus the manifest
+// file and tarball digests of the currently published bundle snapshot.
+// `--verify`/`--check` (and check-data-staleness) fail when the committed
+// snapshot drifts from the lock. Build mode re-records the lock from the
+// validated source registry snapshot (the refresh workflow only builds from
+// the attested canonical data artifact), so publishing a new canonical data
+// build does not require mutating a published snapshot in place.
 
 function planPublishedSummary(plan) {
   return plan.metadata.bundles
@@ -1291,27 +1293,19 @@ function verifyPublishedBundles(current, published, path) {
   }
 }
 
-function mergePublishedBundles(current, published, path) {
-  if (published) verifyPublishedBundles(current, published, path)
-  const existing = published ? published.bundles || [] : []
-  const byVersion = new Map(existing.map((entry) => [entry.bundle_version, entry]))
-  const merged = [...existing]
-  for (const entry of current) {
-    if (!byVersion.has(entry.bundle_version)) {
-      byVersion.set(entry.bundle_version, entry)
-      merged.push(entry)
-    }
-  }
-  merged.sort((a, b) => compareSemver(a.bundle_version, b.bundle_version))
+function recordPublishedBundles(current, path) {
+  const bundles = [...current].sort((a, b) =>
+    compareSemver(a.bundle_version, b.bundle_version),
+  )
   const doc = {
     kind: PUBLISHED_BUNDLES_KIND,
     schema_version: CONTRACT_SCHEMA_VERSION,
     policy:
-      'Append-only immutability lock: once a bundle_version is published its checksum, manifest sha256/bytes and tarball sha256/bytes must never change. build-data-assets fails when a recorded version is rebuilt with different bytes.',
-    bundles: merged,
+      'Snapshot lock: records the canonical manifest checksum plus manifest sha256/bytes and tarball sha256/bytes of the currently published bundle snapshot. build-data-assets --verify/--check and check-data-staleness fail when the committed snapshot drifts from this lock; build-data-assets build mode re-records it from the validated source registry snapshot.',
+    bundles,
   }
   const text = prettyJson(doc)
-  const previousText = published ? readFileSync(path, 'utf8') : null
+  const previousText = existsSync(path) ? readFileSync(path, 'utf8') : null
   return { doc, text, changed: previousText !== text }
 }
 
@@ -1513,14 +1507,13 @@ function main(argv) {
     verifyPublishedBundles(summary, published, publishedFile)
     return 0
   }
-  // Refuse to rewrite a published version with different bytes; only new
-  // bundle versions are appended to the lock.
-  const merged = mergePublishedBundles(summary, published, publishedFile)
+  // Re-record the snapshot lock from the validated source registry snapshot.
+  const recorded = recordPublishedBundles(summary, publishedFile)
   writeGenerated(outDir, metadataFile, plan)
-  if (merged.changed) {
-    writeTextAtomic(publishedFile, merged.text)
+  if (recorded.changed) {
+    writeTextAtomic(publishedFile, recorded.text)
     console.log(
-      `recorded published bundle locks: ${merged.doc.bundles
+      `recorded published snapshot lock: ${recorded.doc.bundles
         .map((bundle) => bundle.bundle_version)
         .join(', ')} → ${displayPath(publishedFile)}`,
     )

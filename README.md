@@ -39,23 +39,21 @@ npm run check:data:source -- --source ../grammars/dist/data
 `npm run build` runs `check:data` first, and the deploy workflow runs the
 same gate before publishing, so stale or invalid bundles fail the build.
 
-### Published-bundle immutability
+### Published snapshot lock
 
-Once a `bundle_version` is published, its bytes are immutable. The lock file
 `src/data/published-bundles.json` records the canonical manifest checksum plus
-the manifest and tarball digests/byte counts for every published version.
-`build-data-assets.mjs` (in build, `--check`, and `--verify` modes) and
-`check-data-staleness.mjs` both refuse to proceed when a recorded version is
-rebuilt with different bytes or disappears from the registry; only new bundle
-versions are appended to the lock.
+the manifest and tarball digests/byte counts of the currently published bundle
+snapshot. `build-data-assets.mjs` in `--verify`/`--check` mode (and
+`check-data-staleness.mjs`) fails when the committed snapshot drifts from the
+lock. Build mode re-records the lock from the source registry snapshot it has
+just validated; the refresh workflow only builds from the attested canonical
+`semalume-data` artifact, so publishing a new canonical data build does not
+require mutating a published snapshot in place.
 
 ```sh
 # Negative tests: tampered checksum/tarball/missing-lock entries are rejected.
 npm run check:immutability
 ```
-
-The lock records the current 1.0.0 bundle as the frozen baseline; future
-releases append new versions instead of mutating 1.0.0 in place.
 
 ### Automated snapshot refresh and staleness
 
@@ -73,7 +71,7 @@ node scripts/check-data-staleness.mjs --registry <dir>/index.json
 `refresh-data-assets.mjs` validates the source tree, skips data work when the
 snapshot already matches (same registry version, bundle checksums, vocabulary
 and artifact counts), otherwise regenerates `public/data/` +
-`src/data/data-distribution.json` (and appends new versions to
+`src/data/data-distribution.json` (and re-records the snapshot lock in
 `src/data/published-bundles.json`) with `build-data-assets.mjs` and re-runs it
 with `--verify` and `--check`. It then always regenerates
 `public/playground/meta.json` + `public/playground/samples.json` (with

@@ -164,14 +164,15 @@ const stats = [
   <section id="bundles" class="border-t border-white/10 py-16">
     <p class="text-sm font-semibold tracking-widest text-beam-cyan">PUBLISHED BUNDLES</p>
     <h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-      Stable, versioned URLs.
+      Content-addressed, checksummed snapshots.
     </h2>
     <p class="mt-4 max-w-3xl leading-7 text-mist-300">
-      Each bundle version is immutable once published: a manifest, a deterministic tarball, and
-      content-addressed object URLs of the form
+      Each snapshot is refreshed from the attested canonical registry build: a manifest, a
+      deterministic tarball, and content-addressed object URLs of the form
       <code class="font-mono text-sm text-beam-cyan">/data/objects/sha256/&lt;hex&gt;/&lt;basename&gt;</code>.
-      The bundle manifest carries a canonical checksum over its own contents; the registry index
-      also records the tarball SHA-256.
+      The bundle manifest carries a canonical checksum over its own contents, the registry index
+      records the tarball SHA-256, and <code class="font-mono text-sm text-beam-cyan">published-bundles.json</code>
+      pins the committed snapshot so drift fails the build check.
     </p>
 
     <div class="mt-10 grid gap-5">
