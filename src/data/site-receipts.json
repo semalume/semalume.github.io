@@ -131,7 +131,7 @@
         "kind_ok": true,
         "schema_version": "1.1.0",
         "measured_at": "2026-12-28T00:28:37Z",
-        "sha256": "sha256:925f82577f7900a09e69f355a9c69070105eba99b0adb4cd590ed50c19f9771d"
+        "sha256": "sha256:de3b17ae085f721390b63461d7a8be475bbd26ebd9e46b415576e43f23c70864"
       },
       {
         "file": "benchmark-warm.json",
@@ -149,7 +149,7 @@
         "kind_ok": true,
         "schema_version": "1.0.0",
         "measured_at": null,
-        "sha256": "sha256:40a2c2ce117568a6b8f2f812bf86b3def6db7f161f3e26c062eb3115771aec12"
+        "sha256": "sha256:85558ff42df8cb3e02a508b75c7a85fbcc0c2a839c11220cf5149cfe0310af8a"
       },
       {
         "file": "incremental-benchmark.json",
@@ -2241,7 +2241,7 @@
       },
       "limitations": [
         "Semalume Rust CLI timings include fresh-process startup, artifact JSON loading, tokenization and stdout serialization; Pygments and Rouge are timed in-process after warmup, so the comparison is conservative for Semalume.",
-        "The Rust engine is a generic PARG artifact interpreter; compiled hot-path codegen and zero-copy artifact loading are not enabled in this receipt.",
+        "The Rust engine interprets generic PARG artifacts; compiled tokenizer plans (semalume-codegen) are available through the shared compiled-plan runtime (embedded for top languages and loadable from verified bundle/cache roles). Zero-copy artifact loading is not enabled in this receipt.",
         "Installed Pygments 2.20.0 and Rouge 5.1.0 provide no AsciiDoc lexer; adoc speedups are null and recorded under skipped.",
         "Tree-sitter baseline parses JSON only; it is a parser baseline and is not compared on token counts.",
         "Shiki and Syntect baselines are in-process highlighter timings; they are optional and recorded under skipped when not installed.",
@@ -2250,7 +2250,7 @@
       ],
       "waiver": {
         "status": "documented",
-        "details": "Measured ratios are recorded as-is without claiming parity where Semalume trails. Speedups compare fresh-process Semalume CLI medians against in-process reference lexers; the Rust engine is a generic PARG artifact interpreter and plans for compiled hot-path codegen and zero-copy artifact loading remain future work. See skipped entries for unavailable baselines and limitations for methodology caveats."
+        "details": "Measured ratios are recorded as-is without claiming parity where Semalume trails. Speedups compare fresh-process Semalume CLI medians against in-process reference lexers; the Rust engine interprets generic PARG artifacts, compiled tokenizer plans (semalume-codegen) are available through the shared compiled-plan runtime, and zero-copy artifact loading remains future work. See skipped entries for unavailable baselines and limitations for methodology caveats."
       }
     },
     "warm": {
@@ -2520,7 +2520,7 @@
       "note": "In-process wall time per iteration on the same runner after warmup. Each engine's `kind` distinguishes highlighters, lexers, and parser-only baselines (tree-sitter, Lezer, Prism parse). Compare per_iteration_us within the same kind.",
       "waiver": {
         "status": "documented",
-        "details": "Semalume's Rust engine is a generic PARG PEG artifact interpreter; on the JSON input its per-iteration time is recorded in ratios_vs_rust. Where it trails specialized native parsers (tree-sitter/Lezer) or hand-written lexers, the receipt records the measured ratio rather than claiming parity; planned work is compiled hot-path codegen (semalume-codegen) and zero-copy artifact loading, which are not yet enabled."
+        "details": "Semalume's Rust engine runs sealed PARG artifacts; compiled tokenizer plans (semalume-codegen) are available through the shared compiled-plan runtime (embedded for top languages and loadable from verified bundle/cache roles), with the interpreter as fallback. On the JSON input its per-iteration time is recorded in ratios_vs_rust. Where it trails specialized native parsers (tree-sitter/Lezer) or hand-written lexers, the receipt records the measured ratio rather than claiming parity; zero-copy artifact loading remains future work."
       }
     },
     "incremental": {
@@ -2817,6 +2817,24 @@
         "section": "precompile",
         "measured_at": "2026-12-27",
         "sha256": "sha256:d20b720655eb83ef906ea7c5de379bb9c13ed5be4273f6f0d4c9150f56fde7b5"
+      },
+      {
+        "file": "2026-12-28-compiled-json.md",
+        "section": "compiled_json",
+        "measured_at": "2026-12-28",
+        "sha256": "sha256:57a223a8c45997fcf6bca8b1059cf557bc68331e398f1feb2f19949e7ae1e006"
+      },
+      {
+        "file": "2026-12-28-compiled-plan.md",
+        "section": "compiled_plan",
+        "measured_at": "2026-12-28",
+        "sha256": "sha256:9b70c80d74dc5c32a38a273ad709926a9bf7191e54e20fed78099ed001206410"
+      },
+      {
+        "file": "2026-12-29-compiled-plan-specialization.md",
+        "section": "compiled_plan_specialization",
+        "measured_at": "2026-12-29",
+        "sha256": "sha256:9f9968a6bcf0861de52f16846eff4696ecc65ef5ab7e1116ee96c9f982ab7e8e"
       }
     ],
     "receipts": [
@@ -2867,6 +2885,55 @@
         "first_tokenize_after_precompile_ms": 1958.93,
         "token_parity": true,
         "caveat": "Timings were recorded under heavy host load; the deterministic results are one prepared plan and identical token output."
+      },
+      {
+        "id": "compiled_json",
+        "title": "Compiled JSON backend",
+        "measured_at": "2026-12-28",
+        "issue": "semalume/semalume-rs#105",
+        "source": {
+          "file": "2026-12-28-compiled-json.md",
+          "sha256": "sha256:57a223a8c45997fcf6bca8b1059cf557bc68331e398f1feb2f19949e7ae1e006",
+          "bytes": 1296
+        },
+        "source_url": "https://github.com/semalume/semalume-rs/blob/main/benchmarks/receipts/2026-12-28-compiled-json.md",
+        "input_bytes": 51206,
+        "tokens": 35113,
+        "compiled_median_ms": 844.5,
+        "interpreter_median_ms": 867.04,
+        "speedup": 1.027
+      },
+      {
+        "id": "compiled_plan",
+        "title": "Shared compiled-plan runtime",
+        "measured_at": "2026-12-28",
+        "issue": "semalume/semalume-rs#111",
+        "source": {
+          "file": "2026-12-28-compiled-plan.md",
+          "sha256": "sha256:9b70c80d74dc5c32a38a273ad709926a9bf7191e54e20fed78099ed001206410",
+          "bytes": 3020
+        },
+        "source_url": "https://github.com/semalume/semalume-rs/blob/main/benchmarks/receipts/2026-12-28-compiled-plan.md",
+        "min_speedup": 0.533,
+        "max_speedup": 0.991,
+        "caveat": "Captured under heavy host load; the compiled and interpreter paths were measured interleaved in one process with byte-identical streams."
+      },
+      {
+        "id": "compiled_plan_specialization",
+        "title": "Compiled-plan specialization",
+        "measured_at": "2026-12-29",
+        "issue": "semalume/semalume-rs#115",
+        "source": {
+          "file": "2026-12-29-compiled-plan-specialization.md",
+          "sha256": "sha256:9f9968a6bcf0861de52f16846eff4696ecc65ef5ab7e1116ee96c9f982ab7e8e",
+          "bytes": 3339
+        },
+        "source_url": "https://github.com/semalume/semalume-rs/blob/main/benchmarks/receipts/2026-12-29-compiled-plan-specialization.md",
+        "min_runtime_speedup": 1.053,
+        "max_runtime_speedup": 1.533,
+        "min_vs_interpreter": 1.033,
+        "max_vs_interpreter": 1.743,
+        "caveat": "Thread CPU time (CLOCK_THREAD_CPUTIME_ID) on a heavily loaded host; every language improved vs the baseline runtime and beats the interpreter."
       }
     ]
   },

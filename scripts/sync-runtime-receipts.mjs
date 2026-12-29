@@ -26,6 +26,9 @@ const RECEIPT_FILES = [
   '2026-12-27-binding-index.md',
   '2026-12-27-parallel-batch.md',
   '2026-12-27-precompile.md',
+  '2026-12-28-compiled-json.md',
+  '2026-12-28-compiled-plan.md',
+  '2026-12-29-compiled-plan-specialization.md',
 ]
 
 function parseArgs(argv) {

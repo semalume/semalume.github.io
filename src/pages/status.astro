@@ -26,6 +26,9 @@ const runtimeReceipt = (id: string) =>
 const bindingReceipt = runtimeReceipt('binding_lookup')
 const parallelReceipt = runtimeReceipt('parallel_batch')
 const precompileReceipt = runtimeReceipt('precompile')
+const compiledJsonReceipt = runtimeReceipt('compiled_json')
+const compiledPlanReceipt = runtimeReceipt('compiled_plan')
+const compiledPlanSpecializationReceipt = runtimeReceipt('compiled_plan_specialization')
 
 const formatCount = (value: number) => Number(value || 0).toLocaleString('en-US')
 const formatBytes = (bytes: number) => {
@@ -429,17 +432,26 @@ const stats = [
         )}
       </div>
       <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-        <p class="font-mono text-xs uppercase tracking-widest text-mist-500">CI perf gates</p>
-        <p class="mt-2 text-2xl font-semibold text-white">2.0× / 1.25×</p>
+        <p class="font-mono text-xs uppercase tracking-widest text-mist-500">Compiled-plan specialization</p>
+        <p class="mt-2 text-2xl font-semibold text-white">{formatSpeedup(compiledPlanSpecializationReceipt.max_runtime_speedup)}</p>
         <p class="mt-1 text-sm text-mist-500">
-          Minimum binding-lookup and parallel-batch speedups enforced in semalume-rs CI, alongside the tokenize budget gate.
+          Peak runtime speedup vs the baseline plan runtime ({formatSpeedup(compiledPlanSpecializationReceipt.min_runtime_speedup)} min) · up to {formatSpeedup(compiledPlanSpecializationReceipt.max_vs_interpreter)} vs interpreter
         </p>
-        <a class="mt-3 inline-block font-mono text-[11px] text-beam-cyan hover:text-white" href="https://github.com/semalume/semalume-rs/blob/main/.github/workflows/ci.yml">CI workflow →</a>
+        {compiledPlanSpecializationReceipt.source_url && (
+          <a class="mt-3 inline-block font-mono text-[11px] text-beam-cyan hover:text-white" href={compiledPlanSpecializationReceipt.source_url}>receipt →</a>
+        )}
       </div>
     </div>
     <p class="mt-4 text-sm leading-6 text-mist-500">
       The Rust token-stream hot path also uses a linear line/column cursor for composed tokenization and
-      precompiled binding/embedded-language lookup maps. Precompile receipt caveat: {precompileReceipt.caveat}
+      precompiled binding/embedded-language lookup maps. Shared compiled plans (embedded for top languages,
+      optional verified bundle/cache roles) run through the generic compiled-plan runtime and fall back to the
+      interpreter on unsupported constructs or parse recovery: {formatSpeedup(compiledJsonReceipt.speedup)} on
+      the 51 KB JSON input (<a class="font-mono text-beam-cyan hover:text-white" href={compiledJsonReceipt.source_url}>receipt →</a>),
+      with per-language speedups spanning {formatSpeedup(compiledPlanReceipt.min_speedup)}–{formatSpeedup(compiledPlanReceipt.max_speedup)} before
+      specialization (receipt: <a class="font-mono text-beam-cyan hover:text-white" href={compiledPlanReceipt.source_url}>shared plan</a>,
+      <a class="font-mono text-beam-cyan hover:text-white" href={compiledPlanSpecializationReceipt.source_url}>specialization</a>).
+      Precompile receipt caveat: {precompileReceipt.caveat}
     </p>
     <div class="mt-6 grid gap-4 lg:grid-cols-2">
       <div class="rounded-2xl border border-white/10 bg-ink-900/60 p-5">
