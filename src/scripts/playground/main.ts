@@ -47,8 +47,8 @@ type RegistryIndex = {
 }
 type MetaLanguage = { id: string; title?: string; description?: string; aliases?: string[] }
 type MetaTheme = { id: string; name?: string; dark?: boolean; background?: string | null; swatches?: string[] }
-type EmbeddedLanguage = { language: string; grammar_json: string; classification_json: string }
-type LoadedLanguage = { grammar: string; classification: string; embedded: EmbeddedLanguage[] }
+type EmbeddedLanguage = { language: string; grammar_json: string; classification_json: string; compiled_plan_json?: string }
+type LoadedLanguage = { grammar: string; classification: string; compiled?: string; embedded: EmbeddedLanguage[] }
 type LoadedTheme = { id: string; name: string; text: string; css: string; prefix: string }
 type TokenRecord = {
   offset: number
@@ -230,26 +230,33 @@ function loadLanguageData(id: string): Promise<LoadedLanguage> {
   const promise = (async () => {
     const entry = findLanguageArtifact(id)
     const refs = languageFileRefs(entry, window.location.origin)
-    const [grammar, classification] = await Promise.all([
+    const [grammar, classification, compiled] = await Promise.all([
       fetchVerified(refs.grammar.url, refs.grammar.sha256, `language ${entry.id} grammar`),
       fetchVerified(refs.semantics.url, refs.semantics.sha256, `language ${entry.id} semantics`),
+      refs.compiled
+        ? fetchVerified(refs.compiled.url, refs.compiled.sha256, `language ${entry.id} compiled plan`)
+        : Promise.resolve(undefined),
     ])
     const embedded = await Promise.all(
       refs.embedded.map(async (nestedId: string) => {
         const nestedEntry = findLanguageArtifact(nestedId)
         const nestedRefs = languageFileRefs(nestedEntry, window.location.origin)
-        const [nestedGrammar, nestedClassification] = await Promise.all([
+        const [nestedGrammar, nestedClassification, nestedCompiled] = await Promise.all([
           fetchVerified(nestedRefs.grammar.url, nestedRefs.grammar.sha256, `embedded language ${nestedId} grammar`),
           fetchVerified(nestedRefs.semantics.url, nestedRefs.semantics.sha256, `embedded language ${nestedId} semantics`),
+          nestedRefs.compiled
+            ? fetchVerified(nestedRefs.compiled.url, nestedRefs.compiled.sha256, `embedded language ${nestedId} compiled plan`)
+            : Promise.resolve(undefined),
         ])
         return {
           language: nestedId,
           grammar_json: nestedGrammar,
           classification_json: nestedClassification,
+          ...(nestedCompiled ? { compiled_plan_json: nestedCompiled } : {}),
         }
       }),
     )
-    return { grammar, classification, embedded }
+    return { grammar, classification, ...(compiled ? { compiled } : {}), embedded }
   })()
   languageDataCache.set(id, promise)
   promise.catch(() => languageDataCache.delete(id))
@@ -288,7 +295,7 @@ function getRuntime(id: string, loaded: LoadedLanguage): any {
     return existing
   }
   const embeddedJson = loaded.embedded.length ? JSON.stringify(loaded.embedded) : undefined
-  const runtime = new wasm.Runtime(loaded.grammar, loaded.classification, undefined, embeddedJson)
+  const runtime = new wasm.Runtime(loaded.grammar, loaded.classification, undefined, embeddedJson, loaded.compiled)
   runtimeCache.set(id, runtime)
   while (runtimeCache.size > RUNTIME_CACHE_LIMIT) {
     const victim = runtimeCache.keys().next().value as string | undefined
