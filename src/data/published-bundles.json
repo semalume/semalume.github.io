@@ -2,14 +2,14 @@
   "bundles": [
     {
       "bundle_version": "1.0.0",
-      "checksum": "sha256:229164ce07b5f55f31bd104d86ad6d79a3ad86191e34ef579afe3dd682b31704",
-      "manifest_bytes": 1649421,
-      "manifest_sha256": "sha256:abc6af5bd5d27b5dc583cbc432b3c094e07d2ba6f94f85ba61699a58f5cdba97",
-      "tarball_bytes": 8356353,
-      "tarball_sha256": "sha256:1ee2ebc0f32564a369bff5e6465016f5be6cbae4dac72874941053d199f348ae"
+      "checksum": "sha256:d27b07f48fa00c759917634508644391fc24eb19cc21931c13d611917fb4a49f",
+      "manifest_bytes": 1880425,
+      "manifest_sha256": "sha256:dfbf9e6fbe5b9f1ddb39a0e6bb6f581e301a4704bf39ca1d9d6a75e60e9c8cd2",
+      "tarball_bytes": 19446681,
+      "tarball_sha256": "sha256:a7f66a915f5bf23949e24953e685f8bdd93201f0cb70a121fd76f35312e16ac3"
     }
   ],
   "kind": "semalume.published-bundles",
-  "policy": "Append-only immutability lock: once a bundle_version is published its checksum, manifest sha256/bytes and tarball sha256/bytes must never change. build-data-assets fails when a recorded version is rebuilt with different bytes.",
+  "policy": "Snapshot lock: records the canonical manifest checksum plus manifest sha256/bytes and tarball sha256/bytes of the currently published bundle snapshot. build-data-assets --verify/--check and check-data-staleness fail when the committed snapshot drifts from this lock; build-data-assets build mode re-records it from the validated source registry snapshot.",
   "schema_version": "1.0.0"
 }
