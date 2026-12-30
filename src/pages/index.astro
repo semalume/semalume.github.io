@@ -157,6 +157,9 @@ const stats = [
         <pre
           class="overflow-x-auto p-5 font-mono text-sm leading-7"
           style={`background:${heroBackground};color:${heroForeground}`}
+          tabindex="0"
+          role="region"
+          aria-label="greeting.rb highlighted output"
         ><code set:html={heroHtml}></code></pre>
         {heroRoles.length > 0 && (
           <div class="flex flex-wrap gap-x-3 gap-y-1.5 border-t border-white/10 px-4 py-3 font-mono text-[11px]">
@@ -213,7 +216,7 @@ const stats = [
       </p>
       <a class="mt-6 inline-flex font-semibold text-beam-cyan hover:text-white" href="/docs/">Explore SMLS →</a>
     </div>
-    <pre class="overflow-x-auto rounded-2xl border border-white/10 bg-ink-950/80 p-5 font-mono text-sm leading-6 text-mist-100"><code>{smlsSample}</code></pre>
+    <pre class="overflow-x-auto rounded-2xl border border-white/10 bg-ink-950/80 p-5 font-mono text-sm leading-6 text-mist-100" tabindex="0" role="region" aria-label="SMLS classification sample"><code>{smlsSample}</code></pre>
   </section>
 
   <section class="py-20">

@@ -218,6 +218,7 @@ data and conformance checks:
 npm run check:a11y      # landmarks, labels, contrast, focus-visible, reduced motion, 16px inputs
 npm run check:perf      # catalog pagination + HTML/JS/CSS size budgets
 npm run check:browser   # headless Chrome wasm smoke + optional visual screenshots
+npm run check:budgets   # axe light/dark, LCP/CLS/TBT, wasm payload/startup/memory budgets
 ```
 
 `check:browser` serves `dist/`, drives headless Chrome (found via `CHROME_PATH`
@@ -227,6 +228,48 @@ diagnostics, `/themes` renders 78 cards, `/grammars` is paginated, and status
 and SEO metadata are present. Pass `--screenshots DIR` to capture visual
 snapshots (CI uploads them as an artifact). Static gates avoid new heavy
 dependencies.
+
+### Accessibility, performance, and wasm budgets
+
+`check:budgets` (`scripts/check-browser-budgets.mjs`, issue #84) is the blocking
+browser budget gate. It serves `dist/` with gzip transfer encoding and drives
+headless Chrome over the DevTools protocol (no browser automation dependency;
+the only added package is `axe-core`). Budgets live in `site-budgets.json`:
+
+```sh
+npm run check:budgets                                             # payload + browser phases
+npm run check:budgets -- --require-chrome --receipts .artifacts/budgets
+npm run check:budgets -- --only a11y --runs 1                     # iterate on one phase
+```
+
+What it gates:
+
+- **Accessibility**: axe-core WCAG 2.0/2.1/2.2 A + AA on `/`, `/playground/`,
+  `/grammars/`, and `/themes/` in light and dark modes at desktop and mobile
+  viewports; plus a keyboard focus walk (every stop needs a visible focus
+  indicator, no traps — the playground editor releases Tab indentation on
+  Escape), reduced-motion computed styles, and 16px mobile input font sizes.
+  Registry theme previews (`.theme-preview` on `/themes/`) render upstream
+  palettes, so they are excluded from the blocking contrast rule and tracked
+  by a ratchet (`max_low_contrast_themes`) that forbids new low-contrast
+  previews while existing palettes are fixed separately.
+- **Performance**: a Lighthouse-mobile-equivalent profile (4x CPU throttle,
+  150 ms RTT, 1.638 Mbps down / 0.75 Mbps up, 412x823 @1.75, gzip transfer)
+  gating LCP (<= 2.5 s), CLS (<= 0.1), and TBT on the four key pages, using
+  the median of repeated runs.
+- **Wasm payload / startup / memory**: raw and gzip wasm size, glue, registry
+  index, and playground boot transfer bytes; first-highlight latency and wasm
+  instantiation (4x CPU, localhost); warm runtime init, first-token tokenize,
+  and render timing; wasm linear memory after boot and after loading the ruby
+  grammar; and post-GC JS heap.
+
+Every run writes machine-readable receipts (`site-budgets.json` and a
+Markdown summary) to `--receipts DIR` (default `.artifacts/budgets`), appends
+the summary to the GitHub step summary, and CI uploads it as the
+`budget-receipts` artifact (light/dark desktop + mobile screenshots join the
+`visual-snapshots` artifact). Budgets gate the medians; update
+`site-budgets.json` deliberately when a wasm, runtime, or data change
+intentionally moves a budget.
 
 ## Deployment
 

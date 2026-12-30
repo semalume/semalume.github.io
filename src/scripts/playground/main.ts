@@ -783,14 +783,30 @@ input.addEventListener('keyup', inspectAtCaret)
 document.addEventListener('selectionchange', () => {
   if (document.activeElement === input) inspectAtCaret()
 })
+let editorTabReleased = false
 input.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    // Release Tab-to-indent so keyboard users can always move focus out of the
+    // editor (WCAG 2.1.2): Escape then Tab leaves the textarea.
+    editorTabReleased = true
+    return
+  }
   if (event.key === 'Tab' && !event.shiftKey) {
+    if (editorTabReleased) {
+      editorTabReleased = false
+      return
+    }
     event.preventDefault()
     const start = input.selectionStart
     const end = input.selectionEnd
     input.setRangeText('  ', start, end, 'end')
     scheduleRender()
+    return
   }
+  editorTabReleased = false
+})
+input.addEventListener('blur', () => {
+  editorTabReleased = false
 })
 
 resetButton.addEventListener('click', async () => {

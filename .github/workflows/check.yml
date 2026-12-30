@@ -40,10 +40,19 @@ jobs:
         run: npm run check:perf
       - name: "Browser smoke test (headless Chrome: wasm playground, diagnostics, share link, themes, catalog)"
         run: npm run check:browser -- --require-chrome --screenshots .artifacts/visual
+      - name: "Blocking accessibility, performance, and wasm budgets (axe light/dark, LCP/CLS/TBT, payload, startup, memory)"
+        run: npm run check:budgets -- --require-chrome --screenshots .artifacts/visual --receipts .artifacts/budgets
       - name: Upload visual snapshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: visual-snapshots
           path: .artifacts/visual
+          if-no-files-found: ignore
+      - name: Upload budget receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: budget-receipts
+          path: .artifacts/budgets
           if-no-files-found: ignore
