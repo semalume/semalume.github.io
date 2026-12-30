@@ -1,0 +1,662 @@
+{
+  "base": {
+    "foreground": "#444444"
+  },
+  "checksum": "sha256:f7bbc28a482b88f3ac10dbdcbfc6ba04be77c6560f838968c3097ed022b90997",
+  "fallback": {
+    "role": "text",
+    "style": {
+      "foreground": "#444444"
+    }
+  },
+  "id": "metanorma",
+  "kind": "semalume.theme",
+  "media": {
+    "ansi": {
+      "default_mode": "truecolor",
+      "modes": [
+        "16",
+        "256",
+        "truecolor"
+      ]
+    },
+    "html": {
+      "class_prefix": "sl-"
+    },
+    "print": {
+      "inherit": "html"
+    }
+  },
+  "name": "Metanorma",
+  "palette": [
+    {
+      "name": "0000ff",
+      "value": "#0000ff"
+    },
+    {
+      "name": "007500",
+      "value": "#007500"
+    },
+    {
+      "name": "007575",
+      "value": "#007575"
+    },
+    {
+      "name": "444444",
+      "value": "#444444"
+    },
+    {
+      "name": "767676",
+      "value": "#767676"
+    },
+    {
+      "name": "c34e00",
+      "value": "#c34e00"
+    },
+    {
+      "name": "cc0000",
+      "value": "#cc0000"
+    },
+    {
+      "name": "cc00a3",
+      "value": "#cc00a3"
+    },
+    {
+      "name": "fefeec",
+      "value": "#fefeec"
+    }
+  ],
+  "provenance": {
+    "attribution": "Metanorma default sourcecode palette derived from isodoc base_style/rouge.css",
+    "license": "BSD-2-Clause",
+    "upstream": "metanorma",
+    "upstream_version": "1.0.0"
+  },
+  "schema_version": "1.0.0",
+  "selectors": [
+    {
+      "modifiers": [],
+      "role": "comment",
+      "style": {
+        "foreground": "#cc0000"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "comment.block",
+      "style": {
+        "foreground": "#cc0000"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "comment.documentation",
+      "style": {
+        "foreground": "#cc0000"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "comment.hashbang",
+      "style": {
+        "foreground": "#cc0000"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "comment.line",
+      "style": {
+        "foreground": "#cc0000"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "style": {
+        "foreground": "#cc00a3"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "comment.preprocessor.file",
+      "style": {
+        "foreground": "#cc0000"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "comment.special",
+      "style": {
+        "foreground": "#cc00a3"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name",
+      "style": {
+        "foreground": "#007575"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.attribute",
+      "style": {
+        "foreground": "#007575"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.builtin",
+      "style": {
+        "foreground": "#c34e00"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.builtin.pseudo",
+      "style": {
+        "foreground": "#c34e00"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.class",
+      "style": {
+        "foreground": "#007575"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.constant",
+      "style": {
+        "foreground": "#007575"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.decorator",
+      "style": {
+        "foreground": "#007575"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.entity",
+      "style": {
+        "foreground": "#007575"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.exception",
+      "style": {
+        "foreground": "#007575"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.function",
+      "style": {
+        "foreground": "#007575"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.function.magic",
+      "style": {
+        "foreground": "#007575"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.label",
+      "style": {
+        "foreground": "#007575"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.namespace",
+      "style": {
+        "foreground": "#007575"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.other",
+      "style": {
+        "foreground": "#007575"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.property",
+      "style": {
+        "foreground": "#007575"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "style": {
+        "foreground": "#0000ff"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.variable",
+      "style": {
+        "foreground": "#007575"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.variable.class",
+      "style": {
+        "foreground": "#007575"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.variable.global",
+      "style": {
+        "foreground": "#007575"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.variable.instance",
+      "style": {
+        "foreground": "#007575"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.variable.magic",
+      "style": {
+        "foreground": "#007575"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "invalid",
+      "style": {
+        "background": "#cc0000",
+        "foreground": "#fefeec"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "keyword",
+      "style": {
+        "foreground": "#0000ff"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "keyword.constant",
+      "style": {
+        "foreground": "#c34e00"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "keyword.declaration",
+      "style": {
+        "foreground": "#0000ff"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "keyword.namespace",
+      "style": {
+        "foreground": "#0000ff"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "keyword.pseudo",
+      "style": {
+        "foreground": "#0000ff"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "keyword.reserved",
+      "style": {
+        "foreground": "#007575"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "keyword.type",
+      "style": {
+        "foreground": "#0000ff"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "keyword.variable",
+      "style": {
+        "foreground": "#0000ff"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "literal",
+      "style": {
+        "foreground": "#c34e00"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "literal.date",
+      "style": {
+        "foreground": "#007500"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup",
+      "style": {
+        "foreground": "#444444"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.deleted",
+      "style": {
+        "foreground": "#cc0000"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.emphasis",
+      "style": {
+        "italic": true
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.emphasis.strong",
+      "style": {
+        "bold": true,
+        "italic": true
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.error",
+      "style": {
+        "bold": true,
+        "foreground": "#cc0000",
+        "italic": true
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.heading",
+      "style": {
+        "bold": true,
+        "foreground": "#c34e00"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.inserted",
+      "style": {
+        "foreground": "#007500"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.linenumber",
+      "style": {
+        "foreground": "#767676"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.output",
+      "style": {
+        "foreground": "#767676"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.prompt",
+      "style": {
+        "bold": true,
+        "foreground": "#c34e00"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.strong",
+      "style": {
+        "bold": true
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.subheading",
+      "style": {
+        "bold": true,
+        "foreground": "#c34e00"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.traceback",
+      "style": {
+        "foreground": "#767676"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "number",
+      "style": {
+        "foreground": "#c34e00"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "number.binary",
+      "style": {
+        "foreground": "#c34e00"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "number.float",
+      "style": {
+        "foreground": "#c34e00"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "number.hex",
+      "style": {
+        "foreground": "#c34e00"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "number.integer",
+      "style": {
+        "foreground": "#c34e00"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "number.integer.long",
+      "style": {
+        "foreground": "#c34e00"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "number.octal",
+      "style": {
+        "foreground": "#c34e00"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "number.other",
+      "style": {
+        "foreground": "#c34e00"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "operator",
+      "style": {
+        "bold": true
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "operator.word",
+      "style": {
+        "bold": true
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "other",
+      "style": {
+        "foreground": "#444444"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "punctuation",
+      "style": {
+        "foreground": "#444444"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "punctuation.indicator",
+      "style": {
+        "foreground": "#444444"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "string",
+      "style": {
+        "foreground": "#007500"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "string.affix",
+      "style": {
+        "foreground": "#0000ff"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "string.char",
+      "style": {
+        "foreground": "#007500"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "string.delimiter",
+      "style": {
+        "foreground": "#007500"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "string.documentation",
+      "style": {
+        "foreground": "#007500"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "string.escape",
+      "style": {
+        "foreground": "#007500"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "string.heredoc",
+      "style": {
+        "foreground": "#007500"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "string.interpolation",
+      "style": {
+        "foreground": "#007500"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "string.other",
+      "style": {
+        "foreground": "#007500"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "string.quoted.backtick",
+      "style": {
+        "foreground": "#007500"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "string.quoted.double",
+      "style": {
+        "foreground": "#007500"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "string.quoted.single",
+      "style": {
+        "foreground": "#007500"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "string.regexp",
+      "style": {
+        "foreground": "#007500"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "string.symbol",
+      "style": {
+        "foreground": "#007500"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "text",
+      "style": {
+        "foreground": "#444444"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "whitespace",
+      "style": {
+        "foreground": "#444444"
+      }
+    }
+  ],
+  "variant_of": null,
+  "version": "1.0.0",
+  "vocabulary_version": "1.0.0"
+}
