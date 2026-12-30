@@ -47,6 +47,8 @@ jobs:
         run: npm run check:perf
       - name: Browser smoke test
         run: npm run check:browser -- --require-chrome
+      - name: Accessibility, performance, and wasm budgets (axe, LCP/CLS/TBT, payload, startup, memory)
+        run: npm run check:budgets -- --require-chrome --receipts .artifacts/budgets
 
   deploy:
     needs: build

@@ -154,7 +154,16 @@ const swatchSignature = (theme: { swatches: string[]; name: string }) =>
               <button type="button" class="pane-action" id="pg-reset" title="Restore the sample for this syntax" disabled>Reset sample</button>
             </div>
           </div>
-          <textarea id="pg-input" class="pg-editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Source code to highlight">{defaultLanguage.sample}</textarea>
+          <textarea
+            id="pg-input"
+            class="pg-editor"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            autocorrect="off"
+            aria-label="Source code to highlight"
+            aria-describedby="pg-editor-hint">{defaultLanguage.sample}</textarea>
+          <span id="pg-editor-hint" class="sr-only">Tab indents. Press Escape then Tab to move focus out of the editor.</span>
         </div>
 
         <div class="seam" aria-hidden="true"></div>
@@ -170,7 +179,7 @@ const swatchSignature = (theme: { swatches: string[]; name: string }) =>
               <button type="button" class="pane-action" id="pg-export" title="Download the source, HTML, and token stream as JSON" disabled>Export</button>
             </div>
           </div>
-          <div class="pg-output" id="pg-output" style={ssrOutputStyle}>
+          <div class="pg-output" id="pg-output" style={ssrOutputStyle} tabindex="0" role="region" aria-label="Rendered highlight">
             <pre class="pg-root"><code id="pg-code" set:html={ssrCodeHtml}></code></pre>
             <div class="pg-legend" id="pg-legend" aria-hidden="true">
               {ssrLegend.map(({ role, style }: { role: string; style: string }) => (

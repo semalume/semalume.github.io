@@ -15,11 +15,10 @@
 // Screenshots are written to --screenshots DIR (for CI artifacts) and checked
 // for non-trivial PNG dimensions.
 
-import { spawn } from 'node:child_process'
-import { createServer } from 'node:http'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { extname, join, resolve } from 'node:path'
+import { join, resolve } from 'node:path'
+import { findChrome, runProcess, startServer } from './lib/browser-harness.mjs'
 
 function parseArgs(argv) {
   const options = {
@@ -42,95 +41,6 @@ function parseArgs(argv) {
     }
   }
   return options
-}
-
-const CONTENT_TYPES = {
-  '.html': 'text/html; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
-  '.mjs': 'text/javascript; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.json': 'application/json; charset=utf-8',
-  '.wasm': 'application/wasm',
-  '.svg': 'image/svg+xml',
-  '.png': 'image/png',
-  '.txt': 'text/plain; charset=utf-8',
-  '.xml': 'application/xml; charset=utf-8',
-  '.gz': 'application/gzip',
-  '.map': 'application/json; charset=utf-8',
-}
-
-function startServer(root) {
-  const server = createServer((req, res) => {
-    try {
-      const url = new URL(req.url || '/', 'http://127.0.0.1')
-      const path = decodeURIComponent(url.pathname)
-      const candidates = []
-      if (path.endsWith('/')) candidates.push(join(root, path, 'index.html'))
-      else candidates.push(join(root, path), join(root, path, 'index.html'), join(root, `${path}.html`))
-      const file = candidates.find((candidate) => existsSync(candidate) && statSync(candidate).isFile())
-      if (!file) {
-        res.writeHead(404, { 'content-type': 'text/plain' })
-        res.end('not found')
-        return
-      }
-      const body = readFileSync(file)
-      res.writeHead(200, {
-        'content-type': CONTENT_TYPES[extname(file)] || 'application/octet-stream',
-        'content-length': body.length,
-        'cache-control': 'no-store',
-      })
-      res.end(body)
-    } catch (error) {
-      res.writeHead(500, { 'content-type': 'text/plain' })
-      res.end(String(error))
-    }
-  })
-  return new Promise((resolveServer) => {
-    server.listen(0, '127.0.0.1', () => {
-      const address = server.address()
-      resolveServer({ server, origin: `http://127.0.0.1:${address.port}` })
-    })
-  })
-}
-
-function findChrome() {
-  const candidates = [
-    process.env.CHROME_PATH,
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-    '/usr/bin/google-chrome',
-    '/usr/bin/google-chrome-stable',
-    '/opt/google/chrome/chrome',
-    '/usr/bin/chromium',
-    '/usr/bin/chromium-browser',
-  ].filter(Boolean)
-  return candidates.find((candidate) => existsSync(candidate)) || null
-}
-
-function runProcess(command, args, timeout) {
-  return new Promise((resolveRun, rejectRun) => {
-    const child = spawn(command, args, { stdio: ['ignore', 'pipe', 'pipe'] })
-    let stdout = ''
-    let stderr = ''
-    let timedOut = false
-    const timer = setTimeout(() => {
-      timedOut = true
-      child.kill('SIGKILL')
-    }, timeout)
-    child.stdout.on('data', (chunk) => {
-      stdout += chunk
-    })
-    child.stderr.on('data', (chunk) => {
-      if (stderr.length < 200000) stderr += chunk
-    })
-    child.on('error', (error) => {
-      clearTimeout(timer)
-      rejectRun(error)
-    })
-    child.on('close', (code) => {
-      clearTimeout(timer)
-      resolveRun({ status: code, stdout, stderr, timedOut })
-    })
-  })
 }
 
 async function dumpDom(chrome, profileDir, url, timeout) {

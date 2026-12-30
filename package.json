@@ -20,6 +20,7 @@
     "check:a11y": "node scripts/check-a11y.mjs",
     "check:perf": "node scripts/check-perf.mjs",
     "check:browser": "node scripts/browser-smoke.mjs",
+    "check:budgets": "node scripts/check-browser-budgets.mjs",
     "check:all": "npm run check:data && npm run check:staleness && npm run check:immutability && npm run check:meta && npm run check:receipts && npm run check:receipts:test && npm run check:register",
     "build:playground-meta": "node scripts/build-playground-meta.mjs",
     "build:receipts": "node scripts/build-status-receipts.mjs",
@@ -39,6 +40,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
+    "axe-core": "^4.14.1",
     "js-yaml": "^5.6.0",
     "marked": "^18.4.1",
     "newsmlg2": "^0.3.1",

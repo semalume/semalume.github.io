@@ -1,0 +1,79 @@
+{
+  "kind": "semalume.site-budgets",
+  "schema_version": "1.0.0",
+  "description": "Blocking accessibility, performance, and wasm budgets for the site CI (issue #84). Measured by scripts/check-browser-budgets.mjs; receipts are published as the budget-receipts CI artifact.",
+  "pages": [
+    { "id": "home", "path": "/" },
+    { "id": "playground", "path": "/playground/?lang=json" },
+    { "id": "grammars", "path": "/grammars/" },
+    { "id": "themes", "path": "/themes/" }
+  ],
+  "a11y": {
+    "pages": ["home", "playground", "grammars", "themes"],
+    "schemes": ["dark", "light"],
+    "viewports": {
+      "desktop": { "width": 1280, "height": 900, "device_scale_factor": 1, "mobile": false },
+      "mobile": { "width": 390, "height": 844, "device_scale_factor": 2, "mobile": true }
+    },
+    "axe_tags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
+    "max_axe_violations": 0,
+    "keyboard": {
+      "tab_steps": 28,
+      "min_focus_stops": 10,
+      "require_visible_focus_indicator": true
+    },
+    "reduced_motion": { "max_duration_ms": 0.1 },
+    "mobile_inputs": { "min_font_size_px": 16 },
+    "page_overrides": {
+      "themes": {
+        "axe_exclude": [".theme-preview"],
+        "theme_preview_contrast": {
+          "selector": ".theme-preview",
+          "max_low_contrast_themes": 37,
+          "note": "Registry theme previews render upstream palettes (Pygments/Rouge/TextMate/base16). The count of previews with at least one token color below 4.5:1 is tracked as a ratchet so no new low-contrast theme can land; fixing the existing palettes is tracked separately."
+        }
+      }
+    }
+  },
+  "perf": {
+    "runs": 2,
+    "profile": {
+      "name": "lighthouse-mobile-equivalent",
+      "cpu_throttle": 4,
+      "network": { "latency_ms": 150, "download_mbps": 1.638, "upload_mbps": 0.75 },
+      "viewport": { "width": 412, "height": 823, "device_scale_factor": 1.75, "mobile": true },
+      "scheme": "dark",
+      "transfer_encoding": "gzip",
+      "settle_ms": 1500
+    },
+    "pages": {
+      "home": { "lcp_ms": 2500, "cls": 0.1, "tbt_ms": 200, "runs": 2 },
+      "playground": { "lcp_ms": 2500, "cls": 0.1, "tbt_ms": 300, "runs": 3, "transfer_bytes": 2100000 },
+      "grammars": { "lcp_ms": 2500, "cls": 0.1, "tbt_ms": 200, "runs": 2 },
+      "themes": { "lcp_ms": 2500, "cls": 0.1, "tbt_ms": 200, "runs": 2 }
+    }
+  },
+  "wasm": {
+    "payload": {
+      "wasm_raw_bytes": 5700000,
+      "wasm_gzip_bytes": 1420000,
+      "wasm_glue_gzip_bytes": 6000,
+      "index_json_gzip_bytes": 420000
+    },
+    "startup": {
+      "runs": 3,
+      "first_highlight_ms": 2500,
+      "wasm_instantiate_ms": 2000,
+      "runtime_init_ms": 500,
+      "first_tokenize_ms": 100,
+      "render_html_ms": 100
+    },
+    "memory": {
+      "wasm_memory_bytes": 4718592,
+      "wasm_memory_after_boot_bytes": 12582912,
+      "js_heap_used_bytes": 6000000,
+      "wasm_memory_after_large_grammar_bytes": 25165824,
+      "runtime_js_heap_used_bytes": 12000000
+    }
+  }
+}
