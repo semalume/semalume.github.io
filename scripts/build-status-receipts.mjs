@@ -229,6 +229,16 @@ function timingSummary(entry) {
     cpu_ms: num(entry.cpu_ms),
     rss_bytes: num(entry.rss_bytes),
     peak_rss_bytes: num(entry.peak_rss_bytes),
+    wasm_linear_memory_bytes: num(entry.wasm_linear_memory_bytes),
+    wasm_linear_memory_peak_bytes: num(entry.wasm_linear_memory_peak_bytes),
+    wasm_linear_memory_max_bytes: num(entry.wasm_linear_memory_max_bytes),
+    wasm_linear_memory_pages: num(entry.wasm_linear_memory_pages),
+    total_ms: num(entry.total_ms),
+    ttft_ms: num(entry.ttft_ms),
+    chunk_bytes: num(entry.chunk_bytes),
+    chunks: num(entry.chunks),
+    rounds: num(entry.rounds),
+    strategy: entry.strategy,
   })
 }
 
@@ -260,6 +270,8 @@ function loadGrammarsReceipts(dir) {
 
 const receiptJson = (receipts, file) => receipts.entries.get(file)?.json || null
 
+const COMPETITIVE_PEER_IDS = ['pygments', 'rouge', 'tree_sitter', 'shiki', 'syntect', 'pierre', 'rill']
+
 function summarizeCompetitive(receipt) {
   if (!receipt) return null
   const measurements = receipt.measurements || {}
@@ -276,19 +288,24 @@ function summarizeCompetitive(receipt) {
           input_sha256: normalizeSha(inputs[language]?.[scope]?.sha256),
           tokens: num(semalume?.tokens),
           semalume: timingSummary(semalume),
-          references: ['pygments', 'rouge', 'tree_sitter', 'shiki', 'syntect']
-            .filter((id) => engines[id])
-            .map((id) => prune({ id, ...timingSummary(engines[id]) })),
+          references: COMPETITIVE_PEER_IDS.filter((id) => engines[id]).map((id) =>
+            prune({ id, ...timingSummary(engines[id]) }),
+          ),
           speedups: engines.speedup_reference_over_semalume || {},
-          skipped: ['pygments', 'rouge', 'tree_sitter', 'shiki', 'syntect']
-            .filter((id) => !engines[id])
-            .map((id) => ({
-              id,
-              reason: (receipt.skipped || {})[`${language}/${scope}/${id}`] || 'not recorded',
-            })),
+          skipped: COMPETITIVE_PEER_IDS.filter((id) => !engines[id]).map((id) => ({
+            id,
+            reason: (receipt.skipped || {})[`${language}/${scope}/${id}`] || 'not recorded',
+          })),
         }),
       )
     }
+  }
+
+  const streaming = {}
+  for (const [language, strategies] of Object.entries(measurements.streaming || {})) {
+    streaming[language] = Object.entries(strategies || {})
+      .filter(([, entry]) => entry && typeof entry === 'object' && typeof entry.median_ms === 'number')
+      .map(([id, entry]) => prune({ id, ...timingSummary(entry) }))
   }
 
   const cold = measurements.cold_vs_warm
@@ -314,6 +331,7 @@ function summarizeCompetitive(receipt) {
       quiet_threshold: num(machine.quiet_threshold),
     }),
     tokenize,
+    streaming: Object.keys(streaming).length ? streaming : null,
     cold_vs_warm: cold
       ? prune({
           tiny_input_bytes: num(cold.tiny_input?.bytes),

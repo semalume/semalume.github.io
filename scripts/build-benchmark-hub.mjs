@@ -85,6 +85,8 @@ const PEER_LABELS = {
   tree_sitter: 'tree-sitter',
   shiki: 'Shiki',
   syntect: 'Syntect',
+  pierre: '@pierre/highlights (WASM SIMD)',
+  rill: '@2018kguo/rill-highlight (WASM)',
 }
 
 const ENGINE_LABELS = {
@@ -182,6 +184,11 @@ function timingFields(entry) {
     min_ms: num(entry.min_ms),
     max_ms: num(entry.max_ms),
     tokens: num(entry.tokens),
+    chunk_bytes: num(entry.chunk_bytes),
+    chunks: num(entry.chunks),
+    wasm_linear_memory_bytes: num(entry.wasm_linear_memory_bytes),
+    wasm_linear_memory_peak_bytes: num(entry.wasm_linear_memory_peak_bytes),
+    wasm_linear_memory_pages: num(entry.wasm_linear_memory_pages),
     tokens_per_second: num(entry.tokens_per_second),
     mb_per_second: num(entry.mb_per_second),
   }
@@ -197,7 +204,7 @@ function collectMethodKeys(rows) {
 }
 
 function buildFreshProcessRows(competitive) {
-  const peerOrder = ['pygments', 'rouge', 'tree_sitter', 'shiki', 'syntect']
+  const peerOrder = ['pygments', 'rouge', 'tree_sitter', 'shiki', 'syntect', 'pierre', 'rill']
   return (competitive?.tokenize || []).map((row) => {
     const references = row.references || []
     const byId = new Map(references.map((reference) => [reference.id, reference]))
@@ -373,33 +380,45 @@ function buildReceiptDownloads(options, siteReceipts) {
   return entries
 }
 
-function buildPendingAxes(siteReceipts) {
+function buildPendingAxes(siteReceipts, freshRows = [], competitive = {}) {
   const engines = siteReceipts.benchmarks?.engines || {}
   const hasWasmRuntime = (engines.results || []).some((result) => result.id === 'typescript-wasm')
+  const freshPeers = new Set(
+    freshRows.flatMap((row) => (row.peers || []).filter((peer) => !peer.skipped).map((peer) => peer.id)),
+  )
+  const wasmPeers = ['pierre', 'rill'].filter((id) => freshPeers.has(id))
+  const streamingLanguages = Object.keys(competitive.streaming || {})
   return [
     {
       id: 'wasm_simd_lexers',
       label: 'WASM SIMD lexer peers',
-      group: 'Pending comparison',
-      status: 'no-receipt',
-      peers: [],
-      receipts: [],
+      group: wasmPeers.length > 0 ? 'Measured peers' : 'Pending comparison',
+      status: wasmPeers.length > 0 ? 'measured' : 'no-receipt',
+      peers: wasmPeers,
+      receipts: wasmPeers.length > 0 ? ['benchmark-competitive.json'] : [],
       detail:
-        'No checked-in receipt benchmarks third-party WASM SIMD lexers, so this hub publishes no numbers for them. ' +
-        (hasWasmRuntime
-          ? 'Semalume’s own TypeScript/wasm runtime is measured as typescript-wasm in the in-process engine and four-runtime receipts.'
-          : 'Semalume’s TypeScript/wasm runtime is not present in the engine receipt either.'),
+        wasmPeers.length > 0
+          ? 'Checked-in quiet-host competitive receipt measures @pierre/highlights (WASM SIMD) and @2018kguo/rill-highlight alongside the standard peers, with WASM linear-memory high-water marks and bundle bytes recorded. ' +
+            (hasWasmRuntime
+              ? 'Semalume’s own TypeScript/wasm runtime is measured as typescript-wasm in the in-process engine and four-runtime receipts.'
+              : 'Semalume’s TypeScript/wasm runtime is not present in the engine receipt.')
+          : 'No checked-in receipt benchmarks third-party WASM SIMD lexers, so this hub publishes no numbers for them. ' +
+            (hasWasmRuntime
+              ? 'Semalume’s own TypeScript/wasm runtime is measured as typescript-wasm in the in-process engine and four-runtime receipts.'
+              : 'Semalume’s TypeScript/wasm runtime is not present in the engine receipt either.'),
     },
     {
       id: 'streaming_workloads',
       label: 'Streaming workloads',
-      group: 'Pending comparison',
-      status: 'no-receipt',
-      peers: [],
-      receipts: [],
+      group: streamingLanguages.length > 0 ? 'Measured workloads' : 'Pending comparison',
+      status: streamingLanguages.length > 0 ? 'measured' : 'no-receipt',
+      peers: streamingLanguages.length > 0 ? ['pierre', 'rill', 'shiki', 'pygments', 'rouge'] : [],
+      receipts: streamingLanguages.length > 0 ? ['benchmark-competitive.json'] : [],
       detail:
-        'No checked-in receipt measures chunked or streaming tokenization latency, memory, or throughput. ' +
-        'The receipts currently cover whole-document tokenization, incremental reparse, and warm/cold startup.',
+        streamingLanguages.length > 0
+          ? `Checked-in quiet-host competitive receipt measures chunked LLM-fence streaming workloads for ${streamingLanguages.join(', ')}: per-chunk latency, TTFT, round totals, throughput and memory across Semalume runtimes and peers.`
+          : 'No checked-in receipt measures chunked or streaming tokenization latency, memory, or throughput. ' +
+            'The receipts currently cover whole-document tokenization, incremental reparse, and warm/cold startup.',
     },
     {
       id: 'agent_workloads',
@@ -613,7 +632,7 @@ function buildHub(options) {
       detail:
         'Cross-runtime token-stream parity, full-registry digest parity, formatting, LSP, semantic-lint and SMP conformance receipts.',
     },
-    ...buildPendingAxes(siteReceipts),
+    ...buildPendingAxes(siteReceipts, freshRows, competitive),
   ]
 
   const downloads = buildReceiptDownloads(options, siteReceipts)
@@ -706,6 +725,10 @@ function buildHub(options) {
       runtimes: competitive.cold_vs_warm?.runtimes || [],
     },
     runtimes_json: competitive.runtimes_json || null,
+    streaming: {
+      receipt: 'benchmark-competitive.json',
+      languages: competitive.streaming || null,
+    },
     payload,
     coverage,
     downloads,
