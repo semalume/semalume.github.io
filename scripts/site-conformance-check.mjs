@@ -23,14 +23,22 @@
 //   -h, --help         Show this help.
 //
 // Baseline enforced:
-//   1. Required routes serve content: /, /privacy/, /terms/, /data/, 404
-//      handling, sitemap, robots, and the NewsML-G2 feed.
+//   1. Required routes serve content: /, /privacy/, /terms/, /data/, /status/,
+//      /benchmarks/, /case-studies/, /adoption/, 404 handling, sitemap,
+//      robots, and the NewsML-G2 feed.
 //   2. Home page carries the network chrome: Ribose attribution, copyright,
 //      ribose.com link, GitHub link, theme toggle, mobile nav, content
 //      license link.
 //   3. The /data page and published registry index, bundle manifests and
 //      tarballs are present, parse, and match their recorded checksums.
-//   4. Internal links resolve: every local href in the built HTML maps to a
+//   4. The benchmark hub, case studies, and adoption pages carry their
+//      receipt-derived content (methodology/quiet-host labels, required peer
+//      comparisons, no-receipt axes, copy-ready quickstarts, privacy policy,
+//      downloadable receipt links) and JSON-LD structured data.
+//   5. The sitemap lists the proof pages and each new page carries the
+//      expected JSON-LD types (Dataset/FAQPage, CollectionPage/ItemList/
+//      TechArticle).
+//   6. Internal links resolve: every local href in the built HTML maps to a
 //      file (directory mode) or returns a non-error response (URL mode).
 
 import { createHash } from "node:crypto";
@@ -73,6 +81,21 @@ const REQUIRED_ROUTES = [
     label: "/status/ (status & receipts)",
     routes: ["/status/", "/status"],
   },
+  {
+    id: "benchmarks",
+    label: "/benchmarks/ (benchmark comparison hub)",
+    routes: ["/benchmarks/", "/benchmarks"],
+  },
+  {
+    id: "case-studies",
+    label: "/case-studies/ (case studies)",
+    routes: ["/case-studies/", "/case-studies"],
+  },
+  {
+    id: "adoption",
+    label: "/adoption/ (adoption metrics)",
+    routes: ["/adoption/", "/adoption"],
+  },
 ];
 
 const MAX_REPORTED_BROKEN = 25;
@@ -80,6 +103,19 @@ const GROUP_ROUTES = "Required routes";
 const GROUP_ELEMENTS = "Home page elements";
 const GROUP_LINKS = "Internal link integrity";
 const GROUP_DATA = "Data distribution";
+const GROUP_HUB = "Benchmark hub";
+const GROUP_CASES = "Case studies";
+const GROUP_ADOPTION = "Adoption metrics";
+const GROUP_SEO = "Structured data & sitemap";
+const SITEMAP_ROUTES = [
+  "/",
+  "/benchmarks/",
+  "/case-studies/",
+  "/adoption/",
+  "/use-cases/",
+  "/why-semalume/",
+  "/status/",
+];
 
 const results = [];
 const context = { mode: null, target: null, origin: null };
@@ -668,6 +704,187 @@ function checkDataPageContent(html) {
   }
 }
 
+function checkBenchmarkHubContent(html) {
+  const text = htmlToText(html);
+  const hrefs = extractHrefs(html);
+  if (/id="benchmark-provenance"/.test(html) && /quiet_host/.test(text) && /(quiet host|contended host|quiet-host unknown)/i.test(text)) {
+    pass(GROUP_HUB, "benchmark hub publishes methodology and quiet-host labels");
+  } else {
+    fail(GROUP_HUB, "benchmark hub publishes methodology and quiet-host labels", "provenance section or quiet-host label missing");
+  }
+  const peers = ["Pygments", "Rouge", "tree-sitter", "Shiki", "Syntect"];
+  const missingPeers = peers.filter((peer) => !text.includes(peer));
+  if (missingPeers.length === 0) {
+    pass(GROUP_HUB, "benchmark hub compares Pygments, Rouge, tree-sitter, Shiki and Syntect", "all peers present");
+  } else {
+    fail(GROUP_HUB, "benchmark hub compares Pygments, Rouge, tree-sitter, Shiki and Syntect", `missing: ${missingPeers.join(", ")}`);
+  }
+  const pending = ["WASM SIMD lexer", "Streaming workloads", "Agent workloads"];
+  const missingPending = pending.filter((label) => !text.includes(label));
+  if (missingPending.length === 0 && /no receipt/i.test(text)) {
+    pass(GROUP_HUB, "benchmark hub marks no-receipt axes (WASM SIMD lexers, streaming, agent workloads)");
+  } else {
+    fail(GROUP_HUB, "benchmark hub marks no-receipt axes (WASM SIMD lexers, streaming, agent workloads)", `missing: ${missingPending.join(", ")}`);
+  }
+  const hasIndex = hrefs.some((href) => href === "/receipts/index.json");
+  const receiptHrefs = hrefs.filter((href) => /^\/receipts\/(benchmark-competitive|benchmark-warm|benchmark-json|incremental-benchmark|load-budget)\.json$/.test(href));
+  if (hasIndex && receiptHrefs.length >= 5) {
+    pass(GROUP_HUB, "benchmark hub links downloadable receipts and the receipt index", `${receiptHrefs.length} receipt links`);
+  } else {
+    fail(GROUP_HUB, "benchmark hub links downloadable receipts and the receipt index", `index=${hasIndex}, links=${receiptHrefs.length}`);
+  }
+  const types = ["Dataset", "FAQPage", "WebPage"];
+  const missingTypes = types.filter((type) => !new RegExp(`"@type"\\s*:\\s*"${type}"`).test(html));
+  if (missingTypes.length === 0) {
+    pass(GROUP_HUB, "benchmark hub embeds Dataset + FAQPage JSON-LD", types.join(", "));
+  } else {
+    fail(GROUP_HUB, "benchmark hub embeds Dataset + FAQPage JSON-LD", `missing: ${missingTypes.join(", ")}`);
+  }
+  if (/id="benchmark-pending"/.test(html) && /id="benchmark-downloads"/.test(html) && /id="benchmark-faq"/.test(html)) {
+    pass(GROUP_HUB, "benchmark hub has pending, FAQ and downloads sections");
+  } else {
+    fail(GROUP_HUB, "benchmark hub has pending, FAQ and downloads sections", "section ids missing");
+  }
+}
+
+function checkCaseStudiesContent(html) {
+  const text = htmlToText(html);
+  const hrefs = extractHrefs(html);
+  const storyCount = (html.match(/class="case-study\b/g) || []).length;
+  if (storyCount >= 2) {
+    pass(GROUP_CASES, "case studies page renders at least two stories", `${storyCount} stories`);
+  } else {
+    fail(GROUP_CASES, "case studies page renders at least two stories", `${storyCount} stories`);
+  }
+  const codeBlocks = (html.match(/<div\b[^>]*\bdata-codeblock\b[^>]*>/g) || []).length;
+  const copyButtons = (html.match(/<button\b[^>]*\bdata-copy-code\b[^>]*>/g) || []).length;
+  const hasQuickstart = /semalume-rs mcp/.test(text) && /BundleLoader\.fromUrl/.test(text) && /semalume data lock/.test(text);
+  if (codeBlocks >= 4 && copyButtons === codeBlocks && hasQuickstart) {
+    pass(GROUP_CASES, "case studies quickstarts are copy-ready code blocks", `${codeBlocks} blocks, ${copyButtons} copy buttons`);
+  } else {
+    fail(GROUP_CASES, "case studies quickstarts are copy-ready code blocks", `blocks=${codeBlocks}, buttons=${copyButtons}, quickstart=${hasQuickstart}`);
+  }
+  const hasRepoLinks = hrefs.some((href) => /^https:\/\/github\.com\/semalume\//.test(href));
+  const hasDocsLink = hrefs.some((href) => href === "/docs/" || href.startsWith("/docs/#"));
+  if (hasRepoLinks && hasDocsLink) {
+    pass(GROUP_CASES, "case studies link docs and semalume repositories");
+  } else {
+    fail(GROUP_CASES, "case studies link docs and semalume repositories", `repo=${hasRepoLinks}, docs=${hasDocsLink}`);
+  }
+  const types = ["CollectionPage", "ItemList", "TechArticle"];
+  const missingTypes = types.filter((type) => !new RegExp(`"@type"\\s*:\\s*"${type}"`).test(html));
+  if (missingTypes.length === 0) {
+    pass(GROUP_CASES, "case studies embeds CollectionPage + ItemList + TechArticle JSON-LD", types.join(", "));
+  } else {
+    fail(GROUP_CASES, "case studies embeds CollectionPage + ItemList + TechArticle JSON-LD", `missing: ${missingTypes.join(", ")}`);
+  }
+}
+
+function checkAdoptionContent(html) {
+  const text = htmlToText(html);
+  const hrefs = extractHrefs(html);
+  if (/id="adoption-panel"/.test(html) && /id="adoption-methodology"/.test(html)) {
+    pass(GROUP_ADOPTION, "adoption page renders panel and methodology sections");
+  } else {
+    fail(GROUP_ADOPTION, "adoption page renders panel and methodology sections", "panel or methodology id missing");
+  }
+  const registries = ["npm", "PyPI", "RubyGems", "crates.io"];
+  const missing = registries.filter((name) => !text.includes(name));
+  if (missing.length === 0) {
+    pass(GROUP_ADOPTION, "adoption panel lists every package registry", registries.join(", "));
+  } else {
+    fail(GROUP_ADOPTION, "adoption panel lists every package registry", `missing: ${missing.join(", ")}`);
+  }
+  if (/no analytics scripts/i.test(text) && /no cookies/i.test(text) && /no IP/i.test(text)) {
+    pass(GROUP_ADOPTION, "adoption page states the privacy-friendly measurement policy");
+  } else {
+    fail(GROUP_ADOPTION, "adoption page states the privacy-friendly measurement policy", "privacy statement missing");
+  }
+  if (hrefs.some((href) => href === "/receipts/adoption-metrics.json") && hrefs.some((href) => href === "/privacy/")) {
+    pass(GROUP_ADOPTION, "adoption page links the snapshot receipt and privacy policy");
+  } else {
+    fail(GROUP_ADOPTION, "adoption page links the snapshot receipt and privacy policy");
+  }
+  const types = ["WebPage", "Dataset"];
+  const missingTypes = types.filter((type) => !new RegExp(`"@type"\\s*:\\s*"${type}"`).test(html));
+  if (missingTypes.length === 0) {
+    pass(GROUP_ADOPTION, "adoption page embeds Dataset JSON-LD", types.join(", "));
+  } else {
+    fail(GROUP_ADOPTION, "adoption page embeds Dataset JSON-LD", `missing: ${missingTypes.join(", ")}`);
+  }
+}
+
+function parseSitemapLocs(xml) {
+  const locs = [];
+  for (const match of String(xml).matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)) {
+    locs.push(decodeEntities(match[1]));
+  }
+  return locs;
+}
+
+function checkSitemapFilesystem(root) {
+  const indexFile = ["sitemap-index.xml", "sitemap.xml"]
+    .map((name) => join(root, name))
+    .find((path) => existsSync(path));
+  if (!indexFile) {
+    fail(GROUP_SEO, "sitemap lists benchmark hub, case studies and adoption routes", "no sitemap-index.xml or sitemap.xml");
+    return;
+  }
+  const pending = [indexFile];
+  const seen = new Set();
+  const urls = [];
+  while (pending.length > 0) {
+    const file = pending.pop();
+    if (seen.has(file)) continue;
+    seen.add(file);
+    let locs = [];
+    try {
+      locs = parseSitemapLocs(readFileSync(file, "utf8"));
+    } catch {
+      continue;
+    }
+    for (const loc of locs) {
+      let pathname = null;
+      try {
+        pathname = new URL(loc).pathname;
+      } catch {
+        continue;
+      }
+      if (/sitemap[^/]*\.xml$/i.test(pathname)) {
+        const child = join(root, safeDecode(pathname).replace(/^\/+/, ""));
+        if (existsSync(child)) pending.push(child);
+      } else {
+        urls.push(pathname);
+      }
+    }
+  }
+  const missing = SITEMAP_ROUTES.filter((route) => !urls.includes(route));
+  if (missing.length === 0) {
+    pass(GROUP_SEO, "sitemap lists benchmark hub, case studies and adoption routes", `${urls.length} URLs`);
+  } else {
+    fail(GROUP_SEO, "sitemap lists benchmark hub, case studies and adoption routes", `missing: ${missing.join(", ")}`);
+  }
+  const types = ["Dataset", "FAQPage", "ItemList", "TechArticle"];
+  const missingTypes = [];
+  for (const rel of ["benchmarks/index.html", "case-studies/index.html", "adoption/index.html"]) {
+    const file = join(root, rel);
+    if (!existsSync(file)) {
+      missingTypes.push(`${rel} missing`);
+      continue;
+    }
+    const html = readFileSync(file, "utf8");
+    const expected = rel === "benchmarks/index.html" ? ["Dataset", "FAQPage"] : rel === "case-studies/index.html" ? ["CollectionPage", "ItemList", "TechArticle"] : ["Dataset"];
+    for (const type of expected) {
+      if (!new RegExp(`"@type"\\s*:\\s*"${type}"`).test(html)) missingTypes.push(`${rel}: ${type}`);
+    }
+  }
+  if (missingTypes.length === 0) {
+    pass(GROUP_SEO, "new pages carry JSON-LD structured data across pages", types.join(", "));
+  } else {
+    fail(GROUP_SEO, "new pages carry JSON-LD structured data across pages", `missing: ${missingTypes.join(", ")}`);
+  }
+}
+
 function checkDataAssetsFilesystem(root) {
   const indexPath = findFsFile(root, "/data/index.json");
   if (!indexPath) {
@@ -785,6 +1002,9 @@ function checkFilesystem() {
 
   let homeHtml = null;
   let dataHtml = null;
+  let benchmarksHtml = null;
+  let caseStudiesHtml = null;
+  let adoptionHtml = null;
   for (const spec of REQUIRED_ROUTES) {
     if (spec.kind === "404") {
       const file = findFsFile(root, "/404.html");
@@ -822,6 +1042,15 @@ function checkFilesystem() {
       if (spec.id === "data") {
         dataHtml = readFileSync(found.file, "utf8");
       }
+      if (spec.id === "benchmarks") {
+        benchmarksHtml = readFileSync(found.file, "utf8");
+      }
+      if (spec.id === "case-studies") {
+        caseStudiesHtml = readFileSync(found.file, "utf8");
+      }
+      if (spec.id === "adoption") {
+        adoptionHtml = readFileSync(found.file, "utf8");
+      }
     } else {
       fail(
         GROUP_ROUTES,
@@ -847,6 +1076,22 @@ function checkFilesystem() {
     skip(GROUP_DATA, "data page content checks", "data page missing or empty");
   }
   checkDataAssetsFilesystem(root);
+  if (benchmarksHtml) {
+    checkBenchmarkHubContent(benchmarksHtml);
+  } else {
+    skip(GROUP_HUB, "benchmark hub content checks", "benchmark hub page missing or empty");
+  }
+  if (caseStudiesHtml) {
+    checkCaseStudiesContent(caseStudiesHtml);
+  } else {
+    skip(GROUP_CASES, "case studies content checks", "case studies page missing or empty");
+  }
+  if (adoptionHtml) {
+    checkAdoptionContent(adoptionHtml);
+  } else {
+    skip(GROUP_ADOPTION, "adoption page content checks", "adoption page missing or empty");
+  }
+  checkSitemapFilesystem(root);
 
   if (homeHtml) {
     const crawl = crawlFilesystem(root, origin);
@@ -881,6 +1126,50 @@ function checkFilesystem() {
       "internal link integrity",
       "home page missing; crawl skipped",
     );
+  }
+}
+
+async function checkSitemapRemote(base) {
+  const pending = [new URL("/sitemap-index.xml", base), new URL("/sitemap.xml", base)];
+  const seen = new Set();
+  const urls = [];
+  let indexFound = false;
+  while (pending.length > 0 && seen.size < 20) {
+    const url = pending.pop();
+    if (seen.has(url.href)) continue;
+    seen.add(url.href);
+    let xml = null;
+    try {
+      const response = await fetchWithTimeout(url, timeout);
+      if (!response.ok) {
+        await discardBody(response);
+        continue;
+      }
+      if (!indexFound) indexFound = true;
+      xml = await response.text();
+    } catch {
+      continue;
+    }
+    for (const loc of parseSitemapLocs(xml)) {
+      let target;
+      try {
+        target = new URL(loc);
+      } catch {
+        continue;
+      }
+      if (/sitemap[^/]*\.xml$/i.test(target.pathname)) pending.push(target);
+      else urls.push(target.pathname);
+    }
+  }
+  if (!indexFound) {
+    fail(GROUP_SEO, "sitemap lists benchmark hub, case studies and adoption routes", "sitemap fetch failed");
+    return;
+  }
+  const missing = SITEMAP_ROUTES.filter((route) => !urls.includes(route));
+  if (missing.length === 0) {
+    pass(GROUP_SEO, "sitemap lists benchmark hub, case studies and adoption routes", `${urls.length} URLs`);
+  } else {
+    fail(GROUP_SEO, "sitemap lists benchmark hub, case studies and adoption routes", `missing: ${missing.join(", ")}`);
   }
 }
 
@@ -1160,6 +1449,9 @@ async function checkRemote() {
 
   let homeHtml = null;
   let dataHtml = null;
+  let benchmarksHtml = null;
+  let caseStudiesHtml = null;
+  let adoptionHtml = null;
   for (const spec of REQUIRED_ROUTES) {
     if (spec.kind === "404") {
       const outcome = await probe404(base);
@@ -1180,6 +1472,9 @@ async function checkRemote() {
       );
       if (spec.id === "home") homeHtml = outcome.body;
       if (spec.id === "data") dataHtml = outcome.body;
+      if (spec.id === "benchmarks") benchmarksHtml = outcome.body;
+      if (spec.id === "case-studies") caseStudiesHtml = outcome.body;
+      if (spec.id === "adoption") adoptionHtml = outcome.body;
     } else {
       fail(GROUP_ROUTES, spec.label, outcome.detail);
     }
@@ -1234,6 +1529,22 @@ async function checkRemote() {
     skip(GROUP_DATA, "data page content checks", "data page missing or empty");
   }
   await checkDataAssetsRemote(base);
+  if (benchmarksHtml) {
+    checkBenchmarkHubContent(benchmarksHtml);
+  } else {
+    skip(GROUP_HUB, "benchmark hub content checks", "benchmark hub page missing or empty");
+  }
+  if (caseStudiesHtml) {
+    checkCaseStudiesContent(caseStudiesHtml);
+  } else {
+    skip(GROUP_CASES, "case studies content checks", "case studies page missing or empty");
+  }
+  if (adoptionHtml) {
+    checkAdoptionContent(adoptionHtml);
+  } else {
+    skip(GROUP_ADOPTION, "adoption content checks", "adoption page missing or empty");
+  }
+  await checkSitemapRemote(base);
 }
 
 // ---------------------------------------------------------------------------

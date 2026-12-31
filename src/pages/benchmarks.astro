@@ -1,0 +1,981 @@
+---
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import Base from '../layouts/Base.astro'
+
+const siteRoot = process.cwd()
+const hub = JSON.parse(readFileSync(join(siteRoot, 'src/data/benchmark-hub.json'), 'utf8'))
+const siteOrigin = (Astro.site ?? new URL('https://www.semalume.org')).origin
+const siteUrl = `${siteOrigin}/benchmarks/`
+
+const provenance = hub.provenance
+const fresh = hub.fresh_process
+const warm = hub.warm
+const engines = hub.engines
+const memory = hub.memory
+const incremental = hub.incremental
+const coldStart = hub.cold_start
+const runtimesJson = hub.runtimes_json
+const payload = hub.payload
+const coverage = hub.coverage
+const downloads = hub.downloads || []
+const pendingAxes = (hub.axes || []).filter((axis: any) => axis.status === 'no-receipt')
+
+const formatCount = (value: any) => (value === null || value === undefined ? '—' : Number(value).toLocaleString('en-US'))
+const formatBytes = (bytes: any) => {
+  if (bytes === null || bytes === undefined) return '—'
+  if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(2)} MB`
+  if (bytes >= 1024) return `${(bytes / 1024).toFixed(1)} KB`
+  return `${bytes} B`
+}
+const formatMs = (value: any) => {
+  if (value === null || value === undefined) return '—'
+  const n = Number(value)
+  if (!Number.isFinite(n)) return '—'
+  if (n >= 1000) return `${(n / 1000).toFixed(2)} s`
+  if (n >= 10) return `${n.toFixed(1)} ms`
+  if (n >= 1) return `${n.toFixed(2)} ms`
+  return `${n.toFixed(3)} ms`
+}
+const formatUs = (value: any) => {
+  if (value === null || value === undefined) return '—'
+  const n = Number(value)
+  if (!Number.isFinite(n)) return '—'
+  return n >= 1000 ? `${(n / 1000).toFixed(2)} ms` : `${n.toFixed(1)} µs`
+}
+const formatRate = (value: any) =>
+  value === null || value === undefined ? '—' : `${formatCount(Math.round(Number(value)))} tok/s`
+const formatMb = (value: any) =>
+  value === null || value === undefined ? '—' : `${Number(value).toFixed(Number(value) >= 1 ? 2 : 3)} MB/s`
+const formatFactor = (value: any) =>
+  value === null || value === undefined ? '—' : `${Number(value).toFixed(Number(value) >= 1 ? 2 : 3)}×`
+const formatPercent = (value: any) =>
+  value === null || value === undefined ? '—' : `${(Number(value) * 100).toFixed(1)}%`
+const formatSha = (value: any) => (typeof value === 'string' ? value.slice(0, 20) + '…' : '—')
+const formatDate = (value: any) => (typeof value === 'string' ? value.slice(0, 10) : '—')
+const formatLoad = (values: any) =>
+  Array.isArray(values) && values.length > 0 ? values.map((v: any) => Number(v).toFixed(2)).join(', ') : '—'
+const formatMetric = (key: string, value: any) => {
+  if (typeof value === 'boolean') return value ? 'yes' : 'no'
+  if (typeof value !== 'number') return String(value)
+  if (key.endsWith('_ms')) return formatMs(value)
+  if (/speedup/.test(key)) return formatFactor(value)
+  if (key.includes('bytes')) return formatBytes(value)
+  return formatCount(value)
+}
+const memoryKindLabel = (kind: string) => (kind === 'peak_rss' ? 'peak RSS' : kind === 'rss_snapshot' ? 'RSS snapshot' : kind)
+
+const peerLabels: Record<string, string> = {
+  pygments: 'Pygments',
+  rouge: 'Rouge',
+  tree_sitter: 'tree-sitter',
+  shiki: 'Shiki',
+  syntect: 'Syntect',
+  typescript_wasm: 'Semalume TypeScript/wasm',
+  ruby_magnus: 'Semalume Ruby',
+  python_pyo3: 'Semalume Python',
+  prism: 'Prism',
+  lezer: 'Lezer',
+}
+const peerLabel = (id: string) => peerLabels[id] || id
+const peerKind: Record<string, string> = {}
+for (const row of fresh.rows || []) {
+  for (const peer of row.peers || []) if (!peer.skipped && peer.kind && !peerKind[peer.id]) peerKind[peer.id] = peer.kind
+}
+const peerColumnLabel = (id: string) => (peerKind[id] ? `${peerLabel(id)} · ${peerKind[id]}` : peerLabel(id))
+
+const conformanceLabels: Record<string, string> = {
+  format: 'Formatting',
+  lsp: 'LSP',
+  'semantic-lint': 'Semantic lint',
+  smp: 'SMP',
+}
+const conformanceTarget = (target: any): string => {
+  if (!target) return ''
+  const parts: string[] = []
+  if (target.lsp_target) parts.push(`LSP ${target.lsp_target}${target.lsp319_gated ? ' · 3.19 gated' : ''}`)
+  if (target.protocol) parts.push(`${String(target.protocol).toUpperCase()} ${target.protocol_version || ''}`.trim())
+  if (target.profile) parts.push(`${target.profile}${target.language ? ` (${target.language})` : ''}`)
+  return parts.join(' · ')
+}
+
+const quietKnown = typeof provenance.quiet_host === 'boolean'
+const quietLabel = quietKnown ? (provenance.quiet_host ? 'quiet host' : 'contended host') : 'quiet-host unknown'
+
+const faqs = [
+  {
+    q: 'Where do the numbers on this page come from?',
+    a:
+      'Every figure is read from the checked-in receipt snapshots under src/data/grammars-receipts/, src/data/runtime-receipts/ and src/data/site-receipts.json by scripts/build-benchmark-hub.mjs. The generated hub records each receipt sha256, and npm run check:benchmark-hub fails the build when a receipt, the hub data, or a downloadable receipt copy drifts.',
+  },
+  {
+    q: 'What does the quiet-host label mean?',
+    a: quietKnown
+      ? `The competitive receipt samples the host load average before and after the run and marks the host quiet only when it stays below the receipt threshold. This run records quiet_host: ${provenance.quiet_host} with load average ${formatLoad(provenance.load_average_start)} → ${formatLoad(provenance.load_average_end)} against a threshold of ${provenance.quiet_threshold ?? '—'}. Timings taken on a contended host are published as recorded and should be read as conservative.`
+      : 'The competitive receipt records the load average before and after the run together with a quiet_host flag and threshold. This snapshot does not carry a quiet-host flag, so no quiet-host claim is made.',
+  },
+  {
+    q: 'Why does the fresh-process CLI trail the reference lexers?',
+    a:
+      'The Semalume column is a fresh CLI process per run: it includes process startup, artifact JSON load, tokenization and output serialization. The Pygments, Rouge, tree-sitter, Shiki and Syntect reference timings are in-process warm runs after warmup. The receipt records this limitation and publishes the comparison conservatively; the in-process engine receipt isolates engine time.',
+  },
+  {
+    q: 'Are tree-sitter and Lezer compared on token counts?',
+    a:
+      'No. The receipts label tree-sitter and Lezer as parser-only or parser-plus-highlight baselines. Timings are compared within the same kind; different engines produce different token counts, so token counts are recorded but not compared.',
+  },
+  {
+    q: 'How is memory measured?',
+    a:
+      'The receipts record process high-water RSS captured from the child process with /usr/bin/time where available, otherwise a runtime-reported RSS snapshot. Per-allocation memory, allocation counts and GC/allocator detail are not measured.',
+  },
+  {
+    q: 'How can I reproduce or download the receipts?',
+    a:
+      'Download any receipt from the downloads section below, or fetch /receipts/index.json, which lists every receipt with its sha256 and size. Refresh the source snapshots from sibling checkouts with npm run receipts:sync and npm run receipts:sync:runtime, then rebuild with npm run build:receipts and npm run build:benchmark-hub. The canonical receipts live in the semalume/grammars and semalume/semalume-rs repositories.',
+  },
+  {
+    q: 'Which comparison axes have no receipt yet?',
+    a:
+      `${pendingAxes.map((axis: any) => axis.label).join(', ') || 'None'} do not have checked-in receipts yet. ` +
+      'The hub lists them as no-receipt axes and publishes no numbers for them until a receipt exists.',
+  },
+]
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': siteUrl,
+      name: 'Benchmark comparison hub',
+      description:
+        'Semalume benchmark comparison hub generated from checked-in receipts: fresh-process and warm tokenization against Pygments, Rouge, tree-sitter, Shiki and Syntect, in-process engines, memory, incremental reparse, payload, parity, and explicit no-receipt axes.',
+      url: siteUrl,
+      isPartOf: { '@type': 'WebSite', name: 'Semalume', url: `${siteOrigin}/` },
+      about: { '@id': `${siteUrl}#dataset` },
+      publisher: { '@type': 'Organization', name: 'Semalume', url: `${siteOrigin}/` },
+    },
+    {
+      '@type': 'Dataset',
+      '@id': `${siteUrl}#dataset`,
+      name: 'Semalume benchmark comparison receipts',
+      description:
+        'Normalised benchmark comparison dataset generated from checked-in semalume/grammars and semalume/semalume-rs receipts, with methodology and quiet-host labels and downloadable receipt files.',
+      url: siteUrl,
+      creator: { '@type': 'Organization', name: 'Semalume', url: `${siteOrigin}/` },
+      license: 'https://creativecommons.org/licenses/by/4.0/',
+      isAccessibleForFree: true,
+      dateModified: provenance.measured_at || undefined,
+      variableMeasured: (hub.axes || []).map((axis: any) => axis.label),
+      distribution: [
+        {
+          '@type': 'DataDownload',
+          name: 'Receipt index (all downloadable receipts with sha256)',
+          contentUrl: `${siteOrigin}/receipts/index.json`,
+          encodingFormat: 'application/json',
+        },
+        ...downloads
+          .filter((entry: any) => entry.section === 'benchmark' || entry.section === 'parity')
+          .map((entry: any) => ({
+            '@type': 'DataDownload',
+            name: entry.label,
+            contentUrl: `${siteOrigin}${entry.path}`,
+            encodingFormat: entry.file.endsWith('.json') ? 'application/json' : 'text/plain',
+          })),
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${siteUrl}#faq`,
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a },
+      })),
+    },
+  ],
+}
+---
+
+<Base
+  title="Benchmark comparison hub"
+  description="Semalume benchmark comparison hub generated from checked-in receipts: fresh-process and warm tokenization vs Pygments, Rouge, tree-sitter, Shiki and Syntect, in-process engines, memory, incremental reparse, payload budgets, parity, methodology and quiet-host labels, and downloadable receipts."
+  jsonLd={jsonLd}
+>
+  <section class="py-16">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">BENCHMARK COMPARISON HUB</p>
+    <h1 class="mt-3 max-w-4xl text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+      Benchmarks you can check.
+    </h1>
+    <p class="mt-5 max-w-3xl text-lg leading-8 text-mist-300">
+      Every number on this page is generated from checked-in benchmark and conformance receipts. The
+      methodology and quiet-host labels come from the receipts themselves, each downloadable receipt is
+      pinned by SHA-256, and comparison axes without a receipt are labelled as such instead of carrying
+      a guessed number.
+    </p>
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a class="rounded-lg bg-white px-5 py-3 text-sm font-semibold text-ink-950 transition hover:bg-beam-cyan" href="#benchmark-downloads">
+        Download receipts
+      </a>
+      <a class="rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-mist-100 transition hover:border-white/30" href="#benchmark-faq">
+        Methodology &amp; FAQ
+      </a>
+      <a class="rounded-lg px-5 py-3 text-sm font-semibold text-mist-300 transition hover:text-white" href="/status/">
+        Status &amp; receipts →
+      </a>
+      <a class="rounded-lg px-5 py-3 text-sm font-semibold text-mist-300 transition hover:text-white" href="/case-studies/">
+        Case studies →
+      </a>
+      <a class="rounded-lg px-5 py-3 text-sm font-semibold text-mist-300 transition hover:text-white" href="/adoption/">
+        Adoption →
+      </a>
+    </div>
+  </section>
+
+  <section id="benchmark-provenance" class="scroll-mt-8 border-y border-white/10 py-14" aria-labelledby="provenance-heading">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-sm font-semibold tracking-widest text-beam-cyan">PROVENANCE</p>
+        <h2 id="provenance-heading" class="mt-2 text-3xl font-semibold tracking-tight text-white">Who measured what, and where.</h2>
+      </div>
+      <span
+        class:list={[
+          'inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs',
+          quietKnown && provenance.quiet_host
+            ? 'border-beam-cyan/50 text-beam-cyan'
+            : 'border-beam-pink/60 text-beam-pink',
+        ]}
+      >
+        <span
+          class="inline-block h-2 w-2 rounded-full"
+          style={`background:${quietKnown && provenance.quiet_host ? 'var(--color-beam-cyan)' : 'var(--color-beam-pink)'}`}
+        ></span>
+        {quietLabel} · quiet_host: {quietKnown ? String(provenance.quiet_host) : '—'}
+      </span>
+    </div>
+    <dl class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <dt class="font-mono text-xs uppercase tracking-widest text-mist-500">Competitive receipt measured</dt>
+        <dd class="mt-2 text-xl font-semibold text-white">{provenance.measured_at || '—'}</dd>
+        <dd class="mt-1 text-sm text-mist-500">{formatCount(provenance.iterations)} iterations · {formatCount(provenance.warmup)} warmups</dd>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <dt class="font-mono text-xs uppercase tracking-widest text-mist-500">Host load average</dt>
+        <dd class="mt-2 text-xl font-semibold text-white">{formatLoad(provenance.load_average_start)} → {formatLoad(provenance.load_average_end)}</dd>
+        <dd class="mt-1 text-sm text-mist-500">quiet threshold {provenance.quiet_threshold ?? '—'} · {quietLabel}</dd>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <dt class="font-mono text-xs uppercase tracking-widest text-mist-500">Machine</dt>
+        <dd class="mt-2 text-xl font-semibold text-white">{provenance.machine?.cpu_count ?? '—'} CPUs</dd>
+        <dd class="mt-1 break-words text-sm text-mist-500">{provenance.machine?.os || '—'}</dd>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <dt class="font-mono text-xs uppercase tracking-widest text-mist-500">Inputs</dt>
+        <dd class="mt-2 text-xl font-semibold text-white">{formatBytes(provenance.large_target_bytes)} target</dd>
+        <dd class="mt-1 text-sm text-mist-500">{(provenance.languages || []).join(', ') || '—'}</dd>
+      </div>
+    </dl>
+    <div class="mt-6 grid gap-4 lg:grid-cols-[1.05fr_0.95fr]">
+      <div class="rounded-2xl border border-white/10 bg-ink-900/60 p-6">
+        <h3 class="text-lg font-semibold text-white">Methodology labels</h3>
+        <ul class="mt-4 divide-y divide-white/10">
+          {(provenance.methodology_labels || []).map((label: any) => (
+            <li class="py-3">
+              <p class="font-mono text-xs text-beam-cyan">{label.id} · {label.method_label}</p>
+              <p class="mt-1 text-sm leading-6 text-mist-300">{label.method_detail}</p>
+            </li>
+          ))}
+        </ul>
+        {provenance.note && <p class="mt-4 text-sm leading-6 text-mist-500">{provenance.note}</p>}
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-ink-900/60 p-6">
+        <h3 class="text-lg font-semibold text-white">Recorded limitations</h3>
+        <ul class="mt-4 grid gap-2">
+          {(provenance.limitations || []).map((limitation: string) => (
+            <li class="flex gap-3 text-sm leading-6 text-mist-300">
+              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-beam-violet"></span>
+              {limitation}
+            </li>
+          ))}
+        </ul>
+        {provenance.waiver?.details && (
+          <div class="mt-4 rounded-xl border border-white/10 bg-ink-950/50 p-4">
+            <p class="font-mono text-xs uppercase tracking-widest text-mist-500">Waiver · {provenance.waiver.status || 'recorded'}</p>
+            <p class="mt-2 text-sm leading-6 text-mist-300">{provenance.waiver.details}</p>
+          </div>
+        )}
+        {(provenance.skipped || []).length > 0 && (
+          <details class="mt-4 rounded-xl border border-white/10 bg-ink-950/50 p-4">
+            <summary class="cursor-pointer text-sm font-semibold text-mist-100">
+              {provenance.skipped.length} skipped reference combinations
+            </summary>
+            <ul class="mt-3 grid gap-1.5 font-mono text-xs text-mist-500">
+              {provenance.skipped.map((entry: any) => (
+                <li><span class="text-mist-300">{entry.id}</span> — {entry.reason}</li>
+              ))}
+            </ul>
+          </details>
+        )}
+      </div>
+    </div>
+    <p class="mt-4 break-all font-mono text-xs text-mist-500">
+      site-receipts sha256 {hub.generated_from?.site_receipts_sha256 || '—'} · receipt index sha256 {hub.generated_from?.receipt_index_sha256 || '—'}
+    </p>
+  </section>
+
+  <section id="benchmark-axes" class="scroll-mt-8 border-t border-white/10 py-14" aria-labelledby="axes-heading">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">AXIS COVERAGE</p>
+    <h2 id="axes-heading" class="mt-2 text-3xl font-semibold tracking-tight text-white">Every axis, measured or marked missing.</h2>
+    <p class="mt-4 max-w-3xl leading-7 text-mist-300">
+      The matrix below is generated from the hub dataset. A measured axis points at its receipt; an axis
+      without a checked-in receipt is shown as <span class="font-mono text-xs text-beam-pink">no receipt</span>
+      and publishes no numbers.
+    </p>
+    <div class="mt-8 overflow-x-auto rounded-2xl border border-white/10" tabindex="0" role="region" aria-label="Benchmark comparison axes and receipt coverage table">
+      <table class="w-full min-w-[56rem] border-collapse text-left text-sm">
+        <caption class="sr-only">Benchmark comparison axes, measured status, compared peers, and source receipts</caption>
+        <thead>
+          <tr class="border-b border-white/10 bg-ink-900/60 font-mono text-[11px] uppercase tracking-widest text-mist-500">
+            <th scope="col" class="px-4 py-3 font-medium">Axis</th>
+            <th scope="col" class="px-4 py-3 font-medium">Group</th>
+            <th scope="col" class="px-4 py-3 font-medium">Status</th>
+            <th scope="col" class="px-4 py-3 font-medium">Peers</th>
+            <th scope="col" class="px-4 py-3 font-medium">Receipts</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/10">
+          {(hub.axes || []).map((axis: any) => (
+            <tr class="align-top">
+              <td class="px-4 py-3">
+                <p class="font-semibold text-white">{axis.label}</p>
+                <p class="mt-1 max-w-md text-xs leading-5 text-mist-500">{axis.detail}</p>
+              </td>
+              <td class="px-4 py-3 text-xs text-mist-500">{axis.group}</td>
+              <td class="px-4 py-3">
+                <span
+                  class:list={[
+                    'inline-flex rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest',
+                    axis.status === 'measured' ? 'border-beam-cyan/50 text-beam-cyan' : 'border-beam-pink/60 text-beam-pink',
+                  ]}
+                >
+                  {axis.status === 'measured' ? 'measured' : 'no receipt'}
+                </span>
+              </td>
+              <td class="px-4 py-3">
+                <div class="flex flex-wrap gap-1.5">
+                  {(axis.peers || []).length > 0
+                    ? axis.peers.map((peer: string) => (
+                        <span class="rounded-full border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[11px] text-mist-300">{peerLabel(peer)}</span>
+                      ))
+                    : <span class="text-xs text-mist-500">—</span>}
+                </div>
+              </td>
+              <td class="px-4 py-3">
+                <div class="flex flex-wrap gap-2 font-mono text-[11px]">
+                  {(axis.receipts || []).length > 0
+                    ? axis.receipts.map((file: string) => (
+                        <a
+                          class="inline-flex min-h-6 items-center rounded-md border border-white/10 bg-white/[0.03] px-2 py-1 text-beam-cyan hover:border-beam-cyan/50 hover:text-white"
+                          href={`/receipts/${file}`}
+                        >
+                          {file}
+                        </a>
+                      ))
+                    : <span class="text-mist-500">none</span>}
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="benchmark-fresh" class="scroll-mt-8 border-t border-white/10 py-14" aria-labelledby="fresh-heading">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">FRESH-PROCESS CLI</p>
+    <h2 id="fresh-heading" class="mt-2 text-3xl font-semibold tracking-tight text-white">
+      Semalume CLI vs in-process reference lexers and highlighters.
+    </h2>
+    <p class="mt-4 max-w-3xl leading-7 text-mist-300">
+      Semalume is a fresh CLI process per run: median wall time includes process startup, artifact JSON
+      load, tokenization and stdout serialization. Reference engines are warmed in-process after warmup.
+      The ratio shown under each reference is reference median ÷ Semalume median: below 1× means the
+      reference took less time. Skips are recorded by the receipt, never filled in.
+    </p>
+    <div class="mt-4 flex flex-wrap gap-2 font-mono text-[11px] text-mist-500">
+      <span class="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1">Semalume: {fresh.rows[0]?.semalume?.method_label || 'fresh-process CLI'}</span>
+      <span class="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1">References: in-process warm</span>
+      <span class="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1">{formatCount(fresh.iterations)} iterations · {formatCount(fresh.warmup)} warmups</span>
+      <a class="rounded-full border border-[var(--color-beam-cyan)]/40 px-3 py-1 text-beam-cyan hover:text-white" href="/receipts/benchmark-competitive.json">
+        receipt sha {formatSha((downloads.find((d: any) => d.file === 'benchmark-competitive.json') || {}).sha256)}
+      </a>
+    </div>
+    <div class="mt-6 overflow-x-auto rounded-2xl border border-white/10" tabindex="0" role="region" aria-label="Fresh-process CLI tokenization comparison table">
+      <table class="w-full min-w-[72rem] border-collapse text-left text-sm">
+        <caption class="sr-only">Fresh-process Semalume CLI tokenization compared with in-process Pygments, Rouge, tree-sitter, Shiki and Syntect on corpus and large inputs</caption>
+        <thead>
+          <tr class="border-b border-white/10 bg-ink-900/60 font-mono text-[11px] uppercase tracking-widest text-mist-500">
+            <th scope="col" class="px-4 py-3 font-medium">Language</th>
+            <th scope="col" class="px-4 py-3 font-medium">Scope</th>
+            <th scope="col" class="px-4 py-3 font-medium">Input</th>
+            <th scope="col" class="px-4 py-3 font-medium">Semalume CLI</th>
+            <th scope="col" class="px-4 py-3 font-medium">Throughput</th>
+            {['pygments', 'rouge', 'tree_sitter', 'shiki', 'syntect'].map((id) => (
+              <th scope="col" class="px-4 py-3 font-medium">{peerColumnLabel(id)}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/10">
+          {(fresh.rows || []).map((row: any) => (
+            <tr class="align-top">
+              <td class="px-4 py-3 font-mono text-xs text-beam-cyan">{row.language}</td>
+              <td class="px-4 py-3 text-xs text-mist-500">{row.scope}</td>
+              <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">
+                {formatBytes(row.input_bytes)} · {formatCount(row.tokens)} tok
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">{formatMs(row.semalume?.median_ms)}</td>
+              <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">{formatRate(row.semalume?.tokens_per_second)}</td>
+              {['pygments', 'rouge', 'tree_sitter', 'shiki', 'syntect'].map((id) => {
+                const peer = (row.peers || []).find((entry: any) => entry.id === id)
+                return (
+                  <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">
+                    {!peer || peer.skipped ? (
+                      <span class="text-mist-500">skipped</span>
+                    ) : (
+                      <>
+                        <span>{formatMs(peer.median_ms)}</span>
+                        <span class="ml-2 text-mist-500">{formatFactor(peer.speedup_vs_semalume)}</span>
+                      </>
+                    )}
+                  </td>
+                )
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    {(fresh.rows || []).some((row: any) => (row.skipped || []).length > 0) && (
+      <details class="mt-4 rounded-2xl border border-white/10 bg-ink-900/60 p-5">
+        <summary class="cursor-pointer text-sm font-semibold text-mist-100">Skipped reference combinations and reasons</summary>
+        <ul class="mt-3 grid gap-1.5 font-mono text-xs text-mist-500">
+          {(fresh.rows || []).flatMap((row: any) =>
+            (row.skipped || []).map((entry: any) => (
+              <li><span class="text-mist-300">{row.language}/{row.scope}/{entry.id}</span> — {entry.reason}</li>
+            )),
+          )}
+        </ul>
+      </details>
+    )}
+  </section>
+
+  <section id="benchmark-warm" class="scroll-mt-8 border-t border-white/10 py-14" aria-labelledby="warm-heading">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">WARM IN-PROCESS</p>
+    <h2 id="warm-heading" class="mt-2 text-3xl font-semibold tracking-tight text-white">Same input, warmed in-process.</h2>
+    <p class="mt-4 max-w-3xl leading-7 text-mist-300">{warm.methodology}</p>
+    <p class="mt-2 font-mono text-xs text-mist-500">
+      {formatCount(warm.iterations)} samples per engine · {formatCount(warm.warmup)} warmups · receipt <a class="text-beam-cyan underline underline-offset-4 hover:text-white" href="/receipts/benchmark-warm.json">benchmark-warm.json</a>
+    </p>
+    <div class="mt-6 overflow-x-auto rounded-2xl border border-white/10" tabindex="0" role="region" aria-label="Warm in-process tokenization table">
+      <table class="w-full min-w-[48rem] border-collapse text-left text-sm">
+        <caption class="sr-only">Warm in-process tokenization medians for the Rust engine, Pygments and Rouge on shared large inputs</caption>
+        <thead>
+          <tr class="border-b border-white/10 bg-ink-900/60 font-mono text-[11px] uppercase tracking-widest text-mist-500">
+            <th scope="col" class="px-4 py-3 font-medium">Language</th>
+            <th scope="col" class="px-4 py-3 font-medium">Payload</th>
+            <th scope="col" class="px-4 py-3 font-medium">Rust warm</th>
+            <th scope="col" class="px-4 py-3 font-medium">Pygments</th>
+            <th scope="col" class="px-4 py-3 font-medium">Rouge</th>
+            <th scope="col" class="px-4 py-3 font-medium">vs Pygments</th>
+            <th scope="col" class="px-4 py-3 font-medium">vs Rouge</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/10">
+          {(warm.rows || []).map((row: any) => {
+            const pygments = (row.peers || []).find((peer: any) => peer.id === 'pygments')
+            const rouge = (row.peers || []).find((peer: any) => peer.id === 'rouge')
+            return (
+              <tr class="align-top">
+                <td class="px-4 py-3 font-mono text-xs text-beam-cyan">{row.language}</td>
+                <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">
+                  {formatBytes(row.input_bytes)} · {formatCount(row.tokens)} tok
+                </td>
+                <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">{formatMs(row.semalume?.median_ms)}</td>
+                <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">
+                  {pygments && !pygments.skipped ? formatMs(pygments.median_ms) : <span class="text-mist-500">skipped</span>}
+                </td>
+                <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">
+                  {rouge && !rouge.skipped ? formatMs(rouge.median_ms) : <span class="text-mist-500">skipped</span>}
+                </td>
+                <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">
+                  {pygments && !pygments.skipped ? formatFactor(pygments.speedup_vs_semalume) : <span class="text-mist-500">skipped</span>}
+                </td>
+                <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">
+                  {rouge && !rouge.skipped ? formatFactor(rouge.speedup_vs_semalume) : <span class="text-mist-500">skipped</span>}
+                </td>
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="benchmark-engines" class="scroll-mt-8 border-t border-white/10 py-14" aria-labelledby="engines-heading">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">IN-PROCESS ENGINES</p>
+    <h2 id="engines-heading" class="mt-2 text-3xl font-semibold tracking-tight text-white">
+      One JSON input, every engine and runtime.
+    </h2>
+    <p class="mt-4 max-w-3xl leading-7 text-mist-300">
+      In-process per-iteration timings on {formatBytes(engines.input?.bytes)} of {engines.language || 'source'} after
+      {' '}{formatCount(engines.warmup)} warmups and {formatCount(engines.iterations)} iterations. Time vs Rust is each
+      engine's per-iteration time divided by the Rust engine's time: 1.00× is equal, below 1× took less time.
+    </p>
+    <p class="mt-2 font-mono text-xs text-mist-500">
+      receipt <a class="text-beam-cyan underline underline-offset-4 hover:text-white" href="/receipts/benchmark-json.json">benchmark-json.json</a> ·
+      input sha256 {formatSha(engines.input?.sha256)}
+    </p>
+    <div class="mt-6 overflow-x-auto rounded-2xl border border-white/10" tabindex="0" role="region" aria-label="In-process engine comparison table">
+      <table class="w-full min-w-[44rem] border-collapse text-left text-sm">
+        <caption class="sr-only">Per-iteration in-process engine comparison on json-large.json relative to the Semalume Rust engine</caption>
+        <thead>
+          <tr class="border-b border-white/10 bg-ink-900/60 font-mono text-[11px] uppercase tracking-widest text-mist-500">
+            <th scope="col" class="px-4 py-3 font-medium">Engine</th>
+            <th scope="col" class="px-4 py-3 font-medium">Kind</th>
+            <th scope="col" class="px-4 py-3 font-medium">Per iteration</th>
+            <th scope="col" class="px-4 py-3 font-medium">Tokens</th>
+            <th scope="col" class="px-4 py-3 font-medium">Time vs Rust</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/10">
+          {(engines.rows || []).map((row: any) => (
+            <tr class="align-top">
+              <td class="px-4 py-3">
+                <p class="font-mono text-xs text-beam-cyan">{row.label}</p>
+                {row.engine && row.engine !== row.label && <p class="mt-0.5 font-mono text-[11px] text-mist-500">{row.engine}</p>}
+              </td>
+              <td class="px-4 py-3 font-mono text-[11px] text-mist-500">{row.kind || '—'}</td>
+              <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">{formatUs(row.per_iteration_us)}</td>
+              <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">{formatCount(row.tokens)}</td>
+              <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">{formatFactor(row.ratio_vs_rust)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    {engines.note && <p class="mt-4 max-w-3xl text-sm leading-6 text-mist-500">{engines.note}</p>}
+    {engines.waiver?.details && (
+      <p class="mt-3 max-w-3xl text-sm leading-6 text-mist-500">{engines.waiver.details}</p>
+    )}
+  </section>
+
+  <section id="benchmark-memory" class="scroll-mt-8 border-t border-white/10 py-14" aria-labelledby="memory-heading">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">MEMORY</p>
+    <h2 id="memory-heading" class="mt-2 text-3xl font-semibold tracking-tight text-white">Process memory, labelled by measurement kind.</h2>
+    <p class="mt-4 max-w-3xl leading-7 text-mist-300">{memory.methodology}</p>
+    <div class="mt-6 overflow-x-auto rounded-2xl border border-white/10" tabindex="0" role="region" aria-label="Process memory comparison table">
+      <table class="w-full min-w-[68rem] border-collapse text-left text-sm">
+        <caption class="sr-only">Process memory (peak RSS or runtime-reported RSS snapshot) per engine for corpus and large inputs</caption>
+        <thead>
+          <tr class="border-b border-white/10 bg-ink-900/60 font-mono text-[11px] uppercase tracking-widest text-mist-500">
+            <th scope="col" class="px-4 py-3 font-medium">Language</th>
+            <th scope="col" class="px-4 py-3 font-medium">Scope</th>
+            <th scope="col" class="px-4 py-3 font-medium">Semalume</th>
+            {['pygments', 'rouge', 'tree_sitter', 'shiki', 'syntect'].map((id) => (
+              <th scope="col" class="px-4 py-3 font-medium">{peerLabel(id)}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/10">
+          {(memory.rows || []).map((row: any) => (
+            <tr class="align-top">
+              <td class="px-4 py-3 font-mono text-xs text-beam-cyan">{row.language}</td>
+              <td class="px-4 py-3 text-xs text-mist-500">{row.scope}</td>
+              <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">
+                {row.semalume ? (
+                  <>
+                    <span>{formatBytes(row.semalume.bytes)}</span>
+                    <span class="ml-2 text-mist-500">{memoryKindLabel(row.semalume.kind)}</span>
+                  </>
+                ) : <span class="text-mist-500">—</span>}
+              </td>
+              {['pygments', 'rouge', 'tree_sitter', 'shiki', 'syntect'].map((id) => {
+                const peer = (row.peers || []).find((entry: any) => entry.id === id)
+                return (
+                  <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">
+                    {!peer || peer.skipped || !peer.memory ? (
+                      <span class="text-mist-500">{peer && !peer.skipped ? '—' : 'skipped'}</span>
+                    ) : (
+                      <>
+                        <span>{formatBytes(peer.memory.bytes)}</span>
+                        <span class="ml-2 text-mist-500">{memoryKindLabel(peer.memory.kind)}</span>
+                      </>
+                    )}
+                  </td>
+                )
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="benchmark-incremental" class="scroll-mt-8 border-t border-white/10 py-14" aria-labelledby="incremental-heading">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">INCREMENTAL &amp; STARTUP</p>
+    <h2 id="incremental-heading" class="mt-2 text-3xl font-semibold tracking-tight text-white">
+      Edits, cold starts and four runtimes.
+    </h2>
+    <p class="mt-4 max-w-3xl leading-7 text-mist-300">{incremental.methodology}</p>
+    <div class="mt-8 grid gap-5 lg:grid-cols-2">
+      <div class="rounded-2xl border border-white/10 bg-ink-900/60 p-6">
+        <h3 class="text-lg font-semibold text-white">
+          Incremental reparse <span class="text-sm font-normal text-mist-500">{incremental.language} · {formatBytes(incremental.input_bytes)} · {formatCount(incremental.input_lines)} lines</span>
+        </h3>
+        <dl class="mt-4 grid grid-cols-2 gap-3 text-sm">
+          <div><dt class="text-mist-500">Full tokenize</dt><dd class="font-mono text-mist-300">{formatMs(incremental.full_tokenize_ms)}</dd></div>
+          <div><dt class="text-mist-500">Full open (tokenize + CST)</dt><dd class="font-mono text-mist-300">{formatMs(incremental.full_open_ms)}</dd></div>
+          <div><dt class="text-mist-500">Incremental change</dt><dd class="font-mono text-beam-cyan">{formatMs(incremental.incremental_change_ms)}</dd></div>
+          <div><dt class="text-mist-500">Incremental CST</dt><dd class="font-mono text-mist-300">{formatMs(incremental.incremental_cst_ms)}</dd></div>
+          <div><dt class="text-mist-500">Speedup vs full tokenize</dt><dd class="font-mono text-mist-300">{formatFactor(incremental.change_speedup_vs_full_tokenize)}</dd></div>
+          <div><dt class="text-mist-500">Speedup vs full open</dt><dd class="font-mono text-mist-300">{formatFactor(incremental.change_speedup_vs_full_open)}</dd></div>
+          <div><dt class="text-mist-500">Diagnostics (miss / hit)</dt><dd class="font-mono text-mist-300">{formatMs(incremental.diagnostics_miss_ms)} / {formatMs(incremental.diagnostics_hit_ms)}</dd></div>
+          <div><dt class="text-mist-500">Semantic delta</dt><dd class="font-mono text-mist-300">{formatMs(incremental.semantic_delta_ms)}</dd></div>
+          <div class="col-span-2"><dt class="text-mist-500">tree-sitter-json baseline (full / incremental parse)</dt><dd class="font-mono text-mist-300">{formatMs(incremental.tree_sitter_baseline?.full_parse_ms)} / {formatMs(incremental.tree_sitter_baseline?.incremental_parse_ms)}</dd></div>
+        </dl>
+        <p class="mt-3 text-xs text-mist-500">
+          Median of {formatCount(incremental.trials)} trials · receipt <a class="text-beam-cyan underline underline-offset-4 hover:text-white" href="/receipts/incremental-benchmark.json">incremental-benchmark.json</a>
+        </p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-ink-900/60 p-6">
+        <h3 class="text-lg font-semibold text-white">
+          Cold start <span class="text-sm font-normal text-mist-500">{formatBytes(coldStart.tiny_input_bytes)} case</span>
+        </h3>
+        <dl class="mt-4 grid gap-3 text-sm">
+          <div class="flex items-baseline justify-between gap-4">
+            <dt class="text-mist-500">Rust CLI fresh process</dt>
+            <dd class="font-mono text-mist-300">{formatMs(coldStart.rust_cli_fresh_process?.median_ms)} median · first {formatMs(coldStart.rust_cli_fresh_process?.first_run_ms)}</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-4">
+            <dt class="text-mist-500">Rust CLI peak RSS</dt>
+            <dd class="font-mono text-mist-300">{formatBytes(coldStart.rust_cli_fresh_process?.peak_rss_bytes)}</dd>
+          </div>
+          {(coldStart.runtimes || []).map((runtime: any) => (
+            <div class="flex items-baseline justify-between gap-4">
+              <dt class="text-mist-500">{runtime.id}</dt>
+              <dd class="font-mono text-mist-300">init {formatMs(runtime.runtime_init_ms)} · first {formatMs(runtime.first_tokenize_ms)} · warm {formatMs(runtime.median_ms)}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="mt-3 text-xs text-mist-500">
+          Receipt <a class="text-beam-cyan underline underline-offset-4 hover:text-white" href="/receipts/benchmark-competitive.json">benchmark-competitive.json</a>
+        </p>
+      </div>
+    </div>
+    {runtimesJson && (
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-white">
+          Four runtimes, one JSON input <span class="text-sm font-normal text-mist-500">{formatBytes(runtimesJson.input_bytes)} · {formatCount(runtimesJson.iterations)} iterations after {formatCount(runtimesJson.warmup)} warmups</span>
+        </h3>
+        <div class="mt-4 overflow-x-auto rounded-2xl border border-white/10" tabindex="0" role="region" aria-label="Four runtime JSON tokenize table">
+          <table class="w-full min-w-[52rem] border-collapse text-left text-sm">
+            <caption class="sr-only">Four runtime JSON tokenize medians with throughput, resident memory and token parity against the Rust CLI</caption>
+            <thead>
+              <tr class="border-b border-white/10 bg-ink-900/60 font-mono text-[11px] uppercase tracking-widest text-mist-500">
+                <th scope="col" class="px-4 py-3 font-medium">Runtime</th>
+                <th scope="col" class="px-4 py-3 font-medium">Method</th>
+                <th scope="col" class="px-4 py-3 font-medium">Median</th>
+                <th scope="col" class="px-4 py-3 font-medium">Throughput</th>
+                <th scope="col" class="px-4 py-3 font-medium">Memory</th>
+                <th scope="col" class="px-4 py-3 font-medium">Tokens match Rust CLI</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10">
+              {(runtimesJson.runtimes || []).map((runtime: any) => (
+                <tr class="align-top">
+                  <td class="px-4 py-3 font-mono text-xs text-beam-cyan">{runtime.id}</td>
+                  <td class="px-4 py-3 font-mono text-[11px] text-mist-500">{runtime.method}</td>
+                  <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">{formatMs(runtime.median_ms)}</td>
+                  <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">{formatRate(runtime.tokens_per_second)}</td>
+                  <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">
+                    {runtime.id === 'rust-cli'
+                      ? `${formatBytes(runtime.peak_rss_bytes)} (peak RSS)`
+                      : `${formatBytes(runtime.rss_bytes)} (RSS snapshot)`}
+                  </td>
+                  <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">
+                    {runtime.id === 'rust-cli' ? 'baseline' : runtime.tokens_match_rust_cli === true ? 'yes' : runtime.tokens_match_rust_cli === false ? 'no' : '—'}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    )}
+  </section>
+
+  <section id="benchmark-payload" class="scroll-mt-8 border-t border-white/10 py-14" aria-labelledby="payload-heading">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">PAYLOAD &amp; DISTRIBUTION</p>
+    <h2 id="payload-heading" class="mt-2 text-3xl font-semibold tracking-tight text-white">What ships with the artifacts.</h2>
+    <div class="mt-8 grid gap-5 lg:grid-cols-2">
+      <div class="rounded-2xl border border-white/10 bg-ink-900/60 p-6">
+        <h3 class="text-lg font-semibold text-white">Runtime payload budget</h3>
+        <dl class="mt-4 grid gap-3 text-sm">
+          <div class="flex items-baseline justify-between gap-4">
+            <dt class="text-mist-500">Runtime artifacts ({formatCount(payload.runtime_artifact?.files)} files)</dt>
+            <dd class="font-mono text-mist-300">{formatBytes(payload.runtime_artifact?.bytes)} · {formatPercent(payload.runtime_artifact?.reduction_ratio)} of {formatBytes(payload.runtime_artifact?.baseline_bytes)} baseline</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-4">
+            <dt class="text-mist-500">Mean bytes per language</dt>
+            <dd class="font-mono text-mist-300">{formatBytes(payload.runtime_artifact?.bytes_per_language_mean)}</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-4">
+            <dt class="text-mist-500">Metadata sidecar ({formatCount(payload.metadata_sidecar?.files)} files)</dt>
+            <dd class="font-mono text-mist-300">{formatBytes(payload.metadata_sidecar?.bytes)} · strips {((payload.metadata_sidecar?.stripped_fields as string[]) || []).join(', ')}</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-4">
+            <dt class="text-mist-500">Token parity after stripping</dt>
+            <dd class="font-mono text-beam-cyan">{payload.token_parity?.verified ? 'verified' : 'failed'} · {formatCount(payload.token_parity?.languages)} languages</dd>
+          </div>
+        </dl>
+        <p class="mt-3 text-xs text-mist-500">
+          Measured {payload.measured_at || '—'} · receipt <a class="text-beam-cyan underline underline-offset-4 hover:text-white" href="/receipts/load-budget.json">load-budget.json</a>
+        </p>
+      </div>
+      {payload.bundle && (
+        <div class="rounded-2xl border border-white/10 bg-ink-900/60 p-6">
+          <h3 class="text-lg font-semibold text-white">
+            Published data bundle <span class="text-sm font-normal text-mist-500">version {payload.bundle.bundle_version}</span>
+          </h3>
+          <dl class="mt-4 grid gap-3 text-sm">
+            <div class="flex items-baseline justify-between gap-4">
+              <dt class="text-mist-500">Contents</dt>
+              <dd class="font-mono text-mist-300">
+                {formatCount(payload.bundle.counts?.languages)} languages · {formatCount(payload.bundle.counts?.themes)} themes · {formatCount(payload.bundle.counts?.formatting)} formatting
+              </dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4">
+              <dt class="text-mist-500">Tarball</dt>
+              <dd class="font-mono text-mist-300">{formatBytes(payload.bundle.tarball_bytes)}</dd>
+            </div>
+            <div>
+              <dt class="text-mist-500">Tarball sha256</dt>
+              <dd class="mt-1 break-all font-mono text-xs text-mist-300">{payload.bundle.tarball_sha256}</dd>
+            </div>
+            <div>
+              <dt class="text-mist-500">Canonical manifest checksum</dt>
+              <dd class="mt-1 break-all font-mono text-xs text-mist-300">{payload.bundle.checksum}</dd>
+            </div>
+          </dl>
+          <p class="mt-3 flex flex-wrap gap-4 font-mono text-[11px]">
+            {payload.bundle.tarball_path && <a class="text-beam-cyan hover:text-white" href={payload.bundle.tarball_path}>download tarball →</a>}
+            {payload.bundle.manifest_path && <a class="text-beam-cyan hover:text-white" href={payload.bundle.manifest_path}>bundle manifest →</a>}
+            <a class="text-beam-cyan hover:text-white" href="/data/">data distribution →</a>
+          </p>
+        </div>
+      )}
+    </div>
+    <div class="mt-6 overflow-x-auto rounded-2xl border border-white/10" tabindex="0" role="region" aria-label="Runtime payload samples table">
+      <table class="w-full min-w-[40rem] border-collapse text-left text-sm">
+        <caption class="sr-only">Per-language runtime artifact payload samples: stripped bytes, baseline bytes and CLI tokenize time</caption>
+        <thead>
+          <tr class="border-b border-white/10 bg-ink-900/60 font-mono text-[11px] uppercase tracking-widest text-mist-500">
+            <th scope="col" class="px-4 py-3 font-medium">Sample</th>
+            <th scope="col" class="px-4 py-3 font-medium">Stripped bytes</th>
+            <th scope="col" class="px-4 py-3 font-medium">Baseline bytes</th>
+            <th scope="col" class="px-4 py-3 font-medium">Reduction</th>
+            <th scope="col" class="px-4 py-3 font-medium">CLI tokenize</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/10">
+          {(payload.samples || []).map((sample: any) => (
+            <tr>
+              <td class="px-4 py-3 font-mono text-xs text-beam-cyan">{sample.language}</td>
+              <td class="px-4 py-3 font-mono text-xs text-mist-300">{formatBytes(sample.bytes)}</td>
+              <td class="px-4 py-3 font-mono text-xs text-mist-300">{formatBytes(sample.baseline_bytes)}</td>
+              <td class="px-4 py-3 font-mono text-xs text-mist-300">{formatPercent(sample.reduction_ratio)}</td>
+              <td class="px-4 py-3 font-mono text-xs text-mist-300">{formatMs(sample.cli_tokenize_ms)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="benchmark-coverage" class="scroll-mt-8 border-t border-white/10 py-14" aria-labelledby="coverage-heading">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">PARITY &amp; CONFORMANCE</p>
+    <h2 id="coverage-heading" class="mt-2 text-3xl font-semibold tracking-tight text-white">The contracts behind the comparison.</h2>
+    <p class="mt-4 max-w-3xl leading-7 text-mist-300">
+      Correctness evidence from the same receipt snapshot: registry counts, conformance suites,
+      token-stream parity across runtimes, full-registry digest parity, adversarial cases, tailoring,
+      and runtime optimizations.
+    </p>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <p class="font-mono text-xs uppercase tracking-widest text-mist-500">Registry</p>
+        <p class="mt-2 text-2xl font-semibold text-white">{formatCount(coverage.registry?.counts?.total)}</p>
+        <p class="mt-1 text-sm text-mist-500">
+          {formatCount(coverage.registry?.counts?.languages)} languages · {formatCount(coverage.registry?.counts?.themes)} themes · {formatCount(coverage.registry?.counts?.formatting)} formatting
+        </p>
+        <p class="mt-1 font-mono text-[11px] text-mist-500">registry {coverage.registry?.version || '—'} · vocabulary {coverage.registry?.vocabulary_version || '—'}</p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <p class="font-mono text-xs uppercase tracking-widest text-mist-500">Token-stream parity</p>
+        <p class="mt-2 text-2xl font-semibold text-white">{formatCount(coverage.token_parity?.passed)}/{formatCount(coverage.token_parity?.checks)}</p>
+        <p class="mt-1 text-sm text-mist-500">
+          {formatCount(coverage.token_parity?.vectors)} vectors · {formatCount(coverage.token_parity?.tokens)} tokens · {formatCount(coverage.token_parity?.diagnostics)} diagnostics
+        </p>
+        <p class="mt-1 text-sm text-mist-500">{(coverage.token_parity?.languages || []).length} languages incl. embedded closures</p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <p class="font-mono text-xs uppercase tracking-widest text-mist-500">Full-registry digest parity</p>
+        <p class="mt-2 text-2xl font-semibold text-white">{formatCount(coverage.token_digest?.passed)}/{formatCount(coverage.token_digest?.checks)}</p>
+        <p class="mt-1 text-sm text-mist-500">
+          {formatCount(coverage.token_digest?.vectors)} vectors · {formatCount(coverage.token_digest?.languages)} languages · {formatCount(coverage.token_digest?.shard_count)} shards
+        </p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <p class="font-mono text-xs uppercase tracking-widest text-mist-500">Adversarial &amp; tailoring</p>
+        <p class="mt-2 text-2xl font-semibold text-white">{formatCount(coverage.adversarial?.case_count)}</p>
+        <p class="mt-1 text-sm text-mist-500">
+          generated edge-case tokenization cases · tailoring resolved {formatCount(coverage.tailoring?.counts?.resolved)}, blocked {formatCount(coverage.tailoring?.counts?.blocked)}
+        </p>
+      </div>
+    </div>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {(coverage.conformance?.suites || []).map((suite: any) => (
+        <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+          <div class="flex items-center justify-between gap-2">
+            <p class="font-mono text-xs uppercase tracking-widest text-mist-500">{conformanceLabels[suite.id] || suite.id}</p>
+            <span
+              class:list={[
+                'rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest',
+                suite.pass ? 'border-beam-cyan/50 text-beam-cyan' : 'border-beam-pink/60 text-beam-pink',
+              ]}
+            >{suite.pass ? 'pass' : 'fail'}</span>
+          </div>
+          <p class="mt-2 text-2xl font-semibold text-white">
+            {formatCount(suite.passed)}<span class="text-mist-500">/{formatCount(suite.checks)}</span>
+          </p>
+          <p class="mt-1 text-sm text-mist-500">{conformanceTarget(suite.target) || 'conformance suite'}</p>
+          {suite.source && (
+            <p class="mt-3 break-all font-mono text-[11px] text-mist-500">
+              <a class="text-beam-cyan hover:text-white" href={`/receipts/${suite.source}`}>{suite.source}</a>
+            </p>
+          )}
+        </div>
+      ))}
+    </div>
+    <h3 class="mt-12 text-xl font-semibold text-white">Engine optimizations <span class="text-sm font-normal text-mist-500">semalume-rs runtime receipts</span></h3>
+    <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {(coverage.runtime_optimizations || []).map((receipt: any) => (
+        <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+          <p class="font-mono text-xs uppercase tracking-widest text-mist-500">{receipt.id}</p>
+          <p class="mt-1 text-lg font-semibold text-white">{receipt.title}</p>
+          <dl class="mt-3 grid gap-1.5 text-sm">
+            {Object.entries(receipt)
+              .filter(([key]) => !['id', 'title', 'measured_at', 'issue', 'source_url', 'source_file', 'source_sha256', 'caveat'].includes(key))
+              .map(([key, value]) => (
+                <div class="flex items-baseline justify-between gap-4">
+                  <dt class="font-mono text-[11px] text-mist-500">{key.replace(/_/g, ' ')}</dt>
+                  <dd class="font-mono text-xs text-mist-300">{formatMetric(key, value)}</dd>
+                </div>
+              ))}
+          </dl>
+          {receipt.caveat && <p class="mt-3 text-xs leading-5 text-mist-500">{receipt.caveat}</p>}
+          <p class="mt-3 flex flex-wrap gap-3 font-mono text-[11px]">
+            {receipt.source_file && <a class="text-beam-cyan hover:text-white" href={`/receipts/${receipt.source_file}`}>download receipt →</a>}
+            {receipt.issue && <span class="text-mist-500">{receipt.issue}</span>}
+          </p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="benchmark-pending" class="scroll-mt-8 border-t border-white/10 py-14" aria-labelledby="pending-heading">
+    <p class="text-sm font-semibold tracking-widest text-beam-pink">NOT YET MEASURED</p>
+    <h2 id="pending-heading" class="mt-2 text-3xl font-semibold tracking-tight text-white">Where there is no receipt, there is no number.</h2>
+    <p class="mt-4 max-w-3xl leading-7 text-mist-300">
+      The hub tracks requested comparison axes explicitly. These axes have no checked-in receipt yet, so
+      the page lists them as pending instead of estimating or copying a result.
+    </p>
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      {pendingAxes.map((axis: any) => (
+        <article class="rounded-2xl border border-beam-pink/30 bg-white/[0.03] p-5">
+          <p class="font-mono text-xs uppercase tracking-widest text-beam-pink">no receipt</p>
+          <h3 class="mt-2 text-lg font-semibold text-white">{axis.label}</h3>
+          <p class="mt-2 text-sm leading-6 text-mist-300">{axis.detail}</p>
+          <p class="mt-3 font-mono text-[11px] text-mist-500">status: {axis.status}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="benchmark-faq" class="scroll-mt-8 border-t border-white/10 py-14" aria-labelledby="faq-heading">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">METHODOLOGY &amp; FAQ</p>
+    <h2 id="faq-heading" class="mt-2 text-3xl font-semibold tracking-tight text-white">How to read the numbers.</h2>
+    <div class="mt-8 grid gap-4 lg:grid-cols-2">
+      {faqs.map((faq) => (
+        <article class="rounded-2xl border border-white/10 bg-ink-900/60 p-6">
+          <h3 class="text-lg font-semibold text-white">{faq.q}</h3>
+          <p class="mt-2 text-sm leading-6 text-mist-300">{faq.a}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="benchmark-downloads" class="scroll-mt-8 border-t border-white/10 py-14" aria-labelledby="downloads-heading">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-sm font-semibold tracking-widest text-beam-cyan">DOWNLOADABLE RECEIPTS</p>
+        <h2 id="downloads-heading" class="mt-2 text-3xl font-semibold tracking-tight text-white">The raw files behind every claim.</h2>
+      </div>
+      <a class="rounded-lg border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-mist-100 transition hover:border-white/30" href="/receipts/index.json">
+        Receipt index (JSON)
+      </a>
+    </div>
+    <p class="mt-4 max-w-3xl leading-7 text-mist-300">
+      Each file below is a byte-identical copy of the checked-in receipt snapshot, published with its
+      SHA-256 and source repository link. The index file is generated by
+      <code class="font-mono text-mist-300">scripts/build-benchmark-hub.mjs</code> and checked by
+      <code class="font-mono text-mist-300">npm run check:benchmark-hub</code>.
+    </p>
+    <div class="mt-6 overflow-x-auto rounded-2xl border border-white/10" tabindex="0" role="region" aria-label="Downloadable receipts table">
+      <table class="w-full min-w-[64rem] border-collapse text-left text-sm">
+        <caption class="sr-only">Downloadable benchmark, parity, conformance, runtime-optimization and adoption receipts with SHA-256 and source repository links</caption>
+        <thead>
+          <tr class="border-b border-white/10 bg-ink-900/60 font-mono text-[11px] uppercase tracking-widest text-mist-500">
+            <th scope="col" class="px-4 py-3 font-medium">Receipt</th>
+            <th scope="col" class="px-4 py-3 font-medium">Section</th>
+            <th scope="col" class="px-4 py-3 font-medium">Measured</th>
+            <th scope="col" class="px-4 py-3 font-medium">Size</th>
+            <th scope="col" class="px-4 py-3 font-medium">SHA-256</th>
+            <th scope="col" class="px-4 py-3 font-medium">Download</th>
+            <th scope="col" class="px-4 py-3 font-medium">Source</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/10">
+          {downloads.map((entry: any) => (
+            <tr class="align-top">
+              <td class="px-4 py-3">
+                <p class="text-mist-100">{entry.label}</p>
+                <p class="font-mono text-[11px] text-mist-500">{entry.file}</p>
+              </td>
+              <td class="px-4 py-3 font-mono text-[11px] text-mist-500">{entry.section}</td>
+              <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">{formatDate(entry.measured_at)}</td>
+              <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">{formatBytes(entry.bytes)}</td>
+              <td class="break-all px-4 py-3 font-mono text-[11px] text-mist-500">{entry.sha256}</td>
+              <td class="whitespace-nowrap px-4 py-3 font-mono text-[11px]">
+                <a class="text-beam-cyan hover:text-white" href={entry.path} download>download</a>
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 font-mono text-[11px]">
+                <a class="text-beam-cyan hover:text-white" href={entry.source_url} rel="noopener">source ↗</a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Base>

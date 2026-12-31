@@ -164,6 +164,9 @@ async function main() {
       { path: '/themes/', name: 'themes' },
       { path: '/grammars/', name: 'grammars' },
       { path: '/status/', name: 'status' },
+      { path: '/benchmarks/', name: 'benchmarks' },
+      { path: '/case-studies/', name: 'case-studies' },
+      { path: '/adoption/', name: 'adoption' },
       { path: '/blog/2026-12-16-introducing-semalume/', name: 'blog-post' },
     ]
     const doms = {}
@@ -245,6 +248,50 @@ async function main() {
         /application\/ld\+json/.test(blog),
     )
 
+    // --- benchmark hub, case studies, adoption ---
+    const benchmarks = doms.benchmarks
+    record(
+      'benchmark hub publishes provenance + downloadable receipts',
+      hasId(benchmarks, 'benchmark-provenance') &&
+        hasId(benchmarks, 'benchmark-downloads') &&
+        /href="\/receipts\/benchmark-competitive\.json"/.test(benchmarks) &&
+        /href="\/receipts\/index\.json"/.test(benchmarks),
+    )
+    record(
+      'benchmark hub marks pending axes without numbers',
+      hasId(benchmarks, 'benchmark-pending') && /WASM SIMD lexer peers/.test(benchmarks) && /no receipt/.test(benchmarks),
+    )
+    record(
+      'benchmark hub carries Dataset + FAQPage JSON-LD',
+      /"@type":"Dataset"/.test(benchmarks) && /"@type":"FAQPage"/.test(benchmarks),
+    )
+    const cases = doms['case-studies']
+    const copyButtons = countMatches(cases, /<button\b[^>]*\bdata-copy-code\b/g)
+    const caseStories = countMatches(cases, /class="case-study\b/g)
+    record(
+      'case studies render stories + copyable quickstarts',
+      caseStories >= 2 && copyButtons >= 4,
+      `${caseStories} stories, ${copyButtons} copy buttons`,
+    )
+    record(
+      'case studies carry CollectionPage + ItemList JSON-LD',
+      /"@type":"CollectionPage"/.test(cases) && /"@type":"ItemList"/.test(cases) && /"@type":"TechArticle"/.test(cases),
+    )
+    const adoption = doms.adoption
+    record(
+      'adoption panel publishes registry counts + privacy statement',
+      hasId(adoption, 'adoption-panel') &&
+        /npm/.test(adoption) &&
+        /PyPI/.test(adoption) &&
+        /RubyGems/.test(adoption) &&
+        /crates\.io/.test(adoption) &&
+        /no analytics scripts/i.test(adoption),
+    )
+    record(
+      'adoption page links the snapshot receipt + Dataset JSON-LD',
+      /href="\/receipts\/adoption-metrics\.json"/.test(adoption) && /"@type":"Dataset"/.test(adoption),
+    )
+
     // --- optional screenshots ---
     if (options.screenshots) {
       const shots = [
@@ -252,6 +299,9 @@ async function main() {
         { path: '/playground/?lang=json', file: 'playground.png' },
         { path: '/themes/', file: 'themes.png' },
         { path: '/grammars/', file: 'grammars.png' },
+        { path: '/benchmarks/', file: 'benchmarks.png' },
+        { path: '/case-studies/', file: 'case-studies.png' },
+        { path: '/adoption/', file: 'adoption.png' },
       ]
       for (const shot of shots) {
         const info = await screenshot(

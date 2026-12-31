@@ -111,6 +111,8 @@ jobs:
           # The status receipts summarise the snapshot registry, so regenerate
           # them whenever the snapshot changes.
           node scripts/build-status-receipts.mjs
+          # The benchmark hub pins the site receipts digest and registry counts.
+          node scripts/build-benchmark-hub.mjs
 
       - name: Drift gates (metadata, samples, immutability)
         if: steps.token.outputs.available == 'true'
@@ -120,12 +122,13 @@ jobs:
           node scripts/build-playground-meta.mjs --no-grammars --check
           node scripts/test-published-immutability.mjs
           node scripts/build-status-receipts.mjs --check
+          node scripts/build-benchmark-hub.mjs --check
 
       - name: Open or update pull request
         if: steps.token.outputs.available == 'true'
         run: |
           set -euo pipefail
-          if git diff --quiet -- public/data src/data/data-distribution.json src/data/published-bundles.json src/data/site-receipts.json public/playground/meta.json public/playground/samples.json; then
+          if git diff --quiet -- public/data src/data/data-distribution.json src/data/published-bundles.json src/data/site-receipts.json src/data/benchmark-hub.json public/receipts/index.json public/playground/meta.json public/playground/samples.json; then
             echo "data snapshot and playground metadata already current; no pull request created"
             exit 0
           fi
@@ -134,7 +137,7 @@ jobs:
           git config user.email "369825098+semalume-ci@users.noreply.github.com"
           BRANCH="automated/data-snapshot-refresh"
           git checkout -B "$BRANCH"
-          git add public/data src/data/data-distribution.json src/data/published-bundles.json src/data/site-receipts.json public/playground/meta.json public/playground/samples.json
+          git add public/data src/data/data-distribution.json src/data/published-bundles.json src/data/site-receipts.json src/data/benchmark-hub.json public/receipts/index.json public/playground/meta.json public/playground/samples.json
           git commit -m "chore(data): refresh snapshot from registry run ${{ steps.run.outputs.run_id }}" -m "$MESSAGE"
           REMOTE_SHA=$(git ls-remote --heads origin "$BRANCH" | awk '{print $1}')
           if [ -n "$REMOTE_SHA" ]; then

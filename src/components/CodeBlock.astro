@@ -1,0 +1,29 @@
+---
+interface Props {
+  code: string
+  label: string
+  class?: string
+}
+const { code, label, class: className = '' } = Astro.props
+---
+
+<div class:list={['overflow-hidden rounded-2xl border border-white/10 bg-ink-950/80', className]} data-codeblock>
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-2">
+    <span class="font-mono text-[11px] uppercase tracking-widest text-mist-500">{label}</span>
+    <button
+      type="button"
+      data-copy-code
+      aria-label={`Copy ${label}`}
+      class="cursor-pointer rounded-md border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-[11px] text-mist-100 transition hover:border-beam-cyan/50 hover:text-white"
+    >
+      Copy
+    </button>
+  </div>
+  <pre
+    class="overflow-x-auto p-4 font-mono text-sm leading-6 text-mist-100"
+    tabindex="0"
+    role="region"
+    aria-label={label}
+  ><code>{code}</code></pre>
+  <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
+</div>

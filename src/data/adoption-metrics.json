@@ -1,0 +1,165 @@
+{
+  "kind": "semalume.adoption-metrics",
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-31T12:59:41.110Z",
+  "methodology": "Aggregate download and referrer counts fetched server-side from public package-registry APIs and the GitHub REST API. Counts are not deduplicated across registries and include mirror, CI and automated downloads.",
+  "privacy": {
+    "tracking": false,
+    "cookies": false,
+    "client_analytics": false,
+    "ip_storage": false,
+    "note": "Aggregate counts fetched server-side from public package-registry APIs and the GitHub REST API. No cookies, client-side analytics, tracking pixels, or IP storage."
+  },
+  "registries": [
+    {
+      "id": "npm",
+      "label": "npm",
+      "package": "semalume",
+      "url": "https://www.npmjs.com/package/semalume",
+      "metric": "last-30-days",
+      "metric_label": "Last 30 days",
+      "downloads": 2366,
+      "period_start": "2026-12-01",
+      "period_end": "2026-12-30",
+      "source_url": "https://api.npmjs.org/downloads/point/last-month/semalume"
+    },
+    {
+      "id": "pypi",
+      "label": "PyPI",
+      "package": "semalume",
+      "url": "https://pypi.org/project/semalume/",
+      "metric": "last-30-days",
+      "metric_label": "Last 30 days",
+      "downloads": 6682,
+      "last_day": 632,
+      "last_week": 2840,
+      "source_url": "https://pypistats.org/api/packages/semalume/recent"
+    },
+    {
+      "id": "rubygems",
+      "label": "RubyGems",
+      "package": "semalume",
+      "url": "https://rubygems.org/gems/semalume",
+      "metric": "all-time",
+      "metric_label": "All-time",
+      "downloads": 64409,
+      "latest_version": "0.1.43",
+      "latest_released_at": "2026-12-31T12:08:26.085Z",
+      "source_url": "https://rubygems.org/api/v1/gems/semalume.json"
+    },
+    {
+      "id": "crates",
+      "label": "crates.io",
+      "package": "semalume",
+      "url": "https://crates.io/crates/semalume",
+      "metric": "last-90-days",
+      "metric_label": "Last 90 days",
+      "downloads": 67,
+      "all_time_downloads": 67,
+      "versions": 26,
+      "latest_version": "0.1.41",
+      "source_url": "https://crates.io/api/v1/crates/semalume"
+    }
+  ],
+  "releases": {
+    "total_downloads": 1164,
+    "repos": [
+      {
+        "repo": "semalume/semalume-rs",
+        "releases": 40,
+        "downloads": 397,
+        "latest_tag": "v0.1.41",
+        "latest_published_at": "2026-12-31T11:38:21Z",
+        "source_url": "https://api.github.com/repos/semalume/semalume-rs/releases"
+      },
+      {
+        "repo": "semalume/semalume-ruby",
+        "releases": 41,
+        "downloads": 416,
+        "latest_tag": "v0.1.43",
+        "latest_published_at": "2026-12-31T12:09:03Z",
+        "source_url": "https://api.github.com/repos/semalume/semalume-ruby/releases"
+      },
+      {
+        "repo": "semalume/semalume-py",
+        "releases": 22,
+        "downloads": 314,
+        "latest_tag": "v0.1.26",
+        "latest_published_at": "2026-12-31T12:13:38Z",
+        "source_url": "https://api.github.com/repos/semalume/semalume-py/releases"
+      },
+      {
+        "repo": "semalume/semalume-ts",
+        "releases": 25,
+        "downloads": 37,
+        "latest_tag": "v0.1.28",
+        "latest_published_at": "2026-12-31T11:55:55Z",
+        "source_url": "https://api.github.com/repos/semalume/semalume-ts/releases"
+      }
+    ]
+  },
+  "site_traffic": {
+    "available": true,
+    "window_days": 14,
+    "views": 14,
+    "unique_visitors": 13,
+    "referrers": [],
+    "detail": "GitHub Pages 14-day aggregate traffic and referrers reported by the GitHub REST API."
+  },
+  "sources": [
+    {
+      "id": "npm",
+      "label": "npm downloads (last 30 days)",
+      "url": "https://api.npmjs.org/downloads/point/last-month/semalume"
+    },
+    {
+      "id": "pypi",
+      "label": "PyPI downloads (pypistats recent)",
+      "url": "https://pypistats.org/api/packages/semalume/recent"
+    },
+    {
+      "id": "rubygems",
+      "label": "RubyGems gem metadata (all-time downloads)",
+      "url": "https://rubygems.org/api/v1/gems/semalume.json"
+    },
+    {
+      "id": "crates",
+      "label": "crates.io crate metadata",
+      "url": "https://crates.io/api/v1/crates/semalume"
+    },
+    {
+      "id": "releases:semalume-rs",
+      "label": "GitHub release asset downloads (semalume-rs)",
+      "url": "https://api.github.com/repos/semalume/semalume-rs/releases"
+    },
+    {
+      "id": "releases:semalume-ruby",
+      "label": "GitHub release asset downloads (semalume-ruby)",
+      "url": "https://api.github.com/repos/semalume/semalume-ruby/releases"
+    },
+    {
+      "id": "releases:semalume-py",
+      "label": "GitHub release asset downloads (semalume-py)",
+      "url": "https://api.github.com/repos/semalume/semalume-py/releases"
+    },
+    {
+      "id": "releases:semalume-ts",
+      "label": "GitHub release asset downloads (semalume-ts)",
+      "url": "https://api.github.com/repos/semalume/semalume-ts/releases"
+    },
+    {
+      "id": "traffic:views",
+      "label": "GitHub Pages traffic views (14-day aggregate)",
+      "url": "https://api.github.com/repos/semalume/semalume.github.io/traffic/views"
+    },
+    {
+      "id": "traffic:referrers",
+      "label": "GitHub Pages referrers (14-day aggregate)",
+      "url": "https://api.github.com/repos/semalume/semalume.github.io/traffic/popular/referrers"
+    }
+  ],
+  "refresh": {
+    "workflow": ".github/workflows/refresh-adoption.yml",
+    "command": "npm run refresh:adoption"
+  }
+}

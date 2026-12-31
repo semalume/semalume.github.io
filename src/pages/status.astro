@@ -125,6 +125,12 @@ const gates = [
   { command: 'npm run check:meta', detail: 'drift gate for playground meta.json + samples.json' },
   { command: 'npm run check:receipts', detail: 'drift gate: generated benchmark/conformance summaries must match the checked-in receipt snapshots' },
   { command: 'npm run check:receipts:test', detail: 'negative drift tests: snapshot edits, failing conformance, txt mismatch, unknown files, sync behavior' },
+  { command: 'npm run build:benchmark-hub', detail: 'generate the benchmark hub dataset + downloadable receipt copies from the snapshots' },
+  { command: 'npm run check:benchmark-hub', detail: 'drift gate: benchmark hub data and public/receipts/ copies must match the pinned receipt snapshots' },
+  { command: 'npm run check:benchmark-hub:test', detail: 'negative tests: tampered receipts, extra files, failed site receipts, unrecognised snapshots' },
+  { command: 'npm run check:adoption', detail: 'validate the checked-in adoption metrics snapshot (aggregate public counts, schema, privacy flags)' },
+  { command: 'npm run check:adoption:test', detail: 'fixture-driven tests: deterministic normalisation, invalid payloads, traffic unavailability' },
+  { command: 'npm run refresh:adoption', detail: 'refresh the adoption snapshot from public package-registry APIs and the GitHub REST API (workflow: refresh-adoption.yml)' },
   { command: 'npm run check:receipts:upstream', detail: 'optional: fails when src/data/grammars-receipts/ drifts from a sibling ../grammars/receipts checkout' },
   { command: 'npm run check:receipts:runtime:upstream', detail: 'optional: fails when src/data/runtime-receipts/ drifts from a sibling ../semalume-rs/benchmarks/receipts checkout' },
   { command: 'npm run receipts:sync', detail: 'refresh the grammars receipt snapshot from ../grammars/receipts (adds/updates only; never deletes)' },
@@ -475,8 +481,17 @@ const stats = [
   </section>
 
   <section class="border-t border-white/10 py-14">
-    <p class="text-sm font-semibold tracking-widest text-beam-cyan">BENCHMARK RECEIPTS</p>
-    <h2 class="mt-2 text-3xl font-semibold tracking-tight text-white">Latency, throughput, payload.</h2>
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-sm font-semibold tracking-widest text-beam-cyan">BENCHMARK RECEIPTS</p>
+        <h2 class="mt-2 text-3xl font-semibold tracking-tight text-white">Latency, throughput, payload.</h2>
+      </div>
+      <div class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+        <a class="text-beam-cyan hover:text-white" href="/benchmarks/">Benchmark comparison hub →</a>
+        <a class="text-beam-cyan hover:text-white" href="/receipts/index.json">Download receipts →</a>
+        <a class="text-beam-cyan hover:text-white" href="/adoption/">Adoption metrics →</a>
+      </div>
+    </div>
     <p class="mt-4 max-w-3xl leading-7 text-mist-300">
       Every number below is summarised from the checked-in receipts produced by the grammars benchmark tools
       (<code class="font-mono text-mist-300">benchmark_competitive.rb</code>,
@@ -887,7 +902,8 @@ const stats = [
       Workflow definitions:
       <a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/semalume.github.io/blob/main/.github/workflows/check.yml">check.yml</a>,
       <a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/semalume.github.io/blob/main/.github/workflows/deploy.yml">deploy.yml</a>,
-      <a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/semalume.github.io/blob/main/.github/workflows/refresh-data.yml">refresh-data.yml</a>.
+      <a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/semalume.github.io/blob/main/.github/workflows/refresh-data.yml">refresh-data.yml</a>,
+      <a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/semalume.github.io/blob/main/.github/workflows/refresh-adoption.yml">refresh-adoption.yml</a>.
     </p>
   </section>
 

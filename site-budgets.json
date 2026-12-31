@@ -6,10 +6,13 @@
     { "id": "home", "path": "/" },
     { "id": "playground", "path": "/playground/?lang=json" },
     { "id": "grammars", "path": "/grammars/" },
-    { "id": "themes", "path": "/themes/" }
+    { "id": "themes", "path": "/themes/" },
+    { "id": "benchmarks", "path": "/benchmarks/" },
+    { "id": "case-studies", "path": "/case-studies/" },
+    { "id": "adoption", "path": "/adoption/" }
   ],
   "a11y": {
-    "pages": ["home", "playground", "grammars", "themes"],
+    "pages": ["home", "playground", "grammars", "themes", "benchmarks", "case-studies", "adoption"],
     "schemes": ["dark", "light"],
     "viewports": {
       "desktop": { "width": 1280, "height": 900, "device_scale_factor": 1, "mobile": false },
@@ -50,7 +53,10 @@
       "home": { "lcp_ms": 2500, "cls": 0.1, "tbt_ms": 200, "runs": 2 },
       "playground": { "lcp_ms": 2500, "cls": 0.1, "tbt_ms": 300, "runs": 3, "transfer_bytes": 2100000 },
       "grammars": { "lcp_ms": 2500, "cls": 0.1, "tbt_ms": 200, "runs": 2 },
-      "themes": { "lcp_ms": 2500, "cls": 0.1, "tbt_ms": 200, "runs": 2 }
+      "themes": { "lcp_ms": 2500, "cls": 0.1, "tbt_ms": 200, "runs": 2 },
+      "benchmarks": { "lcp_ms": 2500, "cls": 0.1, "tbt_ms": 200, "runs": 2 },
+      "case-studies": { "lcp_ms": 2500, "cls": 0.1, "tbt_ms": 200, "runs": 2 },
+      "adoption": { "lcp_ms": 2500, "cls": 0.1, "tbt_ms": 200, "runs": 2 }
     }
   },
   "wasm": {

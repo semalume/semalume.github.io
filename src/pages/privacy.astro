@@ -16,6 +16,13 @@ import Base from '../layouts/Base.astro'
     <div class="mt-6 max-w-3xl space-y-4 text-[0.95rem] leading-relaxed text-mist-300">
       <p>www.semalume.org uses no analytics trackers, advertising cookies, or user accounts.</p>
       <p>
+        The <a class="text-beam-cyan underline underline-offset-4 hover:text-white" href="/adoption/">adoption metrics panel</a>
+        publishes aggregate download and referrer counts from public package-registry APIs and the
+        GitHub REST API. Those counts are fetched server-side by a scheduled workflow and committed as
+        a checked-in snapshot; the site itself sets no cookies, loads no analytics or third-party
+        scripts, and stores no IP addresses.
+      </p>
+      <p>
         The theme toggle stores your light or dark display preference in your browser’s
         <code class="font-mono text-[0.85em]">localStorage</code> under the key
         <code class="font-mono text-[0.85em]">semalume-theme</code>. This value remains on your device and is never

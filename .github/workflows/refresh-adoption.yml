@@ -1,0 +1,104 @@
+name: Refresh adoption metrics
+
+# Fetches aggregate, privacy-friendly adoption counts from public package
+# registries (npm, PyPI, RubyGems, crates.io) and the GitHub REST API
+# (release asset downloads and 14-day GitHub Pages traffic/referrers), writes
+# src/data/adoption-metrics.json, republishes the downloadable receipt copy +
+# index with scripts/build-benchmark-hub.mjs, runs the drift gates, and opens
+# or updates a pull request when a count changed.
+#
+# Triggers:
+#   - schedule: weekly so the public adoption panel stays current.
+#   - workflow_dispatch: manual refresh.
+#
+# Token: SEMALUME_CI_PAT_TOKEN is the semalume-ci user's token; it needs
+# repository access (read traffic API, push branches, open pull requests)
+# here. When it is absent the workflow exits successfully with a notice
+# instead of failing.
+
+on:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: adoption-metrics-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.SEMALUME_CI_PAT_TOKEN }}
+    steps:
+      - name: Check semalume-ci token
+        id: token
+        run: |
+          if [ -n "${GH_TOKEN:-}" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::SEMALUME_CI_PAT_TOKEN is not configured; skipping the automated adoption metrics refresh."
+          fi
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        if: steps.token.outputs.available == 'true'
+        with:
+          token: ${{ secrets.SEMALUME_CI_PAT_TOKEN }}
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        if: steps.token.outputs.available == 'true'
+        with:
+          node-version: '22'
+
+      - name: Refresh adoption metrics and rebuild receipt copies
+        if: steps.token.outputs.available == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.SEMALUME_CI_PAT_TOKEN || github.token }}
+        run: |
+          set -euo pipefail
+          node scripts/refresh-adoption-metrics.mjs --output src/data/adoption-metrics.json
+          node scripts/refresh-adoption-metrics.mjs --check
+          node scripts/build-benchmark-hub.mjs
+          node scripts/build-benchmark-hub.mjs --check
+
+      - name: Open or update pull request
+        if: steps.token.outputs.available == 'true'
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- src/data/adoption-metrics.json src/data/benchmark-hub.json public/receipts/adoption-metrics.json public/receipts/index.json; then
+            echo "adoption metrics already current; no pull request created"
+            exit 0
+          fi
+          git config user.name "Semalume CI"
+          git config user.email "369825098+semalume-ci@users.noreply.github.com"
+          BRANCH="automated/adoption-metrics-refresh"
+          git checkout -B "$BRANCH"
+          git add src/data/adoption-metrics.json src/data/benchmark-hub.json public/receipts/adoption-metrics.json public/receipts/index.json
+          git commit -m "chore(adoption): refresh adoption metrics snapshot"
+          REMOTE_SHA=$(git ls-remote --heads origin "$BRANCH" | awk '{print $1}')
+          if [ -n "$REMOTE_SHA" ]; then
+            git push --force-with-lease="refs/heads/$BRANCH:$REMOTE_SHA" origin "$BRANCH"
+          else
+            git push origin "$BRANCH"
+          fi
+          OPEN_PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty' 2>/dev/null || true)
+          if [ -n "$OPEN_PR" ]; then
+            echo "pull request #$OPEN_PR already exists for $BRANCH"
+          else
+            cat > "$RUNNER_TEMP/pr-body.md" <<'EOF'
+          Automated refresh of the public adoption metrics snapshot.
+
+          - source: public package-registry APIs (npm, PyPI, RubyGems, crates.io) and the GitHub REST API (release assets + aggregate 14-day GitHub Pages traffic/referrers)
+          - generated with scripts/refresh-adoption-metrics.mjs and validated with --check
+          - republished public/receipts/adoption-metrics.json, public/receipts/index.json, and src/data/benchmark-hub.json with scripts/build-benchmark-hub.mjs (drift gate passed)
+          - privacy: aggregate counts only; no cookies, client-side analytics, tracking pixels, or IP storage
+          EOF
+            gh pr create --base main --head "$BRANCH" \
+              --title "chore(adoption): refresh adoption metrics snapshot" \
+              --body-file "$RUNNER_TEMP/pr-body.md"
+          fi

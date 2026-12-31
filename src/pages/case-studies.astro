@@ -1,0 +1,669 @@
+---
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import Base from '../layouts/Base.astro'
+import CodeBlock from '../components/CodeBlock.astro'
+
+const siteRoot = process.cwd()
+const receipts = JSON.parse(readFileSync(join(siteRoot, 'src/data/site-receipts.json'), 'utf8'))
+const distribution = JSON.parse(readFileSync(join(siteRoot, 'src/data/data-distribution.json'), 'utf8'))
+const budgets = JSON.parse(readFileSync(join(siteRoot, 'site-budgets.json'), 'utf8'))
+const siteOrigin = (Astro.site ?? new URL('https://www.semalume.org')).origin
+const siteUrl = `${siteOrigin}/case-studies/`
+
+const conformance = receipts.conformance
+const suite = (id: string) => (conformance.suites as any[]).find((entry) => entry.id === id) || {}
+const formatSuite = suite('format')
+const lspSuite = suite('lsp')
+const lintSuite = suite('semantic-lint')
+const smpSuite = suite('smp')
+
+const benchmarks = receipts.benchmarks
+const tokenParity = benchmarks.token_parity || {}
+const tokenDigest = benchmarks.token_digest || {}
+const runtimesJson = benchmarks.competitive?.runtimes_json || {}
+const runtimes = (runtimesJson.runtimes || []) as any[]
+const peerRuntimes = runtimes.filter((runtime) => runtime.id !== 'rust-cli')
+const matchingRuntimes = peerRuntimes.filter((runtime) => runtime.tokens_match_rust_cli === true)
+
+const registry = receipts.registry
+const themes = receipts.themes
+const grammar = receipts.grammar_profiles
+const bundles = (distribution.bundles as any[]) || []
+const latestBundle = bundles[bundles.length - 1] || {}
+const bundleVersion = latestBundle.bundle_version || '1.0.0'
+const bundleUrl = latestBundle.manifest?.url || `https://www.semalume.org/data/bundles/${bundleVersion}/semalume.bundle.json`
+const bundleTarballPath = latestBundle.tarball?.site_path || `/data/bundles/${bundleVersion}.tar.gz`
+const wasmBudget = budgets.wasm
+const perfPages = budgets.perf.pages
+
+const formatCount = (value: any) => (value === null || value === undefined ? '—' : Number(value).toLocaleString('en-US'))
+const formatBytes = (bytes: any) => {
+  if (bytes === null || bytes === undefined) return '—'
+  if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(2)} MB`
+  if (bytes >= 1024) return `${(bytes / 1024).toFixed(1)} KB`
+  return `${bytes} B`
+}
+const formatMs = (value: any) => {
+  if (value === null || value === undefined) return '—'
+  const n = Number(value)
+  if (n >= 1000) return `${(n / 1000).toFixed(2)} s`
+  return `${n.toFixed(1)} ms`
+}
+const shortSha = (value: any) => (typeof value === 'string' ? value.replace(/^sha256:/, '').slice(0, 16) + '…' : '—')
+
+const agentsQuickstart = `# Build the Rust engine, install the data CLI and one language package
+cargo build --release --manifest-path semalume-rs/Cargo.toml
+gem install semalume
+export SEMALUME_CACHE="$HOME/.cache/semalume"
+semalume data install json
+
+# Serve the Model Context Protocol over stdio (NDJSON JSON-RPC)
+./semalume-rs/target/release/semalume-rs mcp \\
+  --cache "$SEMALUME_CACHE" --language json`
+
+const agentsSmp = `# Native Semalume Model Protocol (stdio JSON-RPC 2.0) for workspace queries,
+# batch transactions, diffing and push subscriptions
+./semalume-rs/target/release/semalume-rs smp \\
+  --cache "$SEMALUME_CACHE" --language json`
+
+const editorsLsp = `# Build the engine and serve LSP 3.18 (3.19 capabilities gated) over stdio
+cargo build --release --manifest-path semalume-rs/Cargo.toml
+./semalume-rs/target/release/semalume-rs lsp \\
+  --grammar build/artifacts/languages/json/json.parg.json \\
+  --classification build/artifacts/languages/json/json.smls.json \\
+  --language json`
+
+const editorsWorkspace = `{
+  "kind": "semalume.workspace",
+  "schema_version": "1.0.0",
+  "languages": [
+    {
+      "id": "json",
+      "grammar": "build/artifacts/languages/json/json.parg.json",
+      "classification": "build/artifacts/languages/json/json.smls.json",
+      "extensions": [".json"],
+      "filenames": ["package.json", "tsconfig.json"]
+    }
+  ],
+  "index_cache": ".semalume/index-cache.json"
+}`
+
+const editorsWorkspaceRun = `# One server, many languages: routes by URI / extension, indexes unopened files
+./semalume-rs/target/release/semalume-rs lsp --workspace semalume.workspace.json`
+
+const docsBrowser = `// npm install semalume
+const { BundleLoader, createBrowserStorage } = require("semalume")
+
+async function main() {
+  const bundle = await BundleLoader.fromUrl(
+    "${bundleUrl}",
+    { storage: createBrowserStorage() }
+  )
+  const json = await bundle.loadLanguage("json")   // verifies artifact digests
+  const theme = await bundle.loadTheme("github.dark")
+  const stream = json.runtime.tokenize('{"a": [1, true]}')
+  const html = json.runtime.renderHtml('{"a": 1}', theme.text)
+  console.log(stream.tokens.length, html)
+}
+
+main().catch((error) => {
+  console.error(error)
+  process.exitCode = 1
+})`
+
+const docsBuildTime = `# Build the engine and render HTML at build time from the same verified artifacts
+cargo build --release --manifest-path semalume-rs/Cargo.toml
+gem install semalume
+export SEMALUME_CACHE="$HOME/.cache/semalume"
+semalume data install json
+semalume data install theme:github.dark
+
+./semalume-rs/target/release/semalume-rs render-html \\
+  --cache "$SEMALUME_CACHE" --language json \\
+  --theme github.dark --input sample.json`
+
+const publishingCli = `# Build the engine, then project one semantic stream to several media
+cargo build --release --manifest-path semalume-rs/Cargo.toml
+gem install semalume
+export SEMALUME_CACHE="$HOME/.cache/semalume"
+semalume data install json
+semalume data install theme:github.dark
+
+./semalume-rs/target/release/semalume-rs present \\
+  --cache "$SEMALUME_CACHE" --language json --theme github.dark --input sample.json
+./semalume-rs/target/release/semalume-rs pdf \\
+  --cache "$SEMALUME_CACHE" --language json --theme github.dark --input sample.json > sample.pdf
+./semalume-rs/target/release/semalume-rs docx \\
+  --cache "$SEMALUME_CACHE" --language json --theme github.dark --input sample.json --output sample.docx`
+
+const publishingRuby = `require "semalume"
+
+grammar = File.read("build/artifacts/languages/json/json.parg.json")
+semantics = File.read("build/artifacts/languages/json/json.smls.json")
+theme = File.read("build/artifacts/themes/github.smlt.json")
+vocabulary = File.read("grammars/vocabulary/semalume-vocabulary.json")
+
+runtime = Semalume::Runtime.new(grammar_json: grammar, classification_json: semantics)
+input = '{"a": [1, true]}'
+File.binwrite("sample.pdf", runtime.render_pdf(input, theme_json: theme, vocabulary_json: vocabulary))
+File.binwrite("sample.docx", runtime.render_docx(input, theme_json: theme, vocabulary_json: vocabulary))`
+
+const platformsCollection = `cat > semalume.collection.json <<'JSON'
+{
+  "kind": "semalume.collection",
+  "schema_version": "1.0.0",
+  "id": "docs-default",
+  "version": "1.0.0",
+  "languages": [
+    { "id": "json", "version": "^1.0.0" },
+    { "id": "markdown", "version": "*" }
+  ],
+  "themes": [{ "id": "github", "version": "^1.0.0" }],
+  "formatting": [{ "id": "markdown", "version": "^1.0.0" }],
+  "include_embedded": true
+}
+JSON
+
+semalume data lock --collection semalume.collection.json \\
+  --registry https://www.semalume.org/data/index.json \\
+  --out semalume.lock.json
+semalume data fetch --collection semalume.collection.json \\
+  --lockfile semalume.lock.json \\
+  --registry https://www.semalume.org/data/index.json`
+
+const platformsRuby = `require "semalume"
+
+grammar = File.read("build/artifacts/languages/json/json.parg.json")
+semantics = File.read("build/artifacts/languages/json/json.smls.json")
+runtime = Semalume::Runtime.new(grammar_json: grammar, classification_json: semantics)
+stream = runtime.tokenize('{"a": [1, true]}')
+stream.tokens.each { |token| puts "#{token.role}: #{token.offset},#{token.length}" }`
+
+const platformsPython = `import semalume_py
+
+grammar = open("build/artifacts/languages/json/json.parg.json").read()
+semantics = open("build/artifacts/languages/json/json.smls.json").read()
+runtime = semalume_py.Runtime(grammar, semantics)
+stream = runtime.tokenize('{"a": [1, true]}')
+print(stream.language, len(stream.tokens), stream.canonical_json)`
+
+interface Metric {
+  label: string
+  value: string
+  detail: string
+}
+
+interface Link {
+  label: string
+  href: string
+}
+
+interface Story {
+  id: string
+  eyebrow: string
+  title: string
+  audience: string
+  scenario: string
+  approach: string[]
+  metrics: Metric[]
+  quickstarts: { label: string; code: string }[]
+  links: Link[]
+  receipts: { label: string; href: string }[]
+}
+
+const stories: Story[] = [
+  {
+    id: 'agents',
+    eyebrow: 'AI coding agents & code intelligence',
+    title: 'Give agents semantic tokens, diagnostics, and a lossless CST over one protocol surface.',
+    audience: 'Agent harnesses, coding assistants, code-search and code-graph products.',
+    scenario:
+      'Lexical chunking and line-based highlighting discard structure, scope, and exact byte ranges. Agents spend tokens on text they cannot act on and lose the spans that make tools reliable.',
+    approach: [
+      'Run semalume-rs as a stdio Model Context Protocol server; tools cover tokenize, semantic_tokens, diagnostics, format, cst and hover.',
+      'Use SMP when the harness needs workspace symbol queries, definition/references/rename, diffing, batch transactions or push subscriptions.',
+      'Serve the same artifacts over LSP 3.18 (with 3.19 capabilities gated) so editor features and agent tools share one engine.',
+    ],
+    metrics: [
+      {
+        label: 'SMP conformance',
+        value: `${formatCount(smpSuite.passed)}/${formatCount(smpSuite.checks)}`,
+        detail: `protocol ${smpSuite.target?.protocol_version || '1.0.0'} · ${smpSuite.source || 'smp receipt'}`,
+      },
+      {
+        label: 'LSP conformance',
+        value: `${formatCount(lspSuite.passed)}/${formatCount(lspSuite.checks)}`,
+        detail: `LSP ${lspSuite.target?.lsp_target || '3.18'}${lspSuite.target?.lsp319_gated ? ' · 3.19 gated' : ''}`,
+      },
+      {
+        label: 'Token-stream parity',
+        value: `${formatCount(tokenParity.passed)}/${formatCount(tokenParity.checks)}`,
+        detail: `${formatCount(tokenParity.vectors)} vectors · ${formatCount(tokenParity.tokens)} tokens`,
+      },
+      {
+        label: 'Digest parity',
+        value: `${formatCount(tokenDigest.languages)} languages`,
+        detail: `${formatCount(tokenDigest.vectors)} vectors · ${formatCount(tokenDigest.shard_count)} shards`,
+      },
+    ],
+    quickstarts: [
+      { label: 'Terminal — build, install, serve MCP', code: agentsQuickstart },
+      { label: 'Terminal — serve SMP', code: agentsSmp },
+    ],
+    links: [
+      { label: 'LSP quick start', href: '/docs/#language-server-editor-integration' },
+      { label: 'semalume-rs', href: 'https://github.com/semalume/semalume-rs' },
+      { label: 'Live receipts', href: '/status/' },
+    ],
+    receipts: [
+      { label: 'smp-conformance.json', href: '/receipts/smp-conformance.json' },
+      { label: 'lsp-conformance.json', href: '/receipts/lsp-conformance.json' },
+      { label: 'token-stream-parity.json', href: '/receipts/token-stream-parity.json' },
+    ],
+  },
+  {
+    id: 'editors',
+    eyebrow: 'Editors & IDEs',
+    title: 'Ship semantic tokens, diagnostics, navigation, and formatting without per-language rewrites.',
+    audience: 'Editor vendors, IDE extension authors, terminals, notebooks, and review tools.',
+    scenario:
+      'TextMate grammars stop at line-local scopes, and each tree-sitter grammar leaves theme mapping, semantic roles, embedded languages, and cross-runtime consistency to every product.',
+    approach: [
+      'Serve LSP over stdio with semantic tokens (full, delta, range), diagnostics, completion, definition, references, rename, call hierarchy, formatting and workspace indexing.',
+      'Describe multiple languages in one semalume.workspace manifest; the server routes by URI and extension, scans workspace roots, and persists index caches.',
+      'Connect the bundled VS Code client in semalume-rs/editors/vscode by pointing semalume.serverPath at the built binary and semalume.workspaceManifestPath at the manifest.',
+    ],
+    metrics: [
+      {
+        label: 'LSP conformance',
+        value: `${formatCount(lspSuite.passed)}/${formatCount(lspSuite.checks)}`,
+        detail: `LSP ${lspSuite.target?.lsp_target || '3.18'}${lspSuite.target?.lsp319_gated ? ' · 3.19 capabilities gated' : ''}`,
+      },
+      {
+        label: 'Semantic-lint conformance',
+        value: `${formatCount(lintSuite.passed)}/${formatCount(lintSuite.checks)}`,
+        detail: 'declarative rule diagnostics merged into LSP diagnostics',
+      },
+      {
+        label: 'Registry breadth',
+        value: `${formatCount(grammar.languages)} languages`,
+        detail: `${formatCount(grammar.embedded_edges)} embedded-language edges`,
+      },
+      {
+        label: 'Token-stream parity',
+        value: `${formatCount(tokenParity.passed)}/${formatCount(tokenParity.checks)}`,
+        detail: `${(tokenParity.languages || []).length} languages incl. embedded closures`,
+      },
+    ],
+    quickstarts: [
+      { label: 'Terminal — single-language LSP server', code: editorsLsp },
+      { label: 'semalume.workspace.json', code: editorsWorkspace },
+      { label: 'Terminal — multi-language workspace server', code: editorsWorkspaceRun },
+    ],
+    links: [
+      { label: 'Editor integration docs', href: '/docs/#language-server-editor-integration' },
+      { label: 'VS Code client', href: 'https://github.com/semalume/semalume-rs/tree/main/editors/vscode' },
+      { label: 'Browse grammars', href: '/grammars/' },
+    ],
+    receipts: [
+      { label: 'lsp-conformance.json', href: '/receipts/lsp-conformance.json' },
+      { label: 'semantic-lint-conformance.json', href: '/receipts/semantic-lint-conformance.json' },
+    ],
+  },
+  {
+    id: 'docs',
+    eyebrow: 'Documentation & developer portals',
+    title: 'Highlight every code block the same way at build time and in the browser.',
+    audience: 'Static-site generators, developer portals, docs platforms, and support tools.',
+    scenario:
+      'Bundled highlighters ship partial language sets, heavy grammars, or line-local matching that breaks on malformed snippets and embedded regions. Server-side and browser output drift apart.',
+    approach: [
+      'Load the published semalume.bundle manifest; every artifact is verified against its file digest, canonical checksum and vocabulary version before use.',
+      'Render HTML at build time with semalume-rs and in the browser with semalume-ts/wasm from the same sealed artifacts, so previews and exports agree.',
+      'This site runs the same path: its home-page preview and theme previews are rendered at build time through the wasm runtime from the published registry, and its playground is gated by browser budgets.',
+    ],
+    metrics: [
+      {
+        label: 'Published registry',
+        value: `${formatCount(grammar.languages)} languages`,
+        detail: `${formatCount(themes.count)} themes · ${formatCount(registry.counts.total)} sealed artifacts`,
+      },
+      {
+        label: 'Data bundle',
+        value: formatBytes(latestBundle.tarball?.bytes),
+        detail: `version ${bundleVersion} · sha256 ${shortSha(latestBundle.tarball?.sha256)}`,
+      },
+      {
+        label: 'Token-stream parity',
+        value: `${formatCount(tokenParity.passed)}/${formatCount(tokenParity.checks)}`,
+        detail: `${formatCount(tokenParity.vectors)} vectors across ${(tokenParity.languages || []).length} languages`,
+      },
+      {
+        label: 'Browser wasm budget',
+        value: `${formatBytes(wasmBudget.payload.wasm_gzip_bytes)} gzip`,
+        detail: `CI gate · first highlight ≤ ${formatMs(wasmBudget.startup.first_highlight_ms)} · LCP ≤ ${formatMs(perfPages.home.lcp_ms)}`,
+      },
+    ],
+    quickstarts: [
+      { label: 'Node / bundler — verified bundle highlight', code: docsBrowser },
+      { label: 'Terminal — build-time render from the same artifacts', code: docsBuildTime },
+    ],
+    links: [
+      { label: 'Data distribution', href: '/data/' },
+      { label: 'Themes and previews', href: '/themes/' },
+      { label: 'Try the wasm playground', href: '/playground/' },
+      { label: 'semalume-ts', href: 'https://github.com/semalume/semalume-ts' },
+    ],
+    receipts: [
+      { label: 'load-budget.json', href: '/receipts/load-budget.json' },
+      { label: 'token-stream-parity.json', href: '/receipts/token-stream-parity.json' },
+      { label: 'site-budgets.json', href: 'https://github.com/semalume/semalume.github.io/blob/main/site-budgets.json' },
+    ],
+  },
+  {
+    id: 'publishing',
+    eyebrow: 'Technical publishing & standards',
+    title: 'Project one semantic stream to HTML, PDF, DOCX, LaTeX, and ANSI without leaking markup.',
+    audience: 'Standards bodies, publishers, documentation teams, and Metanorma users.',
+    scenario:
+      'Technical publications need the same meaning preserved across HTML, PDF, DOCX and print, with provenance for the grammar and theme that produced it. Pre-rendered highlighter HTML couples content to one appearance.',
+    approach: [
+      'The SML 12 Metanorma integration profile keeps the document model plain: sourcecode carries text, language and structure only; rouge-* classes, sl-* spans and source-highlighter-css are forbidden.',
+      'Semantic tokens are a derived query over source text, language, semantics package and vocabulary; themes are selected in pipeline or flavor configuration and resolved at the final backend.',
+      'One presentation expression projects to HTML/CSS, ANSI, LaTeX, PDF and DOCX; the Ruby, Python and wasm runtimes expose the same backend set.',
+    ],
+    metrics: [
+      {
+        label: 'Print & ANSI themes',
+        value: `${formatCount(themes.with_print)}/${formatCount(themes.count)}`,
+        detail: `print/PDF media · ${formatCount(themes.with_ansi)} ANSI · ${formatCount(themes.with_html)} HTML themes`,
+      },
+      {
+        label: 'Format conformance',
+        value: `${formatCount(formatSuite.passed)}/${formatCount(formatSuite.checks)}`,
+        detail: 'full, range and on-type formatting cases',
+      },
+      {
+        label: 'Conformance suites',
+        value: `${formatCount(conformance.totals.passed)}/${formatCount(conformance.totals.checks)}`,
+        detail: `${formatCount(conformance.totals.suites)} suites · formatting, LSP, semantic lint, SMP`,
+      },
+      {
+        label: 'Token-stream parity',
+        value: `${formatCount(tokenParity.passed)}/${formatCount(tokenParity.checks)}`,
+        detail: `${formatCount(tokenParity.tokens)} tokens byte-identical across runtimes`,
+      },
+    ],
+    quickstarts: [
+      { label: 'Terminal — present, PDF and DOCX from one theme', code: publishingCli },
+      { label: 'Ruby — PDF and DOCX backends', code: publishingRuby },
+    ],
+    links: [
+      { label: 'SML 12 — Metanorma profile', href: 'https://github.com/semalume/docs/blob/main/sources/12/document.adoc' },
+      { label: 'Specifications', href: '/docs/' },
+      { label: 'Themes', href: '/themes/' },
+    ],
+    receipts: [
+      { label: 'format-conformance.json', href: '/receipts/format-conformance.json' },
+      { label: 'token-stream-digest-parity.json', href: '/receipts/token-stream-digest-parity.json' },
+    ],
+  },
+  {
+    id: 'platforms',
+    eyebrow: 'Language & tooling platforms',
+    title: 'Compile grammar, semantics, and themes once; embed byte-identical tokens anywhere.',
+    audience: 'Platform teams, SDKs, build systems, linters, and language communities.',
+    scenario:
+      'Every runtime reimplements tokenization, theming and diagnostics. Adding a language multiplies the work across bindings and the outputs never stay byte-identical.',
+    approach: [
+      'Author PARG grammar, SMLS classification, SLT theme and SMLF formatting sources once; compile and seal them as checksummed artifacts paired by grammar and semantics hashes.',
+      'Pin a semalume.collection to exact versions with a lockfile and fetch verified artifacts into the shared cache; the Rust, Ruby, Python and TypeScript/wasm runtimes load the same files.',
+      'Cross-runtime token parity, full-registry digest parity, and conformance corpora make language coverage a maintained contract rather than a pile of adapters.',
+    ],
+    metrics: [
+      {
+        label: 'Four-runtime parity',
+        value: `${matchingRuntimes.length}/${peerRuntimes.length} runtimes`,
+        detail: 'token counts match the Rust CLI on the shared JSON input',
+      },
+      {
+        label: 'Digest parity',
+        value: `${formatCount(tokenDigest.languages)} languages`,
+        detail: `${formatCount(tokenDigest.vectors)} vectors · ${formatCount(tokenDigest.shard_count)} shards`,
+      },
+      {
+        label: 'Token-stream parity',
+        value: `${formatCount(tokenParity.passed)}/${formatCount(tokenParity.checks)}`,
+        detail: `${formatCount(tokenParity.vectors)} vectors · ${formatCount(tokenParity.diagnostics)} diagnostics`,
+      },
+      {
+        label: 'Published bundle',
+        value: formatBytes(latestBundle.tarball?.bytes),
+        detail: `version ${bundleVersion} · immutable lock verified`,
+      },
+    ],
+    quickstarts: [
+      { label: 'Terminal — pin a collection and preload the cache', code: platformsCollection },
+      { label: 'Ruby runtime', code: platformsRuby },
+      { label: 'Python runtime', code: platformsPython },
+    ],
+    links: [
+      { label: 'Data distribution', href: '/data/' },
+      { label: 'semalume-rs', href: 'https://github.com/semalume/semalume-rs' },
+      { label: 'semalume-ruby', href: 'https://github.com/semalume/semalume-ruby' },
+      { label: 'semalume-py', href: 'https://github.com/semalume/semalume-py' },
+      { label: 'semalume-ts', href: 'https://github.com/semalume/semalume-ts' },
+    ],
+    receipts: [
+      { label: 'benchmark-json.json', href: '/receipts/benchmark-json.json' },
+      { label: 'token-stream-digest-parity.json', href: '/receipts/token-stream-digest-parity.json' },
+      { label: 'load-budget.json', href: '/receipts/load-budget.json' },
+    ],
+  },
+]
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': siteUrl,
+      name: 'Case studies',
+      description:
+        'Semalume implementation case studies for AI coding agents, editors and IDEs, documentation portals, technical publishing, and language tooling platforms, each with copy-ready quickstarts and receipt-backed outcomes.',
+      url: siteUrl,
+      isPartOf: { '@type': 'WebSite', name: 'Semalume', url: `${siteOrigin}/` },
+      publisher: { '@type': 'Organization', name: 'Semalume', url: `${siteOrigin}/` },
+      mainEntity: { '@id': `${siteUrl}#list` },
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${siteUrl}#list`,
+      name: 'Semalume case studies and implementation guides',
+      itemListElement: stories.map((story, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+          '@type': 'TechArticle',
+          '@id': `${siteUrl}#${story.id}`,
+          headline: story.title,
+          description: story.scenario,
+          about: story.eyebrow,
+          url: `${siteUrl}#${story.id}`,
+          isPartOf: { '@id': siteUrl },
+          author: { '@type': 'Organization', name: 'Semalume', url: `${siteOrigin}/` },
+          publisher: { '@type': 'Organization', name: 'Semalume', url: `${siteOrigin}/` },
+        },
+      })),
+    },
+  ],
+}
+---
+
+<Base
+  title="Case studies"
+  description="Semalume case studies and implementation guides: AI coding agents, editors and IDEs, documentation portals, technical publishing, and language platforms — with copy-ready quickstarts and receipt-backed outcomes."
+  jsonLd={jsonLd}
+>
+  <section class="py-16">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">CASE STUDIES</p>
+    <h1 class="mt-3 max-w-4xl text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+      How teams put semantic highlighting to work.
+    </h1>
+    <p class="mt-5 max-w-3xl text-lg leading-8 text-mist-300">
+      Reference implementation stories for the audience paths on
+      <a class="text-beam-cyan underline underline-offset-4 hover:text-white" href="/use-cases/">Use cases</a>. Each story maps a
+      real product scenario to a working path in the published repositories: the problem, the
+      architecture, copy-ready quickstart commands, and the receipt-backed outcomes behind it.
+    </p>
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a class="rounded-lg bg-white px-5 py-3 text-sm font-semibold text-ink-950 transition hover:bg-beam-cyan" href="#agents">
+        AI agents
+      </a>
+      <a class="rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-mist-100 transition hover:border-white/30" href="#editors">
+        Editors &amp; IDEs
+      </a>
+      <a class="rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-mist-100 transition hover:border-white/30" href="#docs">
+        Docs portals
+      </a>
+      <a class="rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-mist-100 transition hover:border-white/30" href="#publishing">
+        Technical publishing
+      </a>
+      <a class="rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-mist-100 transition hover:border-white/30" href="#platforms">
+        Language platforms
+      </a>
+      <a class="rounded-lg px-5 py-3 text-sm font-semibold text-mist-300 transition hover:text-white" href="/benchmarks/">
+        Benchmark hub →
+      </a>
+    </div>
+    <p class="mt-6 max-w-3xl text-sm leading-6 text-mist-500">
+      Outcomes quote the checked-in receipts summarised on the
+      <a class="text-beam-cyan underline underline-offset-4 hover:text-white" href="/status/">status page</a>; the raw files are
+      downloadable from the <a class="text-beam-cyan underline underline-offset-4 hover:text-white" href="/benchmarks/#benchmark-downloads">benchmark hub</a>.
+      Budget figures are CI ceilings from <code class="font-mono text-mist-300">site-budgets.json</code>,
+      not measurements.
+    </p>
+  </section>
+
+  <section class="grid gap-6 border-t border-white/10 py-14" aria-label="Case studies by audience">
+    {stories.map((story, index) => (
+      <article id={story.id} class="case-study scroll-mt-8 rounded-2xl border border-white/10 bg-ink-900/60 p-6 lg:p-8">
+        <div class="grid gap-8 lg:grid-cols-[0.92fr_1.08fr]">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-beam-violet">
+              {String(index + 1).padStart(2, '0')} · {story.eyebrow}
+            </p>
+            <h2 class="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">{story.title}</h2>
+            <p class="mt-4 text-sm leading-6 text-mist-300">
+              <span class="font-semibold text-mist-100">Who it is for:</span> {story.audience}
+            </p>
+            <p class="mt-3 text-sm leading-6 text-mist-300">
+              <span class="font-semibold text-mist-100">Scenario:</span> {story.scenario}
+            </p>
+            <h3 class="mt-5 font-mono text-xs uppercase tracking-widest text-beam-cyan">Implementation</h3>
+            <ul class="mt-3 grid gap-2">
+              {story.approach.map((item) => (
+                <li class="flex gap-3 text-sm leading-6 text-mist-300">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-beam-cyan"></span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <dl class="mt-6 grid gap-3 sm:grid-cols-2">
+              {story.metrics.map((metric) => (
+                <div class="rounded-xl border border-white/10 bg-ink-950/50 p-4">
+                  <dt class="font-mono text-[11px] uppercase tracking-widest text-mist-500">{metric.label}</dt>
+                  <dd class="mt-1 text-lg font-semibold text-white">{metric.value}</dd>
+                  <dd class="mt-1 text-xs leading-5 text-mist-500">{metric.detail}</dd>
+                </div>
+              ))}
+            </dl>
+            <div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+              {story.links.map((link) => (
+                <a class="text-beam-cyan hover:text-white" href={link.href}>{link.label} →</a>
+              ))}
+            </div>
+            <p class="mt-4 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] text-mist-500">
+              <span class="uppercase tracking-widest">Evidence:</span>
+              {story.receipts.map((receipt) => (
+                <a class="text-beam-cyan hover:text-white" href={receipt.href}>{receipt.label}</a>
+              ))}
+            </p>
+          </div>
+          <div class="grid content-start gap-4">
+            {story.quickstarts.map((quickstart) => (
+              <CodeBlock code={quickstart.code} label={quickstart.label} />
+            ))}
+          </div>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="border-t border-white/10 py-14">
+    <div class="grid gap-8 rounded-3xl border border-white/10 bg-ink-900/60 p-7 lg:grid-cols-[0.9fr_1.1fr] lg:p-10">
+      <div>
+        <p class="text-sm font-semibold tracking-widest text-beam-pink">PROOF BEHIND THE STORIES</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight text-white">Receipts first, claims second.</h2>
+        <p class="mt-4 leading-7 text-mist-300">
+          Every outcome above is derived at build time from the receipt snapshots — conformance
+          pass counts, token parity, digest parity, registry counts, and published bundle metadata.
+          If a receipt changes without regeneration, the site build fails instead of quoting a stale
+          number.
+        </p>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <a class="rounded-2xl border border-white/10 bg-white/[0.03] p-5 no-underline transition hover:border-beam-cyan/50" href="/benchmarks/">
+          <p class="font-mono text-xs text-beam-cyan">BENCHMARKS</p>
+          <p class="mt-2 font-semibold text-white">Comparison hub</p>
+          <p class="mt-2 text-sm leading-6 text-mist-300">Every axis, measured or marked missing, with downloadable receipts.</p>
+        </a>
+        <a class="rounded-2xl border border-white/10 bg-white/[0.03] p-5 no-underline transition hover:border-beam-cyan/50" href="/adoption/">
+          <p class="font-mono text-xs text-beam-cyan">ADOPTION</p>
+          <p class="mt-2 font-semibold text-white">Public adoption panel</p>
+          <p class="mt-2 text-sm leading-6 text-mist-300">Privacy-friendly download and referrer counts, refreshed by workflow.</p>
+        </a>
+        <a class="rounded-2xl border border-white/10 bg-white/[0.03] p-5 no-underline transition hover:border-beam-cyan/50" href="/status/">
+          <p class="font-mono text-xs text-beam-cyan">STATUS</p>
+          <p class="mt-2 font-semibold text-white">Live receipts</p>
+          <p class="mt-2 text-sm leading-6 text-mist-300">Conformance, parity, integrity checks, and gate status.</p>
+        </a>
+        <a class="rounded-2xl border border-white/10 bg-white/[0.03] p-5 no-underline transition hover:border-beam-cyan/50" href="/docs/">
+          <p class="font-mono text-xs text-beam-cyan">SPECS</p>
+          <p class="mt-2 font-semibold text-white">SML 1–14</p>
+          <p class="mt-2 text-sm leading-6 text-mist-300">The architecture, languages, streams, protocols, and conformance model.</p>
+        </a>
+      </div>
+    </div>
+    <p class="mt-6 text-sm leading-6 text-mist-500">
+      Building a product on Semalume and want to share your story? Open an issue in
+      <a class="text-beam-cyan underline underline-offset-4 hover:text-white" href="https://github.com/semalume/semalume.github.io/issues">semalume/semalume.github.io</a>
+      to propose a case study.
+    </p>
+  </section>
+
+  <script is:inline>
+    (() => {
+      document.querySelectorAll('[data-copy-code]').forEach((button) => {
+        button.addEventListener('click', async () => {
+          const block = button.closest('[data-codeblock]')
+          const code = block ? block.querySelector('pre code') : null
+          const status = block ? block.querySelector('[data-copy-status]') : null
+          if (!code) return
+          try {
+            await navigator.clipboard.writeText(code.textContent || '')
+            button.textContent = 'Copied'
+            if (status) status.textContent = 'Copied to clipboard'
+          } catch {
+            button.textContent = 'Copy failed'
+            if (status) status.textContent = 'Copy failed'
+          }
+          setTimeout(() => {
+            button.textContent = 'Copy'
+          }, 1600)
+        })
+      })
+    })()
+  </script>
+</Base>

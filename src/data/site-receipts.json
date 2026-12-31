@@ -2247,6 +2247,7 @@
         "adoc/large/syntect": "syntect failed for adoc:",
         "adoc/large/rouge": "no Rouge lexer for adoc in installed rouge"
       },
+      "note": "Medians over timed runs; all samples are recorded. Semalume rust-cli and formatting timings are fresh-process wall times including process startup, artifact JSON load and output serialization; Pygments/Rouge results and non-Rust runtimes are in-process warm timings. Speedups are reference median_ms divided by Semalume median_ms (greater than 1 means Semalume was faster). Inputs: concatenated corpus cases plus deterministic synthetic inputs built by repeating a valid corpus case to ~50 KB. Different engines produce different token counts; timings, not token counts, are compared.",
       "limitations": [
         "Semalume Rust CLI timings include fresh-process startup, artifact JSON loading, tokenization and stdout serialization; Pygments and Rouge are timed in-process after warmup, so the comparison is conservative for Semalume.",
         "The Rust engine interprets generic PARG artifacts; compiled tokenizer plans (semalume-codegen) are available through the shared compiled-plan runtime (embedded for top languages and loadable from verified bundle/cache roles). Zero-copy artifact loading is not enabled in this receipt.",
