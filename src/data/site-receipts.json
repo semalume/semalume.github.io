@@ -4,25 +4,25 @@
   "registry": {
     "version": "1.0.0",
     "schema_version": "1.0.0",
-    "sha256": "sha256:be04503e2c445e44be82d6af8b27730e54c2c4d3626d8bbe07e84224a87e02d9",
-    "artifact_count": 843,
+    "sha256": "sha256:95f7ff34102c7d2a5ef5dbabaddfc89e90424e8b22254b6c9868cfbf8ab5966d",
+    "artifact_count": 846,
     "counts": {
-      "languages": 732,
-      "themes": 78,
+      "languages": 733,
+      "themes": 80,
       "formatting": 33,
-      "total": 843
+      "total": 846
     },
     "licenses": [
       {
-        "count": 729,
+        "count": 730,
         "id": "BSD-2-Clause"
       },
       {
-        "count": 237,
+        "count": 238,
         "id": "MIT"
       }
     ],
-    "provenance_count": 810,
+    "provenance_count": 813,
     "provenance_upstreams": [
       {
         "id": "pygments",
@@ -33,12 +33,20 @@
         "count": 261
       },
       {
+        "id": "asciichem",
+        "count": 2
+      },
+      {
         "id": "metanorma",
         "count": 2
       },
       {
         "id": "pubid-grammar",
         "count": 2
+      },
+      {
+        "id": "asciichem-grammar",
+        "count": 1
       },
       {
         "id": "ceradoc-adoc",
@@ -69,52 +77,52 @@
         "count": 1
       }
     ],
-    "latest_ported_at": "2026-12-21",
+    "latest_ported_at": "2026-12-31",
     "vocabulary_version": "1.0.0",
     "vocabulary_sha256": "sha256:49abaacb35ec83befd5757c4124c98e5c92b912d8a5653c9388b1ea035f53050"
   },
   "bundles": [
     {
       "bundle_version": "1.0.0",
-      "checksum": "sha256:98f4781a0f18a26aa4d1667ea2ed74aaca5e6e722c0e1ddf9307552ae5e4b675",
-      "manifest_sha256": "sha256:e524e9d42a3b9115e5b01811d6a09130265c5a2edc4eaa6cb3791963404feb4c",
-      "tarball_sha256": "sha256:0bd309477f26193dd98a630a2206cca634b8d4c980c494b10d563311adea3131",
-      "tarball_bytes": 24273998,
+      "checksum": "sha256:ab9367d2b4f8278b454ddda1c13b23c51aee5fe97c116577f1f38037936492d2",
+      "manifest_sha256": "sha256:899c0e27461949d6fee243cfe6380424bc24b1b84f35d7c7c0db92f6524eb707",
+      "tarball_sha256": "sha256:4c72a036f4341db33cfa4fcd870652f5ed659465c558161b7e43652c9cf96c13",
+      "tarball_bytes": 24267200,
       "locked": true
     }
   ],
   "grammar_profiles": {
-    "languages": 732,
+    "languages": 733,
     "languages_with_embedded": 118,
     "embedded_edges": 316,
-    "grammar_entries": 732,
+    "grammar_entries": 733,
     "languages_with_multiple_entries": 0,
-    "corpus_references": 732,
+    "corpus_references": 733,
     "aliases": 801,
     "declared_licenses": [
       {
         "id": "BSD-2-Clause",
-        "count": 729
+        "count": 730
       },
       {
         "id": "MIT",
-        "count": 237
+        "count": 238
       }
     ]
   },
   "themes": {
-    "count": 78,
-    "dark": 41,
-    "light": 37,
-    "with_html": 78,
-    "with_print": 78,
-    "with_ansi": 78,
-    "selectors_total": 4975,
-    "swatches": 370
+    "count": 80,
+    "dark": 42,
+    "light": 38,
+    "with_html": 80,
+    "with_print": 80,
+    "with_ansi": 80,
+    "selectors_total": 5155,
+    "swatches": 380
   },
   "playground": {
-    "languages": 732,
-    "themes": 78,
+    "languages": 733,
+    "themes": 80,
     "samples": 732,
     "meta_registry_version": "1.0.0"
   },
