@@ -164,9 +164,9 @@
         "section": "incremental",
         "kind": "semalume.incremental-benchmark-receipt",
         "kind_ok": true,
-        "schema_version": "1.0.0",
-        "measured_at": "2026-12-19",
-        "sha256": "sha256:2abbf06665c25b53742ea21328b7f56588945c75f9a770ef034c8c30e88138f6"
+        "schema_version": "1.1.0",
+        "measured_at": "2026-12-31",
+        "sha256": "sha256:3128a59c101bbd5f36268327a81fb29d06fd45c93833c5fd7d651395b0be4d4a"
       },
       {
         "file": "load-budget.json",
@@ -2044,24 +2044,24 @@
     "incremental": {
       "kind": "semalume.incremental-benchmark-receipt",
       "tool": "grammars/tools/incremental_benchmark.rb",
-      "measured_at": "2026-12-19",
-      "methodology": "median wall-clock over repeated trials on a synthetic 300-item JSON document with a single mid-document edit; full-open includes tokenize + CST shape parse; tree-sitter-json full/incremental parse on the same text and edit as the incremental baseline.",
+      "measured_at": "2026-12-31",
+      "methodology": "median wall-clock over repeated trials on synthetic JSON documents with a single mid-document edit; full-tokenize excludes artifact loading, while full-open constructs an engine (including lexicon loading) + tokenize + CST shape parse per trial; incremental change and delta reuse the already-open engine, and the retained-CST splice is materialized lazily in the separate incremental_cst measurement. tree-sitter-json full/incremental parse on the same text and edit is a parser baseline (not a tokenizer) and is labelled accordingly.",
       "language": "json",
-      "input_bytes": 21550,
-      "input_lines": 304,
+      "input_bytes": 50550,
+      "input_lines": 704,
       "trials": 7,
-      "full_tokenize_ms": 61.041,
-      "full_open_ms": 157.8735,
-      "incremental_change_ms": 9.6046,
-      "incremental_cst_ms": 2.918,
-      "change_speedup_vs_full_tokenize": 6.36,
-      "change_speedup_vs_full_open": 16.44,
-      "diagnostics_miss_ms": 4.1688,
-      "diagnostics_hit_ms": 2.1736,
-      "semantic_delta_ms": 9.0314,
+      "full_tokenize_ms": 0.3896,
+      "full_open_ms": 83.6104,
+      "incremental_change_ms": 0.1127,
+      "incremental_cst_ms": 1.8172,
+      "change_speedup_vs_full_tokenize": 3.46,
+      "change_speedup_vs_full_open": 741.64,
+      "diagnostics_miss_ms": 0.0074,
+      "diagnostics_hit_ms": 0.0013,
+      "semantic_delta_ms": 7.2941,
       "tree_sitter_baseline": {
-        "full_parse_ms": 1.8498,
-        "incremental_parse_ms": 0.0764
+        "full_parse_ms": 5.1673,
+        "incremental_parse_ms": 0.2011
       }
     },
     "load_budget": {
