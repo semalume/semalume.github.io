@@ -39,6 +39,12 @@
     {
       "kind": "rule",
       "modifiers": [],
+      "role": "comment.line",
+      "selector": "COMMENT"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
       "role": "operator",
       "selector": "COMPARATOR"
     },
@@ -301,7 +307,7 @@
       "selector": "tilde"
     }
   ],
-  "checksum": "sha256:20e1349bf2dfe7f70188b76d14f23bbe604f5938bf0ed7b88df5c49ab6d54809",
+  "checksum": "sha256:077f554dd057c87945e9f3ed11b288c191a08fdf59388b2c7e4e4cc9e0f305ec",
   "compiler": {
     "name": "semalume-ruby",
     "version": "0.1.4"
@@ -319,17 +325,17 @@
     "checked_entries": [
       "main"
     ],
-    "checksum": "sha256:cf5f0efce97d11e1580584c84a68f8505895da244a5261ef4797124b5b953f3a",
+    "checksum": "sha256:54f5eea0d025cdb9d4e2084859563874ecec243e978b05a590bf636e727e9471",
     "entry": "main",
     "file": "r.parg",
-    "source_hash": "sha256:7dcf49d02520d203ef1f9044f8743607fe0a94b8de26e3d18578f6bf2632c3f9"
+    "source_hash": "sha256:c7b8a1ff1977160dd2cfdc512b440b920fb5588565c3a683860da6e6c42a83db"
   },
   "kind": "semalume.semantics",
   "language": "r",
   "schema_version": "1.0.0",
   "source": {
     "file": "r.smls",
-    "hash": "sha256:260d1aed9056da314e65560428408933facb30b4d1262cba5a3492f3dc2877e0"
+    "hash": "sha256:30c4c2ada9eca9f8a38008fb348c931a86312a40afb9ac540efc3fe6a456bbcc"
   },
   "vocabulary_version": "1.0.0"
 }
