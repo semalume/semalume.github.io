@@ -4,8 +4,8 @@
   "registry_version": "1.0.0",
   "vocabulary_version": "1.0.0",
   "counts": {
-    "languages": 732,
-    "themes": 78
+    "languages": 733,
+    "themes": 80
   },
   "languages": [
     {
@@ -292,6 +292,12 @@
         "asc",
         "pem"
       ]
+    },
+    {
+      "id": "asciichem",
+      "title": "AsciiChem",
+      "description": "",
+      "aliases": []
     },
     {
       "id": "asn1",
@@ -5736,6 +5742,32 @@
     }
   ],
   "themes": [
+    {
+      "id": "asciichem.dark",
+      "name": "asciichem.dark",
+      "dark": true,
+      "background": "#232323",
+      "swatches": [
+        "#e7d67a",
+        "#98e6ff",
+        "#8ee6a8",
+        "#a8a8a8",
+        "#ffb86b"
+      ]
+    },
+    {
+      "id": "asciichem.light",
+      "name": "asciichem.light",
+      "dark": false,
+      "background": "#ffffff",
+      "swatches": [
+        "#806e00",
+        "#0f5e93",
+        "#0a6b2f",
+        "#5f6368",
+        "#a14a00"
+      ]
+    },
     {
       "id": "base16",
       "name": "base16",

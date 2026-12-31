@@ -1,0 +1,55 @@
+{
+  "aliases": [
+    "kql",
+    "kusto"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:c2da1e6fd3a1b3f3c360e41f9afa5fc96e65108635740368e975e3ae5f2d68b4",
+      "path": "kql.parg.json",
+      "source_file_hash": "sha256:f7d9f5606eecc0a39934a73f8bcb5ab015802ae7cb31e46d736b0289b1cba4ff",
+      "source_hash": "sha256:f7d9f5606eecc0a39934a73f8bcb5ab015802ae7cb31e46d736b0289b1cba4ff"
+    },
+    "semantics": {
+      "checksum": "sha256:5ed094d70e99811bfad7a50b2ee9ed872b811fa2815978268a6a4583d21a771b",
+      "path": "kql.smls.json",
+      "source_file_hash": "sha256:f354d08f65b66d6afe4ee9896f9938f5380d70008c303dc30e62665df1cfbf7d"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.kql",
+    "*.kusto",
+    ".csl"
+  ],
+  "id": "kql",
+  "kind": "semalume.language-package",
+  "license": "BSD-2-Clause",
+  "mimetypes": [],
+  "provenance": {
+    "attribution": "Port based on Pygments 2.20.0 (BSD-2-Clause).",
+    "deviations": [],
+    "license": "BSD-2-Clause",
+    "ported_at": "2026-12-18",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "pygments",
+    "upstream_class": "pygments.lexers.kusto.KustoLexer",
+    "upstream_file": "pygments/lexers/kusto.py",
+    "upstream_version": "2.20.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "kql.parg",
+    "semantics": "kql.smls"
+  },
+  "title": "Kusto",
+  "version": "1.0.0"
+}
