@@ -364,6 +364,7 @@ function summarizeCompetitive(receipt) {
         })
       : null,
     skipped: receipt.skipped,
+    note: receipt.note,
     limitations: receipt.limitations,
     waiver: prune({ status: receipt.waiver_or_plan?.status, details: receipt.waiver_or_plan?.details }),
   })

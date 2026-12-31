@@ -26,6 +26,14 @@ jobs:
         run: npm run check:receipts
       - name: Test status receipts drift guards (snapshot, conformance, sync)
         run: npm run check:receipts:test
+      - name: Check benchmark hub + downloadable receipts drift
+        run: npm run check:benchmark-hub
+      - name: Test benchmark hub drift guards (tampered receipts, pending axes, failed checks)
+        run: npm run check:benchmark-hub:test
+      - name: Validate adoption metrics snapshot
+        run: npm run check:adoption
+      - name: Test adoption metrics normalisation guards
+        run: npm run check:adoption:test
       - name: Test published-bundle immutability guards
         run: npm run check:immutability
       - name: Test playground register loader

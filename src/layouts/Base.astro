@@ -40,6 +40,8 @@ const nav = [
   { href: '/playground/', label: 'Playground' },
   { href: '/use-cases/', label: 'Use cases' },
   { href: '/why-semalume/', label: 'Why Semalume' },
+  { href: '/benchmarks/', label: 'Benchmarks' },
+  { href: '/case-studies/', label: 'Case studies' },
   { href: '/docs/', label: 'Docs' },
   { href: '/grammars/', label: 'Grammars' },
   { href: '/themes/', label: 'Themes' },
@@ -88,7 +90,7 @@ if (!jsonLd && (ogType === 'article' || article)) {
     ...(article?.section ? { articleSection: article.section } : {}),
   }
 }
-const jsonLdText = JSON.stringify(structuredData)
+const jsonLdText = JSON.stringify(structuredData).replace(/</g, '\\u003c')
 ---
 <!doctype html>
 <html lang="en">
@@ -220,6 +222,9 @@ const jsonLdText = JSON.stringify(structuredData)
           <div class="flex flex-wrap gap-5">
             <a class="hover:text-mist-100" href="/use-cases/">Use cases</a>
             <a class="hover:text-mist-100" href="/why-semalume/">Why Semalume</a>
+            <a class="hover:text-mist-100" href="/benchmarks/">Benchmarks</a>
+            <a class="hover:text-mist-100" href="/case-studies/">Case studies</a>
+            <a class="hover:text-mist-100" href="/adoption/">Adoption</a>
             <a class="hover:text-mist-100" href="/status/">Status</a>
             <a class="hover:text-mist-100" href="/about/">About</a>
             <a class="hover:text-mist-100" href="/privacy/">Privacy</a>

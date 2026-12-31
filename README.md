@@ -142,6 +142,93 @@ load-budget token parity holds, and that the runtime optimization receipt
 metrics parse. `check:receipts` and `check:receipts:test` run in the
 build-check and deploy workflows.
 
+## Benchmark comparison hub, case studies, and adoption metrics
+
+The `/benchmarks/` comparison hub, `/case-studies/` implementation stories,
+and `/adoption/` metrics panel are generated from checked-in receipts and
+snapshots — no number on those pages is hand-copied.
+
+```sh
+# Generate src/data/benchmark-hub.json + public/receipts/* + /receipts/index.json
+npm run build:benchmark-hub
+
+# Drift gate: hub data and downloadable receipt copies must match the snapshots
+npm run check:benchmark-hub
+npm run check:benchmark-hub:test
+
+# Validate the adoption metrics snapshot / run the fixture-driven guards
+npm run check:adoption
+npm run check:adoption:test
+
+# Refresh the adoption snapshot from public APIs (network; see below)
+npm run refresh:adoption
+```
+
+`scripts/build-benchmark-hub.mjs` reads `src/data/site-receipts.json` (which
+must have passed its checks), the raw snapshots under
+`src/data/grammars-receipts/` and `src/data/runtime-receipts/`,
+`src/data/adoption-metrics.json`, and `src/data/data-distribution.json`. It
+writes:
+
+- `src/data/benchmark-hub.json` — the normalised hub dataset: provenance
+  (measured-at, machine, load average, `quiet_host` + threshold, methodology
+  labels, limitations, waivers, skipped combinations), peer coverage axes,
+  fresh-process CLI tokenization rows (Semalume vs Pygments, Rouge, tree-sitter,
+  Shiki, Syntect), warm in-process rows, in-process engine rows (incl.
+  TypeScript/wasm, Prism, Lezer), memory (peak RSS / RSS snapshot), incremental
+  reparse, cold start + four-runtime JSON, payload/bundle sizes, parity and
+  conformance summaries, and runtime optimizations. Axes without a checked-in
+  receipt (`wasm_simd_lexers`, `streaming_workloads`, `agent_workloads`) are
+  emitted as `no-receipt` entries and the page publishes no numbers for them.
+- `public/receipts/<file>` — byte-identical copies of every receipt snapshot
+  (grammars, parity, conformance, runtime optimizations, and the adoption
+  snapshot), linked from the hub with their pinned SHA-256.
+- `public/receipts/index.json` — the receipt manifest (label, section, kind,
+  measured-at, bytes, sha256, source URL).
+
+`prebuild` runs `build-benchmark-hub.mjs` after `build-status-receipts.mjs`, so
+builds regenerate the hub from the fresh receipts; the check workflow, deploy
+workflow, and `check:all` run `check:benchmark-hub` and its negative tests.
+The `Refresh data snapshot` workflow also rebuilds the hub and includes
+`src/data/benchmark-hub.json` and `public/receipts/index.json` in its PR when
+the site receipt digest changes. `scripts/test-benchmark-hub.mjs` proves that
+tampered receipt copies, extra files (never deleted), drifted snapshots, failed
+site-receipt checks, and unrecognised receipt files all fail the gate.
+
+`/case-studies/` renders five implementation stories (AI agents, editors &
+IDEs, documentation portals, technical publishing, language platforms) from
+`src/data/site-receipts.json`, `src/data/data-distribution.json`, and
+`site-budgets.json`, with copy-ready quickstarts (`src/components/CodeBlock.astro`,
+copy buttons + live status) and links to docs/repos. Budget figures are
+labelled as CI ceilings, not measurements.
+
+`/adoption/` renders `src/data/adoption-metrics.json` (kind
+`semalume.adoption-metrics`): aggregate download counts for npm (last 30 days),
+PyPI (last 30 days), RubyGems (all-time) and crates.io (last 90 days), GitHub
+release asset downloads per runtime repo, and the 14-day GitHub Pages traffic /
+referrer aggregate. `scripts/refresh-adoption-metrics.mjs` fetches these
+public APIs server-side (no cookies, no client analytics, no tracking pixels,
+no IP storage) and normalises them deterministically; `--fixture FILE` runs the
+same normalisation offline for tests, and `--check` validates the committed
+snapshot without network. The scheduled `Refresh adoption metrics` workflow
+(`.github/workflows/refresh-adoption.yml`) runs the refresh, validates it,
+rebuilds `public/receipts/adoption-metrics.json` + `public/receipts/index.json`
+with `build-benchmark-hub.mjs`, and opens or updates
+`automated/adoption-metrics-refresh` when a count changes. It uses
+`SEMALUME_CI_PAT_TOKEN` (the semalume-ci token; read traffic API, push
+branches, open PRs) and degrades to a notice when the secret is absent. The
+snapshot also publishes its source endpoint list, and `/privacy/` documents the
+policy.
+
+The JSON-LD for the new pages is emitted through the `Base` layout: `Dataset` +
+`FAQPage` + `WebPage` on `/benchmarks/`, `CollectionPage` + `ItemList` +
+`TechArticle` on `/case-studies/`, and `Dataset` + `WebPage` on `/adoption/`.
+All three routes are required by `site-conformance-check.mjs` (content checks +
+sitemap membership), included in `scripts/check-a11y.mjs` (table captions/scoped
+headers, copy-button accessibility, privacy statement, JSON-LD),
+`scripts/check-perf.mjs` budgets, `scripts/browser-smoke.mjs` DOM assertions and
+screenshots, and the `site-budgets.json` axe/perf page lists.
+
 ## Playground and language catalog
 
 The playground (`/playground`) and the language catalog (`/grammars`) are
@@ -245,8 +332,8 @@ npm run check:budgets -- --only a11y --runs 1                     # iterate on o
 What it gates:
 
 - **Accessibility**: axe-core WCAG 2.0/2.1/2.2 A + AA on `/`, `/playground/`,
-  `/grammars/`, and `/themes/` in light and dark modes at desktop and mobile
-  viewports; plus a keyboard focus walk (every stop needs a visible focus
+  `/grammars/`, `/themes/`, `/benchmarks/`, `/case-studies/`, and `/adoption/` in
+  light and dark modes at desktop and mobile viewports; plus a keyboard focus walk (every stop needs a visible focus
   indicator, no traps — the playground editor releases Tab indentation on
   Escape), reduced-motion computed styles, and 16px mobile input font sizes.
   Registry theme previews (`.theme-preview` on `/themes/`) render upstream
@@ -255,7 +342,7 @@ What it gates:
   previews while existing palettes are fixed separately.
 - **Performance**: a Lighthouse-mobile-equivalent profile (4x CPU throttle,
   150 ms RTT, 1.638 Mbps down / 0.75 Mbps up, 412x823 @1.75, gzip transfer)
-  gating LCP (<= 2.5 s), CLS (<= 0.1), and TBT on the four key pages, using
+  gating LCP (<= 2.5 s), CLS (<= 0.1), and TBT on the key pages, using
   the median of repeated runs.
 - **Wasm payload / startup / memory**: raw and gzip wasm size, glue, registry
   index, and playground boot transfer bytes; first-highlight latency and wasm

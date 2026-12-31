@@ -107,7 +107,7 @@ function main() {
       console.error(
         `\nsync-grammars-receipts: snapshot drifted from ${options.sourceDir}:\n` +
           drifted.map((entry) => `  - ${entry}`).join('\n') +
-          `\nrun \`npm run receipts:sync -- --source ${options.sourceDir}\` then \`npm run build:receipts\``,
+          `\nrun \`npm run receipts:sync -- --source ${options.sourceDir}\` then \`npm run build:receipts\` and \`npm run build:benchmark-hub\``,
       )
       return 1
     }
@@ -120,7 +120,7 @@ function main() {
   const changed = added.length + updated.length
   console.log(
     `\nsync-grammars-receipts: ${changed} file(s) ${changed === 1 ? 'changed' : 'changed'}, ${unchanged.length} unchanged → ${options.destDir}` +
-      (changed > 0 ? '\nnext: npm run build:receipts && npm run check:receipts' : ''),
+      (changed > 0 ? '\nnext: npm run build:receipts && npm run build:benchmark-hub && npm run check:receipts && npm run check:benchmark-hub' : ''),
   )
   return 0
 }

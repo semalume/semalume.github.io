@@ -250,6 +250,51 @@ function main() {
     ),
   )
 
+  // --- new proof pages: tables, copy buttons, and privacy statement ---
+  const readPage = (rel) => (existsSync(join(siteDir, rel)) ? readFileSync(join(siteDir, rel), 'utf8') : null)
+  const proofPages = ['benchmarks/index.html', 'case-studies/index.html', 'adoption/index.html']
+  const proofProblems = []
+  for (const rel of proofPages) {
+    const html = readPage(rel)
+    if (!html) {
+      proofProblems.push(`${rel}: missing`)
+      continue
+    }
+    const tableCount = (html.match(/<table\b/g) || []).length
+    const captionCount = (html.match(/<caption\b/g) || []).length
+    if (tableCount !== captionCount) proofProblems.push(`${rel}: ${tableCount} tables, ${captionCount} captions`)
+    const thTags = html.match(/<th\b[^>]*>/g) || []
+    const unscoped = thTags.filter((tag) => !/\bscope="(?:col|row)"/.test(tag)).length
+    if (unscoped > 0) proofProblems.push(`${rel}: ${unscoped} <th> without scope`)
+  }
+  check(
+    'new proof pages: every table has a caption and scoped headers',
+    proofProblems.length === 0,
+    proofProblems.slice(0, 6).join('; '),
+  )
+
+  const caseStudiesHtml = readPage('case-studies/index.html') || ''
+  const copyButtons = [...caseStudiesHtml.matchAll(/<button\b[^>]*data-copy-code[^>]*>/g)].map((match) => match[0])
+  const copyLabeled = copyButtons.filter((tag) => /\baria-label="Copy [^"]+"/.test(tag)).length
+  const copyStatus = (caseStudiesHtml.match(/role="status"[^>]*aria-live="polite"/g) || []).length
+  check(
+    'case studies quickstarts expose labelled copy buttons and live status',
+    copyButtons.length > 0 && copyLabeled === copyButtons.length && copyStatus >= copyButtons.length,
+    `${copyButtons.length} copy buttons, ${copyLabeled} labelled, ${copyStatus} status regions`,
+  )
+
+  const adoptionHtml = readPage('adoption/index.html') || ''
+  check(
+    'adoption page states the privacy-friendly measurement policy',
+    /no analytics scripts/i.test(adoptionHtml) && /no cookies/i.test(adoptionHtml) && /no IP/i.test(adoptionHtml),
+  )
+
+  const benchmarksHtml = readPage('benchmarks/index.html') || ''
+  check(
+    'benchmark hub publishes Dataset and FAQPage JSON-LD',
+    /"@type":"Dataset"/.test(benchmarksHtml) && /"@type":"FAQPage"/.test(benchmarksHtml),
+  )
+
   // --- contrast ---
   const globalCssPath = join(sourceDir, 'src', 'styles', 'global.css')
   if (!existsSync(globalCssPath)) {

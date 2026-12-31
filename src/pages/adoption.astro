@@ -1,0 +1,313 @@
+---
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import Base from '../layouts/Base.astro'
+
+const siteRoot = process.cwd()
+const snapshot = JSON.parse(readFileSync(join(siteRoot, 'src/data/adoption-metrics.json'), 'utf8'))
+const receipts = JSON.parse(readFileSync(join(siteRoot, 'src/data/site-receipts.json'), 'utf8'))
+const receiptIndex = JSON.parse(readFileSync(join(siteRoot, 'public/receipts/index.json'), 'utf8'))
+const siteOrigin = (Astro.site ?? new URL('https://www.semalume.org')).origin
+const siteUrl = `${siteOrigin}/adoption/`
+
+const registries = snapshot.registries || []
+const releases = snapshot.releases || { total_downloads: 0, repos: [] }
+const traffic = snapshot.site_traffic || { available: false, referrers: [] }
+const adoptionReceipt = (receiptIndex.receipts || []).find((entry: any) => entry.file === 'adoption-metrics.json') || {}
+
+const formatCount = (value: any) => (value === null || value === undefined ? '—' : Number(value).toLocaleString('en-US'))
+const formatDate = (value: any) => (typeof value === 'string' ? value.slice(0, 10) : '—')
+const formatDateTime = (value: any) => (typeof value === 'string' ? value.replace('T', ' ').replace(/\.\d+Z$/, ' UTC') : '—')
+const registryDetail = (registry: any): string => {
+  if (registry.id === 'npm') return registry.period_start && registry.period_end ? `${registry.period_start} → ${registry.period_end}` : 'rolling 30-day window'
+  if (registry.id === 'pypi') return `last day ${formatCount(registry.last_day)} · last week ${formatCount(registry.last_week)}`
+  if (registry.id === 'rubygems') return `latest version ${registry.latest_version || '—'} · released ${formatDate(registry.latest_released_at)}`
+  if (registry.id === 'crates') return `all-time ${formatCount(registry.all_time_downloads)} · ${formatCount(registry.versions)} versions · latest ${registry.latest_version || '—'}`
+  return ''
+}
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': siteUrl,
+      name: 'Adoption metrics',
+      description:
+        'Semalume public adoption panel: aggregate package-registry download counts, GitHub release asset downloads, and GitHub Pages traffic and referrers, measured without cookies, client-side analytics, or tracking.',
+      url: siteUrl,
+      isPartOf: { '@type': 'WebSite', name: 'Semalume', url: `${siteOrigin}/` },
+      about: { '@id': `${siteUrl}#dataset` },
+      publisher: { '@type': 'Organization', name: 'Semalume', url: `${siteOrigin}/` },
+    },
+    {
+      '@type': 'Dataset',
+      '@id': `${siteUrl}#dataset`,
+      name: 'Semalume adoption metrics',
+      description:
+        'Aggregate adoption counts fetched server-side from public package-registry APIs and the GitHub REST API. No per-user data, cookies, or client-side tracking.',
+      url: siteUrl,
+      creator: { '@type': 'Organization', name: 'Semalume', url: `${siteOrigin}/` },
+      license: 'https://creativecommons.org/licenses/by/4.0/',
+      isAccessibleForFree: true,
+      dateModified: snapshot.generated_at || undefined,
+      variableMeasured: [
+        'npm package downloads',
+        'PyPI package downloads',
+        'RubyGems gem downloads',
+        'crates.io crate downloads',
+        'GitHub release asset downloads',
+        'GitHub Pages traffic views and referrers',
+      ],
+      distribution: {
+        '@type': 'DataDownload',
+        name: 'Adoption metrics snapshot (JSON)',
+        contentUrl: `${siteOrigin}/receipts/adoption-metrics.json`,
+        encodingFormat: 'application/json',
+      },
+    },
+  ],
+}
+---
+
+<Base
+  title="Adoption metrics"
+  description="Semalume public adoption panel: aggregate downloads from npm, PyPI, RubyGems and crates.io, GitHub release asset downloads, and GitHub Pages traffic and referrers — measured without cookies, client-side analytics, or tracking."
+  jsonLd={jsonLd}
+>
+  <section class="py-16">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">ADOPTION METRICS</p>
+    <h1 class="mt-3 max-w-4xl text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+      Adoption, measured without tracking.
+    </h1>
+    <p class="mt-5 max-w-3xl text-lg leading-8 text-mist-300">
+      This panel publishes aggregate download and referrer counts from public package registries and
+      the GitHub REST API. The site runs no analytics scripts, sets no cookies, stores no IP
+      addresses, and loads no third-party trackers — the counts are fetched server-side by a
+      scheduled workflow and committed as a checked-in snapshot.
+    </p>
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a class="rounded-lg bg-white px-5 py-3 text-sm font-semibold text-ink-950 transition hover:bg-beam-cyan" href="#adoption-panel">
+        Open the panel
+      </a>
+      <a class="rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-mist-100 transition hover:border-white/30" href="#adoption-methodology">
+        Methodology
+      </a>
+      <a class="rounded-lg px-5 py-3 text-sm font-semibold text-mist-300 transition hover:text-white" href="/receipts/adoption-metrics.json">
+        Download snapshot JSON →
+      </a>
+      <a class="rounded-lg px-5 py-3 text-sm font-semibold text-mist-300 transition hover:text-white" href="/privacy/">
+        Privacy policy →
+      </a>
+    </div>
+    <p class="mt-6 font-mono text-xs text-mist-500">
+      Snapshot generated <time datetime={snapshot.generated_at}>{formatDateTime(snapshot.generated_at)}</time>
+      · refreshed by <code class="text-mist-300">.github/workflows/refresh-adoption.yml</code>
+      · receipt sha256 <span class="break-all">{adoptionReceipt.sha256 || '—'}</span>
+    </p>
+  </section>
+
+  <section id="adoption-panel" class="scroll-mt-8 border-y border-white/10 py-14" aria-labelledby="panel-heading">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">PACKAGE REGISTRIES</p>
+    <h2 id="panel-heading" class="mt-2 text-3xl font-semibold tracking-tight text-white">Downloads by registry.</h2>
+    <p class="mt-4 max-w-3xl leading-7 text-mist-300">
+      Each registry reports its own window, shown on every card. Counts are not deduplicated across
+      registries and include mirror, CI and automated downloads.
+    </p>
+    <dl class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {registries.map((registry: any) => (
+        <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+          <dt class="font-mono text-xs uppercase tracking-widest text-mist-500">{registry.label} · {registry.metric_label}</dt>
+          <dd class="mt-2 text-3xl font-semibold text-white">{formatCount(registry.downloads)}</dd>
+          <dd class="mt-1 text-sm text-mist-300">{registry.metric_label.toLowerCase()} downloads</dd>
+          <dd class="mt-2 text-xs leading-5 text-mist-500">{registryDetail(registry)}</dd>
+          <dd class="mt-4 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px]">
+            <a class="text-beam-cyan hover:text-white" href={registry.url} rel="noopener">{registry.label} package ↗</a>
+            <a class="text-beam-cyan hover:text-white" href={registry.source_url} rel="noopener">source API ↗</a>
+          </dd>
+        </div>
+      ))}
+    </dl>
+
+    <div class="mt-12 grid gap-5 lg:grid-cols-[1fr_1fr]">
+      <div class="rounded-2xl border border-white/10 bg-ink-900/60 p-6">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 class="text-lg font-semibold text-white">GitHub release asset downloads</h3>
+          <p class="font-mono text-xs text-mist-500">all releases · all-time assets</p>
+        </div>
+        <p class="mt-3 text-3xl font-semibold text-white">{formatCount(releases.total_downloads)}</p>
+        <p class="mt-1 text-sm text-mist-500">sum of asset download counts across the published runtime repositories</p>
+        <div class="mt-5 overflow-x-auto rounded-xl border border-white/10 bg-ink-950/50" tabindex="0" role="region" aria-label="GitHub release asset downloads by repository">
+          <table class="w-full min-w-[26rem] border-collapse text-left text-sm">
+            <caption class="sr-only">GitHub release asset downloads per Semalume runtime repository</caption>
+            <thead>
+              <tr class="border-b border-white/10 font-mono text-[10px] uppercase tracking-widest text-mist-500">
+                <th scope="col" class="px-3 py-2 font-medium">Repository</th>
+                <th scope="col" class="px-3 py-2 font-medium">Releases</th>
+                <th scope="col" class="px-3 py-2 font-medium">Downloads</th>
+                <th scope="col" class="px-3 py-2 font-medium">Latest</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10">
+              {(releases.repos || []).map((repo: any) => (
+                <tr>
+                  <td class="px-3 py-2 font-mono text-xs text-beam-cyan">
+                    <a class="hover:text-white" href={`https://github.com/${repo.repo}`} rel="noopener">{repo.repo.replace('semalume/', '')}</a>
+                  </td>
+                  <td class="px-3 py-2 font-mono text-xs text-mist-300">{formatCount(repo.releases)}</td>
+                  <td class="px-3 py-2 font-mono text-xs text-mist-300">{formatCount(repo.downloads)}</td>
+                  <td class="px-3 py-2 font-mono text-[11px] text-mist-500">
+                    {repo.latest_tag || '—'} · {formatDate(repo.latest_published_at)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-white/10 bg-ink-900/60 p-6">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 class="text-lg font-semibold text-white">Site traffic &amp; referrers</h3>
+          <p class="font-mono text-xs text-mist-500">GitHub Pages · {traffic.window_days}-day window</p>
+        </div>
+        {traffic.available ? (
+          <>
+            <dl class="mt-3 grid gap-4 sm:grid-cols-2">
+              <div>
+                <dt class="font-mono text-[11px] uppercase tracking-widest text-mist-500">Page views</dt>
+                <dd class="mt-1 text-3xl font-semibold text-white">{formatCount(traffic.views)}</dd>
+              </div>
+              <div>
+                <dt class="font-mono text-[11px] uppercase tracking-widest text-mist-500">Unique visitors</dt>
+                <dd class="mt-1 text-3xl font-semibold text-white">{formatCount(traffic.unique_visitors)}</dd>
+              </div>
+            </dl>
+            <p class="mt-2 text-xs leading-5 text-mist-500">{traffic.detail}</p>
+            {(traffic.referrers || []).length > 0 ? (
+              <div class="mt-5 overflow-x-auto rounded-xl border border-white/10 bg-ink-950/50" tabindex="0" role="region" aria-label="GitHub Pages referrers table">
+                <table class="w-full min-w-[22rem] border-collapse text-left text-sm">
+                  <caption class="sr-only">Referrers to www.semalume.org in the GitHub Pages {traffic.window_days}-day window</caption>
+                  <thead>
+                    <tr class="border-b border-white/10 font-mono text-[10px] uppercase tracking-widest text-mist-500">
+                      <th scope="col" class="px-3 py-2 font-medium">Referrer</th>
+                      <th scope="col" class="px-3 py-2 font-medium">Views</th>
+                      <th scope="col" class="px-3 py-2 font-medium">Unique visitors</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-white/10">
+                    {(traffic.referrers || []).map((entry: any) => (
+                      <tr>
+                        <td class="px-3 py-2 font-mono text-xs text-beam-cyan">{entry.referrer}</td>
+                        <td class="px-3 py-2 font-mono text-xs text-mist-300">{formatCount(entry.count)}</td>
+                        <td class="px-3 py-2 font-mono text-xs text-mist-300">{formatCount(entry.uniques)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <p class="mt-5 rounded-xl border border-white/10 bg-ink-950/50 p-4 text-sm leading-6 text-mist-500">
+                No external referrers were recorded in the current {traffic.window_days}-day GitHub Pages
+                window. The source list is published in the snapshot either way.
+              </p>
+            )}
+          </>
+        ) : (
+          <p class="mt-4 rounded-xl border border-white/10 bg-ink-950/50 p-4 text-sm leading-6 text-mist-500">
+            Site traffic data is unavailable in this snapshot: {traffic.detail}
+          </p>
+        )}
+        <p class="mt-4 text-xs leading-5 text-mist-500">
+          GitHub Pages traffic statistics are aggregate counts reported by GitHub for this repository;
+          no analytics script or cookie is involved.
+        </p>
+      </div>
+    </div>
+    <p class="mt-4 text-sm leading-6 text-mist-500">
+      Each registry keeps its own measurement window and is reported separately rather than summed
+      into a single headline. Snapshot file:
+      <a class="font-mono text-xs text-beam-cyan underline underline-offset-4 hover:text-white" href="/receipts/adoption-metrics.json">/receipts/adoption-metrics.json</a>
+      · generated {formatDateTime(snapshot.generated_at)} · sha256
+      <span class="break-all font-mono text-[11px]">{adoptionReceipt.sha256 || '—'}</span>.
+    </p>
+  </section>
+
+  <section class="border-t border-white/10 py-14">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">PUBLIC DATA, PUBLIC METHOD</p>
+    <h2 class="mt-2 text-3xl font-semibold tracking-tight text-white">What is measured — and what is not.</h2>
+    <div class="mt-8 grid gap-5 lg:grid-cols-3">
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <h3 class="text-lg font-semibold text-white">Privacy by construction</h3>
+        <ul class="mt-3 grid gap-2 text-sm leading-6 text-mist-300">
+          <li>No cookies, no analytics script, no tracking pixel, no third-party embed.</li>
+          <li>No client-side reporting and no IP address storage by this site.</li>
+          <li>Only aggregate counts published by package registries and GitHub are read, server-side, by the refresh workflow.</li>
+          <li>The theme toggle preference stays in browser localStorage and is never transmitted.</li>
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <h3 class="text-lg font-semibold text-white">Known limits</h3>
+        <ul class="mt-3 grid gap-2 text-sm leading-6 text-mist-300">
+          <li>Counts are not deduplicated across registries and include mirrors, CI pipelines and automated fetches.</li>
+          <li>npm, PyPI and crates.io publish rolling-window counts; RubyGems publishes an all-time total. Windows are labelled on every card and never summed.</li>
+          <li>GitHub release asset counts cover all assets of every published release, including automation.</li>
+          <li>GitHub Pages traffic covers a {traffic.window_days}-day aggregate window; unique visitors are GitHub's own count.</li>
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <h3 class="text-lg font-semibold text-white">How it is refreshed</h3>
+        <p class="mt-3 text-sm leading-6 text-mist-300">
+          The scheduled <code class="font-mono text-mist-300">refresh-adoption.yml</code> workflow runs
+          <code class="font-mono text-mist-300">npm run refresh:adoption</code>, validates the snapshot
+          with <code class="font-mono text-mist-300">npm run check:adoption</code>, rebuilds the receipt
+          copies with <code class="font-mono text-mist-300">npm run build:benchmark-hub</code>, and opens
+          a pull request when a count changes. No network access is needed to build this page.
+        </p>
+        <p class="mt-3 font-mono text-[11px] text-mist-500">
+          workflow: <a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/semalume.github.io/blob/main/.github/workflows/refresh-adoption.yml">refresh-adoption.yml</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="adoption-methodology" class="scroll-mt-8 border-t border-white/10 py-14">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">SOURCES</p>
+    <h2 class="mt-2 text-3xl font-semibold tracking-tight text-white">Every source is public and linkable.</h2>
+    <p class="mt-4 max-w-3xl leading-7 text-mist-300">
+      The snapshot records each endpoint it reads. Re-run the refresh locally with
+      <code class="font-mono text-mist-300">GH_TOKEN=… npm run refresh:adoption</code> (a GitHub token
+      with repository traffic access is optional; without it the traffic section is recorded as
+      unavailable).
+    </p>
+    <div class="mt-6 overflow-x-auto rounded-2xl border border-white/10" tabindex="0" role="region" aria-label="Adoption metrics public data sources table">
+      <table class="w-full min-w-[48rem] border-collapse text-left text-sm">
+        <caption class="sr-only">Public data sources used for the adoption metrics snapshot</caption>
+        <thead>
+          <tr class="border-b border-white/10 bg-ink-900/60 font-mono text-[11px] uppercase tracking-widest text-mist-500">
+            <th scope="col" class="px-4 py-3 font-medium">Source</th>
+            <th scope="col" class="px-4 py-3 font-medium">What it reports</th>
+            <th scope="col" class="px-4 py-3 font-medium">Endpoint</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/10">
+          {(snapshot.sources || []).map((source: any) => (
+            <tr class="align-top">
+              <td class="px-4 py-3 font-mono text-xs text-beam-cyan">{source.id}</td>
+              <td class="px-4 py-3 text-sm text-mist-300">{source.label}</td>
+              <td class="break-all px-4 py-3 font-mono text-[11px]">
+                <a class="text-beam-cyan hover:text-white" href={source.url} rel="noopener">{source.url}</a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-6 text-sm leading-6 text-mist-500">
+      Related evidence: <a class="text-beam-cyan underline underline-offset-4 hover:text-white" href="/benchmarks/">benchmark comparison hub</a>,
+      <a class="text-beam-cyan underline underline-offset-4 hover:text-white" href="/status/">status &amp; receipts</a>,
+      <a class="text-beam-cyan underline underline-offset-4 hover:text-white" href="/case-studies/">case studies</a>.
+      Registry snapshot version {receipts.registry?.version || '—'} · {formatCount(receipts.registry?.counts?.languages)} languages.
+    </p>
+  </section>
+</Base>
