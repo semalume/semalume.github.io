@@ -104,7 +104,7 @@ await check('hub publishes requested peers, quiet-host labels, and pending axes'
   for (const row of hub.fresh_process.rows) {
     for (const peer of row.peers) freshPeers.add(peer.id)
   }
-  for (const id of ['pygments', 'rouge', 'tree_sitter', 'shiki', 'syntect']) {
+  for (const id of ['pygments', 'rouge', 'tree_sitter', 'shiki', 'syntect', 'pierre', 'rill']) {
     assert(freshPeers.has(id), `fresh-process peer missing: ${id}`)
   }
   assert(hub.fresh_process.rows.length > 0, 'fresh-process rows missing')
@@ -114,9 +114,12 @@ await check('hub publishes requested peers, quiet-host labels, and pending axes'
   assert(hub.incremental.language === 'json', 'incremental receipt missing')
   assert(hub.payload.token_parity?.verified === true, 'payload token parity missing')
   const pending = new Set(hub.axes.filter((axis) => axis.status === 'no-receipt').map((axis) => axis.id))
-  for (const id of ['wasm_simd_lexers', 'streaming_workloads', 'agent_workloads']) {
-    assert(pending.has(id), `pending axis missing: ${id}`)
+  assert(pending.has('agent_workloads'), 'pending agent axes missing')
+  const measured = new Set(hub.axes.filter((axis) => axis.status === 'measured').map((axis) => axis.id))
+  for (const id of ['wasm_simd_lexers', 'streaming_workloads']) {
+    assert(measured.has(id), `measured axis missing: ${id}`)
   }
+  assert(hub.streaming?.languages?.json?.length > 0, 'streaming measurements missing')
   for (const axis of hub.axes) {
     assert(Array.isArray(axis.receipts), `axis ${axis.id}: receipts must be an array`)
     if (axis.status === 'no-receipt') assert(axis.receipts.length === 0, `axis ${axis.id}: no-receipt axis must not cite receipts`)
