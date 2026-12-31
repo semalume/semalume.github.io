@@ -1,0 +1,186 @@
+---
+import Base from '../layouts/Base.astro'
+
+const pillars = [
+  {
+    title: 'Semantic by construction',
+    body: 'PARG grammars say where spans begin and end. SMLS binds capture paths to a portable role vocabulary. Themes map roles to style. The result is an ordered semantic token stream, not a bag of regex scopes.',
+  },
+  {
+    title: 'Breadth and depth together',
+    body: 'One registry carries 700+ languages for highlighting and grows a prioritized deep-parser and semantic-lint set in the same schema. Long-tail coverage does not get sacrificed to deepen the top languages.',
+  },
+  {
+    title: 'Total, lossless streams',
+    body: 'Every source byte is accounted for: token, trivia, or explicit unparsed span. Recovery keeps malformed input highlighted, and the lossless CST preserves structure for navigation, diagnostics, and agents.',
+  },
+  {
+    title: 'One contract, four runtimes',
+    body: 'Rust, Ruby, Python, and TypeScript/wasm load the same sealed artifacts and are checked against cross-runtime digest parity. The token stream does not depend on which binding your product happens to use.',
+  },
+  {
+    title: 'Composition over hacks',
+    body: 'Embedded languages, delegation, and literate documents are first-class grammar constructs. Markdown fences, templating, notebooks, and mixed-language pages produce one ordered stream with exact spans.',
+  },
+  {
+    title: 'Verifiable artifacts',
+    body: 'Compiled packages are checksummed and paired by grammar and semantics hashes, with source provenance and conformance receipts. Reproducible inputs make highlighting auditable across releases and vendors.',
+  },
+  {
+    title: 'Media-independent meaning',
+    body: 'The same semantic stream projects to HTML/CSS, ANSI terminals, LaTeX, PDF, DOCX, and editor semantic tokens. Change a palette or medium without rewriting a grammar.',
+  },
+  {
+    title: 'Agent-ready protocols',
+    body: 'LSP 3.18 with 3.19 capability gating, SMP, an MCP server, workspace indexing, incremental updates, and range queries expose the same engine to editors, tools, and AI coding agents.',
+  },
+]
+
+const comparison = [
+  {
+    category: 'TextMate grammars / Shiki / syntect',
+    strength: 'Familiar VS Code themes; broad community grammar ecosystem; fast build-time HTML path.',
+    limit: 'Line-local regex matching with a carried scope stack; limited structural context; themes and grammars are coupled to the TextMate scope convention.',
+    semalume: 'Semantic roles and lossless CST with themes kept separate, plus an exportable theme model and deterministic artifacts.',
+  },
+  {
+    category: 'Tree-sitter + queries',
+    strength: 'Fast incremental CST parsing, error recovery, query-based highlights and locals, strong editor adoption.',
+    limit: 'Per-language grammars and highlight queries; no shared cross-language role vocabulary, artifact contract, theme model, or cross-runtime stream parity out of the box.',
+    semalume: 'A single registry and sealed artifact contract across 700+ languages, semantic classification, theme projection, and four runtimes with parity receipts.',
+  },
+  {
+    category: 'Pygments / Rouge / Chroma lexers',
+    strength: 'Mature language breadth, easy server-side HTML and multiple output formatters.',
+    limit: 'Lexer-centric streams without a lossless CST or structured semantic model; coverage and behavior differ by host language and port.',
+    semalume: 'One Rust engine and shared artifacts behind native and wasm bindings, with CST, diagnostics, embedded languages, and integer semantic tokens.',
+  },
+  {
+    category: 'WASM lexer highlighters',
+    strength: 'Very fast lexer scanning with small payloads and streaming support for web rendering.',
+    limit: 'Lexing alone: no parse tree, navigation, semantic roles, or shared grammar/theme contract across native and server runtimes.',
+    semalume: 'The same product can move from fast highlighting to CST navigation, diagnostics, LSP semantic tokens, and print projections without changing grammars.',
+  },
+]
+
+const roadmap = [
+  {
+    label: 'Depth',
+    text: 'Complete semantic overlays (scopes, definitions, references, symbols), lint profiles, and deep parser coverage for the priority top 50 languages while keeping the 732-language long tail intact.',
+  },
+  {
+    label: 'Speed & memory',
+    text: 'Close remaining latency, throughput, RSS, and cold-start gaps against the best specialized highlighters and parsers; publish quiet-host benchmark and memory receipts against Shiki, tree-sitter, Pygments, Rouge, syntect, and WASM lexers.',
+  },
+  {
+    label: 'Agent surface',
+    text: 'Make MCP/SMP the default code-intelligence substrate for agents: token-budget-aware context, structured rendering, streaming fences, and scope-grounded tools backed by conformance tests.',
+  },
+  {
+    label: 'Accessibility & provenance',
+    text: 'Make WCAG contrast and theme governance a first-class theme receipt, and extend signed/attested artifact provenance for regulated publishing and supply-chain intake.',
+  },
+]
+---
+
+<Base
+  title="Why Semalume"
+  description="Why Semalume: the open semantic syntax substrate for editors, documentation, publishing, and AI code intelligence — and how it compares with TextMate/Shiki, tree-sitter, Pygments/Rouge, and WASM lexers."
+>
+  <section class="py-16">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">WHY SEMALUME</p>
+    <h1 class="mt-3 max-w-4xl text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+      The semantic layer every code product needs, owned by no single vendor.
+    </h1>
+    <p class="mt-5 max-w-3xl text-lg leading-8 text-mist-300">
+      The 2026–2027 stack is converging on the same split: fast syntax lexing or parsing as the
+      base, semantic tokens as the overlay, and agent tooling on top. Most tools own one slice and
+      leave the rest to glue. Semalume is the open, portable substrate that connects the slices —
+      grammar, semantics, theme, artifacts, runtimes, protocols, and every media projection.
+    </p>
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a class="rounded-lg bg-white px-5 py-3 text-sm font-semibold text-ink-950 transition hover:bg-beam-cyan" href="/use-cases/">
+        See use cases
+      </a>
+      <a class="rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-mist-100 transition hover:border-white/30" href="/status/">
+        Inspect live receipts
+      </a>
+      <a class="rounded-lg px-5 py-3 text-sm font-semibold text-mist-300 transition hover:text-white" href="/docs/">
+        Read the specifications →
+      </a>
+    </div>
+  </section>
+
+  <section class="border-y border-white/10 py-16">
+    <p class="text-sm font-semibold tracking-widest text-beam-violet">THE UNIQUE POSITION</p>
+    <h2 class="mt-3 max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+      One registry. One semantic model. Every runtime and medium.
+    </h2>
+    <p class="mt-4 max-w-3xl leading-7 text-mist-300">
+      Semalume is the only stack that combines long-tail language coverage with a lossless
+      structural model, a portable semantic vocabulary, sealed verifiable artifacts, multiple native
+      runtimes, and publishing projections — under open specifications and open source licenses.
+    </p>
+    <div class="mt-10 grid gap-4 md:grid-cols-2">
+      {pillars.map((pillar) => (
+        <article class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+          <h3 class="text-lg font-semibold text-white">{pillar.title}</h3>
+          <p class="mt-2 text-sm leading-6 text-mist-300">{pillar.body}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="py-16">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">WHERE WE FIT</p>
+    <h2 class="mt-3 max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+      Complementary to the best tools, stronger at the seams.
+    </h2>
+    <p class="mt-4 max-w-3xl leading-7 text-mist-300">
+      Great products already use a parser or a highlighter. Semalume does not ask you to throw
+      away the ecosystem: it gives you a contract that spans the parts each category leaves out.
+    </p>
+    <div class="mt-10 grid gap-4">
+      {comparison.map((row) => (
+        <article class="rounded-2xl border border-white/10 bg-ink-900/60 p-6">
+          <h3 class="font-mono text-sm uppercase tracking-widest text-beam-violet">{row.category}</h3>
+          <div class="mt-4 grid gap-4 md:grid-cols-3">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-widest text-mist-500">Strength</p>
+              <p class="mt-1 text-sm leading-6 text-mist-300">{row.strength}</p>
+            </div>
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-widest text-mist-500">What it misses</p>
+              <p class="mt-1 text-sm leading-6 text-mist-300">{row.limit}</p>
+            </div>
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-widest text-beam-cyan">Semalume</p>
+              <p class="mt-1 text-sm leading-6 text-mist-100">{row.semalume}</p>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="grid gap-10 rounded-3xl border border-white/10 bg-ink-900/60 p-7 lg:grid-cols-[0.85fr_1.15fr] lg:p-10">
+    <div>
+      <p class="text-sm font-semibold tracking-widest text-beam-pink">SOTA 2027</p>
+      <h2 class="mt-3 text-3xl font-semibold tracking-tight text-white">What “state of the art” will mean.</h2>
+      <p class="mt-4 leading-7 text-mist-300">
+        The frontier is shifting from “color the text quickly” to a verifiable semantic substrate
+        shared by humans, editors, publishers, and agents. We measure our work against that
+        contract — and publish the receipts.
+      </p>
+      <a class="mt-6 inline-flex font-semibold text-beam-cyan hover:text-white" href="/status/">Open the live receipts →</a>
+    </div>
+    <div class="grid gap-4">
+      {roadmap.map((item) => (
+        <article class="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+          <p class="font-mono text-xs uppercase tracking-widest text-beam-violet">{item.label}</p>
+          <p class="mt-2 text-sm leading-6 text-mist-300">{item.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>

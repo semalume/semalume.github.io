@@ -38,6 +38,8 @@ const siteOrigin = Astro.site ? new URL(Astro.site).origin : 'https://www.semalu
 const imageUrl = new URL(image, siteOrigin).href
 const nav = [
   { href: '/playground/', label: 'Playground' },
+  { href: '/use-cases/', label: 'Use cases' },
+  { href: '/why-semalume/', label: 'Why Semalume' },
   { href: '/docs/', label: 'Docs' },
   { href: '/grammars/', label: 'Grammars' },
   { href: '/themes/', label: 'Themes' },
@@ -216,6 +218,8 @@ const jsonLdText = JSON.stringify(structuredData)
             · semalume.org · An open source project of <a class="hover:text-mist-100" href="https://www.ribose.com" rel="noopener">Ribose</a>
           </p>
           <div class="flex flex-wrap gap-5">
+            <a class="hover:text-mist-100" href="/use-cases/">Use cases</a>
+            <a class="hover:text-mist-100" href="/why-semalume/">Why Semalume</a>
             <a class="hover:text-mist-100" href="/status/">Status</a>
             <a class="hover:text-mist-100" href="/about/">About</a>
             <a class="hover:text-mist-100" href="/privacy/">Privacy</a>

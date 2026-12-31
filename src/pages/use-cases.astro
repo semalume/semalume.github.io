@@ -1,0 +1,185 @@
+---
+import Base from '../layouts/Base.astro'
+
+const useCases = [
+  {
+    id: 'ai-and-code-intelligence',
+    eyebrow: 'AI coding agents & code intelligence',
+    title: 'Give agents structure, not a regex guess.',
+    audience: 'Agent harnesses, coding assistants, code-search and code-graph products.',
+    problem: 'Lexical chunking and line-based highlighting throw away syntax, scope, and exact byte ranges. Agents pay for tokens they cannot use and miss the structure that makes context reliable.',
+    solution: 'Use one deterministic engine for semantic tokens, lossless CST nodes, diagnostics, and exact spans. The Rust core ships an MCP server, an SMP model protocol, workspace indexing, and LSP, so the same artifacts ground editor features and agent tools.',
+    proof: ['Lossless CST with recovery', 'MCP + SMP + LSP surfaces', 'Byte-exact, cross-runtime token streams'],
+    links: [
+      { label: 'Run the engine', href: '/docs/#language-server-editor-integration' },
+      { label: 'See conformance receipts', href: '/status/' },
+      { label: 'Explore the protocol model', href: 'https://github.com/semalume/docs' },
+    ],
+  },
+  {
+    id: 'editors-and-ides',
+    eyebrow: 'Editors & IDEs',
+    title: 'A full semantic-token layer without a per-language plugin rewrite.',
+    audience: 'Editor vendors, IDE extension authors, terminals, notebooks, and review tools.',
+    problem: 'TextMate grammars stop at line-local scopes. Tree-sitter gives a parse tree but leaves theme mapping, semantic roles, embedded languages, and cross-runtime consistency to every product.',
+    solution: 'Load sealed grammar and classification artifacts once, then serve LSP 3.18 semantic tokens (with 3.19 capability gating), diagnostics, formatting, navigation, range queries, and delta updates. The same registry covers 700+ languages, including embedded and literate compositions.',
+    proof: ['LSP semantic tokens + delta', 'Scope-aware workspace index', 'Portable themes and color/contrast control'],
+    links: [
+      { label: 'LSP and editor quick start', href: '/docs/#language-server-editor-integration' },
+      { label: 'Try languages in the playground', href: '/playground/' },
+      { label: 'Browse grammars', href: '/grammars/' },
+    ],
+  },
+  {
+    id: 'docs-and-developer-portals',
+    eyebrow: 'Documentation & developer portals',
+    title: 'Highlight every code block the same way in every environment.',
+    audience: 'Static-site generators, developer portals, docs platforms, and support tools.',
+    problem: 'Bundled highlighters ship partial language sets, heavy grammars, or line-local matching that breaks on malformed snippets and embedded regions. Server-side and browser output drift apart.',
+    solution: 'Emit complete, self-contained artifacts or use the wasm runtime. HTML/CSS, terminal, PDF, LaTeX, and editor projections come from the same token stream, so docs, previews, and exports agree. Build-time checks, checksums, and the published registry keep deployments reproducible.',
+    proof: ['700+ registry languages', 'Rust · Ruby · Python · TypeScript/wasm', 'Deterministic sealed artifacts'],
+    links: [
+      { label: 'Browse the data registry', href: '/data/' },
+      { label: 'See themes and previews', href: '/themes/' },
+      { label: 'Try browser wasm', href: '/playground/' },
+    ],
+  },
+  {
+    id: 'technical-publishing',
+    eyebrow: 'Technical publishing & standards',
+    title: 'Semantic code for pages, print, and regulated documents.',
+    audience: 'Standards bodies, publishers, documentation teams, and Metanorma users.',
+    problem: 'Most highlighters stop at color HTML spans. Technical publications need the same meaning preserved across HTML, PDF, DOCX, LaTeX, and accessible themes, with provenance for the grammar and theme that produced it.',
+    solution: 'Project one semantic stream to HTML/CSS, ANSI terminals, LaTeX, PDF, DOCX, and accessible themes. Artifacts carry source hashes and pairing proofs, and Metanorma integration keeps standards documents consistent from review to print.',
+    proof: ['HTML, print, DOCX, LaTeX, ANSI', 'Checksummed grammar ↔ semantics pairing', 'Metanorma integration profile (SML 12)'],
+    links: [
+      { label: 'Read the presentation specs', href: '/docs/' },
+      { label: 'Inspect data artifacts', href: '/data/' },
+      { label: 'See the capability receipt', href: '/status/' },
+    ],
+  },
+  {
+    id: 'language-and-tooling-platforms',
+    eyebrow: 'Language & tooling platforms',
+    title: 'Package semantic intelligence once; embed it anywhere.',
+    audience: 'Platform teams, SDKs, build systems, linters, and language communities.',
+    problem: 'Every runtime reimplements tokenization, theming, and diagnostics. Adding a language multiplies the work across bindings and never stays byte-identical.',
+    solution: 'Write grammar and classification sources once, compile and seal them under SML, and load them from native or wasm runtimes. Conformance corpora, cross-runtime digest parity, and strict validation turn language coverage into a maintained contract instead of a pile of adapters.',
+    proof: ['Shared artifacts across four runtimes', 'SML 1–14 specifications', 'Corpus, digest, and conformance gates'],
+    links: [
+      { label: 'Build with the runtimes', href: '/docs/' },
+      { label: 'Explore grammars and corpora', href: '/grammars/' },
+      { label: 'Read architecture and specs', href: '/about/' },
+    ],
+  },
+]
+
+const roles = [
+  { label: 'For product engineers', text: 'Embed tokenization, diagnostics, and formatting without maintaining per-language adapters.', href: '#language-and-tooling-platforms' },
+  { label: 'For AI agent teams', text: 'Ground tools in lossless CSTs, exact spans, and semantic tokens over MCP, SMP, and LSP.', href: '#ai-and-code-intelligence' },
+  { label: 'For editor teams', text: 'Deliver semantic highlighting and navigation with one protocol and portable artifacts.', href: '#editors-and-ides' },
+  { label: 'For docs & publishing', text: 'Keep code meaning consistent from web preview to terminal, PDF, DOCX, and accessible print.', href: '#technical-publishing' },
+]
+---
+
+<Base
+  title="Use cases"
+  description="Semalume use cases: AI coding agents and code intelligence, editors and IDEs, documentation portals, technical publishing and standards, and language tooling platforms."
+>
+  <section class="py-16">
+    <p class="text-sm font-semibold tracking-widest text-beam-cyan">USE CASES</p>
+    <h1 class="mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+      One semantic substrate. Many products.
+    </h1>
+    <p class="mt-5 max-w-3xl text-lg leading-8 text-mist-300">
+      Semalume is not a single highlighter. It is a shared grammar, semantic-classification,
+      theming, and presentation stack that products can embed at any layer: a browser preview, an
+      editor semantic-token server, an agent-facing code-intelligence surface, a docs pipeline, or
+      a print publication.
+    </p>
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a class="rounded-lg bg-white px-5 py-3 text-sm font-semibold text-ink-950 transition hover:bg-beam-cyan" href="/playground/">
+        Try the playground
+      </a>
+      <a class="rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-mist-100 transition hover:border-white/30" href="/why-semalume/">
+        Why Semalume
+      </a>
+      <a class="rounded-lg px-5 py-3 text-sm font-semibold text-mist-300 transition hover:text-white" href="/docs/">
+        Read the specs →
+      </a>
+    </div>
+    <div class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {roles.map((role) => (
+        <a class="group rounded-2xl border border-white/10 bg-white/[0.03] p-4 no-underline transition hover:border-beam-cyan/50 hover:bg-white/[0.05]" href={role.href}>
+          <p class="text-sm font-semibold text-white group-hover:text-beam-cyan">{role.label}</p>
+          <p class="mt-2 text-sm leading-6 text-mist-300">{role.text}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="grid gap-6 border-y border-white/10 py-16" aria-label="Use cases by audience">
+    {useCases.map((useCase, index) => (
+      <article id={useCase.id} class="scroll-mt-8 rounded-2xl border border-white/10 bg-ink-900/60 p-6 lg:p-8">
+        <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-beam-violet">{String(index + 1).padStart(2, '0')} · {useCase.eyebrow}</p>
+            <h2 class="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">{useCase.title}</h2>
+            <p class="mt-4 text-sm leading-6 text-mist-300">
+              <span class="font-semibold text-mist-100">Who it is for:</span> {useCase.audience}
+            </p>
+            <ul class="mt-5 flex flex-wrap gap-2">
+              {useCase.proof.map((item) => (
+                <li class="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-mist-300">{item}</li>
+              ))}
+            </ul>
+            <div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+              {useCase.links.map((link) => (
+                <a class="text-beam-cyan hover:text-white" href={link.href}>{link.label} →</a>
+              ))}
+            </div>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="rounded-xl border border-white/10 bg-white/[0.02] p-5">
+              <p class="font-mono text-xs uppercase tracking-widest text-beam-pink">The gap</p>
+              <p class="mt-3 text-sm leading-6 text-mist-300">{useCase.problem}</p>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-white/[0.02] p-5">
+              <p class="font-mono text-xs uppercase tracking-widest text-beam-cyan">With Semalume</p>
+              <p class="mt-3 text-sm leading-6 text-mist-300">{useCase.solution}</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="grid gap-10 py-16 lg:grid-cols-[0.8fr_1.2fr]">
+    <div>
+      <p class="text-sm font-semibold tracking-widest text-beam-cyan">IN PRACTICE</p>
+      <h2 class="mt-3 text-3xl font-semibold tracking-tight text-white">Start from the layer you need.</h2>
+      <p class="mt-4 leading-7 text-mist-300">
+        Every path uses the same registry and sealed artifacts. Pick a runtime, load a language, and
+        move between highlighting, diagnostics, navigation, and presentation without changing your
+        grammar or theme contract.
+      </p>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-3">
+      <a class="rounded-2xl border border-white/10 bg-white/[0.03] p-5 no-underline transition hover:border-beam-cyan/50" href="/docs/">
+        <p class="font-mono text-xs text-beam-cyan">01 · SPECS</p>
+        <p class="mt-2 font-semibold text-white">SML 1–14</p>
+        <p class="mt-2 text-sm leading-6 text-mist-300">The architecture, languages, streams, protocols, and conformance model.</p>
+      </a>
+      <a class="rounded-2xl border border-white/10 bg-white/[0.03] p-5 no-underline transition hover:border-beam-cyan/50" href="/data/">
+        <p class="font-mono text-xs text-beam-cyan">02 · ARTIFACTS</p>
+        <p class="mt-2 font-semibold text-white">Registry & bundles</p>
+        <p class="mt-2 text-sm leading-6 text-mist-300">Checksummed grammars, classifications, themes, and release manifests.</p>
+      </a>
+      <a class="rounded-2xl border border-white/10 bg-white/[0.03] p-5 no-underline transition hover:border-beam-cyan/50" href="/status/">
+        <p class="font-mono text-xs text-beam-cyan">03 · RECEIPTS</p>
+        <p class="mt-2 font-semibold text-white">Live conformance</p>
+        <p class="mt-2 text-sm leading-6 text-mist-300">Benchmarks, parity digests, and language capability evidence.</p>
+      </a>
+    </div>
+  </section>
+</Base>
