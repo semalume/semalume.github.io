@@ -111,10 +111,10 @@
   "counts": {
     "languages": 733,
     "tiers": {
-      "tokenizer": 649,
+      "tokenizer": 647,
       "parser": 33,
-      "lint": 3,
-      "semantic": 48
+      "lint": 1,
+      "semantic": 52
     },
     "capabilities": {
       "highlighting": {
@@ -123,8 +123,8 @@
         "not-applicable": 0
       },
       "parser": {
-        "available": 81,
-        "deferred": 652,
+        "available": 85,
+        "deferred": 648,
         "not-applicable": 0
       },
       "semantic_overlay": {
@@ -133,8 +133,8 @@
         "not-applicable": 0
       },
       "semantic_lint": {
-        "available": 51,
-        "deferred": 682,
+        "available": 53,
+        "deferred": 680,
         "not-applicable": 0
       },
       "diagnostics": {
@@ -167,12 +167,12 @@
       "total": 50,
       "tier_target": "semantic",
       "tiers": {
-        "tokenizer": 2,
+        "tokenizer": 0,
         "parser": 0,
-        "lint": 2,
-        "semantic": 46
+        "lint": 0,
+        "semantic": 50
       },
-      "target_met": 46,
+      "target_met": 50,
       "capabilities": {
         "highlighting": {
           "available": 50,
@@ -180,8 +180,8 @@
           "not-applicable": 0
         },
         "parser": {
-          "available": 46,
-          "deferred": 4,
+          "available": 50,
+          "deferred": 0,
           "not-applicable": 0
         },
         "semantic_overlay": {
@@ -190,8 +190,8 @@
           "not-applicable": 0
         },
         "semantic_lint": {
-          "available": 48,
-          "deferred": 2,
+          "available": 50,
+          "deferred": 0,
           "not-applicable": 0
         },
         "diagnostics": {
@@ -220,14 +220,8 @@
           "not-applicable": 0
         }
       },
-      "blocked_languages": 4,
-      "blockers_by_code": {
-        "cst-scopes-unavailable": 1,
-        "deep-grammar-no-captures": 1,
-        "deep-grammar-skips-tokens": 3,
-        "deep-grammar-unselected": 1,
-        "no-declaration-captures": 1
-      }
+      "blocked_languages": 0,
+      "blockers_by_code": {}
     }
   },
   "languages": [
@@ -2802,17 +2796,17 @@
     },
     {
       "id": "csharp",
-      "tier": "lint",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "general-purpose",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
         "semantic_lint": "available",
         "diagnostics": "available",
@@ -2822,12 +2816,17 @@
         "formatting": "available"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
         "semantic_lint": {
           "profile": "csharp.smll",
           "rules": 1,
-          "cases": 5,
-          "checks": 31,
-          "passed": 31
+          "cases": 7,
+          "checks": 41,
+          "passed": 41
         },
         "semantic_overlay": {
           "overlay": "csharp.smlo",
@@ -2844,12 +2843,7 @@
           "model": "formatting/csharp.smlf",
           "checks": 47
         }
-      },
-      "blockers": [
-        "deep-grammar-no-captures",
-        "deep-grammar-skips-tokens"
-      ],
-      "blocker_note": "Deep csharp_v15 grammar exposes zero `as` captures and skips doc/delimiter comments. Lite csharp_class_name/namespace_name/function_name are flat with nested namespace/class scopes."
+      }
     },
     {
       "id": "csharp_pygments",
@@ -5618,19 +5612,19 @@
     },
     {
       "id": "haskell",
-      "tier": "tokenizer",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "general-purpose",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -5638,23 +5632,30 @@
         "formatting": "deferred"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
+        "semantic_lint": {
+          "profile": "haskell.smll",
+          "rules": 1,
+          "cases": 6,
+          "checks": 36,
+          "passed": 36
+        },
         "semantic_overlay": {
           "overlay": "haskell.smlo",
-          "scopes": 1,
-          "definition_roles": 2,
-          "reference_roles": 1,
-          "symbol_kinds": 4,
-          "selectors": 0,
+          "scopes": 0,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 8,
           "cases": 1,
           "checks": 18,
           "passed": 18
         }
-      },
-      "blockers": [
-        "deep-grammar-skips-tokens",
-        "cst-scopes-unavailable"
-      ],
-      "blocker_note": "Deep haskell grammar skips COMMENT/NCOMMENT via trivia; multiple equations per function repeat func_name_word, so document-wide duplicates are unsound."
+      }
     },
     {
       "id": "haxe",
@@ -13706,19 +13707,19 @@
     },
     {
       "id": "sql",
-      "tier": "tokenizer",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "data-and-serialization",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -13726,6 +13727,18 @@
         "formatting": "available"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
+        "semantic_lint": {
+          "profile": "sql.smll",
+          "rules": 1,
+          "cases": 6,
+          "checks": 36,
+          "passed": 36
+        },
         "semantic_overlay": {
           "overlay": "sql.smlo",
           "scopes": 1,
@@ -13733,20 +13746,15 @@
           "reference_roles": 1,
           "symbol_kinds": 3,
           "selectors": 0,
-          "cases": 1,
-          "checks": 18,
-          "passed": 18
+          "cases": 2,
+          "checks": 28,
+          "passed": 28
         },
         "formatting": {
           "model": "formatting/sql.smlf",
           "checks": 47
         }
-      },
-      "blockers": [
-        "deep-grammar-unselected",
-        "no-declaration-captures"
-      ],
-      "blocker_note": "30 dialect deep candidates exist (sql_sqlite, sql_trino, ...) but PRIMARY_OVERRIDES selects none; lite sql grammar captures only keyword tokens (no identifiers)."
+      }
     },
     {
       "id": "sql_jinja",
@@ -14087,17 +14095,17 @@
     },
     {
       "id": "systemverilog",
-      "tier": "lint",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "hardware-description",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
         "semantic_lint": "available",
         "diagnostics": "available",
@@ -14107,29 +14115,30 @@
         "formatting": "deferred"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
         "semantic_lint": {
           "profile": "systemverilog.smll",
           "rules": 1,
-          "cases": 5,
-          "checks": 31,
-          "passed": 31
+          "cases": 8,
+          "checks": 46,
+          "passed": 46
         },
         "semantic_overlay": {
           "overlay": "systemverilog.smlo",
-          "scopes": 9,
-          "definition_roles": 4,
-          "reference_roles": 1,
-          "symbol_kinds": 5,
-          "selectors": 0,
+          "scopes": 0,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 6,
           "cases": 1,
           "checks": 18,
           "passed": 18
         }
-      },
-      "blockers": [
-        "deep-grammar-skips-tokens"
-      ],
-      "blocker_note": "Deep systemverilog grammar skips BLOCK_COMMENT/LINE_COMMENT; lite sv_name_tok is generic and class/label captures have no package/module scope."
+      }
     },
     {
       "id": "syzlang",
