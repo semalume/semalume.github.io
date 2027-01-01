@@ -3,9 +3,9 @@
   "schema_version": "1.0.0",
   "generated_from": {
     "site_receipts": "src/data/site-receipts.json",
-    "site_receipts_sha256": "sha256:a9bd048a3f91a0ebf130a5d7be197f983b61f35f14dec8724ed999ba90b10827",
+    "site_receipts_sha256": "sha256:bbe91962e9dbd23a4e37ba62ffd9e758aa1eed54dfe94ade41c35e56b36a4098",
     "receipt_index": "/receipts/index.json",
-    "receipt_index_sha256": "sha256:dabc706052feed0680919f0639ae6fa113347daed2fccdafef2e0f0e479ad4c9",
+    "receipt_index_sha256": "sha256:c108a13578f8f11369d6c90fe272c7948df81cc0a05810db37312b6c524b982b",
     "receipt_sources": [
       {
         "file": "benchmark-competitive.json",
@@ -112,7 +112,7 @@
       {
         "file": "language-capability-matrix.json",
         "section": "conformance",
-        "sha256": "sha256:edfa24f1a431644b094c1011b25f6fa09920e6197ea2b6ff309486e46f95ab02",
+        "sha256": "sha256:f3bd469db9d35abfab14c4b789c1debdcd531c28c4d1ad31ac42cbba3a74b9de",
         "measured_at": null
       },
       {
@@ -130,25 +130,25 @@
       {
         "file": "navigation-conformance.json",
         "section": "conformance",
-        "sha256": "sha256:4703336072001421a2d244eec29929f4ccd798473468af67d06e3832ec77b17d",
+        "sha256": "sha256:539ca9968428f4987522207ecf22120fcefe0276959ee99ef6b86f6f273d921b",
         "measured_at": null
       },
       {
         "file": "navigation-conformance.txt",
         "section": "conformance",
-        "sha256": "sha256:dd1a06fc8e774a3cf4a28dd17f23569e906364e268ec091e406eb0d84b887083",
+        "sha256": "sha256:0e3c8feaef06bd9b698c39669a92e43b5fc3ad1a9db3b5b00bd74047775fd8e5",
         "measured_at": null
       },
       {
         "file": "semantic-lint-conformance.json",
         "section": "conformance",
-        "sha256": "sha256:f3986ad7afae52586b414068fdb967e27d54fe84dcce88c72f21365dc76a9fbb",
+        "sha256": "sha256:be0ce0e68c8298555f6c25598d4a9d73909564b456275d956beb4701848cef23",
         "measured_at": null
       },
       {
         "file": "semantic-lint-conformance.txt",
         "section": "conformance",
-        "sha256": "sha256:a12d00fbfd57d897fe322f925fcee0efd4397dbb2a6ec6e373685135c8a461d5",
+        "sha256": "sha256:cba8d53d56b3fa4ddb13bed574a802077dcaa6fb502bfaaaa765155b0dbcd42f",
         "measured_at": null
       },
       {
@@ -3091,8 +3091,8 @@
     "conformance": {
       "totals": {
         "suites": 5,
-        "checks": 5476,
-        "passed": 5473,
+        "checks": 5572,
+        "passed": 5569,
         "failed": 0,
         "pass": true
       },
@@ -3124,24 +3124,24 @@
         },
         {
           "id": "semantic-lint",
-          "checks": 1247,
-          "passed": 1247,
+          "checks": 1325,
+          "passed": 1325,
           "failed": 0,
           "pass": true,
           "target": {},
           "source": "semantic-lint-conformance.json",
-          "source_sha256": "sha256:f3986ad7afae52586b414068fdb967e27d54fe84dcce88c72f21365dc76a9fbb",
+          "source_sha256": "sha256:be0ce0e68c8298555f6c25598d4a9d73909564b456275d956beb4701848cef23",
           "source_url": "https://github.com/semalume/grammars/blob/main/receipts/semantic-lint-conformance.json"
         },
         {
           "id": "navigation",
-          "checks": 828,
-          "passed": 828,
+          "checks": 846,
+          "passed": 846,
           "failed": 0,
           "pass": true,
           "target": {},
           "source": "navigation-conformance.json",
-          "source_sha256": "sha256:4703336072001421a2d244eec29929f4ccd798473468af67d06e3832ec77b17d",
+          "source_sha256": "sha256:539ca9968428f4987522207ecf22120fcefe0276959ee99ef6b86f6f273d921b",
           "source_url": "https://github.com/semalume/grammars/blob/main/receipts/navigation-conformance.json"
         },
         {
@@ -3540,8 +3540,8 @@
       "source": "grammars",
       "kind": "semalume.capability-matrix",
       "measured_at": null,
-      "bytes": 462330,
-      "sha256": "sha256:edfa24f1a431644b094c1011b25f6fa09920e6197ea2b6ff309486e46f95ab02",
+      "bytes": 462413,
+      "sha256": "sha256:f3bd469db9d35abfab14c4b789c1debdcd531c28c4d1ad31ac42cbba3a74b9de",
       "source_url": "https://github.com/semalume/grammars/blob/main/receipts/language-capability-matrix.json"
     },
     {
@@ -3576,8 +3576,8 @@
       "source": "grammars",
       "kind": "semalume.navigation-conformance-receipt",
       "measured_at": null,
-      "bytes": 97243,
-      "sha256": "sha256:4703336072001421a2d244eec29929f4ccd798473468af67d06e3832ec77b17d",
+      "bytes": 99103,
+      "sha256": "sha256:539ca9968428f4987522207ecf22120fcefe0276959ee99ef6b86f6f273d921b",
       "source_url": "https://github.com/semalume/grammars/blob/main/receipts/navigation-conformance.json"
     },
     {
@@ -3589,7 +3589,7 @@
       "kind": "text/plain",
       "measured_at": null,
       "bytes": 56,
-      "sha256": "sha256:dd1a06fc8e774a3cf4a28dd17f23569e906364e268ec091e406eb0d84b887083",
+      "sha256": "sha256:0e3c8feaef06bd9b698c39669a92e43b5fc3ad1a9db3b5b00bd74047775fd8e5",
       "source_url": "https://github.com/semalume/grammars/blob/main/receipts/navigation-conformance.txt"
     },
     {
@@ -3600,8 +3600,8 @@
       "source": "grammars",
       "kind": "semalume.semantic-lint-conformance-receipt",
       "measured_at": null,
-      "bytes": 131353,
-      "sha256": "sha256:f3986ad7afae52586b414068fdb967e27d54fe84dcce88c72f21365dc76a9fbb",
+      "bytes": 140068,
+      "sha256": "sha256:be0ce0e68c8298555f6c25598d4a9d73909564b456275d956beb4701848cef23",
       "source_url": "https://github.com/semalume/grammars/blob/main/receipts/semantic-lint-conformance.json"
     },
     {
@@ -3613,7 +3613,7 @@
       "kind": "text/plain",
       "measured_at": null,
       "bytes": 60,
-      "sha256": "sha256:a12d00fbfd57d897fe322f925fcee0efd4397dbb2a6ec6e373685135c8a461d5",
+      "sha256": "sha256:cba8d53d56b3fa4ddb13bed574a802077dcaa6fb502bfaaaa765155b0dbcd42f",
       "source_url": "https://github.com/semalume/grammars/blob/main/receipts/semantic-lint-conformance.txt"
     },
     {
@@ -3728,6 +3728,6 @@
   "download_index": {
     "path": "/receipts/index.json",
     "bytes": 17236,
-    "sha256": "sha256:dabc706052feed0680919f0639ae6fa113347daed2fccdafef2e0f0e479ad4c9"
+    "sha256": "sha256:c108a13578f8f11369d6c90fe272c7948df81cc0a05810db37312b6c524b982b"
   }
 }
