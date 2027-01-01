@@ -111,10 +111,10 @@
   "counts": {
     "languages": 733,
     "tiers": {
-      "tokenizer": 663,
-      "parser": 38,
-      "lint": 4,
-      "semantic": 28
+      "tokenizer": 661,
+      "parser": 35,
+      "lint": 3,
+      "semantic": 34
     },
     "capabilities": {
       "highlighting": {
@@ -123,18 +123,18 @@
         "not-applicable": 0
       },
       "parser": {
-        "available": 66,
-        "deferred": 667,
+        "available": 69,
+        "deferred": 664,
         "not-applicable": 0
       },
       "semantic_overlay": {
-        "available": 43,
-        "deferred": 690,
+        "available": 46,
+        "deferred": 687,
         "not-applicable": 0
       },
       "semantic_lint": {
-        "available": 32,
-        "deferred": 701,
+        "available": 37,
+        "deferred": 696,
         "not-applicable": 0
       },
       "diagnostics": {
@@ -167,12 +167,12 @@
       "total": 50,
       "tier_target": "semantic",
       "tiers": {
-        "tokenizer": 16,
-        "parser": 5,
-        "lint": 3,
-        "semantic": 26
+        "tokenizer": 14,
+        "parser": 2,
+        "lint": 2,
+        "semantic": 32
       },
-      "target_met": 26,
+      "target_met": 32,
       "capabilities": {
         "highlighting": {
           "available": 50,
@@ -180,18 +180,18 @@
           "not-applicable": 0
         },
         "parser": {
-          "available": 31,
-          "deferred": 19,
+          "available": 34,
+          "deferred": 16,
           "not-applicable": 0
         },
         "semantic_overlay": {
-          "available": 43,
-          "deferred": 7,
+          "available": 46,
+          "deferred": 4,
           "not-applicable": 0
         },
         "semantic_lint": {
-          "available": 29,
-          "deferred": 21,
+          "available": 34,
+          "deferred": 16,
           "not-applicable": 0
         },
         "diagnostics": {
@@ -220,19 +220,19 @@
           "not-applicable": 0
         }
       },
-      "blocked_languages": 25,
+      "blocked_languages": 19,
       "blockers_by_code": {
-        "cst-scopes-unavailable": 9,
+        "cst-scopes-unavailable": 8,
         "deep-grammar-coarse-embedded-regions": 1,
         "deep-grammar-entry-mismatch": 1,
-        "deep-grammar-missing-token-captures": 2,
+        "deep-grammar-missing-token-captures": 1,
         "deep-grammar-no-captures": 4,
-        "deep-grammar-parse-failure": 2,
-        "deep-grammar-skips-tokens": 6,
+        "deep-grammar-parse-failure": 1,
+        "deep-grammar-skips-tokens": 5,
         "deep-grammar-unselected": 1,
         "embedded-plan-blocks-retailoring": 3,
-        "navigation-declaration-captures-missing": 7,
-        "no-declaration-captures": 12,
+        "navigation-declaration-captures-missing": 4,
+        "no-declaration-captures": 8,
         "token-layer-no-parser-captures": 4
       }
     }
@@ -1756,19 +1756,19 @@
     },
     {
       "id": "c",
-      "tier": "tokenizer",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "general-purpose",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -1776,13 +1776,25 @@
         "formatting": "available"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
+        "semantic_lint": {
+          "profile": "c.smll",
+          "rules": 1,
+          "cases": 2,
+          "checks": 16,
+          "passed": 16
+        },
         "semantic_overlay": {
           "overlay": "c.smlo",
-          "scopes": 3,
-          "definition_roles": 2,
-          "reference_roles": 1,
-          "symbol_kinds": 4,
-          "selectors": 0,
+          "scopes": 2,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 1,
           "cases": 1,
           "checks": 18,
           "passed": 18
@@ -1791,12 +1803,7 @@
           "model": "formatting/c.smlf",
           "checks": 45
         }
-      },
-      "blockers": [
-        "deep-grammar-parse-failure",
-        "cst-scopes-unavailable"
-      ],
-      "blocker_note": "Deep c grammar rejects corpus C (e.g. `static int counter = 0;` at line 4) with parse-recovery; coverage ledger records parg_accepted 0/20. Lite func_name also captures prototypes, so duplicate/unresolved rules would false-positive."
+      }
     },
     {
       "id": "c_objdump",
@@ -2255,19 +2262,19 @@
     },
     {
       "id": "clojure",
-      "tier": "parser",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "general-purpose",
         "target_tier": "semantic"
       },
       "grammar_profile": "parser",
-      "navigation_mode": "generic",
+      "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
         "parser": "available",
-        "semantic_overlay": "deferred",
-        "semantic_lint": "deferred",
+        "semantic_overlay": "available",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -2280,32 +2287,45 @@
           "deep": true,
           "projection": true
         },
+        "semantic_lint": {
+          "profile": "clojure.smll",
+          "rules": 1,
+          "cases": 2,
+          "checks": 16,
+          "passed": 16
+        },
+        "semantic_overlay": {
+          "overlay": "clojure.smlo",
+          "scopes": 3,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 3,
+          "cases": 1,
+          "checks": 18,
+          "passed": 18
+        },
         "formatting": {
           "model": "formatting/clojure.smlf",
           "checks": 38
         }
-      },
-      "blockers": [
-        "no-declaration-captures",
-        "navigation-declaration-captures-missing"
-      ],
-      "blocker_note": "Parser profile restored after parsanol/grammars PR #88 fixed duplicate capture merging on map/tag/host_expr/::keywords. The deep grammar exposes token leaves but no declaration captures for lint/navigation."
+      }
     },
     {
       "id": "cmake",
-      "tier": "parser",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "build-and-infrastructure",
         "target_tier": "semantic"
       },
       "grammar_profile": "parser",
-      "navigation_mode": "generic",
+      "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
         "parser": "available",
-        "semantic_overlay": "deferred",
-        "semantic_lint": "deferred",
+        "semantic_overlay": "available",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -2317,13 +2337,26 @@
           "profile": "parser",
           "deep": true,
           "projection": true
+        },
+        "semantic_lint": {
+          "profile": "cmake.smll",
+          "rules": 1,
+          "cases": 2,
+          "checks": 16,
+          "passed": 16
+        },
+        "semantic_overlay": {
+          "overlay": "cmake.smlo",
+          "scopes": 1,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 2,
+          "cases": 1,
+          "checks": 18,
+          "passed": 18
         }
-      },
-      "blockers": [
-        "no-declaration-captures",
-        "navigation-declaration-captures-missing"
-      ],
-      "blocker_note": "Parser-profile CST is flat Identifier/Space/Newline leaves; the deep grammar captures only lexical tokens."
+      }
     },
     {
       "id": "cmhg",
@@ -4049,19 +4082,19 @@
     },
     {
       "id": "elixir",
-      "tier": "tokenizer",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "general-purpose",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
-        "semantic_lint": "deferred",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -4069,23 +4102,30 @@
         "formatting": "deferred"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
+        "semantic_lint": {
+          "profile": "elixir.smll",
+          "rules": 1,
+          "cases": 2,
+          "checks": 16,
+          "passed": 16
+        },
         "semantic_overlay": {
           "overlay": "elixir.smlo",
-          "scopes": 5,
-          "definition_roles": 2,
-          "reference_roles": 1,
-          "symbol_kinds": 4,
-          "selectors": 0,
+          "scopes": 4,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 1,
           "cases": 1,
           "checks": 18,
           "passed": 18
         }
-      },
-      "blockers": [
-        "deep-grammar-skips-tokens",
-        "no-declaration-captures"
-      ],
-      "blocker_note": "Deep elixir grammar skip=trivia consumes COMMENT and SPACES. Lite name captures split identifiers per character and expose no declaration/reference split."
+      }
     },
     {
       "id": "elixir_pygments",
@@ -6501,17 +6541,17 @@
     },
     {
       "id": "ini",
-      "tier": "lint",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "data-and-serialization",
         "target_tier": "semantic"
       },
-      "grammar_profile": "tokenizer",
+      "grammar_profile": "parser",
       "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
-        "parser": "deferred",
+        "parser": "available",
         "semantic_overlay": "available",
         "semantic_lint": "available",
         "diagnostics": "available",
@@ -6521,6 +6561,11 @@
         "formatting": "deferred"
       },
       "evidence": {
+        "parser": {
+          "profile": "parser",
+          "deep": true,
+          "projection": true
+        },
         "semantic_lint": {
           "profile": "ini.smll",
           "rules": 1,
@@ -6539,11 +6584,7 @@
           "checks": 18,
           "passed": 18
         }
-      },
-      "blockers": [
-        "deep-grammar-missing-token-captures"
-      ],
-      "blocker_note": "Deep ini grammar captures only blank/comment/section/name/setting/key; brackets, separators and values are uncaptured literals, so projection leaves unparsed gaps."
+      }
     },
     {
       "id": "io",
@@ -11803,19 +11844,19 @@
     },
     {
       "id": "r",
-      "tier": "parser",
+      "tier": "semantic",
       "priority": {
         "member": true,
         "group": "general-purpose",
         "target_tier": "semantic"
       },
       "grammar_profile": "parser",
-      "navigation_mode": "generic",
+      "navigation_mode": "overlay",
       "capabilities": {
         "highlighting": "available",
         "parser": "available",
-        "semantic_overlay": "deferred",
-        "semantic_lint": "deferred",
+        "semantic_overlay": "available",
+        "semantic_lint": "available",
         "diagnostics": "available",
         "navigation": "available",
         "recovery": "available",
@@ -11827,13 +11868,26 @@
           "profile": "parser",
           "deep": true,
           "projection": true
+        },
+        "semantic_lint": {
+          "profile": "r.smll",
+          "rules": 1,
+          "cases": 2,
+          "checks": 16,
+          "passed": 16
+        },
+        "semantic_overlay": {
+          "overlay": "r.smlo",
+          "scopes": 3,
+          "definition_roles": 0,
+          "reference_roles": 0,
+          "symbol_kinds": 0,
+          "selectors": 1,
+          "cases": 1,
+          "checks": 18,
+          "passed": 18
         }
-      },
-      "blockers": [
-        "no-declaration-captures",
-        "navigation-declaration-captures-missing"
-      ],
-      "blocker_note": "Parser-profile CST exposes flat ID/operator/literal leaves."
+      }
     },
     {
       "id": "racket",
