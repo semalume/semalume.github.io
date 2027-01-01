@@ -2,9 +2,9 @@
   "kind": "semalume.navigation-conformance-receipt",
   "schema_version": "1.0.0",
   "tool": "grammars/tools/semantic_overlay_conformance.rb",
-  "profiles": 49,
-  "checks": 882,
-  "passed": 882,
+  "profiles": 50,
+  "checks": 900,
+  "passed": 900,
   "failures": [],
   "languages": [
     {
@@ -290,43 +290,43 @@
           "passed": true
         },
         {
-          "name": "smp open definition_and_reference",
+          "name": "smp open function_definition_and_reference",
           "passed": true
         },
         {
-          "name": "smp workspaceSymbols definition_and_reference",
+          "name": "smp workspaceSymbols function_definition_and_reference",
           "passed": true
         },
         {
-          "name": "smp definition definition_and_reference",
+          "name": "smp definition function_definition_and_reference",
           "passed": true
         },
         {
-          "name": "smp references definition_and_reference",
+          "name": "smp references function_definition_and_reference",
           "passed": true
         },
         {
-          "name": "smp rename definition_and_reference",
+          "name": "smp rename function_definition_and_reference",
           "passed": true
         },
         {
-          "name": "lsp documentSymbol definition_and_reference",
+          "name": "lsp documentSymbol function_definition_and_reference",
           "passed": true
         },
         {
-          "name": "lsp workspace/symbol definition_and_reference",
+          "name": "lsp workspace/symbol function_definition_and_reference",
           "passed": true
         },
         {
-          "name": "lsp definition definition_and_reference",
+          "name": "lsp definition function_definition_and_reference",
           "passed": true
         },
         {
-          "name": "lsp references definition_and_reference",
+          "name": "lsp references function_definition_and_reference",
           "passed": true
         },
         {
-          "name": "lsp rename definition_and_reference",
+          "name": "lsp rename function_definition_and_reference",
           "passed": true
         }
       ]
@@ -1991,43 +1991,43 @@
           "passed": true
         },
         {
-          "name": "smp open definition_navigation",
+          "name": "smp open global_label_definition",
           "passed": true
         },
         {
-          "name": "smp workspaceSymbols definition_navigation",
+          "name": "smp workspaceSymbols global_label_definition",
           "passed": true
         },
         {
-          "name": "smp definition definition_navigation",
+          "name": "smp definition global_label_definition",
           "passed": true
         },
         {
-          "name": "smp references definition_navigation",
+          "name": "smp references global_label_definition",
           "passed": true
         },
         {
-          "name": "smp rename definition_navigation",
+          "name": "smp rename global_label_definition",
           "passed": true
         },
         {
-          "name": "lsp documentSymbol definition_navigation",
+          "name": "lsp documentSymbol global_label_definition",
           "passed": true
         },
         {
-          "name": "lsp workspace/symbol definition_navigation",
+          "name": "lsp workspace/symbol global_label_definition",
           "passed": true
         },
         {
-          "name": "lsp definition definition_navigation",
+          "name": "lsp definition global_label_definition",
           "passed": true
         },
         {
-          "name": "lsp references definition_navigation",
+          "name": "lsp references global_label_definition",
           "passed": true
         },
         {
-          "name": "lsp rename definition_navigation",
+          "name": "lsp rename global_label_definition",
           "passed": true
         }
       ]
@@ -3729,6 +3729,87 @@
         },
         {
           "name": "lsp rename module_definition",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "language": "vhdl",
+      "overlay": "vhdl.smlo",
+      "checks": 18,
+      "passed": 18,
+      "failures": [],
+      "results": [
+        {
+          "name": "compiled overlay passes static validation",
+          "passed": true
+        },
+        {
+          "name": "fixture cases reference vhdl overlay",
+          "passed": true
+        },
+        {
+          "name": "fixture cases cover definition navigation",
+          "passed": true
+        },
+        {
+          "name": "fixture cases pass navigation schema checks",
+          "passed": true
+        },
+        {
+          "name": "compiled grammar and semantics present",
+          "passed": true
+        },
+        {
+          "name": "compiled overlay artifact matches source and package",
+          "passed": true
+        },
+        {
+          "name": "smp semanticOverlay capability advertised",
+          "passed": true
+        },
+        {
+          "name": "lsp initialize serverInfo",
+          "passed": true
+        },
+        {
+          "name": "smp open entity_definition_and_architecture_reference",
+          "passed": true
+        },
+        {
+          "name": "smp workspaceSymbols entity_definition_and_architecture_reference",
+          "passed": true
+        },
+        {
+          "name": "smp definition entity_definition_and_architecture_reference",
+          "passed": true
+        },
+        {
+          "name": "smp references entity_definition_and_architecture_reference",
+          "passed": true
+        },
+        {
+          "name": "smp rename entity_definition_and_architecture_reference",
+          "passed": true
+        },
+        {
+          "name": "lsp documentSymbol entity_definition_and_architecture_reference",
+          "passed": true
+        },
+        {
+          "name": "lsp workspace/symbol entity_definition_and_architecture_reference",
+          "passed": true
+        },
+        {
+          "name": "lsp definition entity_definition_and_architecture_reference",
+          "passed": true
+        },
+        {
+          "name": "lsp references entity_definition_and_architecture_reference",
+          "passed": true
+        },
+        {
+          "name": "lsp rename entity_definition_and_architecture_reference",
           "passed": true
         }
       ]
