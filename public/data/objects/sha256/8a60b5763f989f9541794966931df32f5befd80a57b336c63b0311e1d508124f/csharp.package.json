@@ -1,0 +1,63 @@
+{
+  "aliases": [
+    "c#",
+    "cs"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:5403669a8d29a6faff789070e40b475b67db738b9c8b6895b0b381792b8a6581",
+      "path": "csharp.parg.json",
+      "source_file_hash": "sha256:2a2a94fb088e440e3a68c0765c0ad7cea45cc468baf375b6951ff36eb191bb19",
+      "source_hash": "sha256:2a2a94fb088e440e3a68c0765c0ad7cea45cc468baf375b6951ff36eb191bb19"
+    },
+    "semantics": {
+      "checksum": "sha256:f89c23bb3faf20199196e03d463138421abc7180b5e7ce487feae4ac6c44b5b4",
+      "path": "csharp.smls.json",
+      "source_file_hash": "sha256:eab639d4c005665a8dab9f037829f53bdfd36d02cf299647f791d435070b182a"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.cs"
+  ],
+  "id": "csharp",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-csharp"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::CSharp",
+    "upstream_file": "lib/rouge/lexers/csharp.rb",
+    "upstream_tag": "csharp",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "csharp.parg",
+    "semantics": "csharp.smls"
+  },
+  "title": "C#",
+  "version": "1.0.0"
+}

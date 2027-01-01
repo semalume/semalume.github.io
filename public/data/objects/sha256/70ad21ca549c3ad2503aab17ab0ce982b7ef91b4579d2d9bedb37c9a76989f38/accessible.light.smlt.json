@@ -1,0 +1,450 @@
+{
+  "base": {
+    "background": "#ffffff",
+    "foreground": "#1a1a1a"
+  },
+  "checksum": "sha256:a12b8c24e62460ed23c5971b436db948c0c8cf6f5bcf0340817fa0cb2cb2fdca",
+  "fallback": {
+    "role": "text",
+    "style": {
+      "background": "#ffffff",
+      "bold": false,
+      "foreground": "#1a1a1a",
+      "italic": false,
+      "underline": false
+    }
+  },
+  "id": "accessible.light",
+  "kind": "semalume.theme",
+  "media": {
+    "ansi": {
+      "default_mode": "truecolor",
+      "modes": [
+        "16",
+        "256",
+        "truecolor"
+      ]
+    },
+    "html": {
+      "class_prefix": "sl-"
+    },
+    "print": {
+      "inherit": "html"
+    }
+  },
+  "name": "Semalume Accessible Light",
+  "palette": [
+    {
+      "name": "comment",
+      "value": "#4a4a4a"
+    },
+    {
+      "name": "deletedBg",
+      "value": "#fbe0e0"
+    },
+    {
+      "name": "fg",
+      "value": "#1a1a1a"
+    },
+    {
+      "name": "function",
+      "value": "#003d8f"
+    },
+    {
+      "name": "insertedBg",
+      "value": "#d9f2e3"
+    },
+    {
+      "name": "insertedFg",
+      "value": "#0a4d24"
+    },
+    {
+      "name": "invalidBg",
+      "value": "#a40000"
+    },
+    {
+      "name": "invalidFg",
+      "value": "#ffffff"
+    },
+    {
+      "name": "keyword",
+      "value": "#7a0000"
+    },
+    {
+      "name": "number",
+      "value": "#7a3e00"
+    },
+    {
+      "name": "operator",
+      "value": "#5a2a00"
+    },
+    {
+      "name": "punctuation",
+      "value": "#3d3d3d"
+    },
+    {
+      "name": "string",
+      "value": "#0a5c2a"
+    },
+    {
+      "name": "tag",
+      "value": "#5a1a8a"
+    },
+    {
+      "name": "type",
+      "value": "#005a5a"
+    },
+    {
+      "name": "variable",
+      "value": "#004a80"
+    }
+  ],
+  "provenance": {
+    "attribution": "First-party Semalume accessible theme: WCAG 2.1 AAA (>=7:1) contrast for every semantic role with color-independent role differentiation (italic comments, bold keywords/functions/types, bold+underline headings, underline links/insertions, strikethrough deletions, bold+underline invalid).",
+    "extracted_at": "2026-12-31",
+    "extraction": "authored for semalume/themes (accessible theme variant)",
+    "license": "BSD-2-Clause",
+    "upstream": "semalume",
+    "upstream_version": "1.0.0"
+  },
+  "schema_version": "1.0.0",
+  "selectors": [
+    {
+      "modifiers": [],
+      "role": "text",
+      "style": {
+        "foreground": "#1a1a1a"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "comment",
+      "style": {
+        "foreground": "#4a4a4a",
+        "italic": true
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity",
+      "style": {
+        "foreground": "#1a1a1a"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name",
+      "style": {
+        "foreground": "#005a5a"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.attribute",
+      "style": {
+        "foreground": "#005a5a"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.builtin",
+      "style": {
+        "foreground": "#7a3e00"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.builtin.pseudo",
+      "style": {
+        "foreground": "#7a3e00"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.class",
+      "style": {
+        "bold": true,
+        "foreground": "#005a5a"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.constant",
+      "style": {
+        "foreground": "#7a3e00"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.decorator",
+      "style": {
+        "foreground": "#5a1a8a"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.exception",
+      "style": {
+        "foreground": "#7a0000"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.function",
+      "style": {
+        "bold": true,
+        "foreground": "#003d8f"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.label",
+      "style": {
+        "foreground": "#5a1a8a"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.namespace",
+      "style": {
+        "foreground": "#005a5a"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.tag",
+      "style": {
+        "foreground": "#5a1a8a"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.type",
+      "style": {
+        "bold": true,
+        "foreground": "#005a5a"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.variable",
+      "style": {
+        "foreground": "#004a80"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.variable.global",
+      "style": {
+        "bold": true,
+        "foreground": "#004a80"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "entity.name.variable.magic",
+      "style": {
+        "foreground": "#004a80",
+        "italic": true
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "invalid",
+      "style": {
+        "background": "#a40000",
+        "bold": true,
+        "foreground": "#ffffff",
+        "underline": true
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "keyword",
+      "style": {
+        "bold": true,
+        "foreground": "#7a0000"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "keyword.constant",
+      "style": {
+        "bold": true,
+        "foreground": "#7a3e00"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "keyword.type",
+      "style": {
+        "bold": true,
+        "foreground": "#005a5a"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "literal",
+      "style": {
+        "foreground": "#1a1a1a"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "literal.date",
+      "style": {
+        "foreground": "#7a3e00"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup",
+      "style": {
+        "foreground": "#1a1a1a"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.deleted",
+      "style": {
+        "background": "#fbe0e0",
+        "foreground": "#7a0000",
+        "strikethrough": true
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.emphasis",
+      "style": {
+        "foreground": "#1a1a1a",
+        "italic": true
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.emphasis.strong",
+      "style": {
+        "bold": true,
+        "foreground": "#1a1a1a"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.error",
+      "style": {
+        "background": "#a40000",
+        "bold": true,
+        "foreground": "#ffffff",
+        "underline": true
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.heading",
+      "style": {
+        "bold": true,
+        "foreground": "#003d8f",
+        "underline": true
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.inserted",
+      "style": {
+        "background": "#d9f2e3",
+        "foreground": "#0a4d24",
+        "underline": true
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.linenumber",
+      "style": {
+        "foreground": "#4a4a4a"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.link",
+      "style": {
+        "foreground": "#003d8f",
+        "underline": true
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.list",
+      "style": {
+        "foreground": "#1a1a1a"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.output",
+      "style": {
+        "foreground": "#4a4a4a"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.prompt",
+      "style": {
+        "foreground": "#4a4a4a"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.strong",
+      "style": {
+        "bold": true,
+        "foreground": "#1a1a1a"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.subheading",
+      "style": {
+        "bold": true,
+        "foreground": "#003d8f"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "markup.traceback",
+      "style": {
+        "foreground": "#7a0000"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "number",
+      "style": {
+        "foreground": "#7a3e00"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "operator",
+      "style": {
+        "foreground": "#5a2a00"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "punctuation",
+      "style": {
+        "foreground": "#3d3d3d"
+      }
+    },
+    {
+      "modifiers": [],
+      "role": "string",
+      "style": {
+        "foreground": "#0a5c2a"
+      }
+    }
+  ],
+  "variant_of": "accessible.light",
+  "version": "1.0.0",
+  "vocabulary_version": "1.0.0"
+}

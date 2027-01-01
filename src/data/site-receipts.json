@@ -4,13 +4,13 @@
   "registry": {
     "version": "1.0.0",
     "schema_version": "1.0.0",
-    "sha256": "sha256:f9daa5645581bfb487c0c531a258d2ef66deaffa7a73e7be70189e1d61a6a916",
-    "artifact_count": 846,
+    "sha256": "sha256:f156367f5afcf6ccf8d4fd5383c467eb2bc3ac83f79de03c64cc034e79782adc",
+    "artifact_count": 848,
     "counts": {
       "languages": 733,
-      "themes": 80,
+      "themes": 82,
       "formatting": 33,
-      "total": 846
+      "total": 848
     },
     "licenses": [
       {
@@ -22,7 +22,7 @@
         "id": "MIT"
       }
     ],
-    "provenance_count": 813,
+    "provenance_count": 815,
     "provenance_upstreams": [
       {
         "id": "pygments",
@@ -42,6 +42,10 @@
       },
       {
         "id": "pubid-grammar",
+        "count": 2
+      },
+      {
+        "id": "semalume",
         "count": 2
       },
       {
@@ -84,10 +88,10 @@
   "bundles": [
     {
       "bundle_version": "1.0.0",
-      "checksum": "sha256:b32544493b105c704c035533c3575dc9b1ce02287c1dfd798098cc936f5b2c32",
-      "manifest_sha256": "sha256:d0c64d11e037c12bea9c20a711e78b69a48c0338806a1170624c448c4f9b0ee3",
-      "tarball_sha256": "sha256:d15e05b364b612b4aa802a73bfcc422467bfc95cae5f6663c36e4371156339b5",
-      "tarball_bytes": 24267379,
+      "checksum": "sha256:c6470b312352a5a29635392aa67b56ffec6b136a23656101e0b8aece8e19ba62",
+      "manifest_sha256": "sha256:7ccc7817f9d672cb2eb64ed874e046a0efbbb482c5c8e336d1ccf006fc1d7380",
+      "tarball_sha256": "sha256:9c543f93cd9ee0286afab4e41e402f5ec9ee8c338d3c347d3acbf1ca945e8d96",
+      "tarball_bytes": 23917196,
       "locked": true
     }
   ],
@@ -111,18 +115,18 @@
     ]
   },
   "themes": {
-    "count": 80,
-    "dark": 42,
-    "light": 38,
-    "with_html": 80,
-    "with_print": 80,
-    "with_ansi": 80,
-    "selectors_total": 5155,
-    "swatches": 380
+    "count": 82,
+    "dark": 43,
+    "light": 39,
+    "with_html": 82,
+    "with_print": 82,
+    "with_ansi": 82,
+    "selectors_total": 5243,
+    "swatches": 390
   },
   "playground": {
     "languages": 733,
-    "themes": 80,
+    "themes": 82,
     "samples": 733,
     "meta_registry_version": "1.0.0"
   },

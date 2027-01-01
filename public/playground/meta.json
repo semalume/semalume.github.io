@@ -5,7 +5,7 @@
   "vocabulary_version": "1.0.0",
   "counts": {
     "languages": 733,
-    "themes": 80
+    "themes": 82
   },
   "languages": [
     {
@@ -5742,6 +5742,32 @@
     }
   ],
   "themes": [
+    {
+      "id": "accessible.dark",
+      "name": "Semalume Accessible Dark",
+      "dark": true,
+      "background": "#101418",
+      "swatches": [
+        "#ffb4b4",
+        "#9ecbff",
+        "#9be6b0",
+        "#b8c2cc",
+        "#ffc48c"
+      ]
+    },
+    {
+      "id": "accessible.light",
+      "name": "Semalume Accessible Light",
+      "dark": false,
+      "background": "#ffffff",
+      "swatches": [
+        "#7a0000",
+        "#003d8f",
+        "#0a5c2a",
+        "#4a4a4a",
+        "#7a3e00"
+      ]
+    },
     {
       "id": "asciichem.dark",
       "name": "asciichem.dark",
