@@ -3,9 +3,9 @@
   "schema_version": "1.0.0",
   "generated_from": {
     "site_receipts": "src/data/site-receipts.json",
-    "site_receipts_sha256": "sha256:9c11d4065c1c4f8f96ed203b37055715a63194ca8e1cac90b76a9111c8aab17f",
+    "site_receipts_sha256": "sha256:a7636e933e8a41cdec16fb57ddcdb915e6d47a0ef822a6f5fb6054a12cdab616",
     "receipt_index": "/receipts/index.json",
-    "receipt_index_sha256": "sha256:044c481f470d60e32904ed813625974261b706f503007904960b7b7a50eae696",
+    "receipt_index_sha256": "sha256:8e86adc29a7cae8188d76d98d380ee7461c26d3efe0bc7e455cb03b484e74d15",
     "receipt_sources": [
       {
         "file": "benchmark-competitive.json",
@@ -86,15 +86,27 @@
         "measured_at": null
       },
       {
+        "file": "navigation-conformance.json",
+        "section": "conformance",
+        "sha256": "sha256:732edd684fcc0a64f8332c13462f0cd1c4282b96d4c6a9272a87e34f2e5b84e6",
+        "measured_at": null
+      },
+      {
+        "file": "navigation-conformance.txt",
+        "section": "conformance",
+        "sha256": "sha256:716b142a501ac968d471180d7e5b353c49b54c94904264d131d41786d4d129d9",
+        "measured_at": null
+      },
+      {
         "file": "semantic-lint-conformance.json",
         "section": "conformance",
-        "sha256": "sha256:2ce57c63b86c5e66ef80f70a0a9ca14c7f4f531f3f59fa109326d5c129dd03d0",
+        "sha256": "sha256:727cbb1e72f4a8009527c501a9855288199866b2e5042deeab2b78873c162f25",
         "measured_at": null
       },
       {
         "file": "semantic-lint-conformance.txt",
         "section": "conformance",
-        "sha256": "sha256:5ffe48ad36bf8776b252c95c1adf23ca06d7ab05a3ad7a2ee145677a0c969974",
+        "sha256": "sha256:bf8a3687157d831b651e722e7f671b95d287846ff8c1529a7a770f288edb52f0",
         "measured_at": null
       },
       {
@@ -346,6 +358,7 @@
         "format-conformance.json",
         "lsp-conformance.json",
         "semantic-lint-conformance.json",
+        "navigation-conformance.json",
         "smp-conformance.json"
       ],
       "detail": "Cross-runtime token-stream parity, full-registry digest parity, formatting, LSP, semantic-lint and SMP conformance receipts."
@@ -3035,9 +3048,9 @@
     },
     "conformance": {
       "totals": {
-        "suites": 4,
-        "checks": 380,
-        "passed": 380,
+        "suites": 5,
+        "checks": 1711,
+        "passed": 1711,
         "failed": 0,
         "pass": true
       },
@@ -3069,17 +3082,25 @@
         },
         {
           "id": "semantic-lint",
-          "checks": 81,
-          "passed": 81,
+          "checks": 710,
+          "passed": 710,
           "failed": 0,
           "pass": true,
-          "target": {
-            "language": "express",
-            "profile": "express.smll"
-          },
+          "target": {},
           "source": "semantic-lint-conformance.json",
-          "source_sha256": "sha256:2ce57c63b86c5e66ef80f70a0a9ca14c7f4f531f3f59fa109326d5c129dd03d0",
+          "source_sha256": "sha256:727cbb1e72f4a8009527c501a9855288199866b2e5042deeab2b78873c162f25",
           "source_url": "https://github.com/semalume/grammars/blob/main/receipts/semantic-lint-conformance.json"
+        },
+        {
+          "id": "navigation",
+          "checks": 702,
+          "passed": 702,
+          "failed": 0,
+          "pass": true,
+          "target": {},
+          "source": "navigation-conformance.json",
+          "source_sha256": "sha256:732edd684fcc0a64f8332c13462f0cd1c4282b96d4c6a9272a87e34f2e5b84e6",
+          "source_url": "https://github.com/semalume/grammars/blob/main/receipts/navigation-conformance.json"
         },
         {
           "id": "smp",
@@ -3422,6 +3443,30 @@
       "source_url": "https://github.com/semalume/grammars/blob/main/receipts/lsp-conformance.txt"
     },
     {
+      "file": "navigation-conformance.json",
+      "path": "/receipts/navigation-conformance.json",
+      "label": "Navigation conformance receipt",
+      "section": "conformance",
+      "source": "grammars",
+      "kind": "semalume.navigation-conformance-receipt",
+      "measured_at": null,
+      "bytes": 81716,
+      "sha256": "sha256:732edd684fcc0a64f8332c13462f0cd1c4282b96d4c6a9272a87e34f2e5b84e6",
+      "source_url": "https://github.com/semalume/grammars/blob/main/receipts/navigation-conformance.json"
+    },
+    {
+      "file": "navigation-conformance.txt",
+      "path": "/receipts/navigation-conformance.txt",
+      "label": "Navigation conformance summary",
+      "section": "conformance",
+      "source": "grammars",
+      "kind": "text/plain",
+      "measured_at": null,
+      "bytes": 56,
+      "sha256": "sha256:716b142a501ac968d471180d7e5b353c49b54c94904264d131d41786d4d129d9",
+      "source_url": "https://github.com/semalume/grammars/blob/main/receipts/navigation-conformance.txt"
+    },
+    {
       "file": "semantic-lint-conformance.json",
       "path": "/receipts/semantic-lint-conformance.json",
       "label": "Semantic-lint conformance receipt",
@@ -3429,8 +3474,8 @@
       "source": "grammars",
       "kind": "semalume.semantic-lint-conformance-receipt",
       "measured_at": null,
-      "bytes": 7002,
-      "sha256": "sha256:2ce57c63b86c5e66ef80f70a0a9ca14c7f4f531f3f59fa109326d5c129dd03d0",
+      "bytes": 74436,
+      "sha256": "sha256:727cbb1e72f4a8009527c501a9855288199866b2e5042deeab2b78873c162f25",
       "source_url": "https://github.com/semalume/grammars/blob/main/receipts/semantic-lint-conformance.json"
     },
     {
@@ -3441,8 +3486,8 @@
       "source": "grammars",
       "kind": "text/plain",
       "measured_at": null,
-      "bytes": 44,
-      "sha256": "sha256:5ffe48ad36bf8776b252c95c1adf23ca06d7ab05a3ad7a2ee145677a0c969974",
+      "bytes": 59,
+      "sha256": "sha256:bf8a3687157d831b651e722e7f671b95d287846ff8c1529a7a770f288edb52f0",
       "source_url": "https://github.com/semalume/grammars/blob/main/receipts/semantic-lint-conformance.txt"
     },
     {
@@ -3556,7 +3601,7 @@
   ],
   "download_index": {
     "path": "/receipts/index.json",
-    "bytes": 12783,
-    "sha256": "sha256:044c481f470d60e32904ed813625974261b706f503007904960b7b7a50eae696"
+    "bytes": 13799,
+    "sha256": "sha256:8e86adc29a7cae8188d76d98d380ee7461c26d3efe0bc7e455cb03b484e74d15"
   }
 }
