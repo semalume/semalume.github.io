@@ -172,8 +172,12 @@ const CHROME_FLAGS = [
  */
 export async function launchChrome(chrome, { extraArgs = [], timeout = 30000 } = {}) {
   const profileDir = mkdtempSync(join(tmpdir(), 'semalume-cdp-'))
+  // Detached on POSIX so close() can signal the whole process group: killing
+  // only the browser process can orphan helper processes that keep HTTP
+  // connections (and the Node event loop) alive.
   const child = spawn(chrome, [...CHROME_FLAGS, `--user-data-dir=${profileDir}`, ...extraArgs, 'about:blank'], {
     stdio: ['ignore', 'pipe', 'pipe'],
+    detached: process.platform !== 'win32',
   })
   let stderr = ''
   const wsUrl = await new Promise((resolve, reject) => {
@@ -198,10 +202,20 @@ export async function launchChrome(chrome, { extraArgs = [], timeout = 30000 } =
       reject(new Error(`chrome exited before DevTools was ready (status ${code}): ${stderr.slice(-500)}`))
     })
   })
-  const close = async () => {
+  const killBrowser = () => {
     try {
-      child.kill('SIGKILL')
-    } catch {}
+      if (process.platform !== 'win32') process.kill(-child.pid, 'SIGKILL')
+      else child.kill('SIGKILL')
+    } catch {
+      try {
+        child.kill('SIGKILL')
+      } catch {}
+    }
+  }
+  // Safety net: a detached browser must not outlive this process.
+  process.once('exit', killBrowser)
+  const close = async () => {
+    killBrowser()
     await new Promise((resolveExit) => {
       if (child.exitCode !== null || child.signalCode !== null) return resolveExit()
       const timer = setTimeout(resolveExit, 5000)
@@ -210,7 +224,11 @@ export async function launchChrome(chrome, { extraArgs = [], timeout = 30000 } =
         resolveExit()
       })
     })
-    rmSync(profileDir, { recursive: true, force: true })
+    try {
+      // Chrome helpers can still be flushing profile files right after SIGKILL;
+      // removing the throwaway profile must never fail the gate.
+      rmSync(profileDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 })
+    } catch {}
   }
   return { child, wsUrl, profileDir, close }
 }
