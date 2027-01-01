@@ -1,0 +1,2219 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "ADD"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "ADD_ASSIGN"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "ALIGN_OF"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "AND"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "AND_ASSIGN"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "API_AVAILABLE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "API_UNAVAILABLE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "ASSIGN"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "ASSIGNMENT"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "AT"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "ATOMIC"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "ATTRIBUTE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "AUTO"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "AUTORELEASEPOOL"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "AUTORELEASING_QUALIFIER"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "BANG"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.binary",
+      "selector": "BINARY_LITERAL"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "BITAND"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "BITOR"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "BITXOR"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "BLOCK"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.type",
+      "selector": "BOOL"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "BREAK"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "BRIDGE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "BRIDGE_RETAINED"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "BRIDGE_TRANSFER"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "BYCOPY"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "BYREF"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "CASE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "CATCH"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.type",
+      "selector": "CHAR"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "CHARACTER_LITERAL"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.type",
+      "selector": "CLASS"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "COLON"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "COMMA"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "CONST"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "CONTINUE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "CONTRAVARIANT"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "COPY"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "COVARIANT"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "Class"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "DEC"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.integer",
+      "selector": "DECIMAL_LITERAL"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "DEFAULT"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "DEPRECATED"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "DIRECT"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "DIV"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "DIV_ASSIGN"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "DO"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "DOT"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.type",
+      "selector": "DOUBLE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "DYNAMIC"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "ELIPSIS"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "ELSE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "ENCODE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "END"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.type",
+      "selector": "ENUM"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "EQUAL"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "EXTENSION"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "EXTERN"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "EXTERN_SUFFIX"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.constant",
+      "selector": "FALSE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "FINALLY"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.type",
+      "selector": "FLOAT"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.float",
+      "selector": "FLOATING_POINT_LITERAL"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "FOR"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "GE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "GETTER"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "GOTO"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "GT"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.hex",
+      "selector": "HEX_LITERAL"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "IB_DESIGNABLE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "IB_INSPECTABLE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "IB_OUTLET"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "IB_OUTLET_COLLECTION"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.type",
+      "selector": "ID"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name",
+      "selector": "IDENTIFIER"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "IF"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.type",
+      "selector": "IMP"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "IMPLEMENTATION"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "IMPORT"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "IN"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "INC"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "INLINE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "INLINE_ATTR"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "INOUT"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.type",
+      "selector": "INT"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "INTERFACE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "IOS_SUFFIX"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "KINDOF"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "LBRACE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "LBRACK"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "LE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.type",
+      "selector": "LONG"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "LP"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "LSHIFT_ASSIGN"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "LT"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "MAC_SUFFIX"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "MOD"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "MOD_ASSIGN"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "MUL"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.block",
+      "selector": "MULTI_COMMENT"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "MUL_ASSIGN"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.constant",
+      "selector": "NIL"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.constant",
+      "selector": "NO"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "NONATOMIC"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "NONNULL"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "NOTEQUAL"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "NS_ASSUME_NONNULL_BEGIN"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "NS_ASSUME_NONNULL_END"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.type",
+      "selector": "NS_CLOSED_ENUM"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.type",
+      "selector": "NS_ENUM"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.type",
+      "selector": "NS_ERROR_ENUM"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "NS_INLINE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "NS_NOESCAPE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.type",
+      "selector": "NS_OPTIONS"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "NS_SWIFT_NAME"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "NS_SWIFT_UNAVAILABLE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "NS_UNAVAILABLE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "NULLABLE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.constant",
+      "selector": "NULL_"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "NULL_RESETTABLE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "NULL_UNSPECIFIED"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "number.octal",
+      "selector": "OCTAL_LITERAL"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "ONEWAY"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "OPTIONAL"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "OR"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "OR_ASSIGN"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "OUT"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "PACKAGE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "PRIVATE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "PROPERTY"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "PROTECTED"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "PROTOCOL"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.type",
+      "selector": "PROTOCOL_"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "PUBLIC"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "PreprocEndifLine"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "PreprocIfLine"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "PreprocLine"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "PreprocRawLine"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "QUESTION"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "RAW_CHAR"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "RBRACE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "RBRACK"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "READONLY"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "READWRITE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "REGISTER"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "REQUIRED"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "RESTRICT"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "RETAIN"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "RETURN"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "RP"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "RSHIFT_ASSIGN"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.type",
+      "selector": "SEL"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "SELECTOR"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "SELF"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "SEMI"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "SETTER"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.type",
+      "selector": "SHORT"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.type",
+      "selector": "SIGNED"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.line",
+      "selector": "SINGLE_COMMENT"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "SIZEOF"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "STATIC"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "STRING_END"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string.escape",
+      "selector": "STRING_ESCAPE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "STRING_NEWLINE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "STRING_START"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "STRING_VALUE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "STRONG"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "STRONG_QUALIFIER"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.type",
+      "selector": "STRUCT"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "STRUCTACCESS"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "SUB"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "SUB_ASSIGN"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "SUPER"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "SWITCH"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "SYNCHRONIZED"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "SYNTHESIZE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "THROW"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "TILDE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.constant",
+      "selector": "TRUE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "TRY"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.preprocessor",
+      "selector": "TVOS_PROHIBITED"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "TYPEDEF"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "TYPEOF"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "UNDERSCORE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.type",
+      "selector": "UNION"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "UNSAFE_UNRETAINED"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "UNSAFE_UNRETAINED_QUALIFIER"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.type",
+      "selector": "UNSIGNED"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "UNUSED"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.type",
+      "selector": "VOID"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "VOLATILE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "WEAK"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "WEAK_QUALIFIER"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword",
+      "selector": "WHILE"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "operator",
+      "selector": "XOR_ASSIGN"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "keyword.constant",
+      "selector": "YES"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "abstractDeclarator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "abstractDeclaratorSuffix"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "accessModifier"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "additiveExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "andExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "apiAvailableOsVersion"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "arcBehaviourSpecifier"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "argumentExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "argumentExpressionList"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "arrayInitializer"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "arrayLiteralExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "assignmentExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "assignmentOperator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "attribute"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "attributeName"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "attributeParameter"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "attributeParameterAssignment"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "attributeParameterList"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "attributeParameters"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "attributeSpecifier"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "autoreleaseStatement"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "blockExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "blockParameters"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "blockType"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "boxedExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "castExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "catchStatement"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "categoryImplementation"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "categoryInterface"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "clangAttribute"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "clangAttributeArgument"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "classDeclarationList"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "classImplementation"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "classInterface"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "classMethodDeclaration"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "classMethodDefinition"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "compoundStatement"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "conditionalExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "constant"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "constantExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "declaration"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "declarationSpecifiers"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "declarator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "declaratorSuffix"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "dictionaryLiteralExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "dictionaryPair"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "doStatement"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "encodeExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "enumDeclaration"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "enumSpecifier"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "enumerator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "enumeratorIdentifier"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "enumeratorList"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "equalityExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "exclusiveOrExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "expression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "fieldDeclaration"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "fieldDeclarator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "fieldDeclaratorList"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "forInStatement"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "forLoopInitializer"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "forStatement"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "functionCallExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "functionDeclaration"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "functionDefinition"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "functionSignature"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "genericConformance"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "genericConformanceList"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "genericTypeArgument"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "genericTypeArgumentList"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "genericTypeSpecifier"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "ibOutletQualifier"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "identifier"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "implementationDefinitionList"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "importDeclaration"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "inclusiveOrExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "initDeclarator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "initDeclaratorList"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "initializer"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "initializerList"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "instanceMethodDeclaration"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "instanceMethodDefinition"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "instanceVariables"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "interfaceDeclarationList"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "iterationStatement"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "jumpStatement"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "keywordArgument"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "keywordArgumentType"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "keywordDeclarator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "labeledStatement"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "leftShiftOperator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "logicalAndExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "logicalOrExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "macro"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "messageExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "messageSelector"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "methodDeclaration"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "methodDefinition"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "methodSelector"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "methodType"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "multiplicativeExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "nsEnumOrOptionSpecifier"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "nullabilitySpecifier"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "numericSignModifier"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "parameterDeclaration"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "parameterDeclarationList"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "parameterList"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "postfixExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "preprocessorBlock"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "preprocessorDirective"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "primaryExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "propertyAttribute"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "propertyAttributesList"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "propertyDeclaration"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "propertyImplementation"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "propertySynthesizeItem"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "propertySynthesizeList"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "protocolDeclaration"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "protocolDeclarationList"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "protocolDeclarationSection"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "protocolExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "protocolList"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "protocolName"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "protocolQualifier"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "rangeExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "receiver"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "relationalExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "rightShiftOperator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "selectionStatement"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "selector"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "selectorExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "selectorName"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "shiftExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "statement"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "storageClassSpecifier"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "stringLiteral"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "structAssignmentExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "structInitializer"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "structOrUnionSpecifier"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "swiftAliasExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "swiftSelector"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "swiftSelectorExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "switchBlock"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "switchLabel"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "switchSection"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "switchStatement"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "synchronizedStatement"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "throwStatement"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "topLevelDeclaration"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "translationUnit"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "tryBlock"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "typeDeclaratorList"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "typeName"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "typePrefix"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "typeQualifier"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "typeSpecifier"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "typeVariableDeclarator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "typeVariableDeclaratorOrName"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "typedefDeclaration"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "typeofExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "unaryExpression"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "unaryOperator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "varDeclaration"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "version_r"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "visibilitySection"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "whileStatement"
+    }
+  ],
+  "checksum": "sha256:91042f524d3f84feddc7d5491e201c940ef25100447654886dda64e15df66767",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:0a6c1fd008c9c34f61693794715eae0296eb6b6e36992523e47dfea325a730dc",
+    "entry": "main",
+    "file": "objective_c.parg",
+    "source_hash": "sha256:10ded40d1737ce9ed04fe2f98947936eb711afc9035b8d8d4710f1b73bbba9ba"
+  },
+  "kind": "semalume.semantics",
+  "language": "objective_c",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "objective_c.smls",
+    "hash": "sha256:f8a92f42d2f9d82b3e82e8ac95a7af1dd8955c3a768e86f2a62f9ab83affc73a"
+  },
+  "vocabulary_version": "1.0.0"
+}

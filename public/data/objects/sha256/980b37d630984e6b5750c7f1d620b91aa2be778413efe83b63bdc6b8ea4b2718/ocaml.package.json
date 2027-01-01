@@ -1,0 +1,63 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:52ada7eaf4ff091de8fbda50298d1540dc60944a4d9df7d820840d371c39b718",
+      "path": "ocaml.parg.json",
+      "source_file_hash": "sha256:eee576e4d79a03261e11117a8f9a7c7be2188f511842abdc5dfb96ce922ff873",
+      "source_hash": "sha256:eee576e4d79a03261e11117a8f9a7c7be2188f511842abdc5dfb96ce922ff873"
+    },
+    "semantics": {
+      "checksum": "sha256:322fd76623612e22762f69b4f92b856970d313b2ad0aeca28c6fa48744e3e2a2",
+      "path": "ocaml.smls.json",
+      "source_file_hash": "sha256:4810fc253b3d6a79d8d3a13fa5d958a2ef959295acbeabccfe6df9df0a794d09"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.ml",
+    "*.mli",
+    "*.mll",
+    "*.mly"
+  ],
+  "id": "ocaml",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-ocaml"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::OCaml",
+    "upstream_file": "lib/rouge/lexers/ocaml.rb",
+    "upstream_tag": "ocaml",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "ocaml.parg",
+    "semantics": "ocaml.smls"
+  },
+  "title": "OCaml",
+  "version": "1.0.0"
+}

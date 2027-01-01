@@ -1,0 +1,72 @@
+{
+  "aliases": [
+    "rs",
+    "rust,no_run",
+    "rs,no_run",
+    "rust,ignore",
+    "rs,ignore",
+    "rust,should_panic",
+    "rs,should_panic"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:819b9d0397207ff759fdcad94d00c94861630cf5ee9761ed16cb28d26ff3bfa1",
+      "path": "rust.parg.json",
+      "source_file_hash": "sha256:44f9939f97b386c0316558dc453dd21caa1973b4d2a4011ff7220fa1a1af2319",
+      "source_hash": "sha256:44f9939f97b386c0316558dc453dd21caa1973b4d2a4011ff7220fa1a1af2319"
+    },
+    "semantics": {
+      "checksum": "sha256:e422c432a322401cf4923466c2f21e7dfcfccc3070eff7490461361a840bc11c",
+      "path": "rust.smls.json",
+      "source_file_hash": "sha256:605921407846fadce7cce0d0109897516cfb25814f5b3e0e952b58ab35b71b35"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.rs"
+  ],
+  "id": "rust",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-rust"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [
+      "Ruby's XID_Start/XID_Continue identifier classes and \\b word boundaries are approximated with Unicode general categories. The left word-boundary guard uses the ASCII WORD builtin because PARG lookbehind accepts only literals or character classes.",
+      "Raw strings are modeled for up to 16 leading '#' characters; Rouge accepts any number.",
+      "Rouge's independent per-delimiter counting in macro bodies is modeled as recursively balanced delimiter groups; unbalanced delimiter sequences (recovery input) may lex differently from Rouge."
+    ],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Rust",
+    "upstream_file": "lib/rouge/lexers/rust.rb",
+    "upstream_tag": "rust",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "rust.parg",
+    "semantics": "rust.smls"
+  },
+  "title": "Rust",
+  "version": "1.0.0"
+}

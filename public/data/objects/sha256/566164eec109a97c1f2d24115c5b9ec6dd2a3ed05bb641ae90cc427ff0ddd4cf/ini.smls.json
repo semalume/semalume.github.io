@@ -1,0 +1,89 @@
+{
+  "bindings": [
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.line",
+      "selector": "comment_mark"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "comment.line",
+      "selector": "comment_text"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.attribute",
+      "selector": "key"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "lbracket"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "entity.name.namespace",
+      "selector": "name"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "text",
+      "selector": "newline"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "rbracket"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "punctuation",
+      "selector": "setting_separator"
+    },
+    {
+      "kind": "rule",
+      "modifiers": [],
+      "role": "string",
+      "selector": "setting_value"
+    }
+  ],
+  "checksum": "sha256:5024f941515f9b483eca2600f8d736162ffed5b70159913b37c3fd6345e19564",
+  "compiler": {
+    "name": "semalume-ruby",
+    "version": "0.1.4"
+  },
+  "defaults": {
+    "invalid_role": "invalid",
+    "modifiers": [],
+    "role": "text",
+    "unparsed_role": "unparsed",
+    "whitespace_role": "whitespace"
+  },
+  "diagnostics": [],
+  "embedded": [],
+  "grammar": {
+    "checked_entries": [
+      "main"
+    ],
+    "checksum": "sha256:c1b4f3c79d47125e6a4f74dbf07284316140bc4caf4836fc1c3abe1dfcbc1224",
+    "entry": "main",
+    "file": "ini.parg",
+    "source_hash": "sha256:d1777b1007e7b39c4c931a9b9f013b03f097c151dd1fde65212abdd413deb761"
+  },
+  "kind": "semalume.semantics",
+  "language": "ini",
+  "schema_version": "1.0.0",
+  "source": {
+    "file": "ini.smls",
+    "hash": "sha256:74d55d96160b744a8d4a502ee4b0864ffb0188176d210d306250f8d82dce039f"
+  },
+  "vocabulary_version": "1.0.0"
+}

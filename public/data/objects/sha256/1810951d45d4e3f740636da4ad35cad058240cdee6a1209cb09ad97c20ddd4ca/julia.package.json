@@ -1,0 +1,63 @@
+{
+  "aliases": [
+    "jl"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:f16f13ab15e250e1f4ac2d46dcbc3ea5310517c5c3860b742d83e7370101c9c3",
+      "path": "julia.parg.json",
+      "source_file_hash": "sha256:ba973d662c59c3a21fffa53a40fb739745e6f469232712120f34e1e2350fcc98",
+      "source_hash": "sha256:ba973d662c59c3a21fffa53a40fb739745e6f469232712120f34e1e2350fcc98"
+    },
+    "semantics": {
+      "checksum": "sha256:7e02ea77aeead3dca100d726c98f7af228828d902706f60751f3c1292be8c2c7",
+      "path": "julia.smls.json",
+      "source_file_hash": "sha256:01aae0e2a1726118c44a8f036e4c6c747946171a97ca3e7db94ac3d209bed6b3"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.jl"
+  ],
+  "id": "julia",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-julia",
+    "application/x-julia"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Julia",
+    "upstream_file": "lib/rouge/lexers/julia.rb",
+    "upstream_tag": "julia",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "julia.parg",
+    "semantics": "julia.smls"
+  },
+  "title": "Julia",
+  "version": "1.0.0"
+}

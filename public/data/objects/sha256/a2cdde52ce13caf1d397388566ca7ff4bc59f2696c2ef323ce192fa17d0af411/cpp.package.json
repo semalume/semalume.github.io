@@ -1,0 +1,79 @@
+{
+  "aliases": [
+    "c++"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:cd182af5e8c71d95e7a3d6f9063349de1050f11daa9855c9276672783358a65e",
+      "path": "cpp.parg.json",
+      "source_file_hash": "sha256:9f7738a50cb13298af922c4713e17bf04308da6cb227eb2202b920ca105f64bf",
+      "source_hash": "sha256:9f7738a50cb13298af922c4713e17bf04308da6cb227eb2202b920ca105f64bf"
+    },
+    "semantics": {
+      "checksum": "sha256:4218cf41c758a15f2cf0f47198addd803525f62f15e013ba0ab5e079ada0d1b4",
+      "path": "cpp.smls.json",
+      "source_file_hash": "sha256:32876b1f4433383be31bd6d5dc97a492de5823ba2303adb8a8d740471bc3653b"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.cpp",
+    "*.hpp",
+    "*.c++",
+    "*.h++",
+    "*.cc",
+    "*.hh",
+    "*.cxx",
+    "*.hxx",
+    "*.pde",
+    "*.ino",
+    "*.tpp",
+    "*.h"
+  ],
+  "id": "cpp",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-c++hdr",
+    "text/x-c++src"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [
+      "C++ raw string literals have an explicit delimiter of up to 16 characters; PARG has no backreference, so the closing delimiter is approximated by a bounded delimiter-shaped run and a body containing ')' followed by an unrelated allowed delimiter and a quote may close early.",
+      "The inherited C function-header rule is retained; its recurse segments are tokenized with restricted C++ rules, so pathological return-argument or signature content (for example class/struct/typename pushes inside re-lexed header segments) may be tokenized by the inline rules rather than by full fresh-root lexing.",
+      "Preprocessor include filenames use canonical role comment to match Rouge rendered theme styles (Rouge Comment::PreprocFile inherits Comment, not Preproc), following the C port.",
+      "Ruby word-boundary semantics (\\b) are approximated with the Unicode boundary_char lookahead; non-ASCII word characters adjacent to keyword boundaries may differ."
+    ],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Cpp",
+    "upstream_file": "lib/rouge/lexers/cpp.rb",
+    "upstream_tag": "cpp",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "cpp.parg",
+    "semantics": "cpp.smls"
+  },
+  "title": "C++",
+  "version": "1.0.0"
+}

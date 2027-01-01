@@ -1,0 +1,65 @@
+{
+  "aliases": [
+    "md",
+    "mkd"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:c455914e04609c9bff87329b092da697d58b3440f702fe4aa9269814da08aaeb",
+      "path": "markdown.parg.json",
+      "source_file_hash": "sha256:db2850f27ddd92d316e2854e356d500a460c09895cdd1a740df8c2878f393be7",
+      "source_hash": "sha256:db2850f27ddd92d316e2854e356d500a460c09895cdd1a740df8c2878f393be7"
+    },
+    "semantics": {
+      "checksum": "sha256:eba3124efdb4358cb5c4f5c7a4e516ec2d70e6a49d1e6a20f1ac0144ffe9a6e6",
+      "path": "markdown.smls.json",
+      "source_file_hash": "sha256:88ee2a23d074c1e19aa0429ee196c32a1754b5d08dd68827c3b9db506c88c2cb"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.markdown",
+    "*.md",
+    "*.mkd"
+  ],
+  "id": "markdown",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-markdown"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Markdown",
+    "upstream_file": "lib/rouge/lexers/markdown.rb",
+    "upstream_tag": "markdown",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "markdown.parg",
+    "semantics": "markdown.smls"
+  },
+  "title": "Markdown",
+  "version": "1.0.0"
+}

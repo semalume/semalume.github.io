@@ -1,0 +1,62 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:9ac59e7f2faf107e227a032103faa3980f027dbe789768211b17963ecf8ccbaa",
+      "path": "scala.parg.json",
+      "source_file_hash": "sha256:95978395158cba1af5020679044e3db8b9900e3e67e9d0bb93a1396e28a08bd9",
+      "source_hash": "sha256:95978395158cba1af5020679044e3db8b9900e3e67e9d0bb93a1396e28a08bd9"
+    },
+    "semantics": {
+      "checksum": "sha256:ddee71b6dad43118cbb8945dc2e3f9f9ca11c812f035f18549cf2e2fa7ae4ac3",
+      "path": "scala.smls.json",
+      "source_file_hash": "sha256:816c1fff0d89313b316e77e0cadc73218a8ec56e2d38a7181466f362d2f54ea6"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.scala",
+    "*.sbt"
+  ],
+  "id": "scala",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-scala",
+    "application/x-scala"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Scala",
+    "upstream_file": "lib/rouge/lexers/scala.rb",
+    "upstream_tag": "scala",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "scala.parg",
+    "semantics": "scala.smls"
+  },
+  "title": "Scala",
+  "version": "1.0.0"
+}

@@ -1,0 +1,60 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:553ac7a93452f4a23fbff09aab4f813ca43d8467b0df0120737a2d03d3678b2d",
+      "path": "scss.parg.json",
+      "source_file_hash": "sha256:73527e69b40fd08163f74c1df9bf38c7c9fc30432c418ca10c98a09c44296a45",
+      "source_hash": "sha256:73527e69b40fd08163f74c1df9bf38c7c9fc30432c418ca10c98a09c44296a45"
+    },
+    "semantics": {
+      "checksum": "sha256:93fd140c618a961578ef22cc27a4786546c505a9177ba36f4e6c3d6d8f9d88f6",
+      "path": "scss.smls.json",
+      "source_file_hash": "sha256:6a960c30bf059e59ee3b3bdb9d38625d7c4f155be659fce0ac88407b180a3828"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.scss"
+  ],
+  "id": "scss",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-scss"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Scss",
+    "upstream_file": "lib/rouge/lexers/scss.rb",
+    "upstream_tag": "scss",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "scss.parg",
+    "semantics": "scss.smls"
+  },
+  "title": "SCSS",
+  "version": "1.0.0"
+}

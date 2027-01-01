@@ -1,0 +1,65 @@
+{
+  "aliases": [],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:a8089774559d437eec1be25383cdabcf65598da2b587decac98e713d0160d2c8",
+      "path": "html.parg.json",
+      "source_file_hash": "sha256:51013a154482b75c6226aa72e4b1f3d6806845d6c6b0e2ef5612095fc11f3fc8",
+      "source_hash": "sha256:51013a154482b75c6226aa72e4b1f3d6806845d6c6b0e2ef5612095fc11f3fc8"
+    },
+    "semantics": {
+      "checksum": "sha256:7d285f803b135f4293961b658989034b40a36406ab01663a8b3df0ff9cd45783",
+      "path": "html.smls.json",
+      "source_file_hash": "sha256:04b93f46d0c8754955d0ad7f64299a16b465b29bfad9207b85e5c99781ba3553"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.htm",
+    "*.html",
+    "*.xhtml",
+    "*.cshtml",
+    "*.razor"
+  ],
+  "id": "html",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/html",
+    "application/xhtml+xml"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::HTML",
+    "upstream_file": "lib/rouge/lexers/html.rb",
+    "upstream_tag": "html",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "html.parg",
+    "semantics": "html.smls"
+  },
+  "title": "HTML",
+  "version": "1.0.0"
+}

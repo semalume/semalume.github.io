@@ -1,0 +1,65 @@
+{
+  "aliases": [
+    "pl"
+  ],
+  "artifacts": {
+    "grammar": {
+      "checksum": "sha256:d4834f2cc7fe7ec005ff62ab35362dcd51075b97d10353783b45440d040b42b6",
+      "path": "perl.parg.json",
+      "source_file_hash": "sha256:ccd4161f9a89cbd82f441cac7431fc6629a7b17a1d4b58333fc6630f88bcc826",
+      "source_hash": "sha256:ccd4161f9a89cbd82f441cac7431fc6629a7b17a1d4b58333fc6630f88bcc826"
+    },
+    "semantics": {
+      "checksum": "sha256:7557c6cb0d35346972c71abbcc158adb99ef630d1df9ed59b5b82ce302497c78",
+      "path": "perl.smls.json",
+      "source_file_hash": "sha256:db2d3de1111249a289b2d14b4316f84aae9d0e8e244fea0fc2f5a9830d9633c3"
+    }
+  },
+  "corpus": "corpus/corpus.json",
+  "default_entry": "main",
+  "entries": [
+    {
+      "grammar_entry": "main",
+      "name": "main"
+    }
+  ],
+  "filenames": [
+    "*.pl",
+    "*.pm",
+    "*.t"
+  ],
+  "id": "perl",
+  "kind": "semalume.language-package",
+  "license": [
+    "MIT",
+    "BSD-2-Clause"
+  ],
+  "mimetypes": [
+    "text/x-perl",
+    "application/x-perl"
+  ],
+  "provenance": {
+    "attribution": "Port based on Rouge 5.1.0 (MIT); adapted Pygments material under BSD-2-Clause.",
+    "deviations": [],
+    "license": [
+      "MIT",
+      "BSD-2-Clause"
+    ],
+    "ported_at": "2026-12-16",
+    "ported_by": "Ronald Tse",
+    "pygments_notice": true,
+    "upstream": "rouge",
+    "upstream_checksum": "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a",
+    "upstream_class": "Rouge::Lexers::Perl",
+    "upstream_file": "lib/rouge/lexers/perl.rb",
+    "upstream_tag": "perl",
+    "upstream_version": "5.1.0"
+  },
+  "schema_version": "1.0.0",
+  "sources": {
+    "grammar": "perl.parg",
+    "semantics": "perl.smls"
+  },
+  "title": "Perl",
+  "version": "1.0.0"
+}
