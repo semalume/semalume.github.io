@@ -3,9 +3,9 @@
   "schema_version": "1.0.0",
   "generated_from": {
     "site_receipts": "src/data/site-receipts.json",
-    "site_receipts_sha256": "sha256:e85a1ed629c54bc0fc3b45cd261ad497e85dfa4862e990b6f7dec57b031c0a2a",
+    "site_receipts_sha256": "sha256:833c52e0139d36ce90eccbe5522f6d9868fb16f8e052f43317071b6e881615ab",
     "receipt_index": "/receipts/index.json",
-    "receipt_index_sha256": "sha256:32de1712704f2013ba851b619d1e3ba5d5f9d7eb15a6866ed2c19d529b8192d6",
+    "receipt_index_sha256": "sha256:17e8c7c3f1923fd1397a2ec0abb0a190f0aaeab43bce21edcde8870e412326a6",
     "receipt_sources": [
       {
         "file": "benchmark-competitive.json",
@@ -112,7 +112,7 @@
       {
         "file": "language-capability-matrix.json",
         "section": "conformance",
-        "sha256": "sha256:343c4764016e610b06f1ddffca2f2845e972f02d1c2364dd9e427978324ae5c9",
+        "sha256": "sha256:00edd760c425dc8784f051f0db0b619ceb66702a299e7f8edc165b84c16ca59d",
         "measured_at": null
       },
       {
@@ -142,13 +142,13 @@
       {
         "file": "semantic-lint-conformance.json",
         "section": "conformance",
-        "sha256": "sha256:31327224512f22de70f5791d86bcb2bc55229cafe47688f2cfcbc6dc69d77f08",
+        "sha256": "sha256:cc8beabca181bde1b8e9d9f80b986d26fdc43813bddc966bd4d33985d1672170",
         "measured_at": null
       },
       {
         "file": "semantic-lint-conformance.txt",
         "section": "conformance",
-        "sha256": "sha256:62114825ff346656060ede136f432351e01c0d599a28ee58263719b80958d5ba",
+        "sha256": "sha256:397667001082256595b3dd483c6f9bd62212d3bfa9e07ca6960d0ed3477900fb",
         "measured_at": null
       },
       {
@@ -3091,8 +3091,8 @@
     "conformance": {
       "totals": {
         "suites": 5,
-        "checks": 5732,
-        "passed": 5729,
+        "checks": 5753,
+        "passed": 5750,
         "failed": 0,
         "pass": true
       },
@@ -3124,13 +3124,13 @@
         },
         {
           "id": "semantic-lint",
-          "checks": 1449,
-          "passed": 1449,
+          "checks": 1470,
+          "passed": 1470,
           "failed": 0,
           "pass": true,
           "target": {},
           "source": "semantic-lint-conformance.json",
-          "source_sha256": "sha256:31327224512f22de70f5791d86bcb2bc55229cafe47688f2cfcbc6dc69d77f08",
+          "source_sha256": "sha256:cc8beabca181bde1b8e9d9f80b986d26fdc43813bddc966bd4d33985d1672170",
           "source_url": "https://github.com/semalume/grammars/blob/main/receipts/semantic-lint-conformance.json"
         },
         {
@@ -3540,8 +3540,8 @@
       "source": "grammars",
       "kind": "semalume.capability-matrix",
       "measured_at": null,
-      "bytes": 462351,
-      "sha256": "sha256:343c4764016e610b06f1ddffca2f2845e972f02d1c2364dd9e427978324ae5c9",
+      "bytes": 462281,
+      "sha256": "sha256:00edd760c425dc8784f051f0db0b619ceb66702a299e7f8edc165b84c16ca59d",
       "source_url": "https://github.com/semalume/grammars/blob/main/receipts/language-capability-matrix.json"
     },
     {
@@ -3600,8 +3600,8 @@
       "source": "grammars",
       "kind": "semalume.semantic-lint-conformance-receipt",
       "measured_at": null,
-      "bytes": 154226,
-      "sha256": "sha256:31327224512f22de70f5791d86bcb2bc55229cafe47688f2cfcbc6dc69d77f08",
+      "bytes": 156708,
+      "sha256": "sha256:cc8beabca181bde1b8e9d9f80b986d26fdc43813bddc966bd4d33985d1672170",
       "source_url": "https://github.com/semalume/grammars/blob/main/receipts/semantic-lint-conformance.json"
     },
     {
@@ -3613,7 +3613,7 @@
       "kind": "text/plain",
       "measured_at": null,
       "bytes": 60,
-      "sha256": "sha256:62114825ff346656060ede136f432351e01c0d599a28ee58263719b80958d5ba",
+      "sha256": "sha256:397667001082256595b3dd483c6f9bd62212d3bfa9e07ca6960d0ed3477900fb",
       "source_url": "https://github.com/semalume/grammars/blob/main/receipts/semantic-lint-conformance.txt"
     },
     {
@@ -3728,6 +3728,6 @@
   "download_index": {
     "path": "/receipts/index.json",
     "bytes": 17237,
-    "sha256": "sha256:32de1712704f2013ba851b619d1e3ba5d5f9d7eb15a6866ed2c19d529b8192d6"
+    "sha256": "sha256:17e8c7c3f1923fd1397a2ec0abb0a190f0aaeab43bce21edcde8870e412326a6"
   }
 }
