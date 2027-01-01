@@ -123,7 +123,7 @@
   "playground": {
     "languages": 733,
     "themes": 80,
-    "samples": 732,
+    "samples": 733,
     "meta_registry_version": "1.0.0"
   },
   "wasm": {
@@ -184,7 +184,7 @@
         "kind_ok": true,
         "schema_version": "1.0.0",
         "measured_at": null,
-        "sha256": "sha256:4e406a6454f1b8fb1c52ff4bb924ed7a28cbfd63f1646683ab5a63ee30062a8e"
+        "sha256": "sha256:be76eaefb6747818bcc4f639909158cf99ecd685608d280d2ae5ae080764f757"
       },
       {
         "file": "tailoring-wave-verification.json",
@@ -211,7 +211,7 @@
         "kind_ok": true,
         "schema_version": "1.0.0",
         "measured_at": null,
-        "sha256": "sha256:1b00b0d794102c0b6b8f9c98fb2aa3ff03c31db922510a397338e50226b264b1"
+        "sha256": "sha256:c19c9b9ec7cc3d98d3fe84f07e65d8c34fe96e0c3149e6c13ef649d7d51ae686"
       }
     ],
     "competitive": {
@@ -2117,7 +2117,7 @@
     },
     "adversarial": {
       "kind": "semalume.adversarial-token-receipt",
-      "case_count": 5688
+      "case_count": 5744
     },
     "tailoring": {
       "kind": "semalume.tailoring-wave-verification",
@@ -2177,24 +2177,24 @@
     },
     "token_digest": {
       "kind": "semalume.token-stream-digest-parity-receipt",
-      "languages": 732,
-      "vectors": 1464,
-      "valid_vectors": 732,
-      "malformed_vectors": 732,
+      "languages": 733,
+      "vectors": 1466,
+      "valid_vectors": 733,
+      "malformed_vectors": 733,
       "shard_count": 8,
       "shard_vectors": [
         184,
         184,
         184,
         184,
-        182,
+        184,
         182,
         182,
         182
       ],
       "skipped": 0,
-      "checks": 1464,
-      "passed": 1464,
+      "checks": 1466,
+      "passed": 1466,
       "failures": []
     }
   },
@@ -2207,16 +2207,16 @@
         "kind_ok": true,
         "schema_version": "1.0.0",
         "measured_at": null,
-        "sha256": "sha256:8199ab6aa6e57959e0281d0a24394662a4e4b21896faabe397e72a8593c064a4"
+        "sha256": "sha256:983a515a5cabc65c5e819d927103aa0245ff9401c755d82b4a3194cfac0d31e8"
       },
       {
         "file": "lsp-conformance.json",
         "section": "lsp",
         "kind": "semalume.lsp-conformance-receipt",
         "kind_ok": true,
-        "schema_version": "1.0.0",
+        "schema_version": "1.1.0",
         "measured_at": null,
-        "sha256": "sha256:a2c5aec152f068679b02f70468d0cd661579ddc9e41f5d24a1098f9994882ce8"
+        "sha256": "sha256:f9e0a4ee422e07c55ba6171b08c5b0021d5026bd5c225c3d0ef35e39f0be25ed"
       },
       {
         "file": "semantic-lint-conformance.json",
@@ -2225,7 +2225,7 @@
         "kind_ok": true,
         "schema_version": "1.0.0",
         "measured_at": null,
-        "sha256": "sha256:727cbb1e72f4a8009527c501a9855288199866b2e5042deeab2b78873c162f25"
+        "sha256": "sha256:a576139ecd5e41217352e7f7aa050546bd04fd0fc5d0e2774b8651e0529c7192"
       },
       {
         "file": "navigation-conformance.json",
@@ -2234,16 +2234,52 @@
         "kind_ok": true,
         "schema_version": "1.0.0",
         "measured_at": null,
-        "sha256": "sha256:732edd684fcc0a64f8332c13462f0cd1c4282b96d4c6a9272a87e34f2e5b84e6"
+        "sha256": "sha256:64825c493e44cfd9e4dce1f631d07939fb6592ed5c2763e1c22e88a88e89bf05"
       },
       {
         "file": "smp-conformance.json",
         "section": "smp",
         "kind": "semalume.smp-conformance-receipt",
         "kind_ok": true,
+        "schema_version": "1.1.0",
+        "measured_at": null,
+        "sha256": "sha256:6c983a731b16e4b30d6fd53838920e8bf9945611376f15c753eb0f45ee0813c2"
+      },
+      {
+        "file": "format-differential.json",
+        "section": "format-differential",
+        "kind": "semalume.format-differential-receipt",
+        "kind_ok": true,
         "schema_version": "1.0.0",
         "measured_at": null,
-        "sha256": "sha256:3ad579ff6443c67d1decff1d288d1ebd5841e0d82e22f636d88e4fe977ce5ed2"
+        "sha256": "sha256:bfd7d0c11db660ffc5c9281715005bc1b010e1f4ccc751d1b88875214be9d15f"
+      },
+      {
+        "file": "format-parity.json",
+        "section": "format-parity",
+        "kind": "semalume.format-parity-receipt",
+        "kind_ok": true,
+        "schema_version": "1.0.0",
+        "measured_at": null,
+        "sha256": "sha256:d256b26b93991196f47b2d4932a9c48d6ed63ff804dccbeebda6263061739cf8"
+      },
+      {
+        "file": "format-property.json",
+        "section": "format-property",
+        "kind": "semalume.format-property-receipt",
+        "kind_ok": true,
+        "schema_version": "1.0.0",
+        "measured_at": null,
+        "sha256": "sha256:d2f9a718fa4aa64248e21db77e6de0f0adc0eac1a73fc0eb5e4ce19b21675708"
+      },
+      {
+        "file": "language-capability-matrix.json",
+        "section": "capability-matrix",
+        "kind": "semalume.capability-matrix",
+        "kind_ok": true,
+        "schema_version": "1.0.0",
+        "measured_at": null,
+        "sha256": "sha256:8dbb4614e3b65dd8d17957da881f7fb0675319afad95147062d633d020b1d59d"
       }
     ],
     "suites": [
@@ -2251,23 +2287,23 @@
         "id": "format",
         "kind": "semalume.format-conformance-receipt",
         "tool": "grammars/tools/format_conformance.rb",
-        "checks": 166,
-        "passed": 166,
+        "checks": 1443,
+        "passed": 1440,
         "failed": 0,
         "failure_records": 0,
         "failed_results": 0,
         "pass": true,
         "target": {},
-        "summary": "Format conformance: 166 checks passed",
+        "summary": "Format conformance: 1440 checks passed, 3 known failure(s) across 33 languages",
         "source": "format-conformance.json",
-        "source_sha256": "sha256:8199ab6aa6e57959e0281d0a24394662a4e4b21896faabe397e72a8593c064a4"
+        "source_sha256": "sha256:983a515a5cabc65c5e819d927103aa0245ff9401c755d82b4a3194cfac0d31e8"
       },
       {
         "id": "lsp",
         "kind": "semalume.lsp-conformance-receipt",
         "tool": "grammars/tools/lsp_conformance.rb",
-        "checks": 92,
-        "passed": 92,
+        "checks": 942,
+        "passed": 942,
         "failed": 0,
         "failure_records": 0,
         "failed_results": 0,
@@ -2276,46 +2312,46 @@
           "lsp_target": "3.18",
           "lsp319_gated": true
         },
-        "summary": "LSP conformance: 92 checks passed",
+        "summary": "LSP conformance: 942 checks passed (baseline 92, matrix 10 languages/850)",
         "source": "lsp-conformance.json",
-        "source_sha256": "sha256:a2c5aec152f068679b02f70468d0cd661579ddc9e41f5d24a1098f9994882ce8"
+        "source_sha256": "sha256:f9e0a4ee422e07c55ba6171b08c5b0021d5026bd5c225c3d0ef35e39f0be25ed"
       },
       {
         "id": "semantic-lint",
         "kind": "semalume.semantic-lint-conformance-receipt",
         "tool": "grammars/tools/semantic_lint_conformance.rb",
-        "checks": 710,
-        "passed": 710,
+        "checks": 1167,
+        "passed": 1167,
         "failed": 0,
         "failure_records": 0,
         "failed_results": 0,
         "pass": true,
         "target": {},
-        "summary": "Semantic-lint conformance (15 profiles): 710 checks passed",
+        "summary": "Semantic-lint conformance (32 profiles): 1167 checks passed",
         "source": "semantic-lint-conformance.json",
-        "source_sha256": "sha256:727cbb1e72f4a8009527c501a9855288199866b2e5042deeab2b78873c162f25"
+        "source_sha256": "sha256:a576139ecd5e41217352e7f7aa050546bd04fd0fc5d0e2774b8651e0529c7192"
       },
       {
         "id": "navigation",
         "kind": "semalume.navigation-conformance-receipt",
         "tool": "grammars/tools/semantic_overlay_conformance.rb",
-        "checks": 702,
-        "passed": 702,
+        "checks": 774,
+        "passed": 774,
         "failed": 0,
         "failure_records": 0,
         "failed_results": 0,
         "pass": true,
         "target": {},
-        "summary": "Navigation conformance (39 profiles): 702 checks passed",
+        "summary": "Navigation conformance (43 profiles): 774 checks passed",
         "source": "navigation-conformance.json",
-        "source_sha256": "sha256:732edd684fcc0a64f8332c13462f0cd1c4282b96d4c6a9272a87e34f2e5b84e6"
+        "source_sha256": "sha256:64825c493e44cfd9e4dce1f631d07939fb6592ed5c2763e1c22e88a88e89bf05"
       },
       {
         "id": "smp",
         "kind": "semalume.smp-conformance-receipt",
         "tool": "grammars/tools/smp_conformance.rb",
-        "checks": 41,
-        "passed": 41,
+        "checks": 1016,
+        "passed": 1016,
         "failed": 0,
         "failure_records": 0,
         "failed_results": 0,
@@ -2324,15 +2360,15 @@
           "protocol": "smp",
           "protocol_version": "1.0.0"
         },
-        "summary": "SMP conformance: 41 checks passed",
+        "summary": "SMP conformance: 1016 checks passed (baseline 41, matrix 10 languages/975)",
         "source": "smp-conformance.json",
-        "source_sha256": "sha256:3ad579ff6443c67d1decff1d288d1ebd5841e0d82e22f636d88e4fe977ce5ed2"
+        "source_sha256": "sha256:6c983a731b16e4b30d6fd53838920e8bf9945611376f15c753eb0f45ee0813c2"
       }
     ],
     "totals": {
       "suites": 5,
-      "checks": 1711,
-      "passed": 1711,
+      "checks": 5342,
+      "passed": 5339,
       "failed": 0,
       "pass": true
     }
