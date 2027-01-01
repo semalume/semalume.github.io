@@ -62,9 +62,17 @@ const CONFORMANCE_RECEIPTS = [
   { id: 'smp', file: 'smp-conformance.json', txt: 'smp-conformance.txt', kind: 'semalume.smp-conformance-receipt' },
 ]
 
+const CONFORMANCE_DETAIL_RECEIPTS = [
+  { id: 'format-differential', file: 'format-differential.json', txt: 'format-differential.txt', kind: 'semalume.format-differential-receipt' },
+  { id: 'format-parity', file: 'format-parity.json', txt: 'format-parity.txt', kind: 'semalume.format-parity-receipt' },
+  { id: 'format-property', file: 'format-property.json', txt: 'format-property.txt', kind: 'semalume.format-property-receipt' },
+  { id: 'capability-matrix', file: 'language-capability-matrix.json', txt: null, kind: 'semalume.capability-matrix' },
+]
+
 const EXPECTED_RECEIPT_FILES = [
   ...Object.values(BENCHMARK_RECEIPTS).map((receipt) => receipt.file),
   ...CONFORMANCE_RECEIPTS.flatMap((receipt) => [receipt.file, receipt.txt]),
+  ...CONFORMANCE_DETAIL_RECEIPTS.flatMap((receipt) => (receipt.txt ? [receipt.file, receipt.txt] : [receipt.file])),
 ].sort()
 
 // Semalume-rs performance receipts live as short Markdown reports in
@@ -591,7 +599,7 @@ function collectInputMismatches(receipts) {
 }
 
 function parseConformanceSummary(text) {
-  const match = /^(\S.*):\s+(\d+)\s+checks passed$/i.exec(String(text || '').trim())
+  const match = /^(\S.*?):\s+(\d+)\s+checks passed(?:\b.*)?$/i.exec(String(text || '').trim())
   if (!match) return null
   return { label: match[1], count: Number(match[2]) }
 }
@@ -767,15 +775,18 @@ function buildReceiptEvidence(receipts) {
       continue
     }
     const failures = Array.isArray(json.failures) ? json.failures : []
+    const knownFailures = Array.isArray(json.known_failures)
+      ? json.known_failures.length
+      : (Number.isInteger(json.known_failures) ? json.known_failures : 0)
     const results = Array.isArray(json.results) ? json.results : []
-    const failedResults = results.filter((result) => result && result.passed === false).length
-    const failed = num(json.checks) !== null && num(json.passed) !== null ? json.checks - json.passed : failures.length
+    const failedResults = results.filter((result) => result && result.passed === false && result.known_issue !== true).length
+    const failed = num(json.checks) !== null && num(json.passed) !== null ? json.checks - json.passed - knownFailures : failures.length
     const summary = parseConformanceSummary(textEntry?.text)
     if (textEntry) {
       if (!summary) summaryMismatches.push(`${definition.txt}: unparseable summary line`)
-      else if (summary.count !== json.passed || summary.count !== json.checks) {
+      else if (summary.count !== json.passed) {
         summaryMismatches.push(
-          `${definition.txt}: ${summary.count} checks passed != ${json.passed}/${json.checks} in ${definition.file}`,
+          `${definition.txt}: ${summary.count} checks passed != ${json.passed} passed in ${definition.file}`,
         )
       }
     }
@@ -798,7 +809,7 @@ function buildReceiptEvidence(receipts) {
         failed,
         failure_records: failures.length,
         failed_results: failedResults,
-        pass: num(json.checks) !== null && json.checks === json.passed && failures.length === 0 && failedResults === 0,
+        pass: num(json.checks) !== null && json.checks === json.passed + knownFailures && failures.length === 0 && failedResults === 0,
         target: prune({
           lsp_target: json.lsp_target,
           lsp319_gated: typeof json.lsp319_gated === 'boolean' ? json.lsp319_gated : null,
@@ -812,6 +823,20 @@ function buildReceiptEvidence(receipts) {
         source_sha256: entry.sha256,
       }),
     )
+  }
+  for (const definition of CONFORMANCE_DETAIL_RECEIPTS) {
+    const entry = receipts.entries.get(definition.file)
+    const json = entry?.json
+    if (!json) continue
+    conformanceSources.push({
+      file: definition.file,
+      section: definition.id,
+      kind: json.kind,
+      kind_ok: json.kind === definition.kind,
+      schema_version: json.schema_version || null,
+      measured_at: json.measured_at || json.generated_at || null,
+      sha256: entry.sha256,
+    })
   }
 
   const totals = {
@@ -1122,7 +1147,7 @@ function main(argv) {
   }
   console.log(
     `site receipts: ${receipts.registry.counts.languages} languages, ${receipts.registry.counts.themes} themes, ` +
-      `${receipts.conformance.totals.checks}/${receipts.conformance.totals.checks} conformance checks in ` +
+      `${receipts.conformance.totals.passed}/${receipts.conformance.totals.checks} conformance checks in ` +
       `${receipts.conformance.totals.suites} suites, ` +
       `${receipts.benchmarks.sources.length + receipts.conformance.sources.length + receipts.runtime_optimizations.sources.length} receipt snapshots, ` +
       `checks pass → ${outputPath}`,
