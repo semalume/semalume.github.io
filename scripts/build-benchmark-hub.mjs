@@ -66,6 +66,8 @@ const RECEIPT_LABELS = {
   'lsp-conformance.txt': { label: 'LSP conformance summary', section: 'conformance', source: 'grammars' },
   'semantic-lint-conformance.json': { label: 'Semantic-lint conformance receipt', section: 'conformance', source: 'grammars' },
   'semantic-lint-conformance.txt': { label: 'Semantic-lint conformance summary', section: 'conformance', source: 'grammars' },
+  'navigation-conformance.json': { label: 'Navigation conformance receipt', section: 'conformance', source: 'grammars' },
+  'navigation-conformance.txt': { label: 'Navigation conformance summary', section: 'conformance', source: 'grammars' },
   'smp-conformance.json': { label: 'SMP conformance receipt', section: 'conformance', source: 'grammars' },
   'smp-conformance.txt': { label: 'SMP conformance summary', section: 'conformance', source: 'grammars' },
   '2026-12-27-binding-index.md': { label: 'Binding lookup index optimization receipt', section: 'runtime-optimization', source: 'runtime' },
@@ -627,6 +629,7 @@ function buildHub(options) {
         'format-conformance.json',
         'lsp-conformance.json',
         'semantic-lint-conformance.json',
+        'navigation-conformance.json',
         'smp-conformance.json',
       ],
       detail:

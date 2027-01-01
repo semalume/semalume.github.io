@@ -2225,7 +2225,16 @@
         "kind_ok": true,
         "schema_version": "1.0.0",
         "measured_at": null,
-        "sha256": "sha256:2ce57c63b86c5e66ef80f70a0a9ca14c7f4f531f3f59fa109326d5c129dd03d0"
+        "sha256": "sha256:727cbb1e72f4a8009527c501a9855288199866b2e5042deeab2b78873c162f25"
+      },
+      {
+        "file": "navigation-conformance.json",
+        "section": "navigation",
+        "kind": "semalume.navigation-conformance-receipt",
+        "kind_ok": true,
+        "schema_version": "1.0.0",
+        "measured_at": null,
+        "sha256": "sha256:732edd684fcc0a64f8332c13462f0cd1c4282b96d4c6a9272a87e34f2e5b84e6"
       },
       {
         "file": "smp-conformance.json",
@@ -2275,19 +2284,31 @@
         "id": "semantic-lint",
         "kind": "semalume.semantic-lint-conformance-receipt",
         "tool": "grammars/tools/semantic_lint_conformance.rb",
-        "checks": 81,
-        "passed": 81,
+        "checks": 710,
+        "passed": 710,
         "failed": 0,
         "failure_records": 0,
         "failed_results": 0,
         "pass": true,
-        "target": {
-          "language": "express",
-          "profile": "express.smll"
-        },
-        "summary": "Semantic-lint conformance: 81 checks passed",
+        "target": {},
+        "summary": "Semantic-lint conformance (15 profiles): 710 checks passed",
         "source": "semantic-lint-conformance.json",
-        "source_sha256": "sha256:2ce57c63b86c5e66ef80f70a0a9ca14c7f4f531f3f59fa109326d5c129dd03d0"
+        "source_sha256": "sha256:727cbb1e72f4a8009527c501a9855288199866b2e5042deeab2b78873c162f25"
+      },
+      {
+        "id": "navigation",
+        "kind": "semalume.navigation-conformance-receipt",
+        "tool": "grammars/tools/semantic_overlay_conformance.rb",
+        "checks": 702,
+        "passed": 702,
+        "failed": 0,
+        "failure_records": 0,
+        "failed_results": 0,
+        "pass": true,
+        "target": {},
+        "summary": "Navigation conformance (39 profiles): 702 checks passed",
+        "source": "navigation-conformance.json",
+        "source_sha256": "sha256:732edd684fcc0a64f8332c13462f0cd1c4282b96d4c6a9272a87e34f2e5b84e6"
       },
       {
         "id": "smp",
@@ -2309,9 +2330,9 @@
       }
     ],
     "totals": {
-      "suites": 4,
-      "checks": 380,
-      "passed": 380,
+      "suites": 5,
+      "checks": 1711,
+      "passed": 1711,
       "failed": 0,
       "pass": true
     }

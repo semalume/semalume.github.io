@@ -75,14 +75,14 @@ await check('committed receipts are up to date and checks pass', () => {
 
 await check('generated receipts publish benchmark and conformance summaries', () => {
   const receipts = readJson(RECEIPTS_PATH)
-  assert(receipts.conformance.totals.suites === 4, `suites ${receipts.conformance.totals.suites}`)
+  assert(receipts.conformance.totals.suites === 5, `suites ${receipts.conformance.totals.suites}`)
   assert(receipts.conformance.totals.pass === true, 'conformance totals must pass')
   assert(receipts.conformance.totals.checks > 0, 'conformance checks missing')
   assert(receipts.benchmarks.competitive.tokenize.length > 0, 'competitive tokenize rows missing')
   assert(receipts.benchmarks.warm.languages.length > 0, 'warm rows missing')
   assert(receipts.benchmarks.load_budget.runtime_artifact.bytes > 0, 'load budget payload missing')
   assert(receipts.benchmarks.sources.length === 9, `benchmark sources ${receipts.benchmarks.sources.length}`)
-  assert(receipts.conformance.sources.length === 4, `conformance sources ${receipts.conformance.sources.length}`)
+  assert(receipts.conformance.sources.length === 5, `conformance sources ${receipts.conformance.sources.length}`)
   assert(receipts.runtime_optimizations.sources.length === 6, `runtime sources ${receipts.runtime_optimizations.sources.length}`)
   assert(receipts.runtime_optimizations.receipts.length === 6, `runtime receipts ${receipts.runtime_optimizations.receipts.length}`)
   assert(receipts.checks.runtime_receipts_present === true, 'runtime receipts must be present')

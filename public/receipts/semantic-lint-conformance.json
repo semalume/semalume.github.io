@@ -2,335 +2,2985 @@
   "kind": "semalume.semantic-lint-conformance-receipt",
   "schema_version": "1.0.0",
   "tool": "grammars/tools/semantic_lint_conformance.rb",
-  "language": "express",
-  "profile": "express.smll",
-  "checks": 81,
-  "passed": 81,
+  "profiles": 15,
+  "checks": 710,
+  "passed": 710,
   "failures": [],
-  "results": [
-    {
-      "name": "compiled profile passes static validation",
-      "passed": true
-    },
-    {
-      "name": "fixture cases reference express profile",
-      "passed": true
-    },
-    {
-      "name": "fixture cases include clean and error families",
-      "passed": true
-    },
-    {
-      "name": "compiled grammar and semantics present",
-      "passed": true
-    },
-    {
-      "name": "cli clean_document diagnostics",
-      "passed": true
-    },
-    {
-      "name": "cli duplicate_declaration diagnostics",
-      "passed": true
-    },
-    {
-      "name": "cli duplicate_attribute diagnostics",
-      "passed": true
-    },
-    {
-      "name": "cli unresolved_reference diagnostics",
-      "passed": true
-    },
-    {
-      "name": "cli subtype_reference diagnostics",
-      "passed": true
-    },
-    {
-      "name": "cli subtype_cycle diagnostics",
-      "passed": true
-    },
-    {
-      "name": "cli where_label_pattern diagnostics",
-      "passed": true
-    },
-    {
-      "name": "cli unique_label_pattern diagnostics",
-      "passed": true
-    },
-    {
-      "name": "cli duplicate_label diagnostics",
-      "passed": true
-    },
-    {
-      "name": "cli select_extended_type diagnostics",
-      "passed": true
-    },
-    {
-      "name": "cli enumeration_extended_type diagnostics",
-      "passed": true
-    },
-    {
-      "name": "cli inverse_entity diagnostics",
-      "passed": true
-    },
-    {
-      "name": "cli inverse_attrib_ref diagnostics",
-      "passed": true
-    },
-    {
-      "name": "cli qualified_attrib_group diagnostics",
-      "passed": true
-    },
-    {
-      "name": "cli qualified_attrib_attr diagnostics",
-      "passed": true
-    },
-    {
-      "name": "lsp push clean_document",
-      "passed": true
-    },
-    {
-      "name": "lsp pull clean_document",
-      "passed": true
-    },
-    {
-      "name": "lsp push duplicate_declaration",
-      "passed": true
-    },
-    {
-      "name": "lsp pull duplicate_declaration",
-      "passed": true
-    },
-    {
-      "name": "lsp push duplicate_attribute",
-      "passed": true
-    },
-    {
-      "name": "lsp pull duplicate_attribute",
-      "passed": true
-    },
-    {
-      "name": "lsp push unresolved_reference",
-      "passed": true
-    },
-    {
-      "name": "lsp pull unresolved_reference",
-      "passed": true
-    },
-    {
-      "name": "lsp push subtype_reference",
-      "passed": true
-    },
-    {
-      "name": "lsp pull subtype_reference",
-      "passed": true
-    },
-    {
-      "name": "lsp push subtype_cycle",
-      "passed": true
-    },
-    {
-      "name": "lsp pull subtype_cycle",
-      "passed": true
-    },
-    {
-      "name": "lsp push where_label_pattern",
-      "passed": true
-    },
-    {
-      "name": "lsp pull where_label_pattern",
-      "passed": true
-    },
-    {
-      "name": "lsp push unique_label_pattern",
-      "passed": true
-    },
-    {
-      "name": "lsp pull unique_label_pattern",
-      "passed": true
-    },
-    {
-      "name": "lsp push duplicate_label",
-      "passed": true
-    },
-    {
-      "name": "lsp pull duplicate_label",
-      "passed": true
-    },
-    {
-      "name": "lsp push select_extended_type",
-      "passed": true
-    },
-    {
-      "name": "lsp pull select_extended_type",
-      "passed": true
-    },
-    {
-      "name": "lsp push enumeration_extended_type",
-      "passed": true
-    },
-    {
-      "name": "lsp pull enumeration_extended_type",
-      "passed": true
-    },
-    {
-      "name": "lsp push inverse_entity",
-      "passed": true
-    },
-    {
-      "name": "lsp pull inverse_entity",
-      "passed": true
-    },
-    {
-      "name": "lsp push inverse_attrib_ref",
-      "passed": true
-    },
-    {
-      "name": "lsp pull inverse_attrib_ref",
-      "passed": true
-    },
-    {
-      "name": "lsp push qualified_attrib_group",
-      "passed": true
-    },
-    {
-      "name": "lsp pull qualified_attrib_group",
-      "passed": true
-    },
-    {
-      "name": "lsp push qualified_attrib_attr",
-      "passed": true
-    },
-    {
-      "name": "lsp pull qualified_attrib_attr",
-      "passed": true
-    },
-    {
-      "name": "smp semanticLint capability advertised",
-      "passed": true
-    },
-    {
-      "name": "smp open clean_document",
-      "passed": true
-    },
-    {
-      "name": "smp/diagnostics clean_document",
-      "passed": true
-    },
-    {
-      "name": "smp open duplicate_declaration",
-      "passed": true
-    },
-    {
-      "name": "smp/diagnostics duplicate_declaration",
-      "passed": true
-    },
-    {
-      "name": "smp open duplicate_attribute",
-      "passed": true
-    },
-    {
-      "name": "smp/diagnostics duplicate_attribute",
-      "passed": true
-    },
-    {
-      "name": "smp open unresolved_reference",
-      "passed": true
-    },
-    {
-      "name": "smp/diagnostics unresolved_reference",
-      "passed": true
-    },
-    {
-      "name": "smp open subtype_reference",
-      "passed": true
-    },
-    {
-      "name": "smp/diagnostics subtype_reference",
-      "passed": true
-    },
-    {
-      "name": "smp open subtype_cycle",
-      "passed": true
-    },
-    {
-      "name": "smp/diagnostics subtype_cycle",
-      "passed": true
-    },
-    {
-      "name": "smp open where_label_pattern",
-      "passed": true
-    },
-    {
-      "name": "smp/diagnostics where_label_pattern",
-      "passed": true
-    },
-    {
-      "name": "smp open unique_label_pattern",
-      "passed": true
-    },
-    {
-      "name": "smp/diagnostics unique_label_pattern",
-      "passed": true
-    },
-    {
-      "name": "smp open duplicate_label",
-      "passed": true
-    },
-    {
-      "name": "smp/diagnostics duplicate_label",
-      "passed": true
-    },
-    {
-      "name": "smp open select_extended_type",
-      "passed": true
-    },
-    {
-      "name": "smp/diagnostics select_extended_type",
-      "passed": true
-    },
-    {
-      "name": "smp open enumeration_extended_type",
-      "passed": true
-    },
-    {
-      "name": "smp/diagnostics enumeration_extended_type",
-      "passed": true
-    },
-    {
-      "name": "smp open inverse_entity",
-      "passed": true
-    },
-    {
-      "name": "smp/diagnostics inverse_entity",
-      "passed": true
-    },
-    {
-      "name": "smp open inverse_attrib_ref",
-      "passed": true
-    },
-    {
-      "name": "smp/diagnostics inverse_attrib_ref",
-      "passed": true
-    },
-    {
-      "name": "smp open qualified_attrib_group",
-      "passed": true
-    },
-    {
-      "name": "smp/diagnostics qualified_attrib_group",
-      "passed": true
-    },
-    {
-      "name": "smp open qualified_attrib_attr",
-      "passed": true
-    },
-    {
-      "name": "smp/diagnostics qualified_attrib_attr",
-      "passed": true
-    },
-    {
-      "name": "smp model graph reports semantic lint profile",
-      "passed": true
+  "languages": [
+    {
+      "language": "csharp",
+      "profile": "csharp.smll",
+      "checks": 31,
+      "passed": 31,
+      "failures": [],
+      "results": [
+        {
+          "name": "compiled profile passes static validation",
+          "passed": true
+        },
+        {
+          "name": "fixture cases reference csharp profile",
+          "passed": true
+        },
+        {
+          "name": "fixture cases include clean and error families",
+          "passed": true
+        },
+        {
+          "name": "compiled grammar and semantics present",
+          "passed": true
+        },
+        {
+          "name": "cli clean_class_and_usage diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_distinct_classes diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_unicode_comment diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_class diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_class_crlf diagnostics",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_class_and_usage",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_class_and_usage",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_distinct_classes",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_distinct_classes",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_class",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_class",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_class_crlf",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_class_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp semanticLint capability advertised",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_class_and_usage",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_class_and_usage",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_distinct_classes",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_distinct_classes",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_class",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_class",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_class_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_class_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp model graph reports semantic lint profile",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "language": "dart",
+      "profile": "dart.smll",
+      "checks": 46,
+      "passed": 46,
+      "failures": [],
+      "results": [
+        {
+          "name": "compiled profile passes static validation",
+          "passed": true
+        },
+        {
+          "name": "fixture cases reference dart profile",
+          "passed": true
+        },
+        {
+          "name": "fixture cases include clean and error families",
+          "passed": true
+        },
+        {
+          "name": "compiled grammar and semantics present",
+          "passed": true
+        },
+        {
+          "name": "cli clean_classes diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_unicode diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_class diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_mixin diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_class_and_mixin diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_triple diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_crlf diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli malformed_duplicate diagnostics",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_classes",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_classes",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_unicode",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_unicode",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_class",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_class",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_mixin",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_mixin",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_class_and_mixin",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_class_and_mixin",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_triple",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_triple",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_crlf",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_crlf",
+          "passed": true
+        },
+        {
+          "name": "lsp push malformed_duplicate",
+          "passed": true
+        },
+        {
+          "name": "lsp pull malformed_duplicate",
+          "passed": true
+        },
+        {
+          "name": "smp semanticLint capability advertised",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_classes",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_classes",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_unicode",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_unicode",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_class",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_class",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_mixin",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_mixin",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_class_and_mixin",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_class_and_mixin",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_triple",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_triple",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp open malformed_duplicate",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics malformed_duplicate",
+          "passed": true
+        },
+        {
+          "name": "smp model graph reports semantic lint profile",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "language": "express",
+      "profile": "express.smll",
+      "checks": 81,
+      "passed": 81,
+      "failures": [],
+      "results": [
+        {
+          "name": "compiled profile passes static validation",
+          "passed": true
+        },
+        {
+          "name": "fixture cases reference express profile",
+          "passed": true
+        },
+        {
+          "name": "fixture cases include clean and error families",
+          "passed": true
+        },
+        {
+          "name": "compiled grammar and semantics present",
+          "passed": true
+        },
+        {
+          "name": "cli clean_document diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_declaration diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_attribute diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli unresolved_reference diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli subtype_reference diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli subtype_cycle diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli where_label_pattern diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli unique_label_pattern diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_label diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli select_extended_type diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli enumeration_extended_type diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli inverse_entity diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli inverse_attrib_ref diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli qualified_attrib_group diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli qualified_attrib_attr diagnostics",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_document",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_document",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_declaration",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_declaration",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_attribute",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_attribute",
+          "passed": true
+        },
+        {
+          "name": "lsp push unresolved_reference",
+          "passed": true
+        },
+        {
+          "name": "lsp pull unresolved_reference",
+          "passed": true
+        },
+        {
+          "name": "lsp push subtype_reference",
+          "passed": true
+        },
+        {
+          "name": "lsp pull subtype_reference",
+          "passed": true
+        },
+        {
+          "name": "lsp push subtype_cycle",
+          "passed": true
+        },
+        {
+          "name": "lsp pull subtype_cycle",
+          "passed": true
+        },
+        {
+          "name": "lsp push where_label_pattern",
+          "passed": true
+        },
+        {
+          "name": "lsp pull where_label_pattern",
+          "passed": true
+        },
+        {
+          "name": "lsp push unique_label_pattern",
+          "passed": true
+        },
+        {
+          "name": "lsp pull unique_label_pattern",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_label",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_label",
+          "passed": true
+        },
+        {
+          "name": "lsp push select_extended_type",
+          "passed": true
+        },
+        {
+          "name": "lsp pull select_extended_type",
+          "passed": true
+        },
+        {
+          "name": "lsp push enumeration_extended_type",
+          "passed": true
+        },
+        {
+          "name": "lsp pull enumeration_extended_type",
+          "passed": true
+        },
+        {
+          "name": "lsp push inverse_entity",
+          "passed": true
+        },
+        {
+          "name": "lsp pull inverse_entity",
+          "passed": true
+        },
+        {
+          "name": "lsp push inverse_attrib_ref",
+          "passed": true
+        },
+        {
+          "name": "lsp pull inverse_attrib_ref",
+          "passed": true
+        },
+        {
+          "name": "lsp push qualified_attrib_group",
+          "passed": true
+        },
+        {
+          "name": "lsp pull qualified_attrib_group",
+          "passed": true
+        },
+        {
+          "name": "lsp push qualified_attrib_attr",
+          "passed": true
+        },
+        {
+          "name": "lsp pull qualified_attrib_attr",
+          "passed": true
+        },
+        {
+          "name": "smp semanticLint capability advertised",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_document",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_document",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_declaration",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_declaration",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_attribute",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_attribute",
+          "passed": true
+        },
+        {
+          "name": "smp open unresolved_reference",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics unresolved_reference",
+          "passed": true
+        },
+        {
+          "name": "smp open subtype_reference",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics subtype_reference",
+          "passed": true
+        },
+        {
+          "name": "smp open subtype_cycle",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics subtype_cycle",
+          "passed": true
+        },
+        {
+          "name": "smp open where_label_pattern",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics where_label_pattern",
+          "passed": true
+        },
+        {
+          "name": "smp open unique_label_pattern",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics unique_label_pattern",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_label",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_label",
+          "passed": true
+        },
+        {
+          "name": "smp open select_extended_type",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics select_extended_type",
+          "passed": true
+        },
+        {
+          "name": "smp open enumeration_extended_type",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics enumeration_extended_type",
+          "passed": true
+        },
+        {
+          "name": "smp open inverse_entity",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics inverse_entity",
+          "passed": true
+        },
+        {
+          "name": "smp open inverse_attrib_ref",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics inverse_attrib_ref",
+          "passed": true
+        },
+        {
+          "name": "smp open qualified_attrib_group",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics qualified_attrib_group",
+          "passed": true
+        },
+        {
+          "name": "smp open qualified_attrib_attr",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics qualified_attrib_attr",
+          "passed": true
+        },
+        {
+          "name": "smp model graph reports semantic lint profile",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "language": "graphql",
+      "profile": "graphql.smll",
+      "checks": 56,
+      "passed": 56,
+      "failures": [],
+      "results": [
+        {
+          "name": "compiled profile passes static validation",
+          "passed": true
+        },
+        {
+          "name": "fixture cases reference graphql profile",
+          "passed": true
+        },
+        {
+          "name": "fixture cases include clean and error families",
+          "passed": true
+        },
+        {
+          "name": "compiled grammar and semantics present",
+          "passed": true
+        },
+        {
+          "name": "cli clean_schema diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_builtins_and_lists diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_schema_definition diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_unicode_description diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli unresolved_field_type diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli unresolved_argument_and_union diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli unresolved_variable_type diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli unresolved_list_type diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli unresolved_crlf diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli malformed_document diagnostics",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_schema",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_schema",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_builtins_and_lists",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_builtins_and_lists",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_schema_definition",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_schema_definition",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_unicode_description",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_unicode_description",
+          "passed": true
+        },
+        {
+          "name": "lsp push unresolved_field_type",
+          "passed": true
+        },
+        {
+          "name": "lsp pull unresolved_field_type",
+          "passed": true
+        },
+        {
+          "name": "lsp push unresolved_argument_and_union",
+          "passed": true
+        },
+        {
+          "name": "lsp pull unresolved_argument_and_union",
+          "passed": true
+        },
+        {
+          "name": "lsp push unresolved_variable_type",
+          "passed": true
+        },
+        {
+          "name": "lsp pull unresolved_variable_type",
+          "passed": true
+        },
+        {
+          "name": "lsp push unresolved_list_type",
+          "passed": true
+        },
+        {
+          "name": "lsp pull unresolved_list_type",
+          "passed": true
+        },
+        {
+          "name": "lsp push unresolved_crlf",
+          "passed": true
+        },
+        {
+          "name": "lsp pull unresolved_crlf",
+          "passed": true
+        },
+        {
+          "name": "lsp push malformed_document",
+          "passed": true
+        },
+        {
+          "name": "lsp pull malformed_document",
+          "passed": true
+        },
+        {
+          "name": "smp semanticLint capability advertised",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_schema",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_schema",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_builtins_and_lists",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_builtins_and_lists",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_schema_definition",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_schema_definition",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_unicode_description",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_unicode_description",
+          "passed": true
+        },
+        {
+          "name": "smp open unresolved_field_type",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics unresolved_field_type",
+          "passed": true
+        },
+        {
+          "name": "smp open unresolved_argument_and_union",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics unresolved_argument_and_union",
+          "passed": true
+        },
+        {
+          "name": "smp open unresolved_variable_type",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics unresolved_variable_type",
+          "passed": true
+        },
+        {
+          "name": "smp open unresolved_list_type",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics unresolved_list_type",
+          "passed": true
+        },
+        {
+          "name": "smp open unresolved_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics unresolved_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp open malformed_document",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics malformed_document",
+          "passed": true
+        },
+        {
+          "name": "smp model graph reports semantic lint profile",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "language": "groovy",
+      "profile": "groovy.smll",
+      "checks": 36,
+      "passed": 36,
+      "failures": [],
+      "results": [
+        {
+          "name": "compiled profile passes static validation",
+          "passed": true
+        },
+        {
+          "name": "fixture cases reference groovy profile",
+          "passed": true
+        },
+        {
+          "name": "fixture cases include clean and error families",
+          "passed": true
+        },
+        {
+          "name": "compiled grammar and semantics present",
+          "passed": true
+        },
+        {
+          "name": "cli clean_single_class diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_distinct_classes diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_unicode_comment diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_class diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_class_crlf diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_class_triple diagnostics",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_single_class",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_single_class",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_distinct_classes",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_distinct_classes",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_class",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_class",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_class_crlf",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_class_crlf",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_class_triple",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_class_triple",
+          "passed": true
+        },
+        {
+          "name": "smp semanticLint capability advertised",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_single_class",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_single_class",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_distinct_classes",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_distinct_classes",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_class",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_class",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_class_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_class_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_class_triple",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_class_triple",
+          "passed": true
+        },
+        {
+          "name": "smp model graph reports semantic lint profile",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "language": "ini",
+      "profile": "ini.smll",
+      "checks": 46,
+      "passed": 46,
+      "failures": [],
+      "results": [
+        {
+          "name": "compiled profile passes static validation",
+          "passed": true
+        },
+        {
+          "name": "fixture cases reference ini profile",
+          "passed": true
+        },
+        {
+          "name": "fixture cases include clean and error families",
+          "passed": true
+        },
+        {
+          "name": "compiled grammar and semantics present",
+          "passed": true
+        },
+        {
+          "name": "cli clean_sections_and_values diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_case_sensitive_sections diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_unicode diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_section diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_section_triple diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_section_crlf diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_section_unicode diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli malformed_unterminated_value diagnostics",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_sections_and_values",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_sections_and_values",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_case_sensitive_sections",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_case_sensitive_sections",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_unicode",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_unicode",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_section",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_section",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_section_triple",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_section_triple",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_section_crlf",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_section_crlf",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_section_unicode",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_section_unicode",
+          "passed": true
+        },
+        {
+          "name": "lsp push malformed_unterminated_value",
+          "passed": true
+        },
+        {
+          "name": "lsp pull malformed_unterminated_value",
+          "passed": true
+        },
+        {
+          "name": "smp semanticLint capability advertised",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_sections_and_values",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_sections_and_values",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_case_sensitive_sections",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_case_sensitive_sections",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_unicode",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_unicode",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_section",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_section",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_section_triple",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_section_triple",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_section_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_section_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_section_unicode",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_section_unicode",
+          "passed": true
+        },
+        {
+          "name": "smp open malformed_unterminated_value",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics malformed_unterminated_value",
+          "passed": true
+        },
+        {
+          "name": "smp model graph reports semantic lint profile",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "language": "json",
+      "profile": "json.smll",
+      "checks": 56,
+      "passed": 56,
+      "failures": [],
+      "results": [
+        {
+          "name": "compiled profile passes static validation",
+          "passed": true
+        },
+        {
+          "name": "fixture cases reference json profile",
+          "passed": true
+        },
+        {
+          "name": "fixture cases include clean and error families",
+          "passed": true
+        },
+        {
+          "name": "compiled grammar and semantics present",
+          "passed": true
+        },
+        {
+          "name": "cli clean_document diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli same_key_different_objects diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli unicode_keys diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli string_escape_values diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_key_root diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_key_nested diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_key_sibling_objects diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_key_triple diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_key_unicode diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_key_crlf diagnostics",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_document",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_document",
+          "passed": true
+        },
+        {
+          "name": "lsp push same_key_different_objects",
+          "passed": true
+        },
+        {
+          "name": "lsp pull same_key_different_objects",
+          "passed": true
+        },
+        {
+          "name": "lsp push unicode_keys",
+          "passed": true
+        },
+        {
+          "name": "lsp pull unicode_keys",
+          "passed": true
+        },
+        {
+          "name": "lsp push string_escape_values",
+          "passed": true
+        },
+        {
+          "name": "lsp pull string_escape_values",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_key_root",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_key_root",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_key_nested",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_key_nested",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_key_sibling_objects",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_key_sibling_objects",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_key_triple",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_key_triple",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_key_unicode",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_key_unicode",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_key_crlf",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_key_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp semanticLint capability advertised",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_document",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_document",
+          "passed": true
+        },
+        {
+          "name": "smp open same_key_different_objects",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics same_key_different_objects",
+          "passed": true
+        },
+        {
+          "name": "smp open unicode_keys",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics unicode_keys",
+          "passed": true
+        },
+        {
+          "name": "smp open string_escape_values",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics string_escape_values",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_key_root",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_key_root",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_key_nested",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_key_nested",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_key_sibling_objects",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_key_sibling_objects",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_key_triple",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_key_triple",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_key_unicode",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_key_unicode",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_key_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_key_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp model graph reports semantic lint profile",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "language": "julia",
+      "profile": "julia.smll",
+      "checks": 31,
+      "passed": 31,
+      "failures": [],
+      "results": [
+        {
+          "name": "compiled profile passes static validation",
+          "passed": true
+        },
+        {
+          "name": "fixture cases reference julia profile",
+          "passed": true
+        },
+        {
+          "name": "fixture cases include clean and error families",
+          "passed": true
+        },
+        {
+          "name": "compiled grammar and semantics present",
+          "passed": true
+        },
+        {
+          "name": "cli clean_type_and_overloaded_methods diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_multiple_types diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_unicode_comment diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_struct diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_struct_crlf diagnostics",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_type_and_overloaded_methods",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_type_and_overloaded_methods",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_multiple_types",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_multiple_types",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_struct",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_struct",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_struct_crlf",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_struct_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp semanticLint capability advertised",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_type_and_overloaded_methods",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_type_and_overloaded_methods",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_multiple_types",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_multiple_types",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_struct",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_struct",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_struct_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_struct_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp model graph reports semantic lint profile",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "language": "ladl",
+      "profile": "ladl.smll",
+      "checks": 71,
+      "passed": 71,
+      "failures": [],
+      "results": [
+        {
+          "name": "compiled profile passes static validation",
+          "passed": true
+        },
+        {
+          "name": "fixture cases reference ladl profile",
+          "passed": true
+        },
+        {
+          "name": "fixture cases include clean and error families",
+          "passed": true
+        },
+        {
+          "name": "compiled grammar and semantics present",
+          "passed": true
+        },
+        {
+          "name": "cli clean_document diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_instance_name diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_quoted_instance_name diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_quoted_instances diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli unresolved_ref diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli unresolved_bare_symbol diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli unresolved_array_symbol diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli unresolved_nested_ref diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli unresolved_nested_symbol diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli builtin_sequence_references diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli declared_instance_references diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli quote_named_references diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli multiple_diagnostics diagnostics",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_document",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_document",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_instance_name",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_instance_name",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_quoted_instance_name",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_quoted_instance_name",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_quoted_instances",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_quoted_instances",
+          "passed": true
+        },
+        {
+          "name": "lsp push unresolved_ref",
+          "passed": true
+        },
+        {
+          "name": "lsp pull unresolved_ref",
+          "passed": true
+        },
+        {
+          "name": "lsp push unresolved_bare_symbol",
+          "passed": true
+        },
+        {
+          "name": "lsp pull unresolved_bare_symbol",
+          "passed": true
+        },
+        {
+          "name": "lsp push unresolved_array_symbol",
+          "passed": true
+        },
+        {
+          "name": "lsp pull unresolved_array_symbol",
+          "passed": true
+        },
+        {
+          "name": "lsp push unresolved_nested_ref",
+          "passed": true
+        },
+        {
+          "name": "lsp pull unresolved_nested_ref",
+          "passed": true
+        },
+        {
+          "name": "lsp push unresolved_nested_symbol",
+          "passed": true
+        },
+        {
+          "name": "lsp pull unresolved_nested_symbol",
+          "passed": true
+        },
+        {
+          "name": "lsp push builtin_sequence_references",
+          "passed": true
+        },
+        {
+          "name": "lsp pull builtin_sequence_references",
+          "passed": true
+        },
+        {
+          "name": "lsp push declared_instance_references",
+          "passed": true
+        },
+        {
+          "name": "lsp pull declared_instance_references",
+          "passed": true
+        },
+        {
+          "name": "lsp push quote_named_references",
+          "passed": true
+        },
+        {
+          "name": "lsp pull quote_named_references",
+          "passed": true
+        },
+        {
+          "name": "lsp push multiple_diagnostics",
+          "passed": true
+        },
+        {
+          "name": "lsp pull multiple_diagnostics",
+          "passed": true
+        },
+        {
+          "name": "smp semanticLint capability advertised",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_document",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_document",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_instance_name",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_instance_name",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_quoted_instance_name",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_quoted_instance_name",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_quoted_instances",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_quoted_instances",
+          "passed": true
+        },
+        {
+          "name": "smp open unresolved_ref",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics unresolved_ref",
+          "passed": true
+        },
+        {
+          "name": "smp open unresolved_bare_symbol",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics unresolved_bare_symbol",
+          "passed": true
+        },
+        {
+          "name": "smp open unresolved_array_symbol",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics unresolved_array_symbol",
+          "passed": true
+        },
+        {
+          "name": "smp open unresolved_nested_ref",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics unresolved_nested_ref",
+          "passed": true
+        },
+        {
+          "name": "smp open unresolved_nested_symbol",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics unresolved_nested_symbol",
+          "passed": true
+        },
+        {
+          "name": "smp open builtin_sequence_references",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics builtin_sequence_references",
+          "passed": true
+        },
+        {
+          "name": "smp open declared_instance_references",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics declared_instance_references",
+          "passed": true
+        },
+        {
+          "name": "smp open quote_named_references",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics quote_named_references",
+          "passed": true
+        },
+        {
+          "name": "smp open multiple_diagnostics",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics multiple_diagnostics",
+          "passed": true
+        },
+        {
+          "name": "smp model graph reports semantic lint profile",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "language": "markdown",
+      "profile": "markdown.smll",
+      "checks": 56,
+      "passed": 56,
+      "failures": [],
+      "results": [
+        {
+          "name": "compiled profile passes static validation",
+          "passed": true
+        },
+        {
+          "name": "fixture cases reference markdown profile",
+          "passed": true
+        },
+        {
+          "name": "fixture cases include clean and error families",
+          "passed": true
+        },
+        {
+          "name": "compiled grammar and semantics present",
+          "passed": true
+        },
+        {
+          "name": "cli clean_reference_links diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_case_insensitive_label diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_code_regions diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_unicode diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_definition diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_definition_case_insensitive diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli unresolved_reference diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_and_unresolved diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_definition_crlf diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli malformed_unclosed_reference diagnostics",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_reference_links",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_reference_links",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_case_insensitive_label",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_case_insensitive_label",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_code_regions",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_code_regions",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_unicode",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_unicode",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_definition",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_definition",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_definition_case_insensitive",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_definition_case_insensitive",
+          "passed": true
+        },
+        {
+          "name": "lsp push unresolved_reference",
+          "passed": true
+        },
+        {
+          "name": "lsp pull unresolved_reference",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_and_unresolved",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_and_unresolved",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_definition_crlf",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_definition_crlf",
+          "passed": true
+        },
+        {
+          "name": "lsp push malformed_unclosed_reference",
+          "passed": true
+        },
+        {
+          "name": "lsp pull malformed_unclosed_reference",
+          "passed": true
+        },
+        {
+          "name": "smp semanticLint capability advertised",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_reference_links",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_reference_links",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_case_insensitive_label",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_case_insensitive_label",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_code_regions",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_code_regions",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_unicode",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_unicode",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_definition",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_definition",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_definition_case_insensitive",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_definition_case_insensitive",
+          "passed": true
+        },
+        {
+          "name": "smp open unresolved_reference",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics unresolved_reference",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_and_unresolved",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_and_unresolved",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_definition_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_definition_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp open malformed_unclosed_reference",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics malformed_unclosed_reference",
+          "passed": true
+        },
+        {
+          "name": "smp model graph reports semantic lint profile",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "language": "mf2",
+      "profile": "mf2.smll",
+      "checks": 61,
+      "passed": 61,
+      "failures": [],
+      "results": [
+        {
+          "name": "compiled profile passes static validation",
+          "passed": true
+        },
+        {
+          "name": "fixture cases reference mf2 profile",
+          "passed": true
+        },
+        {
+          "name": "fixture cases include clean and error families",
+          "passed": true
+        },
+        {
+          "name": "compiled grammar and semantics present",
+          "passed": true
+        },
+        {
+          "name": "cli clean_complex_message diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_locals diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_simple_message diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_similar_variable_names diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_input diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_input_local diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_local_input diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_locals diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_locals_unicode diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_local_triple diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_input_crlf diagnostics",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_complex_message",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_complex_message",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_locals",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_locals",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_simple_message",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_simple_message",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_similar_variable_names",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_similar_variable_names",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_input",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_input",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_input_local",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_input_local",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_local_input",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_local_input",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_locals",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_locals",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_locals_unicode",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_locals_unicode",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_local_triple",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_local_triple",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_input_crlf",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_input_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp semanticLint capability advertised",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_complex_message",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_complex_message",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_locals",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_locals",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_simple_message",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_simple_message",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_similar_variable_names",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_similar_variable_names",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_input",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_input",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_input_local",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_input_local",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_local_input",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_local_input",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_locals",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_locals",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_locals_unicode",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_locals_unicode",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_local_triple",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_local_triple",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_input_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_input_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp model graph reports semantic lint profile",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "language": "powershell",
+      "profile": "powershell.smll",
+      "checks": 31,
+      "passed": 31,
+      "failures": [],
+      "results": [
+        {
+          "name": "compiled profile passes static validation",
+          "passed": true
+        },
+        {
+          "name": "fixture cases reference powershell profile",
+          "passed": true
+        },
+        {
+          "name": "fixture cases include clean and error families",
+          "passed": true
+        },
+        {
+          "name": "compiled grammar and semantics present",
+          "passed": true
+        },
+        {
+          "name": "cli clean_class_and_usage diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_distinct_classes diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_unicode_comment diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_class diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_class_crlf diagnostics",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_class_and_usage",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_class_and_usage",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_distinct_classes",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_distinct_classes",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_class",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_class",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_class_crlf",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_class_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp semanticLint capability advertised",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_class_and_usage",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_class_and_usage",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_distinct_classes",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_distinct_classes",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_class",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_class",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_class_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_class_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp model graph reports semantic lint profile",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "language": "protobuf",
+      "profile": "protobuf.smll",
+      "checks": 46,
+      "passed": 46,
+      "failures": [],
+      "results": [
+        {
+          "name": "compiled profile passes static validation",
+          "passed": true
+        },
+        {
+          "name": "fixture cases reference protobuf profile",
+          "passed": true
+        },
+        {
+          "name": "fixture cases include clean and error families",
+          "passed": true
+        },
+        {
+          "name": "compiled grammar and semantics present",
+          "passed": true
+        },
+        {
+          "name": "cli clean_proto3 diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_unicode diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_enum diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_service diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_cross_kind diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_triple diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_crlf diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli malformed_duplicate diagnostics",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_proto3",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_proto3",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_unicode",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_unicode",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_enum",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_enum",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_service",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_service",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_cross_kind",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_cross_kind",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_triple",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_triple",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_crlf",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_crlf",
+          "passed": true
+        },
+        {
+          "name": "lsp push malformed_duplicate",
+          "passed": true
+        },
+        {
+          "name": "lsp pull malformed_duplicate",
+          "passed": true
+        },
+        {
+          "name": "smp semanticLint capability advertised",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_proto3",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_proto3",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_unicode",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_unicode",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_enum",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_enum",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_service",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_service",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_cross_kind",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_cross_kind",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_triple",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_triple",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp open malformed_duplicate",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics malformed_duplicate",
+          "passed": true
+        },
+        {
+          "name": "smp model graph reports semantic lint profile",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "language": "scala",
+      "profile": "scala.smll",
+      "checks": 31,
+      "passed": 31,
+      "failures": [],
+      "results": [
+        {
+          "name": "compiled profile passes static validation",
+          "passed": true
+        },
+        {
+          "name": "fixture cases reference scala profile",
+          "passed": true
+        },
+        {
+          "name": "fixture cases include clean and error families",
+          "passed": true
+        },
+        {
+          "name": "compiled grammar and semantics present",
+          "passed": true
+        },
+        {
+          "name": "cli clean_class_and_usage diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_distinct_classes diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_unicode_comment diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_class diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_class_crlf diagnostics",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_class_and_usage",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_class_and_usage",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_distinct_classes",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_distinct_classes",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_class",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_class",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_class_crlf",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_class_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp semanticLint capability advertised",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_class_and_usage",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_class_and_usage",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_distinct_classes",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_distinct_classes",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_class",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_class",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_class_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_class_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp model graph reports semantic lint profile",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "language": "systemverilog",
+      "profile": "systemverilog.smll",
+      "checks": 31,
+      "passed": 31,
+      "failures": [],
+      "results": [
+        {
+          "name": "compiled profile passes static validation",
+          "passed": true
+        },
+        {
+          "name": "fixture cases reference systemverilog profile",
+          "passed": true
+        },
+        {
+          "name": "fixture cases include clean and error families",
+          "passed": true
+        },
+        {
+          "name": "compiled grammar and semantics present",
+          "passed": true
+        },
+        {
+          "name": "cli clean_class_and_usage diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_distinct_classes diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_unicode_comment diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_class diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_class_crlf diagnostics",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_class_and_usage",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_class_and_usage",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_distinct_classes",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_distinct_classes",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_class",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_class",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_class_crlf",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_class_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp semanticLint capability advertised",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_class_and_usage",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_class_and_usage",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_distinct_classes",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_distinct_classes",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_class",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_class",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_class_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_class_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp model graph reports semantic lint profile",
+          "passed": true
+        }
+      ]
     }
   ]
 }

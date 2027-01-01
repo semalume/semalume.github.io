@@ -58,6 +58,7 @@ const CONFORMANCE_RECEIPTS = [
   { id: 'format', file: 'format-conformance.json', txt: 'format-conformance.txt', kind: 'semalume.format-conformance-receipt' },
   { id: 'lsp', file: 'lsp-conformance.json', txt: 'lsp-conformance.txt', kind: 'semalume.lsp-conformance-receipt' },
   { id: 'semantic-lint', file: 'semantic-lint-conformance.json', txt: 'semantic-lint-conformance.txt', kind: 'semalume.semantic-lint-conformance-receipt' },
+  { id: 'navigation', file: 'navigation-conformance.json', txt: 'navigation-conformance.txt', kind: 'semalume.navigation-conformance-receipt' },
   { id: 'smp', file: 'smp-conformance.json', txt: 'smp-conformance.txt', kind: 'semalume.smp-conformance-receipt' },
 ]
 
