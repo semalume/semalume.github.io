@@ -125,6 +125,12 @@ function readBudgetFile(path) {
 // ---------------------------------------------------------------------------
 
 const checks = []
+const startedAt = Date.now()
+const elapsedSeconds = () => ((Date.now() - startedAt) / 1000).toFixed(1)
+function progress(scope, message) {
+  console.log(`check-browser-budgets: [${scope} +${elapsedSeconds()}s] ${message}`)
+}
+
 function recordCheck({ id, category, label, ok, actual, budget, unit = '', detail = '' }) {
   checks.push({ id, category, label: label || id, ok: Boolean(ok), actual, budget, unit, detail })
   return Boolean(ok)
@@ -492,7 +498,7 @@ function validatePng(buffer, minWidth, minHeight) {
   return { ok: true, detail: `${width}x${height}, ${buffer.length} bytes` }
 }
 
-async function runA11yAudit(cdp, origin, budgets, options, a11yReport) {
+async function runA11yAudit(cdp, origin, budgets, options, a11yReport, progress = () => {}) {
   const axePath = createRequire(resolve(REPO_ROOT, 'package.json')).resolve('axe-core/axe.min.js')
   const axeSource = readFileSync(axePath, 'utf8')
   const a11y = budgets.a11y
@@ -657,6 +663,7 @@ async function runA11yAudit(cdp, origin, budgets, options, a11yReport) {
             })
           }
 
+          progress('a11y', `${page.id} ${scheme} ${viewportName}: axe ${violationCount} violation(s)`)
           if (!viewport.mobile && viewportName === 'desktop') {
             // Reduced motion: emulate the user preference on the live page.
             await browserPage.send('Emulation.setEmulatedMedia', {
@@ -724,7 +731,7 @@ async function runA11yAudit(cdp, origin, budgets, options, a11yReport) {
 // Perf phase: Lighthouse-mobile-equivalent lab budget metrics
 // ---------------------------------------------------------------------------
 
-async function runPerfAudit(cdp, origin, budgets, options, report) {
+async function runPerfAudit(cdp, origin, budgets, options, report, progress = () => {}) {
   const perf = budgets.perf
   const pages = budgets.pages.filter((page) => !perf.pages || Object.prototype.hasOwnProperty.call(perf.pages, page.id))
   // Warm the browser (first navigation in a fresh profile pays cold-start costs).
@@ -746,6 +753,10 @@ async function runPerfAudit(cdp, origin, budgets, options, report) {
         scheme: perf.profile.scheme || 'dark',
       })
       samples.push(metrics)
+      progress(
+        'perf',
+        `${page.id} run ${run + 1}/${runs}: lcp=${formatMs(metrics.lcp_ms)} cls=${metrics.cls} tbt=${formatMs(metrics.tbt_ms)} transfer=${formatBytes(metrics.transfer_bytes)}`,
+      )
     }
     const medians = {}
     for (const key of Object.keys(samples[0] || {})) {
@@ -868,7 +879,7 @@ const MICROBENCH_EXPRESSION = `(async () => {
   })
 })()`
 
-async function runStartupAudit(cdp, origin, budgets, options, report) {
+async function runStartupAudit(cdp, origin, budgets, options, report, progress = () => {}) {
   const wasmBudgets = budgets.wasm
   const startupProfile = {
     name: '4x-cpu-localhost',
@@ -894,6 +905,10 @@ async function runStartupAudit(cdp, origin, budgets, options, report) {
       scheme: 'dark',
     })
     startupSamples.push(metrics)
+    progress(
+      'startup',
+      `run ${run + 1}/${runs}: first_highlight=${formatMs(metrics.first_highlight_ms)} instantiate=${formatMs(metrics.wasm_instantiate_ms)} wasm_memory=${formatBytes(metrics.wasm_memory_after_boot_bytes)}`,
+    )
   }
   const startupMedian = {}
   for (const key of [
@@ -966,7 +981,12 @@ async function runStartupAudit(cdp, origin, budgets, options, report) {
         { timeout: options.timeout, interval: 100, label: 'playground tokens for microbench' },
       )
       const value = await createEvaluator(page)(MICROBENCH_EXPRESSION, { awaitPromise: true, timeout: 120000 })
-      microRuns.push(JSON.parse(value))
+      const microSample = JSON.parse(value)
+      microRuns.push(microSample)
+      progress(
+        'startup',
+        `microbench ${run + 1}/${runs}: init=${formatMs(round(microSample.runtime_init_ms))} tokenize=${formatMs(round(microSample.first_tokenize_ms))} render=${formatMs(round(microSample.render_html_ms))}`,
+      )
     } finally {
       await page.close()
       await disposeBrowserContext(cdp, contextId)
@@ -1144,7 +1164,9 @@ async function main() {
 
   try {
     if (options.only.includes('payload')) {
+      progress('payload', 'measuring wasm and boot payload sizes')
       measurePayload(siteDir, budgets, report)
+      progress('payload', 'done')
     }
 
     const needsBrowser = options.only.some((phase) => phase !== 'payload')
@@ -1175,20 +1197,33 @@ async function main() {
           const version = await cdp.send('Browser.getVersion')
           report.browser = { skipped: false, chrome: version.product, userAgent: version.userAgent, path: chrome }
           if (options.only.includes('a11y')) {
-            await runA11yAudit(cdp, origin, budgets, options, report.a11y)
+            progress('a11y', 'running axe, keyboard, reduced-motion, mobile-input checks')
+            await runA11yAudit(cdp, origin, budgets, options, report.a11y, progress)
+            progress('a11y', 'done')
           }
           if (options.only.includes('perf')) {
-            await runPerfAudit(cdp, origin, budgets, options, report)
+            progress('perf', `running LCP/CLS/TBT budgets (${budgets.perf?.profile?.name || 'default profile'})`)
+            await runPerfAudit(cdp, origin, budgets, options, report, progress)
+            progress('perf', 'done')
           }
           if (options.only.includes('startup')) {
-            await runStartupAudit(cdp, origin, budgets, options, report)
+            progress('startup', 'running wasm startup, tokenize, and memory budgets')
+            await runStartupAudit(cdp, origin, budgets, options, report, progress)
+            progress('startup', 'done')
           }
         } finally {
           try {
             cdp?.close()
           } catch {}
-          await browser?.close()
-          server.close()
+          try {
+            await browser?.close()
+          } catch {}
+          try {
+            server.closeAllConnections?.()
+          } catch {}
+          try {
+            server.close()
+          } catch {}
         }
       }
     }
@@ -1271,3 +1306,6 @@ const code = await main().catch((error) => {
   return 2
 })
 process.exitCode = code
+// Receipts are written before this point; never let a lingering handle (e.g.
+// an orphaned browser helper socket) keep a CI step hanging after the verdict.
+setTimeout(() => process.exit(code), 1000).unref()

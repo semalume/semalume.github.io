@@ -49,6 +49,7 @@ jobs:
       - name: "Browser smoke test (headless Chrome: wasm playground, diagnostics, share link, themes, catalog)"
         run: npm run check:browser -- --require-chrome --screenshots .artifacts/visual
       - name: "Blocking accessibility, performance, and wasm budgets (axe light/dark, LCP/CLS/TBT, payload, startup, memory)"
+        timeout-minutes: 15
         run: npm run check:budgets -- --require-chrome --screenshots .artifacts/visual --receipts .artifacts/budgets
       - name: Upload visual snapshots
         if: always()
