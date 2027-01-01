@@ -2225,7 +2225,7 @@
         "kind_ok": true,
         "schema_version": "1.0.0",
         "measured_at": null,
-        "sha256": "sha256:52ca6eef990820ea1b7c3f15e23d7fc5a353d919e325fd873485957d9dcaf483"
+        "sha256": "sha256:dd1811268372ba092b118a18e7ac2e51769676429d1c51190e0a57e718ffa052"
       },
       {
         "file": "navigation-conformance.json",
@@ -2234,7 +2234,7 @@
         "kind_ok": true,
         "schema_version": "1.0.0",
         "measured_at": null,
-        "sha256": "sha256:99beb21c06934dd10eb148da9e0311565bee39f87c7daf9cb5a7201013be7da7"
+        "sha256": "sha256:be35da557e70a54981e1c52e0c59acf9dcdfcd74dd4c531aa3aae65b973780f1"
       },
       {
         "file": "smp-conformance.json",
@@ -2279,7 +2279,7 @@
         "kind_ok": true,
         "schema_version": "1.0.0",
         "measured_at": null,
-        "sha256": "sha256:38a810184c03ee7807066ec4c3339b73637d39ab78ed6e39dac4aaaa725dcac5"
+        "sha256": "sha256:7206aaf772f05c619c6140c0fac08db20c7617b18be8507fceb5f2d84e623acd"
       }
     ],
     "suites": [
@@ -2320,31 +2320,31 @@
         "id": "semantic-lint",
         "kind": "semalume.semantic-lint-conformance-receipt",
         "tool": "grammars/tools/semantic_lint_conformance.rb",
-        "checks": 1651,
-        "passed": 1651,
+        "checks": 1748,
+        "passed": 1748,
         "failed": 0,
         "failure_records": 0,
         "failed_results": 0,
         "pass": true,
         "target": {},
-        "summary": "Semantic-lint conformance (51 profiles): 1651 checks passed",
+        "summary": "Semantic-lint conformance (53 profiles): 1748 checks passed",
         "source": "semantic-lint-conformance.json",
-        "source_sha256": "sha256:52ca6eef990820ea1b7c3f15e23d7fc5a353d919e325fd873485957d9dcaf483"
+        "source_sha256": "sha256:dd1811268372ba092b118a18e7ac2e51769676429d1c51190e0a57e718ffa052"
       },
       {
         "id": "navigation",
         "kind": "semalume.navigation-conformance-receipt",
         "tool": "grammars/tools/semantic_overlay_conformance.rb",
-        "checks": 900,
-        "passed": 900,
+        "checks": 910,
+        "passed": 910,
         "failed": 0,
         "failure_records": 0,
         "failed_results": 0,
         "pass": true,
         "target": {},
-        "summary": "Navigation conformance (50 profiles): 900 checks passed",
+        "summary": "Navigation conformance (50 profiles): 910 checks passed",
         "source": "navigation-conformance.json",
-        "source_sha256": "sha256:99beb21c06934dd10eb148da9e0311565bee39f87c7daf9cb5a7201013be7da7"
+        "source_sha256": "sha256:be35da557e70a54981e1c52e0c59acf9dcdfcd74dd4c531aa3aae65b973780f1"
       },
       {
         "id": "smp",
@@ -2367,8 +2367,8 @@
     ],
     "totals": {
       "suites": 5,
-      "checks": 5949,
-      "passed": 5949,
+      "checks": 6056,
+      "passed": 6056,
       "failed": 0,
       "pass": true
     }

@@ -2,9 +2,9 @@
   "kind": "semalume.semantic-lint-conformance-receipt",
   "schema_version": "1.0.0",
   "tool": "grammars/tools/semantic_lint_conformance.rb",
-  "profiles": 51,
-  "checks": 1651,
-  "passed": 1651,
+  "profiles": 53,
+  "checks": 1748,
+  "passed": 1748,
   "failures": [],
   "languages": [
     {
@@ -362,8 +362,8 @@
     {
       "language": "csharp",
       "profile": "csharp.smll",
-      "checks": 31,
-      "passed": 31,
+      "checks": 41,
+      "passed": 41,
       "failures": [],
       "results": [
         {
@@ -391,11 +391,19 @@
           "passed": true
         },
         {
+          "name": "cli clean_same_class_different_namespaces diagnostics",
+          "passed": true
+        },
+        {
           "name": "cli clean_unicode_comment diagnostics",
           "passed": true
         },
         {
           "name": "cli duplicate_class diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_class_in_namespace diagnostics",
           "passed": true
         },
         {
@@ -419,6 +427,14 @@
           "passed": true
         },
         {
+          "name": "lsp push clean_same_class_different_namespaces",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_same_class_different_namespaces",
+          "passed": true
+        },
+        {
           "name": "lsp push clean_unicode_comment",
           "passed": true
         },
@@ -432,6 +448,14 @@
         },
         {
           "name": "lsp pull duplicate_class",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_class_in_namespace",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_class_in_namespace",
           "passed": true
         },
         {
@@ -463,6 +487,14 @@
           "passed": true
         },
         {
+          "name": "smp open clean_same_class_different_namespaces",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_same_class_different_namespaces",
+          "passed": true
+        },
+        {
           "name": "smp open clean_unicode_comment",
           "passed": true
         },
@@ -476,6 +508,14 @@
         },
         {
           "name": "smp/diagnostics duplicate_class",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_class_in_namespace",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_class_in_namespace",
           "passed": true
         },
         {
@@ -1788,6 +1828,159 @@
         },
         {
           "name": "smp/diagnostics duplicate_class_triple",
+          "passed": true
+        },
+        {
+          "name": "smp model graph reports semantic lint profile",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "language": "haskell",
+      "profile": "haskell.smll",
+      "checks": 36,
+      "passed": 36,
+      "failures": [],
+      "results": [
+        {
+          "name": "compiled profile passes static validation",
+          "passed": true
+        },
+        {
+          "name": "fixture cases reference haskell profile",
+          "passed": true
+        },
+        {
+          "name": "fixture cases include clean and error families",
+          "passed": true
+        },
+        {
+          "name": "compiled grammar and semantics present",
+          "passed": true
+        },
+        {
+          "name": "cli clean_distinct_declarations diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_same_name_different_modules diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_unicode_comment diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_data_declaration diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_type_and_class_declaration diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_data_declaration_crlf diagnostics",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_distinct_declarations",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_distinct_declarations",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_same_name_different_modules",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_same_name_different_modules",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_data_declaration",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_data_declaration",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_type_and_class_declaration",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_type_and_class_declaration",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_data_declaration_crlf",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_data_declaration_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp semanticLint capability advertised",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_distinct_declarations",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_distinct_declarations",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_same_name_different_modules",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_same_name_different_modules",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_data_declaration",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_data_declaration",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_type_and_class_declaration",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_type_and_class_declaration",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_data_declaration_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_data_declaration_crlf",
           "passed": true
         },
         {
@@ -5781,6 +5974,159 @@
       ]
     },
     {
+      "language": "sql",
+      "profile": "sql.smll",
+      "checks": 36,
+      "passed": 36,
+      "failures": [],
+      "results": [
+        {
+          "name": "compiled profile passes static validation",
+          "passed": true
+        },
+        {
+          "name": "fixture cases reference sql profile",
+          "passed": true
+        },
+        {
+          "name": "fixture cases include clean and error families",
+          "passed": true
+        },
+        {
+          "name": "compiled grammar and semantics present",
+          "passed": true
+        },
+        {
+          "name": "cli clean_distinct_columns diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_same_column_different_tables diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_table_constraint_reference diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_unicode_comment diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_column diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_column_crlf diagnostics",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_distinct_columns",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_distinct_columns",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_same_column_different_tables",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_same_column_different_tables",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_table_constraint_reference",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_table_constraint_reference",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_column",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_column",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_column_crlf",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_column_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp semanticLint capability advertised",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_distinct_columns",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_distinct_columns",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_same_column_different_tables",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_same_column_different_tables",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_table_constraint_reference",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_table_constraint_reference",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_unicode_comment",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_column",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_column",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_column_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_column_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp model graph reports semantic lint profile",
+          "passed": true
+        }
+      ]
+    },
+    {
       "language": "swift",
       "profile": "swift.smll",
       "checks": 21,
@@ -5876,8 +6222,8 @@
     {
       "language": "systemverilog",
       "profile": "systemverilog.smll",
-      "checks": 31,
-      "passed": 31,
+      "checks": 46,
+      "passed": 46,
       "failures": [],
       "results": [
         {
@@ -5909,11 +6255,23 @@
           "passed": true
         },
         {
+          "name": "cli clean_same_class_different_packages diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli clean_same_class_different_modules diagnostics",
+          "passed": true
+        },
+        {
           "name": "cli duplicate_class diagnostics",
           "passed": true
         },
         {
           "name": "cli duplicate_class_crlf diagnostics",
+          "passed": true
+        },
+        {
+          "name": "cli duplicate_class_in_package diagnostics",
           "passed": true
         },
         {
@@ -5941,6 +6299,22 @@
           "passed": true
         },
         {
+          "name": "lsp push clean_same_class_different_packages",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_same_class_different_packages",
+          "passed": true
+        },
+        {
+          "name": "lsp push clean_same_class_different_modules",
+          "passed": true
+        },
+        {
+          "name": "lsp pull clean_same_class_different_modules",
+          "passed": true
+        },
+        {
           "name": "lsp push duplicate_class",
           "passed": true
         },
@@ -5954,6 +6328,14 @@
         },
         {
           "name": "lsp pull duplicate_class_crlf",
+          "passed": true
+        },
+        {
+          "name": "lsp push duplicate_class_in_package",
+          "passed": true
+        },
+        {
+          "name": "lsp pull duplicate_class_in_package",
           "passed": true
         },
         {
@@ -5985,6 +6367,22 @@
           "passed": true
         },
         {
+          "name": "smp open clean_same_class_different_packages",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_same_class_different_packages",
+          "passed": true
+        },
+        {
+          "name": "smp open clean_same_class_different_modules",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics clean_same_class_different_modules",
+          "passed": true
+        },
+        {
           "name": "smp open duplicate_class",
           "passed": true
         },
@@ -5998,6 +6396,14 @@
         },
         {
           "name": "smp/diagnostics duplicate_class_crlf",
+          "passed": true
+        },
+        {
+          "name": "smp open duplicate_class_in_package",
+          "passed": true
+        },
+        {
+          "name": "smp/diagnostics duplicate_class_in_package",
           "passed": true
         },
         {
