@@ -3,15 +3,15 @@
   "schema_version": "1.0.0",
   "generated_from": {
     "site_receipts": "src/data/site-receipts.json",
-    "site_receipts_sha256": "sha256:856a2efacbfb44732237259debe278786a026bbbd01a23bf98b8bf94fe3e8c1f",
+    "site_receipts_sha256": "sha256:c69481c5b1f481c3a1e5452ae05f13a4c3681879b1f929e27d12242db59b2a9c",
     "receipt_index": "/receipts/index.json",
-    "receipt_index_sha256": "sha256:fc22d51590f3a4e47faefc5f52cc83a7194d89e2eeb18af6d858a2b9a9379169",
+    "receipt_index_sha256": "sha256:bff5899bc14268b6bba2b59edfc5ef74f1c21bc5854b9fc52698c4e17a6d5eee",
     "receipt_sources": [
       {
         "file": "agent-code-intelligence.json",
         "section": "benchmark",
-        "sha256": "sha256:6462cf2a8e3a3c16d6a6995c3af1ccdb7615cd8d4fd4dd98cb6a18c6cbc44efc",
-        "measured_at": "2026-12-31"
+        "sha256": "sha256:2f5c82c438d6f17d1a0c202267f6b8a1dfb5b3fcec782ebe47303bde29a47fc6",
+        "measured_at": "2027-01-02"
       },
       {
         "file": "benchmark-competitive.json",
@@ -471,7 +471,7 @@
       "receipts": [
         "agent-code-intelligence.json"
       ],
-      "detail": "Checked-in agent code-intelligence receipt measures 4 structural-query tasks against a grep-style baseline: answer correctness, tool calls, context bytes, estimated tokens and median latency over MCP/SMP/LSP-ready workspace indexes."
+      "detail": "Checked-in agent code-intelligence receipt measures 5 tasks against a grep-style baseline, including workspace/document symbols, exact references, and a byte-budgeted MCP context window: answer correctness, tool calls, context bytes, estimated tokens and median latency."
     }
   ],
   "pending_axes": [],
@@ -1920,33 +1920,35 @@
   },
   "agent": {
     "receipt": "agent-code-intelligence.json",
-    "engine_version": "0.1.20",
+    "engine_version": "0.1.22",
     "methodology": {
-      "iterations": 5,
+      "iterations": 25,
       "token_proxy": "ceil(context_bytes / 4)",
-      "baseline": "grep-style line search plus full-file read (no structural index)",
-      "accuracy": "task-specific expected answer checked against corpus ground truth",
-      "reproduce": "cargo run --example agent_bench -- <artifacts_dir> <iterations>"
+      "baseline": "grep-style line search plus full-file read (no structural index or byte budget)",
+      "accuracy": "task-specific expected answer checked against corpus ground truth; the context task also checks the 512-byte window budget",
+      "reproduce": "cargo run --release --example agent_bench -- <artifacts_dir> <iterations>"
     },
     "corpus": [
       "a.json",
       "b.json",
       "util.js",
       "app.js",
+      "service.js",
+      "settings.json",
       "notes.js"
     ],
     "totals": {
       "semalume": {
-        "correct": 4,
-        "tool_calls": 5,
-        "context_bytes": 1238,
-        "estimated_tokens": 311
+        "correct": 5,
+        "tool_calls": 6,
+        "context_bytes": 2893,
+        "estimated_tokens": 724
       },
       "baseline": {
         "correct": 1,
-        "tool_calls": 26,
-        "context_bytes": 1669,
-        "estimated_tokens": 419
+        "tool_calls": 50,
+        "context_bytes": 18104,
+        "estimated_tokens": 4528
       }
     },
     "tasks": [
@@ -1956,13 +1958,13 @@
         "semalume_correct": true,
         "baseline_correct": true,
         "semalume_tool_calls": 1,
-        "baseline_tool_calls": 5,
+        "baseline_tool_calls": 7,
         "semalume_context_bytes": 384,
-        "baseline_context_bytes": 397,
+        "baseline_context_bytes": 4371,
         "semalume_estimated_tokens": 96,
-        "baseline_estimated_tokens": 100,
-        "semalume_median_us": 0.49,
-        "baseline_median_us": 0.47
+        "baseline_estimated_tokens": 1093,
+        "semalume_median_us": 3.25,
+        "baseline_median_us": 2.5
       },
       {
         "name": "js_helper_definition",
@@ -1970,13 +1972,13 @@
         "semalume_correct": true,
         "baseline_correct": false,
         "semalume_tool_calls": 1,
-        "baseline_tool_calls": 10,
+        "baseline_tool_calls": 14,
         "semalume_context_bytes": 132,
-        "baseline_context_bytes": 636,
+        "baseline_context_bytes": 4666,
         "semalume_estimated_tokens": 33,
-        "baseline_estimated_tokens": 159,
-        "semalume_median_us": 0.33,
-        "baseline_median_us": 0.78
+        "baseline_estimated_tokens": 1167,
+        "semalume_median_us": 2.96,
+        "baseline_median_us": 2.75
       },
       {
         "name": "js_helper_references",
@@ -1984,13 +1986,13 @@
         "semalume_correct": true,
         "baseline_correct": false,
         "semalume_tool_calls": 2,
-        "baseline_tool_calls": 6,
-        "semalume_context_bytes": 377,
-        "baseline_context_bytes": 239,
-        "semalume_estimated_tokens": 95,
-        "baseline_estimated_tokens": 60,
-        "semalume_median_us": 0.23,
-        "baseline_median_us": 0.69
+        "baseline_tool_calls": 8,
+        "semalume_context_bytes": 508,
+        "baseline_context_bytes": 295,
+        "semalume_estimated_tokens": 127,
+        "baseline_estimated_tokens": 74,
+        "semalume_median_us": 0.25,
+        "baseline_median_us": 2.67
       },
       {
         "name": "json_document_symbols",
@@ -1998,13 +2000,27 @@
         "semalume_correct": true,
         "baseline_correct": false,
         "semalume_tool_calls": 1,
-        "baseline_tool_calls": 5,
+        "baseline_tool_calls": 7,
         "semalume_context_bytes": 345,
-        "baseline_context_bytes": 397,
+        "baseline_context_bytes": 4371,
         "semalume_estimated_tokens": 87,
-        "baseline_estimated_tokens": 100,
-        "semalume_median_us": 0.25,
-        "baseline_median_us": 0.03
+        "baseline_estimated_tokens": 1093,
+        "semalume_median_us": 0.17,
+        "baseline_median_us": 0
+      },
+      {
+        "name": "json_settings_context_budget",
+        "question": "Assemble a context window for the `retry` setting in settings.json within a 512-byte source budget.",
+        "semalume_correct": true,
+        "baseline_correct": false,
+        "semalume_tool_calls": 1,
+        "baseline_tool_calls": 14,
+        "semalume_context_bytes": 1524,
+        "baseline_context_bytes": 4401,
+        "semalume_estimated_tokens": 381,
+        "baseline_estimated_tokens": 1101,
+        "semalume_median_us": 809.75,
+        "baseline_median_us": 3
       }
     ]
   },
@@ -3451,9 +3467,9 @@
       "section": "benchmark",
       "source": "runtime",
       "kind": "semalume.runtime-optimization-receipt",
-      "measured_at": "2026-12-31",
-      "bytes": 3194,
-      "sha256": "sha256:6462cf2a8e3a3c16d6a6995c3af1ccdb7615cd8d4fd4dd98cb6a18c6cbc44efc",
+      "measured_at": "2027-01-02",
+      "bytes": 4022,
+      "sha256": "sha256:2f5c82c438d6f17d1a0c202267f6b8a1dfb5b3fcec782ebe47303bde29a47fc6",
       "source_url": "https://github.com/semalume/semalume-rs/blob/main/benchmarks/receipts/agent-code-intelligence.json"
     },
     {
@@ -3892,6 +3908,6 @@
   "download_index": {
     "path": "/receipts/index.json",
     "bytes": 19359,
-    "sha256": "sha256:fc22d51590f3a4e47faefc5f52cc83a7194d89e2eeb18af6d858a2b9a9379169"
+    "sha256": "sha256:bff5899bc14268b6bba2b59edfc5ef74f1c21bc5854b9fc52698c4e17a6d5eee"
   }
 }

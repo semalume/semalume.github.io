@@ -465,7 +465,7 @@ function buildPendingAxes(siteReceipts, freshRows = [], competitive = {}, agent 
       peers: hasAgent ? ['grep_baseline'] : [],
       receipts: hasAgent ? ['agent-code-intelligence.json'] : [],
       detail: hasAgent
-        ? `Checked-in agent code-intelligence receipt measures ${agentRows.length} structural-query tasks against a grep-style baseline: answer correctness, tool calls, context bytes, estimated tokens and median latency over MCP/SMP/LSP-ready workspace indexes.`
+        ? `Checked-in agent code-intelligence receipt measures ${agentRows.length} tasks against a grep-style baseline, including workspace/document symbols, exact references, and a byte-budgeted MCP context window: answer correctness, tool calls, context bytes, estimated tokens and median latency.`
         : 'No checked-in receipt measures end-to-end agent workload latency, token-budget behavior, or context assembly. ' +
           'Protocol correctness for MCP, SMP, and LSP is covered by conformance receipts, not workload benchmarks.',
     },

@@ -2436,8 +2436,8 @@
         "section": "agent_workloads",
         "kind": "semalume.agent-benchmark",
         "kind_ok": true,
-        "measured_at": "2026-12-31",
-        "sha256": "sha256:6462cf2a8e3a3c16d6a6995c3af1ccdb7615cd8d4fd4dd98cb6a18c6cbc44efc"
+        "measured_at": "2027-01-02",
+        "sha256": "sha256:2f5c82c438d6f17d1a0c202267f6b8a1dfb5b3fcec782ebe47303bde29a47fc6"
       }
     ],
     "receipts": [
@@ -2600,33 +2600,33 @@
       {
         "id": "agent_workloads",
         "title": "Agent code-intelligence benchmark",
-        "measured_at": "2026-12-31",
+        "measured_at": "2027-01-02",
         "issue": "semalume/semalume-rs#146",
         "kind": "semalume.agent-benchmark",
         "schema_version": "1.0.0",
-        "engine_version": "0.1.20",
+        "engine_version": "0.1.22",
         "source": {
           "file": "agent-code-intelligence.json",
-          "sha256": "sha256:6462cf2a8e3a3c16d6a6995c3af1ccdb7615cd8d4fd4dd98cb6a18c6cbc44efc",
-          "bytes": 3194
+          "sha256": "sha256:2f5c82c438d6f17d1a0c202267f6b8a1dfb5b3fcec782ebe47303bde29a47fc6",
+          "bytes": 4022
         },
         "source_url": "https://github.com/semalume/semalume-rs/blob/main/benchmarks/receipts/agent-code-intelligence.json",
-        "task_count": 4,
-        "iterations": 5,
+        "task_count": 5,
+        "iterations": 25,
         "token_proxy": "ceil(context_bytes / 4)",
-        "baseline": "grep-style line search plus full-file read (no structural index)",
+        "baseline": "grep-style line search plus full-file read (no structural index or byte budget)",
         "totals": {
           "semalume": {
-            "correct": 4,
-            "tool_calls": 5,
-            "context_bytes": 1238,
-            "estimated_tokens": 311
+            "correct": 5,
+            "tool_calls": 6,
+            "context_bytes": 2893,
+            "estimated_tokens": 724
           },
           "baseline": {
             "correct": 1,
-            "tool_calls": 26,
-            "context_bytes": 1669,
-            "estimated_tokens": 419
+            "tool_calls": 50,
+            "context_bytes": 18104,
+            "estimated_tokens": 4528
           }
         }
       }
