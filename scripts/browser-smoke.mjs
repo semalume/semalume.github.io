@@ -258,8 +258,10 @@ async function main() {
         /href="\/receipts\/index\.json"/.test(benchmarks),
     )
     record(
-      'benchmark hub marks pending axes without numbers',
-      hasId(benchmarks, 'benchmark-pending') && /WASM SIMD lexer peers/.test(benchmarks) && /no receipt/.test(benchmarks),
+      'benchmark hub publishes measured agent workloads',
+      hasId(benchmarks, 'benchmark-agent') &&
+        /Structural queries vs a grep-style baseline/.test(benchmarks) &&
+        /Agent workloads/.test(benchmarks),
     )
     record(
       'benchmark hub carries Dataset + FAQPage JSON-LD',
