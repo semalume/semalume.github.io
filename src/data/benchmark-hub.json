@@ -3,9 +3,9 @@
   "schema_version": "1.0.0",
   "generated_from": {
     "site_receipts": "src/data/site-receipts.json",
-    "site_receipts_sha256": "sha256:b58ff89a0204be5d01ab15d65944b9b711dbacedf8441fb11ce55af58a101ab0",
+    "site_receipts_sha256": "sha256:90f9a1e02574d503e624cf71cdeb9c69bbb86557ba748fe2c9901fd9801050b7",
     "receipt_index": "/receipts/index.json",
-    "receipt_index_sha256": "sha256:133a599ac74caf17a8ceed71c63606855400cd0516e1797704865de49bb767fa",
+    "receipt_index_sha256": "sha256:f88bf41350cafc5a006e074fadd8c62c3e14cd5d9ea5018dede57fa81cb71438",
     "receipt_sources": [
       {
         "file": "benchmark-competitive.json",
@@ -58,7 +58,7 @@
       {
         "file": "token-stream-parity.json",
         "section": "parity",
-        "sha256": "sha256:ce90d718cb699739951c02d2bfeedc09927c5980049f700a8101b8d10c3fe5e4",
+        "sha256": "sha256:901f6f01f5775d6effdf94d93b2c8f0899e80aab8d0c2c026b736a516051cf16",
         "measured_at": null
       },
       {
@@ -3185,8 +3185,8 @@
         "css",
         "javascript"
       ],
-      "tokens": 5112,
-      "diagnostics": 28,
+      "tokens": 4959,
+      "diagnostics": 48,
       "checks": 61,
       "passed": 61,
       "failures": []
@@ -3433,7 +3433,7 @@
       "kind": "semalume.token-stream-parity-receipt",
       "measured_at": null,
       "bytes": 613,
-      "sha256": "sha256:ce90d718cb699739951c02d2bfeedc09927c5980049f700a8101b8d10c3fe5e4",
+      "sha256": "sha256:901f6f01f5775d6effdf94d93b2c8f0899e80aab8d0c2c026b736a516051cf16",
       "source_url": "https://github.com/semalume/grammars/blob/main/receipts/token-stream-parity.json"
     },
     {
@@ -3728,6 +3728,6 @@
   "download_index": {
     "path": "/receipts/index.json",
     "bytes": 17237,
-    "sha256": "sha256:133a599ac74caf17a8ceed71c63606855400cd0516e1797704865de49bb767fa"
+    "sha256": "sha256:f88bf41350cafc5a006e074fadd8c62c3e14cd5d9ea5018dede57fa81cb71438"
   }
 }
