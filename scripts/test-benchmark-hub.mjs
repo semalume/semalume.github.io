@@ -4,8 +4,8 @@
 //
 //   1. build-benchmark-hub.mjs --check accepts the committed hub + receipts.
 //   2. The hub publishes the requested axes (Pygments, Rouge, tree-sitter,
-//      Shiki, Syntect, WASM runtime), quiet-host labels, and explicit
-//      no-receipt axes (WASM SIMD lexers, streaming, agent workloads).
+//      Shiki, Syntect, WASM runtime), quiet-host labels, measured WASM SIMD
+//      lexer, streaming and agent workload axes.
 //   3. Every downloadable receipt on disk matches its pinned sha256.
 //   4. Snapshot drift, tampered receipt copies, unexpected files, failed site
 //      receipt checks, and unrecognised receipt files all fail the gate.
@@ -95,7 +95,7 @@ await check('committed hub and downloadable receipts are up to date', () => {
   assert(/benchmark hub up to date/.test(result.output), result.output)
 })
 
-await check('hub publishes requested peers, quiet-host labels, and pending axes', () => {
+await check('hub publishes requested peers, quiet-host labels, and measured workload axes', () => {
   const hub = readJson(HUB_PATH)
   assert(hub.kind === 'semalume.benchmark-hub', `kind ${hub.kind}`)
   assert(typeof hub.provenance.quiet_host === 'boolean', 'quiet_host must be boolean')
@@ -114,11 +114,15 @@ await check('hub publishes requested peers, quiet-host labels, and pending axes'
   assert(hub.incremental.language === 'json', 'incremental receipt missing')
   assert(hub.payload.token_parity?.verified === true, 'payload token parity missing')
   const pending = new Set(hub.axes.filter((axis) => axis.status === 'no-receipt').map((axis) => axis.id))
-  assert(pending.has('agent_workloads'), 'pending agent axes missing')
+  assert(pending.size === 0, `unexpected pending axes: ${[...pending].join(', ')}`)
   const measured = new Set(hub.axes.filter((axis) => axis.status === 'measured').map((axis) => axis.id))
-  for (const id of ['wasm_simd_lexers', 'streaming_workloads']) {
+  for (const id of ['wasm_simd_lexers', 'streaming_workloads', 'agent_workloads']) {
     assert(measured.has(id), `measured axis missing: ${id}`)
   }
+  assert(hub.agent.tasks.length === 4, 'agent benchmark tasks missing')
+  assert(hub.agent.totals?.semalume?.correct === 4 && hub.agent.totals?.baseline?.correct === 1, 'agent benchmark totals missing')
+  assert(hub.agent.tasks.every((task) => typeof task.semalume_correct === 'boolean'), 'agent task correctness missing')
+  assert(hub.agent.tasks.some((task) => task.semalume_tool_calls < task.baseline_tool_calls), 'agent tool-call comparison missing')
   assert(hub.streaming?.languages?.json?.length > 0, 'streaming measurements missing')
   for (const axis of hub.axes) {
     assert(Array.isArray(axis.receipts), `axis ${axis.id}: receipts must be an array`)
@@ -134,6 +138,9 @@ await check('downloadable receipts match their pinned sha256 and source files', 
   assert(index.receipts.length === hub.downloads.length, 'index/download count mismatch')
   assert(hub.downloads.some((entry) => entry.file === 'benchmark-competitive.json'), 'competitive receipt missing from downloads')
   assert(hub.downloads.some((entry) => entry.file === 'adoption-metrics.json'), 'adoption receipt missing from downloads')
+  for (const file of ['agent-code-intelligence.json', 'memory-budget.json', 'streaming-benchmark.json', '2026-12-31-memory-budget.md']) {
+    assert(hub.downloads.some((entry) => entry.file === file), `runtime receipt missing from downloads: ${file}`)
+  }
   for (const entry of hub.downloads) {
     const path = join(PUBLIC_RECEIPTS_DIR, entry.file)
     assert(existsSync(path), `missing downloadable receipt: ${entry.file}`)

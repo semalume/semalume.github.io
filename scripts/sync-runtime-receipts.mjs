@@ -29,6 +29,10 @@ const RECEIPT_FILES = [
   '2026-12-28-compiled-json.md',
   '2026-12-28-compiled-plan.md',
   '2026-12-29-compiled-plan-specialization.md',
+  '2026-12-31-memory-budget.md',
+  'agent-code-intelligence.json',
+  'memory-budget.json',
+  'streaming-benchmark.json',
 ]
 
 function parseArgs(argv) {

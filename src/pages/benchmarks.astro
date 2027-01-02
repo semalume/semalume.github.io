@@ -14,6 +14,7 @@ const warm = hub.warm
 const engines = hub.engines
 const memory = hub.memory
 const incremental = hub.incremental
+const agent = hub.agent || {}
 const coldStart = hub.cold_start
 const runtimesJson = hub.runtimes_json
 const payload = hub.payload
@@ -76,6 +77,7 @@ const peerLabels: Record<string, string> = {
   python_pyo3: 'Semalume Python',
   prism: 'Prism',
   lezer: 'Lezer',
+  grep_baseline: 'Grep-style baseline',
 }
 const peerLabel = (id: string) => peerLabels[id] || id
 const peerKind: Record<string, string> = {}
@@ -137,8 +139,10 @@ const faqs = [
   {
     q: 'Which comparison axes have no receipt yet?',
     a:
-      `${pendingAxes.map((axis: any) => axis.label).join(', ') || 'None'} do not have checked-in receipts yet. ` +
-      'The hub lists them as no-receipt axes and publishes no numbers for them until a receipt exists.',
+      pendingAxes.length > 0
+        ? `${pendingAxes.map((axis: any) => axis.label).join(', ')} do not have checked-in receipts yet. ` +
+          'The hub lists them as no-receipt axes and publishes no numbers for them until a receipt exists.'
+        : 'Every tracked comparison axis has a checked-in receipt, including agent workload correctness, context bytes, tool calls, and latency against a grep-style baseline.',
   },
 ]
 
@@ -150,7 +154,7 @@ const jsonLd = {
       '@id': siteUrl,
       name: 'Benchmark comparison hub',
       description:
-        'Semalume benchmark comparison hub generated from checked-in receipts: fresh-process and warm tokenization against Pygments, Rouge, tree-sitter, Shiki and Syntect, in-process engines, memory, incremental reparse, payload, parity, and explicit no-receipt axes.',
+        'Semalume benchmark comparison hub generated from checked-in receipts: fresh-process and warm tokenization against Pygments, Rouge, tree-sitter, Shiki and Syntect, in-process engines, memory, incremental reparse, agent workloads, payload, and parity.',
       url: siteUrl,
       isPartOf: { '@type': 'WebSite', name: 'Semalume', url: `${siteOrigin}/` },
       about: { '@id': `${siteUrl}#dataset` },
@@ -715,6 +719,86 @@ const jsonLd = {
     )}
   </section>
 
+  {(agent.tasks || []).length > 0 && (
+    <section id="benchmark-agent" class="scroll-mt-8 border-t border-white/10 py-14" aria-labelledby="agent-heading">
+      <p class="text-sm font-semibold tracking-widest text-beam-cyan">AGENT WORKLOADS</p>
+      <h2 id="agent-heading" class="mt-2 text-3xl font-semibold tracking-tight text-white">Structural queries vs a grep-style baseline.</h2>
+      <p class="mt-4 max-w-3xl leading-7 text-mist-300">
+        The agent code-intelligence receipt runs {formatCount(agent.tasks.length)} tasks over the committed corpus through
+        the workspace semantic index and compares answer correctness, tool calls, context bytes, estimated tokens
+        ({agent.methodology?.token_proxy || 'bytes / 4'}) and median latency against a grep-style baseline.
+      </p>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+          <p class="font-mono text-xs uppercase tracking-widest text-mist-500">Correct tasks</p>
+          <p class="mt-2 text-2xl font-semibold text-white">
+            {formatCount(agent.totals?.semalume?.correct)}/{formatCount(agent.tasks.length)}
+          </p>
+          <p class="mt-1 text-sm text-mist-500">grep-style baseline {formatCount(agent.totals?.baseline?.correct)}/{formatCount(agent.tasks.length)}</p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+          <p class="font-mono text-xs uppercase tracking-widest text-mist-500">Tool calls</p>
+          <p class="mt-2 text-2xl font-semibold text-white">{formatCount(agent.totals?.semalume?.tool_calls)}</p>
+          <p class="mt-1 text-sm text-mist-500">baseline {formatCount(agent.totals?.baseline?.tool_calls)}</p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+          <p class="font-mono text-xs uppercase tracking-widest text-mist-500">Context bytes</p>
+          <p class="mt-2 text-2xl font-semibold text-white">{formatBytes(agent.totals?.semalume?.context_bytes)}</p>
+          <p class="mt-1 text-sm text-mist-500">baseline {formatBytes(agent.totals?.baseline?.context_bytes)}</p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+          <p class="font-mono text-xs uppercase tracking-widest text-mist-500">Estimated tokens</p>
+          <p class="mt-2 text-2xl font-semibold text-white">{formatCount(agent.totals?.semalume?.estimated_tokens)}</p>
+          <p class="mt-1 text-sm text-mist-500">baseline {formatCount(agent.totals?.baseline?.estimated_tokens)}</p>
+        </div>
+      </div>
+      <div class="mt-6 overflow-x-auto rounded-2xl border border-white/10" tabindex="0" role="region" aria-label="Agent code-intelligence workload table">
+        <table class="w-full min-w-[64rem] border-collapse text-left text-sm">
+          <caption class="sr-only">Agent code-intelligence tasks: answer correctness, tool calls, context bytes, estimated tokens and median latency for Semalume vs a grep-style baseline</caption>
+          <thead>
+            <tr class="border-b border-white/10 bg-ink-900/60 font-mono text-[11px] uppercase tracking-widest text-mist-500">
+              <th scope="col" class="px-4 py-3 font-medium">Task</th>
+              <th scope="col" class="px-4 py-3 font-medium">Correct (S / B)</th>
+              <th scope="col" class="px-4 py-3 font-medium">Tool calls (S / B)</th>
+              <th scope="col" class="px-4 py-3 font-medium">Context (S / B)</th>
+              <th scope="col" class="px-4 py-3 font-medium">Tokens (S / B)</th>
+              <th scope="col" class="px-4 py-3 font-medium">Median latency (S / B)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10">
+            {(agent.tasks || []).map((task: any) => (
+              <tr class="align-top">
+                <td class="px-4 py-3">
+                  <p class="font-mono text-xs text-beam-cyan">{task.name}</p>
+                  <p class="mt-1 max-w-md text-xs leading-5 text-mist-500">{task.question}</p>
+                </td>
+                <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">
+                  {task.semalume_correct ? 'yes' : 'no'} / {task.baseline_correct ? 'yes' : 'no'}
+                </td>
+                <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">
+                  {formatCount(task.semalume_tool_calls)} / {formatCount(task.baseline_tool_calls)}
+                </td>
+                <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">
+                  {formatBytes(task.semalume_context_bytes)} / {formatBytes(task.baseline_context_bytes)}
+                </td>
+                <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">
+                  {formatCount(task.semalume_estimated_tokens)} / {formatCount(task.baseline_estimated_tokens)}
+                </td>
+                <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-mist-300">
+                  {formatUs(task.semalume_median_us)} / {formatUs(task.baseline_median_us)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3 text-xs text-mist-500">
+        Engine {agent.engine_version || '—'} · {formatCount(agent.tasks.length)} tasks over {(agent.corpus || []).join(', ') || '—'} · receipt
+        <a class="text-beam-cyan underline underline-offset-4 hover:text-white" href="/receipts/agent-code-intelligence.json">agent-code-intelligence.json</a>
+      </p>
+    </section>
+  )}
+
   <section id="benchmark-payload" class="scroll-mt-8 border-t border-white/10 py-14" aria-labelledby="payload-heading">
     <p class="text-sm font-semibold tracking-widest text-beam-cyan">PAYLOAD &amp; DISTRIBUTION</p>
     <h2 id="payload-heading" class="mt-2 text-3xl font-semibold tracking-tight text-white">What ships with the artifacts.</h2>
@@ -893,24 +977,26 @@ const jsonLd = {
     </div>
   </section>
 
-  <section id="benchmark-pending" class="scroll-mt-8 border-t border-white/10 py-14" aria-labelledby="pending-heading">
-    <p class="text-sm font-semibold tracking-widest text-beam-pink">NOT YET MEASURED</p>
-    <h2 id="pending-heading" class="mt-2 text-3xl font-semibold tracking-tight text-white">Where there is no receipt, there is no number.</h2>
-    <p class="mt-4 max-w-3xl leading-7 text-mist-300">
-      The hub tracks requested comparison axes explicitly. These axes have no checked-in receipt yet, so
-      the page lists them as pending instead of estimating or copying a result.
-    </p>
-    <div class="mt-8 grid gap-4 md:grid-cols-3">
-      {pendingAxes.map((axis: any) => (
-        <article class="rounded-2xl border border-beam-pink/30 bg-white/[0.03] p-5">
-          <p class="font-mono text-xs uppercase tracking-widest text-beam-pink">no receipt</p>
-          <h3 class="mt-2 text-lg font-semibold text-white">{axis.label}</h3>
-          <p class="mt-2 text-sm leading-6 text-mist-300">{axis.detail}</p>
-          <p class="mt-3 font-mono text-[11px] text-mist-500">status: {axis.status}</p>
-        </article>
-      ))}
-    </div>
-  </section>
+  {pendingAxes.length > 0 && (
+    <section id="benchmark-pending" class="scroll-mt-8 border-t border-white/10 py-14" aria-labelledby="pending-heading">
+      <p class="text-sm font-semibold tracking-widest text-beam-pink">NOT YET MEASURED</p>
+      <h2 id="pending-heading" class="mt-2 text-3xl font-semibold tracking-tight text-white">Where there is no receipt, there is no number.</h2>
+      <p class="mt-4 max-w-3xl leading-7 text-mist-300">
+        The hub tracks requested comparison axes explicitly. These axes have no checked-in receipt yet, so
+        the page lists them as pending instead of estimating or copying a result.
+      </p>
+      <div class="mt-8 grid gap-4 md:grid-cols-3">
+        {pendingAxes.map((axis: any) => (
+          <article class="rounded-2xl border border-beam-pink/30 bg-white/[0.03] p-5">
+            <p class="font-mono text-xs uppercase tracking-widest text-beam-pink">no receipt</p>
+            <h3 class="mt-2 text-lg font-semibold text-white">{axis.label}</h3>
+            <p class="mt-2 text-sm leading-6 text-mist-300">{axis.detail}</p>
+            <p class="mt-3 font-mono text-[11px] text-mist-500">status: {axis.status}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
 
   <section id="benchmark-faq" class="scroll-mt-8 border-t border-white/10 py-14" aria-labelledby="faq-heading">
     <p class="text-sm font-semibold tracking-widest text-beam-cyan">METHODOLOGY &amp; FAQ</p>

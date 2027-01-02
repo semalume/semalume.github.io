@@ -221,9 +221,10 @@ const stories: Story[] = [
     scenario:
       'Lexical chunking and line-based highlighting discard structure, scope, and exact byte ranges. Agents spend tokens on text they cannot act on and lose the spans that make tools reliable.',
     approach: [
-      'Run semalume-rs as a stdio Model Context Protocol server; tools cover tokenize, semantic_tokens, diagnostics, format, cst and hover.',
+      'Run semalume-rs as a stdio Model Context Protocol server; tools cover tokenize, semantic_tokens, diagnostics, format, cst, stream, hover, symbols, context and diff.',
       'Use SMP when the harness needs workspace symbol queries, definition/references/rename, diffing, batch transactions or push subscriptions.',
       'Serve the same artifacts over LSP 3.18 (with 3.19 capabilities gated) so editor features and agent tools share one engine.',
+      'Attach sealed semantic overlays for language-specific symbols and navigation, and export SCIP or LSIF indexes when agents need a prebuilt cross-file graph.',
     ],
     metrics: [
       {

@@ -176,10 +176,12 @@ writes:
   fresh-process CLI tokenization rows (Semalume vs Pygments, Rouge, tree-sitter,
   Shiki, Syntect), warm in-process rows, in-process engine rows (incl.
   TypeScript/wasm, Prism, Lezer), memory (peak RSS / RSS snapshot), incremental
-  reparse, cold start + four-runtime JSON, payload/bundle sizes, parity and
-  conformance summaries, and runtime optimizations. Axes without a checked-in
-  receipt (`wasm_simd_lexers`, `streaming_workloads`, `agent_workloads`) are
-  emitted as `no-receipt` entries and the page publishes no numbers for them.
+  reparse, cold start + four-runtime JSON, agent code-intelligence workloads
+  (correctness, tool calls, context bytes, estimated tokens, latency vs a
+  grep-style baseline), payload/bundle sizes, parity and conformance summaries,
+  and runtime optimizations/capabilities. Axes without a checked-in receipt
+  are emitted as `no-receipt` entries and the page publishes no numbers for
+  them.
 - `public/receipts/<file>` — byte-identical copies of every receipt snapshot
   (grammars, parity, conformance, runtime optimizations, and the adoption
   snapshot), linked from the hub with their pinned SHA-256.

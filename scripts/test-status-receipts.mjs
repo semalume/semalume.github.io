@@ -83,10 +83,24 @@ await check('generated receipts publish benchmark and conformance summaries', ()
   assert(receipts.benchmarks.load_budget.runtime_artifact.bytes > 0, 'load budget payload missing')
   assert(receipts.benchmarks.sources.length === 9, `benchmark sources ${receipts.benchmarks.sources.length}`)
   assert(receipts.conformance.sources.length === 9, `conformance sources ${receipts.conformance.sources.length}`)
-  assert(receipts.runtime_optimizations.sources.length === 6, `runtime sources ${receipts.runtime_optimizations.sources.length}`)
+  assert(receipts.runtime_optimizations.sources.length === 9, `runtime sources ${receipts.runtime_optimizations.sources.length}`)
   assert(receipts.runtime_optimizations.receipts.length === 6, `runtime receipts ${receipts.runtime_optimizations.receipts.length}`)
+  assert(receipts.runtime_optimizations.capabilities.length === 3, `runtime capabilities ${receipts.runtime_optimizations.capabilities.length}`)
   assert(receipts.checks.runtime_receipts_present === true, 'runtime receipts must be present')
   assert(receipts.checks.runtime_receipts_parse === true, 'runtime receipts must parse')
+  const memoryBudget = receipts.runtime_optimizations.capabilities.find((receipt) => receipt.id === 'memory_budget')
+  assert(memoryBudget && memoryBudget.within_budget === true && memoryBudget.budget_mib === 20, 'memory budget receipt missing')
+  assert(memoryBudget.observed_mib < memoryBudget.budget_mib, 'memory budget observation must be under budget')
+  const streamingEquivalence = receipts.runtime_optimizations.capabilities.find((receipt) => receipt.id === 'streaming_equivalence')
+  assert(
+    streamingEquivalence &&
+      streamingEquivalence.within_threshold === true &&
+      Math.abs(streamingEquivalence.ratio - 1.0289) < 0.001,
+    'streaming equivalence receipt missing',
+  )
+  const agentWorkloads = receipts.runtime_optimizations.capabilities.find((receipt) => receipt.id === 'agent_workloads')
+  assert(agentWorkloads && agentWorkloads.task_count === 4, 'agent benchmark receipt missing')
+  assert(agentWorkloads.totals?.semalume?.correct === 4 && agentWorkloads.totals?.baseline?.correct === 1, 'agent benchmark totals missing')
   const binding = receipts.runtime_optimizations.receipts.find((receipt) => receipt.id === 'binding_lookup')
   assert(binding && binding.speedup === 3.18, 'binding lookup speedup missing')
   const parallel = receipts.runtime_optimizations.receipts.find((receipt) => receipt.id === 'parallel_batch')
