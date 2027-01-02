@@ -119,10 +119,13 @@ await check('hub publishes requested peers, quiet-host labels, and measured work
   for (const id of ['wasm_simd_lexers', 'streaming_workloads', 'agent_workloads']) {
     assert(measured.has(id), `measured axis missing: ${id}`)
   }
-  assert(hub.agent.tasks.length === 4, 'agent benchmark tasks missing')
-  assert(hub.agent.totals?.semalume?.correct === 4 && hub.agent.totals?.baseline?.correct === 1, 'agent benchmark totals missing')
+  assert(hub.agent.tasks.length === 5, 'agent benchmark tasks missing')
+  assert(hub.agent.totals?.semalume?.correct === 5 && hub.agent.totals?.baseline?.correct === 1, 'agent benchmark totals missing')
   assert(hub.agent.tasks.every((task) => typeof task.semalume_correct === 'boolean'), 'agent task correctness missing')
   assert(hub.agent.tasks.some((task) => task.semalume_tool_calls < task.baseline_tool_calls), 'agent tool-call comparison missing')
+  const contextTask = hub.agent.tasks.find((task) => task.name === 'json_settings_context_budget')
+  assert(contextTask && contextTask.semalume_correct === true && contextTask.baseline_correct === false, 'agent context budget task missing')
+  assert(contextTask.semalume_context_bytes < contextTask.baseline_context_bytes, 'agent context budget byte comparison missing')
   assert(hub.streaming?.languages?.json?.length > 0, 'streaming measurements missing')
   for (const axis of hub.axes) {
     assert(Array.isArray(axis.receipts), `axis ${axis.id}: receipts must be an array`)

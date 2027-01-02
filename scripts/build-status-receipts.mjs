@@ -184,7 +184,7 @@ const RUNTIME_CAPABILITY_RECEIPTS = [
     file: 'agent-code-intelligence.json',
     kind: 'semalume.agent-benchmark',
     title: 'Agent code-intelligence benchmark',
-    measured_at: '2026-12-31',
+    measured_at: '2027-01-02',
     issue: 'semalume/semalume-rs#146',
   },
 ]

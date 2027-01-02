@@ -722,11 +722,11 @@ const jsonLd = {
   {(agent.tasks || []).length > 0 && (
     <section id="benchmark-agent" class="scroll-mt-8 border-t border-white/10 py-14" aria-labelledby="agent-heading">
       <p class="text-sm font-semibold tracking-widest text-beam-cyan">AGENT WORKLOADS</p>
-      <h2 id="agent-heading" class="mt-2 text-3xl font-semibold tracking-tight text-white">Structural queries vs a grep-style baseline.</h2>
+      <h2 id="agent-heading" class="mt-2 text-3xl font-semibold tracking-tight text-white">Agent queries and budgeted context vs a grep-style baseline.</h2>
       <p class="mt-4 max-w-3xl leading-7 text-mist-300">
         The agent code-intelligence receipt runs {formatCount(agent.tasks.length)} tasks over the committed corpus through
-        the workspace semantic index and compares answer correctness, tool calls, context bytes, estimated tokens
-        ({agent.methodology?.token_proxy || 'bytes / 4'}) and median latency against a grep-style baseline.
+        the workspace semantic index and MCP context tool, and compares answer correctness, tool calls, context bytes,
+        estimated tokens ({agent.methodology?.token_proxy || 'bytes / 4'}) and median latency against a grep-style baseline.
       </p>
       <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">

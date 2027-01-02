@@ -260,7 +260,7 @@ async function main() {
     record(
       'benchmark hub publishes measured agent workloads',
       hasId(benchmarks, 'benchmark-agent') &&
-        /Structural queries vs a grep-style baseline/.test(benchmarks) &&
+        /Agent queries and budgeted context vs a grep-style baseline/.test(benchmarks) &&
         /Agent workloads/.test(benchmarks),
     )
     record(
