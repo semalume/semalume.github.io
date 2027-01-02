@@ -719,12 +719,12 @@ function checkBenchmarkHubContent(html) {
   } else {
     fail(GROUP_HUB, "benchmark hub compares Pygments, Rouge, tree-sitter, Shiki and Syntect", `missing: ${missingPeers.join(", ")}`);
   }
-  const pending = ["WASM SIMD lexer", "Streaming workloads", "Agent workloads"];
-  const missingPending = pending.filter((label) => !text.includes(label));
-  if (missingPending.length === 0 && /no receipt/i.test(text)) {
-    pass(GROUP_HUB, "benchmark hub marks no-receipt axes (WASM SIMD lexers, streaming, agent workloads)");
+  const measured = ["WASM SIMD lexer", "Streaming workloads", "Agent workloads"];
+  const missingMeasured = measured.filter((label) => !text.includes(label));
+  if (missingMeasured.length === 0 && /measured/i.test(text)) {
+    pass(GROUP_HUB, "benchmark hub marks WASM SIMD lexer, streaming and agent axes as measured");
   } else {
-    fail(GROUP_HUB, "benchmark hub marks no-receipt axes (WASM SIMD lexers, streaming, agent workloads)", `missing: ${missingPending.join(", ")}`);
+    fail(GROUP_HUB, "benchmark hub marks WASM SIMD lexer, streaming and agent axes as measured", `missing: ${missingMeasured.join(", ")}`);
   }
   const hasIndex = hrefs.some((href) => href === "/receipts/index.json");
   const receiptHrefs = hrefs.filter((href) => /^\/receipts\/(benchmark-competitive|benchmark-warm|benchmark-json|incremental-benchmark|load-budget)\.json$/.test(href));
@@ -740,10 +740,10 @@ function checkBenchmarkHubContent(html) {
   } else {
     fail(GROUP_HUB, "benchmark hub embeds Dataset + FAQPage JSON-LD", `missing: ${missingTypes.join(", ")}`);
   }
-  if (/id="benchmark-pending"/.test(html) && /id="benchmark-downloads"/.test(html) && /id="benchmark-faq"/.test(html)) {
-    pass(GROUP_HUB, "benchmark hub has pending, FAQ and downloads sections");
+  if (/id="benchmark-agent"/.test(html) && /id="benchmark-downloads"/.test(html) && /id="benchmark-faq"/.test(html)) {
+    pass(GROUP_HUB, "benchmark hub has agent, FAQ and downloads sections");
   } else {
-    fail(GROUP_HUB, "benchmark hub has pending, FAQ and downloads sections", "section ids missing");
+    fail(GROUP_HUB, "benchmark hub has agent, FAQ and downloads sections", "section ids missing");
   }
 }
 

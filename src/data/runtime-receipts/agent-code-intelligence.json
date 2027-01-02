@@ -1,0 +1,130 @@
+{
+  "kind": "semalume.agent-benchmark",
+  "schema_version": "1.0.0",
+  "engine_version": "0.1.20",
+  "corpus": [
+    {
+      "name": "a.json",
+      "path": "benchmarks/agent-corpus/a.json"
+    },
+    {
+      "name": "b.json",
+      "path": "benchmarks/agent-corpus/b.json"
+    },
+    {
+      "name": "util.js",
+      "path": "benchmarks/agent-corpus/util.js"
+    },
+    {
+      "name": "app.js",
+      "path": "benchmarks/agent-corpus/app.js"
+    },
+    {
+      "name": "notes.js",
+      "path": "benchmarks/agent-corpus/notes.js"
+    }
+  ],
+  "methodology": {
+    "iterations": 5,
+    "token_proxy": "ceil(context_bytes / 4)",
+    "baseline": "grep-style line search plus full-file read (no structural index)",
+    "accuracy": "task-specific expected answer checked against corpus ground truth",
+    "reproduce": "cargo run --example agent_bench -- <artifacts_dir> <iterations>"
+  },
+  "tasks": [
+    {
+      "name": "json_alpha_definitions",
+      "question": "Which documents define the JSON key `alpha`?",
+      "semalume": {
+        "correct": true,
+        "tool_calls": 1,
+        "context_bytes": 384,
+        "estimated_tokens": 96
+      },
+      "baseline": {
+        "correct": true,
+        "tool_calls": 5,
+        "context_bytes": 397,
+        "estimated_tokens": 100
+      },
+      "median_us": {
+        "semalume": 0.49,
+        "baseline": 0.47
+      }
+    },
+    {
+      "name": "js_helper_definition",
+      "question": "Where is the JavaScript function `helper` defined and what is its symbol kind?",
+      "semalume": {
+        "correct": true,
+        "tool_calls": 1,
+        "context_bytes": 132,
+        "estimated_tokens": 33
+      },
+      "baseline": {
+        "correct": false,
+        "tool_calls": 10,
+        "context_bytes": 636,
+        "estimated_tokens": 159
+      },
+      "median_us": {
+        "semalume": 0.33,
+        "baseline": 0.78
+      }
+    },
+    {
+      "name": "js_helper_references",
+      "question": "List exact references to `helper` across the workspace, excluding comments and strings.",
+      "semalume": {
+        "correct": true,
+        "tool_calls": 2,
+        "context_bytes": 377,
+        "estimated_tokens": 95
+      },
+      "baseline": {
+        "correct": false,
+        "tool_calls": 6,
+        "context_bytes": 239,
+        "estimated_tokens": 60
+      },
+      "median_us": {
+        "semalume": 0.23,
+        "baseline": 0.69
+      }
+    },
+    {
+      "name": "json_document_symbols",
+      "question": "List the structured symbols of a.json with their kinds and ranges.",
+      "semalume": {
+        "correct": true,
+        "tool_calls": 1,
+        "context_bytes": 345,
+        "estimated_tokens": 87
+      },
+      "baseline": {
+        "correct": false,
+        "tool_calls": 5,
+        "context_bytes": 397,
+        "estimated_tokens": 100
+      },
+      "median_us": {
+        "semalume": 0.25,
+        "baseline": 0.03
+      }
+    }
+  ],
+  "totals": {
+    "semalume": {
+      "correct": 4,
+      "tool_calls": 5,
+      "context_bytes": 1238,
+      "estimated_tokens": 311
+    },
+    "baseline": {
+      "correct": 1,
+      "tool_calls": 26,
+      "context_bytes": 1669,
+      "estimated_tokens": 419
+    }
+  }
+}

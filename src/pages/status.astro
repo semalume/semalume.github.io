@@ -29,6 +29,11 @@ const precompileReceipt = runtimeReceipt('precompile')
 const compiledJsonReceipt = runtimeReceipt('compiled_json')
 const compiledPlanReceipt = runtimeReceipt('compiled_plan')
 const compiledPlanSpecializationReceipt = runtimeReceipt('compiled_plan_specialization')
+const runtimeCapability = (id: string) =>
+  (runtimeOptimizations.capabilities as any[] | undefined)?.find((receipt) => receipt.id === id) || {}
+const memoryBudgetReceipt = runtimeCapability('memory_budget')
+const streamingEquivalenceReceipt = runtimeCapability('streaming_equivalence')
+const agentWorkloadReceipt = runtimeCapability('agent_workloads')
 
 const formatCount = (value: number) => Number(value || 0).toLocaleString('en-US')
 const formatBytes = (bytes: number) => {
@@ -446,6 +451,47 @@ const stats = [
         </p>
         {compiledPlanSpecializationReceipt.source_url && (
           <a class="mt-3 inline-block font-mono text-[11px] text-beam-cyan hover:text-white" href={compiledPlanSpecializationReceipt.source_url}>receipt →</a>
+        )}
+      </div>
+    </div>
+    <div class="mt-4 grid gap-4 sm:grid-cols-3">
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <p class="font-mono text-xs uppercase tracking-widest text-mist-500">Memory budget</p>
+        <p class="mt-2 text-2xl font-semibold text-white">
+          {memoryBudgetReceipt.observed_mib ?? '—'} MiB
+          <span class="ml-2 text-base font-normal text-mist-500">budget {memoryBudgetReceipt.budget_mib ?? '—'} MiB</span>
+        </p>
+        <p class="mt-1 text-sm text-mist-500">
+          {formatBytes(memoryBudgetReceipt.input_bytes)} JSON CLI workload · within budget: {memoryBudgetReceipt.within_budget === true ? 'yes' : memoryBudgetReceipt.within_budget === false ? 'no' : '—'}
+        </p>
+        {memoryBudgetReceipt.source_url && (
+          <a class="mt-3 inline-block font-mono text-[11px] text-beam-cyan hover:text-white" href={memoryBudgetReceipt.source_url}>receipt →</a>
+        )}
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <p class="font-mono text-xs uppercase tracking-widest text-mist-500">Streaming equivalence</p>
+        <p class="mt-2 text-2xl font-semibold text-white">
+          {streamingEquivalenceReceipt.ratio !== undefined ? `${Number(streamingEquivalenceReceipt.ratio).toFixed(3)}×` : '—'}
+          <span class="ml-2 text-base font-normal text-mist-500">max {streamingEquivalenceReceipt.max_ratio ?? '—'}×</span>
+        </p>
+        <p class="mt-1 text-sm text-mist-500">
+          {formatCount(streamingEquivalenceReceipt.chunks)} chunks × {formatBytes(streamingEquivalenceReceipt.chunk_bytes)} · within threshold: {streamingEquivalenceReceipt.within_threshold === true ? 'yes' : streamingEquivalenceReceipt.within_threshold === false ? 'no' : '—'} · token streams identical
+        </p>
+        {streamingEquivalenceReceipt.source_url && (
+          <a class="mt-3 inline-block font-mono text-[11px] text-beam-cyan hover:text-white" href={streamingEquivalenceReceipt.source_url}>receipt →</a>
+        )}
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <p class="font-mono text-xs uppercase tracking-widest text-mist-500">Agent workloads</p>
+        <p class="mt-2 text-2xl font-semibold text-white">
+          {formatCount(agentWorkloadReceipt.totals?.semalume?.correct)}/{formatCount(agentWorkloadReceipt.task_count)} correct
+          <span class="ml-2 text-base font-normal text-mist-500">baseline {formatCount(agentWorkloadReceipt.totals?.baseline?.correct)}/{formatCount(agentWorkloadReceipt.task_count)}</span>
+        </p>
+        <p class="mt-1 text-sm text-mist-500">
+          {formatCount(agentWorkloadReceipt.totals?.semalume?.tool_calls)} tool calls vs {formatCount(agentWorkloadReceipt.totals?.baseline?.tool_calls)} · {formatBytes(agentWorkloadReceipt.totals?.semalume?.context_bytes)} vs {formatBytes(agentWorkloadReceipt.totals?.baseline?.context_bytes)} context · {formatCount(agentWorkloadReceipt.totals?.semalume?.estimated_tokens)} vs {formatCount(agentWorkloadReceipt.totals?.baseline?.estimated_tokens)} est. tokens
+        </p>
+        {agentWorkloadReceipt.source_url && (
+          <a class="mt-3 inline-block font-mono text-[11px] text-beam-cyan hover:text-white" href={agentWorkloadReceipt.source_url}>receipt →</a>
         )}
       </div>
     </div>

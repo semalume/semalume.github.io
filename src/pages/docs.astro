@@ -85,5 +85,38 @@ semalume-rs lsp --grammar &lt;language&gt;.parg.json --classification &lt;langua
         <a class="text-beam-cyan hover:text-white" href="/status/">status page</a>.
       </p>
     </div>
+    <div class="mt-6 rounded-2xl border border-white/10 bg-ink-900/60 p-6">
+      <h2 id="agent-streaming-integration" class="scroll-mt-8 text-lg font-semibold text-white">Agents, streaming, and semantic overlays</h2>
+      <p class="mt-3 text-sm leading-6 text-mist-300">
+        The same verified engine serves MCP tools, the native SMP JSON-RPC protocol, and LSP. MCP exposes
+        <code>tokenize</code>, <code>semantic_tokens</code>, <code>diagnostics</code>, <code>format</code>,
+        <code>cst</code>, <code>stream</code>, <code>hover</code>, <code>symbols</code>, <code>context</code>, and
+        <code>diff</code> so agents can query exact spans and symbols instead of reading whole files. LSP 3.19
+        extensions are capability-gated, and the semantic index exports SCIP-style JSON or LSIF 0.4.
+      </p>
+      <pre class="mt-4 overflow-x-auto font-mono text-sm text-mist-300"># MCP server for agents (NDJSON JSON-RPC over stdio)
+semalume-rs mcp --cache "$SEMALUME_CACHE" --language json
+
+# Streaming semantic-token session over chunks and the lossless CST
+semalume-rs stream --grammar json.parg.json --classification json.smls.json \
+  --input file.json --chunk-size 2048
+
+# SCIP or LSIF export from the workspace semantic index
+semalume-rs index --grammar json.parg.json --classification json.smls.json \
+  --language json --dir src --format scip --output index.scip.json</pre>
+      <p class="mt-4 text-sm leading-6 text-mist-300">
+        Semantic overlay artifacts (<code>*.smlo.json</code>, kind <code>semalume.semantic-overlay</code>) attach
+        language-specific symbols and navigation rules to sealed grammars without changing token-stream
+        classifications; pass <code>--overlay</code> to the CLI, LSP, SMP, or MCP servers, or set
+        <code>overlay</code> in a workspace manifest. Streaming sessions reuse checkpoints across chunks and
+        keep token streams equivalent to full tokenization; the memory ceilings and streaming receipt are
+        published on the <a class="text-beam-cyan hover:text-white" href="/status/">status page</a>.
+      </p>
+      <p class="mt-2 text-sm leading-6 text-mist-500">
+        Integration recipes and compatibility details live in
+        <a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/semalume-rs/blob/main/docs/agent-integrations.md">docs/agent-integrations.md</a>
+        and <a class="text-beam-cyan hover:text-white" href="https://github.com/semalume/semalume-rs/blob/main/docs/LSP-COMPATIBILITY.md">docs/LSP-COMPATIBILITY.md</a>.
+      </p>
+    </div>
   </section>
 </Base>

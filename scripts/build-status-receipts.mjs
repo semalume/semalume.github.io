@@ -160,6 +160,37 @@ const RUNTIME_RECEIPTS = [
   },
 ]
 
+// Machine-readable runtime receipts (memory ceilings, streaming equivalence,
+// and agent code-intelligence workloads) and supporting Markdown.
+const RUNTIME_CAPABILITY_RECEIPTS = [
+  {
+    id: 'memory_budget',
+    file: 'memory-budget.json',
+    kind: 'semalume.memory-budget',
+    title: 'Memory budget',
+    measured_at: '2026-12-31',
+    issue: 'semalume/semalume-rs#144',
+  },
+  {
+    id: 'streaming_equivalence',
+    file: 'streaming-benchmark.json',
+    kind: 'semalume.streaming-benchmark',
+    title: 'Streaming tokenization equivalence',
+    measured_at: '2026-12-31',
+    issue: 'semalume/semalume-rs#145',
+  },
+  {
+    id: 'agent_workloads',
+    file: 'agent-code-intelligence.json',
+    kind: 'semalume.agent-benchmark',
+    title: 'Agent code-intelligence benchmark',
+    measured_at: '2026-12-31',
+    issue: 'semalume/semalume-rs#146',
+  },
+]
+
+const RUNTIME_EXTRA_FILES = ['2026-12-31-memory-budget.md']
+
 const sha256Tag = (bytes) => `sha256:${createHash('sha256').update(bytes).digest('hex')}`
 
 function sortByKey(list, key) {
@@ -660,6 +691,67 @@ function aggregateColumnMetric(text, spec) {
   return null
 }
 
+function summarizeRuntimeCapability(definition, json, entry) {
+  const base = {
+    id: definition.id,
+    title: definition.title,
+    measured_at: definition.measured_at,
+    issue: definition.issue,
+    kind: json.kind || null,
+    schema_version: json.schema_version || null,
+    engine_version: json.engine_version || null,
+    source: { file: definition.file, sha256: entry.sha256, bytes: entry.bytes },
+    source_url: `https://github.com/semalume/semalume-rs/blob/main/benchmarks/receipts/${definition.file}`,
+  }
+  if (definition.id === 'memory_budget') {
+    const budgetBytes = num(json.budget_bytes)
+    return prune({
+      ...base,
+      observed_mib: num(json.observed_mib),
+      budget_bytes: budgetBytes,
+      budget_mib: budgetBytes === null ? null : Math.round((budgetBytes / 1048576) * 100) / 100,
+      peak_rss_bytes: num(json.peak_rss_bytes),
+      peak_memory_footprint_bytes: num(json.peak_memory_footprint_bytes),
+      input_bytes: num(json.workload?.input_bytes),
+      workload: json.workload?.name || null,
+      within_budget: typeof json.within_budget === 'boolean' ? json.within_budget : null,
+      budgets: json.budgets || null,
+      host: json.host || null,
+      engine: json.engine || null,
+    })
+  }
+  if (definition.id === 'streaming_equivalence') {
+    const streamingMedian = num(json.latency_us?.streaming_median)
+    const fromScratchMedian = num(json.latency_us?.from_scratch_median)
+    return prune({
+      ...base,
+      input_bytes: num(json.workload?.input_bytes),
+      chunks: num(json.workload?.chunks),
+      chunk_bytes: num(json.workload?.chunk_bytes),
+      iterations: num(json.workload?.iterations),
+      language: json.workload?.language || null,
+      streaming_median_us: streamingMedian,
+      from_scratch_median_us: fromScratchMedian,
+      ratio: num(json.latency_us?.ratio),
+      max_ratio: num(json.threshold?.max_ratio),
+      within_threshold: typeof json.threshold?.within_threshold === 'boolean' ? json.threshold.within_threshold : null,
+      incremental_or_memo: num(json.chunk_modes?.incremental_or_memo),
+      full: num(json.chunk_modes?.full),
+    })
+  }
+  if (definition.id === 'agent_workloads') {
+    return prune({
+      ...base,
+      task_count: Array.isArray(json.tasks) ? json.tasks.length : 0,
+      iterations: num(json.methodology?.iterations),
+      token_proxy: json.methodology?.token_proxy || null,
+      baseline: json.methodology?.baseline || null,
+      totals: json.totals || null,
+    })
+  }
+  return prune(base)
+}
+
 function loadRuntimeReceipts(dir) {
   const files = existsSync(dir)
     ? readdirSync(dir, { withFileTypes: true })
@@ -678,12 +770,17 @@ function loadRuntimeReceipts(dir) {
     })
   }
 
-  const expectedFiles = RUNTIME_RECEIPTS.map((definition) => definition.file)
+  const expectedFiles = [
+    ...RUNTIME_RECEIPTS.map((definition) => definition.file),
+    ...RUNTIME_CAPABILITY_RECEIPTS.map((definition) => definition.file),
+    ...RUNTIME_EXTRA_FILES,
+  ]
   const missing = expectedFiles.filter((file) => !entries.has(file))
   const unknown = files.filter((file) => !expectedFiles.includes(file))
   const parseProblems = []
   const sources = []
   const receipts = []
+  const capabilities = []
   for (const definition of RUNTIME_RECEIPTS) {
     const entry = entries.get(definition.file)
     if (!entry) continue
@@ -720,16 +817,53 @@ function loadRuntimeReceipts(dir) {
     if (definition.caveat) summary.caveat = definition.caveat
     receipts.push(summary)
   }
+  for (const definition of RUNTIME_CAPABILITY_RECEIPTS) {
+    const entry = entries.get(definition.file)
+    if (!entry) continue
+    let json = null
+    try {
+      json = JSON.parse(entry.text)
+    } catch (error) {
+      parseProblems.push(`${definition.file}: invalid JSON: ${error.message}`)
+      continue
+    }
+    if (!json || typeof json !== 'object' || Array.isArray(json)) {
+      parseProblems.push(`${definition.file}: receipt is not a JSON object`)
+      continue
+    }
+    const kindOk = json.kind === definition.kind
+    if (!kindOk) parseProblems.push(`${definition.file}: kind ${JSON.stringify(json.kind)} != ${definition.kind}`)
+    sources.push({
+      file: definition.file,
+      section: definition.id,
+      kind: json.kind || null,
+      kind_ok: kindOk,
+      measured_at: definition.measured_at,
+      sha256: entry.sha256,
+    })
+    capabilities.push(summarizeRuntimeCapability(definition, json, entry))
+  }
+  for (const file of RUNTIME_EXTRA_FILES) {
+    const entry = entries.get(file)
+    if (!entry) continue
+    if (file.endsWith('.md') && !/^#\s+/.test(entry.text)) {
+      parseProblems.push(`${file}: missing Markdown title`)
+    }
+  }
 
   return {
     section: {
       sources,
       receipts,
+      capabilities,
     },
     checks: {
       runtime_receipts_present: missing.length === 0,
       runtime_receipts_recognized: unknown.length === 0,
-      runtime_receipts_parse: parseProblems.length === 0 && receipts.length === RUNTIME_RECEIPTS.length,
+      runtime_receipts_parse:
+        parseProblems.length === 0 &&
+        receipts.length === RUNTIME_RECEIPTS.length &&
+        capabilities.length === RUNTIME_CAPABILITY_RECEIPTS.length,
     },
     problems: { missing, unknown, parse: parseProblems },
   }

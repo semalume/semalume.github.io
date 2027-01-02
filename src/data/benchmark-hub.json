@@ -3,10 +3,16 @@
   "schema_version": "1.0.0",
   "generated_from": {
     "site_receipts": "src/data/site-receipts.json",
-    "site_receipts_sha256": "sha256:90f9a1e02574d503e624cf71cdeb9c69bbb86557ba748fe2c9901fd9801050b7",
+    "site_receipts_sha256": "sha256:856a2efacbfb44732237259debe278786a026bbbd01a23bf98b8bf94fe3e8c1f",
     "receipt_index": "/receipts/index.json",
-    "receipt_index_sha256": "sha256:f88bf41350cafc5a006e074fadd8c62c3e14cd5d9ea5018dede57fa81cb71438",
+    "receipt_index_sha256": "sha256:fc22d51590f3a4e47faefc5f52cc83a7194d89e2eeb18af6d858a2b9a9379169",
     "receipt_sources": [
+      {
+        "file": "agent-code-intelligence.json",
+        "section": "benchmark",
+        "sha256": "sha256:6462cf2a8e3a3c16d6a6995c3af1ccdb7615cd8d4fd4dd98cb6a18c6cbc44efc",
+        "measured_at": "2026-12-31"
+      },
       {
         "file": "benchmark-competitive.json",
         "section": "benchmark",
@@ -36,6 +42,12 @@
         "section": "benchmark",
         "sha256": "sha256:cbb2495f08a65f488dd7a552d797a3afd55604ba85d52e883af41880b951fc06",
         "measured_at": "2026-12-19"
+      },
+      {
+        "file": "streaming-benchmark.json",
+        "section": "benchmark",
+        "sha256": "sha256:b36325dc8b7500eb22c1f0721147b50cdaf20a7a6fa34c8758232251d6b6f9d4",
+        "measured_at": "2026-12-31"
       },
       {
         "file": "adversarial-tokens.json",
@@ -198,6 +210,18 @@
         "section": "runtime-optimization",
         "sha256": "sha256:9f9968a6bcf0861de52f16846eff4696ecc65ef5ab7e1116ee96c9f982ab7e8e",
         "measured_at": "2026-12-29"
+      },
+      {
+        "file": "2026-12-31-memory-budget.md",
+        "section": "runtime-optimization",
+        "sha256": "sha256:6b27f706142ac5f0c20ac3a47e2c30d001139b7d7277ee40415d903d43c133b5",
+        "measured_at": null
+      },
+      {
+        "file": "memory-budget.json",
+        "section": "runtime-optimization",
+        "sha256": "sha256:c48080abba5acd1938fc88eefd5cd99e3ef95e55df491dca511e34e5daa587fd",
+        "measured_at": "2026-12-31"
       },
       {
         "file": "adoption-metrics.json",
@@ -439,16 +463,18 @@
     {
       "id": "agent_workloads",
       "label": "Agent workloads",
-      "group": "Pending comparison",
-      "status": "no-receipt",
-      "peers": [],
-      "receipts": [],
-      "detail": "No checked-in receipt measures end-to-end agent workload latency, token-budget behavior, or context assembly. Protocol correctness for MCP, SMP, and LSP is covered by conformance receipts, not workload benchmarks."
+      "group": "Measured workloads",
+      "status": "measured",
+      "peers": [
+        "grep_baseline"
+      ],
+      "receipts": [
+        "agent-code-intelligence.json"
+      ],
+      "detail": "Checked-in agent code-intelligence receipt measures 4 structural-query tasks against a grep-style baseline: answer correctness, tool calls, context bytes, estimated tokens and median latency over MCP/SMP/LSP-ready workspace indexes."
     }
   ],
-  "pending_axes": [
-    "agent_workloads"
-  ],
+  "pending_axes": [],
   "fresh_process": {
     "receipt": "benchmark-competitive.json",
     "measured_at": "2026-12-31T20:30:14Z",
@@ -1892,6 +1918,96 @@
       "incremental_parse_ms": 0.2011
     }
   },
+  "agent": {
+    "receipt": "agent-code-intelligence.json",
+    "engine_version": "0.1.20",
+    "methodology": {
+      "iterations": 5,
+      "token_proxy": "ceil(context_bytes / 4)",
+      "baseline": "grep-style line search plus full-file read (no structural index)",
+      "accuracy": "task-specific expected answer checked against corpus ground truth",
+      "reproduce": "cargo run --example agent_bench -- <artifacts_dir> <iterations>"
+    },
+    "corpus": [
+      "a.json",
+      "b.json",
+      "util.js",
+      "app.js",
+      "notes.js"
+    ],
+    "totals": {
+      "semalume": {
+        "correct": 4,
+        "tool_calls": 5,
+        "context_bytes": 1238,
+        "estimated_tokens": 311
+      },
+      "baseline": {
+        "correct": 1,
+        "tool_calls": 26,
+        "context_bytes": 1669,
+        "estimated_tokens": 419
+      }
+    },
+    "tasks": [
+      {
+        "name": "json_alpha_definitions",
+        "question": "Which documents define the JSON key `alpha`?",
+        "semalume_correct": true,
+        "baseline_correct": true,
+        "semalume_tool_calls": 1,
+        "baseline_tool_calls": 5,
+        "semalume_context_bytes": 384,
+        "baseline_context_bytes": 397,
+        "semalume_estimated_tokens": 96,
+        "baseline_estimated_tokens": 100,
+        "semalume_median_us": 0.49,
+        "baseline_median_us": 0.47
+      },
+      {
+        "name": "js_helper_definition",
+        "question": "Where is the JavaScript function `helper` defined and what is its symbol kind?",
+        "semalume_correct": true,
+        "baseline_correct": false,
+        "semalume_tool_calls": 1,
+        "baseline_tool_calls": 10,
+        "semalume_context_bytes": 132,
+        "baseline_context_bytes": 636,
+        "semalume_estimated_tokens": 33,
+        "baseline_estimated_tokens": 159,
+        "semalume_median_us": 0.33,
+        "baseline_median_us": 0.78
+      },
+      {
+        "name": "js_helper_references",
+        "question": "List exact references to `helper` across the workspace, excluding comments and strings.",
+        "semalume_correct": true,
+        "baseline_correct": false,
+        "semalume_tool_calls": 2,
+        "baseline_tool_calls": 6,
+        "semalume_context_bytes": 377,
+        "baseline_context_bytes": 239,
+        "semalume_estimated_tokens": 95,
+        "baseline_estimated_tokens": 60,
+        "semalume_median_us": 0.23,
+        "baseline_median_us": 0.69
+      },
+      {
+        "name": "json_document_symbols",
+        "question": "List the structured symbols of a.json with their kinds and ranges.",
+        "semalume_correct": true,
+        "baseline_correct": false,
+        "semalume_tool_calls": 1,
+        "baseline_tool_calls": 5,
+        "semalume_context_bytes": 345,
+        "baseline_context_bytes": 397,
+        "semalume_estimated_tokens": 87,
+        "baseline_estimated_tokens": 100,
+        "semalume_median_us": 0.25,
+        "baseline_median_us": 0.03
+      }
+    ]
+  },
   "memory": {
     "receipt": "benchmark-competitive.json",
     "methodology": "Process peak RSS is captured from the child process with /usr/bin/time where available; otherwise a runtime-reported RSS snapshot is recorded. Per-allocation memory, allocation counts and GC/allocator detail are not measured.",
@@ -3329,6 +3445,18 @@
   },
   "downloads": [
     {
+      "file": "agent-code-intelligence.json",
+      "path": "/receipts/agent-code-intelligence.json",
+      "label": "Agent code-intelligence benchmark receipt",
+      "section": "benchmark",
+      "source": "runtime",
+      "kind": "semalume.runtime-optimization-receipt",
+      "measured_at": "2026-12-31",
+      "bytes": 3194,
+      "sha256": "sha256:6462cf2a8e3a3c16d6a6995c3af1ccdb7615cd8d4fd4dd98cb6a18c6cbc44efc",
+      "source_url": "https://github.com/semalume/semalume-rs/blob/main/benchmarks/receipts/agent-code-intelligence.json"
+    },
+    {
       "file": "benchmark-competitive.json",
       "path": "/receipts/benchmark-competitive.json",
       "label": "Competitive tokenization benchmark",
@@ -3387,6 +3515,18 @@
       "bytes": 1145,
       "sha256": "sha256:cbb2495f08a65f488dd7a552d797a3afd55604ba85d52e883af41880b951fc06",
       "source_url": "https://github.com/semalume/grammars/blob/main/receipts/load-budget.json"
+    },
+    {
+      "file": "streaming-benchmark.json",
+      "path": "/receipts/streaming-benchmark.json",
+      "label": "Streaming tokenization equivalence receipt",
+      "section": "benchmark",
+      "source": "runtime",
+      "kind": "semalume.runtime-optimization-receipt",
+      "measured_at": "2026-12-31",
+      "bytes": 705,
+      "sha256": "sha256:b36325dc8b7500eb22c1f0721147b50cdaf20a7a6fa34c8758232251d6b6f9d4",
+      "source_url": "https://github.com/semalume/semalume-rs/blob/main/benchmarks/receipts/streaming-benchmark.json"
     },
     {
       "file": "adversarial-tokens.json",
@@ -3713,6 +3853,30 @@
       "source_url": "https://github.com/semalume/semalume-rs/blob/main/benchmarks/receipts/2026-12-29-compiled-plan-specialization.md"
     },
     {
+      "file": "2026-12-31-memory-budget.md",
+      "path": "/receipts/2026-12-31-memory-budget.md",
+      "label": "Memory budget receipt",
+      "section": "runtime-optimization",
+      "source": "runtime",
+      "kind": null,
+      "measured_at": null,
+      "bytes": 1987,
+      "sha256": "sha256:6b27f706142ac5f0c20ac3a47e2c30d001139b7d7277ee40415d903d43c133b5",
+      "source_url": "https://github.com/semalume/semalume-rs/blob/main/benchmarks/receipts/2026-12-31-memory-budget.md"
+    },
+    {
+      "file": "memory-budget.json",
+      "path": "/receipts/memory-budget.json",
+      "label": "Memory budget machine receipt",
+      "section": "runtime-optimization",
+      "source": "runtime",
+      "kind": "semalume.runtime-optimization-receipt",
+      "measured_at": "2026-12-31",
+      "bytes": 1033,
+      "sha256": "sha256:c48080abba5acd1938fc88eefd5cd99e3ef95e55df491dca511e34e5daa587fd",
+      "source_url": "https://github.com/semalume/semalume-rs/blob/main/benchmarks/receipts/memory-budget.json"
+    },
+    {
       "file": "adoption-metrics.json",
       "path": "/receipts/adoption-metrics.json",
       "label": "Adoption metrics snapshot",
@@ -3727,7 +3891,7 @@
   ],
   "download_index": {
     "path": "/receipts/index.json",
-    "bytes": 17237,
-    "sha256": "sha256:f88bf41350cafc5a006e074fadd8c62c3e14cd5d9ea5018dede57fa81cb71438"
+    "bytes": 19359,
+    "sha256": "sha256:fc22d51590f3a4e47faefc5f52cc83a7194d89e2eeb18af6d858a2b9a9379169"
   }
 }

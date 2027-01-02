@@ -2414,6 +2414,30 @@
         "section": "compiled_plan_specialization",
         "measured_at": "2026-12-29",
         "sha256": "sha256:9f9968a6bcf0861de52f16846eff4696ecc65ef5ab7e1116ee96c9f982ab7e8e"
+      },
+      {
+        "file": "memory-budget.json",
+        "section": "memory_budget",
+        "kind": "semalume.memory-budget",
+        "kind_ok": true,
+        "measured_at": "2026-12-31",
+        "sha256": "sha256:c48080abba5acd1938fc88eefd5cd99e3ef95e55df491dca511e34e5daa587fd"
+      },
+      {
+        "file": "streaming-benchmark.json",
+        "section": "streaming_equivalence",
+        "kind": "semalume.streaming-benchmark",
+        "kind_ok": true,
+        "measured_at": "2026-12-31",
+        "sha256": "sha256:b36325dc8b7500eb22c1f0721147b50cdaf20a7a6fa34c8758232251d6b6f9d4"
+      },
+      {
+        "file": "agent-code-intelligence.json",
+        "section": "agent_workloads",
+        "kind": "semalume.agent-benchmark",
+        "kind_ok": true,
+        "measured_at": "2026-12-31",
+        "sha256": "sha256:6462cf2a8e3a3c16d6a6995c3af1ccdb7615cd8d4fd4dd98cb6a18c6cbc44efc"
       }
     ],
     "receipts": [
@@ -2513,6 +2537,98 @@
         "min_vs_interpreter": 1.033,
         "max_vs_interpreter": 1.743,
         "caveat": "Thread CPU time (CLOCK_THREAD_CPUTIME_ID) on a heavily loaded host; every language improved vs the baseline runtime and beats the interpreter."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "memory_budget",
+        "title": "Memory budget",
+        "measured_at": "2026-12-31",
+        "issue": "semalume/semalume-rs#144",
+        "kind": "semalume.memory-budget",
+        "schema_version": "1.0.0",
+        "source": {
+          "file": "memory-budget.json",
+          "sha256": "sha256:c48080abba5acd1938fc88eefd5cd99e3ef95e55df491dca511e34e5daa587fd",
+          "bytes": 1033
+        },
+        "source_url": "https://github.com/semalume/semalume-rs/blob/main/benchmarks/receipts/memory-budget.json",
+        "observed_mib": 12.38,
+        "budget_bytes": 20971520,
+        "budget_mib": 20,
+        "peak_rss_bytes": 12976128,
+        "peak_memory_footprint_bytes": 10667008,
+        "input_bytes": 57642,
+        "workload": "cli-json-50kb",
+        "within_budget": true,
+        "budgets": {
+          "cli_json_50kb_peak_rss_bytes": 20971520,
+          "in_process_per_language_bytes": 33554432,
+          "wasm_linear_memory_bytes": 33554432,
+          "artifact_bundle_bytes": 50331648
+        },
+        "host": "Apple M1 Max (arm64), macOS 14.1.1 (Darwin 23.1.0)",
+        "engine": "semalume-rs 0.1.42 (release aarch64-apple-darwin)"
+      },
+      {
+        "id": "streaming_equivalence",
+        "title": "Streaming tokenization equivalence",
+        "measured_at": "2026-12-31",
+        "issue": "semalume/semalume-rs#145",
+        "kind": "semalume.streaming-benchmark",
+        "schema_version": "1.0.0",
+        "engine_version": "0.1.20",
+        "source": {
+          "file": "streaming-benchmark.json",
+          "sha256": "sha256:b36325dc8b7500eb22c1f0721147b50cdaf20a7a6fa34c8758232251d6b6f9d4",
+          "bytes": 705
+        },
+        "source_url": "https://github.com/semalume/semalume-rs/blob/main/benchmarks/receipts/streaming-benchmark.json",
+        "input_bytes": 66043,
+        "chunks": 33,
+        "chunk_bytes": 2048,
+        "iterations": 3,
+        "language": "json",
+        "streaming_median_us": 10993985.87,
+        "from_scratch_median_us": 10685596.9,
+        "ratio": 1.028860247097045,
+        "max_ratio": 1.25,
+        "within_threshold": true,
+        "incremental_or_memo": 0,
+        "full": 99
+      },
+      {
+        "id": "agent_workloads",
+        "title": "Agent code-intelligence benchmark",
+        "measured_at": "2026-12-31",
+        "issue": "semalume/semalume-rs#146",
+        "kind": "semalume.agent-benchmark",
+        "schema_version": "1.0.0",
+        "engine_version": "0.1.20",
+        "source": {
+          "file": "agent-code-intelligence.json",
+          "sha256": "sha256:6462cf2a8e3a3c16d6a6995c3af1ccdb7615cd8d4fd4dd98cb6a18c6cbc44efc",
+          "bytes": 3194
+        },
+        "source_url": "https://github.com/semalume/semalume-rs/blob/main/benchmarks/receipts/agent-code-intelligence.json",
+        "task_count": 4,
+        "iterations": 5,
+        "token_proxy": "ceil(context_bytes / 4)",
+        "baseline": "grep-style line search plus full-file read (no structural index)",
+        "totals": {
+          "semalume": {
+            "correct": 4,
+            "tool_calls": 5,
+            "context_bytes": 1238,
+            "estimated_tokens": 311
+          },
+          "baseline": {
+            "correct": 1,
+            "tool_calls": 26,
+            "context_bytes": 1669,
+            "estimated_tokens": 419
+          }
+        }
       }
     ]
   },

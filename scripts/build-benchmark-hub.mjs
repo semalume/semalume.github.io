@@ -83,6 +83,10 @@ const RECEIPT_LABELS = {
   '2026-12-28-compiled-json.md': { label: 'Compiled JSON backend optimization receipt', section: 'runtime-optimization', source: 'runtime' },
   '2026-12-28-compiled-plan.md': { label: 'Shared compiled-plan runtime optimization receipt', section: 'runtime-optimization', source: 'runtime' },
   '2026-12-29-compiled-plan-specialization.md': { label: 'Compiled-plan specialization optimization receipt', section: 'runtime-optimization', source: 'runtime' },
+  '2026-12-31-memory-budget.md': { label: 'Memory budget receipt', section: 'runtime-optimization', source: 'runtime' },
+  'agent-code-intelligence.json': { label: 'Agent code-intelligence benchmark receipt', section: 'benchmark', source: 'runtime' },
+  'memory-budget.json': { label: 'Memory budget machine receipt', section: 'runtime-optimization', source: 'runtime' },
+  'streaming-benchmark.json': { label: 'Streaming tokenization equivalence receipt', section: 'benchmark', source: 'runtime' },
   [ADOPTION_RECEIPT_FILE]: { label: 'Adoption metrics snapshot', section: 'adoption', source: 'site' },
 }
 
@@ -389,7 +393,29 @@ function buildReceiptDownloads(options, siteReceipts) {
   return entries
 }
 
-function buildPendingAxes(siteReceipts, freshRows = [], competitive = {}) {
+function readJsonIfExists(path) {
+  if (!existsSync(path)) return null
+  return readJson(path, `receipt ${path}`).json
+}
+
+function buildAgentRows(agent) {
+  return (agent?.tasks || []).map((task) => ({
+    name: task.name || null,
+    question: task.question || null,
+    semalume_correct: typeof task.semalume?.correct === 'boolean' ? task.semalume.correct : null,
+    baseline_correct: typeof task.baseline?.correct === 'boolean' ? task.baseline.correct : null,
+    semalume_tool_calls: num(task.semalume?.tool_calls),
+    baseline_tool_calls: num(task.baseline?.tool_calls),
+    semalume_context_bytes: num(task.semalume?.context_bytes),
+    baseline_context_bytes: num(task.baseline?.context_bytes),
+    semalume_estimated_tokens: num(task.semalume?.estimated_tokens),
+    baseline_estimated_tokens: num(task.baseline?.estimated_tokens),
+    semalume_median_us: num(task.median_us?.semalume),
+    baseline_median_us: num(task.median_us?.baseline),
+  }))
+}
+
+function buildPendingAxes(siteReceipts, freshRows = [], competitive = {}, agent = null) {
   const engines = siteReceipts.benchmarks?.engines || {}
   const hasWasmRuntime = (engines.results || []).some((result) => result.id === 'typescript-wasm')
   const freshPeers = new Set(
@@ -397,6 +423,8 @@ function buildPendingAxes(siteReceipts, freshRows = [], competitive = {}) {
   )
   const wasmPeers = ['pierre', 'rill'].filter((id) => freshPeers.has(id))
   const streamingLanguages = Object.keys(competitive.streaming || {})
+  const agentRows = buildAgentRows(agent)
+  const hasAgent = agentRows.length > 0
   return [
     {
       id: 'wasm_simd_lexers',
@@ -432,13 +460,14 @@ function buildPendingAxes(siteReceipts, freshRows = [], competitive = {}) {
     {
       id: 'agent_workloads',
       label: 'Agent workloads',
-      group: 'Pending comparison',
-      status: 'no-receipt',
-      peers: [],
-      receipts: [],
-      detail:
-        'No checked-in receipt measures end-to-end agent workload latency, token-budget behavior, or context assembly. ' +
-        'Protocol correctness for MCP, SMP, and LSP is covered by conformance receipts, not workload benchmarks.',
+      group: hasAgent ? 'Measured workloads' : 'Pending comparison',
+      status: hasAgent ? 'measured' : 'no-receipt',
+      peers: hasAgent ? ['grep_baseline'] : [],
+      receipts: hasAgent ? ['agent-code-intelligence.json'] : [],
+      detail: hasAgent
+        ? `Checked-in agent code-intelligence receipt measures ${agentRows.length} structural-query tasks against a grep-style baseline: answer correctness, tool calls, context bytes, estimated tokens and median latency over MCP/SMP/LSP-ready workspace indexes.`
+        : 'No checked-in receipt measures end-to-end agent workload latency, token-budget behavior, or context assembly. ' +
+          'Protocol correctness for MCP, SMP, and LSP is covered by conformance receipts, not workload benchmarks.',
     },
   ]
 }
@@ -459,6 +488,8 @@ function buildHub(options) {
   const loadBudget = benchmarks.load_budget || {}
   const conformance = siteReceipts.conformance || {}
   const runtimeOptimizations = siteReceipts.runtime_optimizations || { sources: [], receipts: [] }
+  const agentReceipt = readJsonIfExists(join(options.runtimeReceiptsDir, 'agent-code-intelligence.json'))
+  const agentRows = buildAgentRows(agentReceipt)
 
   const freshRows = buildFreshProcessRows(competitive)
   const warmRows = buildWarmRows(warm)
@@ -642,7 +673,7 @@ function buildHub(options) {
       detail:
         'Cross-runtime token-stream parity, full-registry digest parity, formatting, LSP, semantic-lint and SMP conformance receipts.',
     },
-    ...buildPendingAxes(siteReceipts, freshRows, competitive),
+    ...buildPendingAxes(siteReceipts, freshRows, competitive, agentReceipt),
   ]
 
   const downloads = buildReceiptDownloads(options, siteReceipts)
@@ -721,6 +752,14 @@ function buildHub(options) {
         full_parse_ms: num(incremental.tree_sitter_baseline?.full_parse_ms),
         incremental_parse_ms: num(incremental.tree_sitter_baseline?.incremental_parse_ms),
       },
+    },
+    agent: {
+      receipt: 'agent-code-intelligence.json',
+      engine_version: agentReceipt?.engine_version || null,
+      methodology: agentReceipt?.methodology || null,
+      corpus: (agentReceipt?.corpus || []).map((entry) => entry.name).filter(Boolean),
+      totals: agentReceipt?.totals || null,
+      tasks: agentRows,
     },
     memory: {
       receipt: 'benchmark-competitive.json',
